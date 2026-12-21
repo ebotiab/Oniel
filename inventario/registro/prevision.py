@@ -154,8 +154,8 @@ def proyectar(intervalos, cantidad, cubiertas, minimo, maximo, auditoria, por_zo
 
 
 def estimate() -> None:
-    families = read("preparacion-102/familias.tsv")
-    ejes = read("revision-121/ejes.tsv")
+    families = read("preparacion-103/familias.tsv")
+    ejes = read("revision-122/ejes.tsv")
     parciales, revisiones_activas = revisiones(ejes, read("plan_parciales.tsv"))
     print("Parciales", len(parciales), "grupos", len(revisiones_activas))
     pending = {row["id"] for row in ejes if int(row["coincidencia_m"]) == 0}
@@ -308,6 +308,7 @@ def estimate() -> None:
         "689",
         "705",
         "721",
+        "728",
     )
     finales = {k: fin_comprobado(v) for k, v in rows.items() if k}
     dates = [finales[key] for key in ids]

@@ -1,0 +1,35 @@
+{
+  "commit_del_mapa": "9b435523d73ef8f95492b87b027e84cdbff1b4de",
+  "ediciones": {
+    "cp-raiano-2026-12-16": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+    "cp-raiano-2026-12-19": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "euskotren-e1-gtfs-2026-12-20": "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02",
+    "fgc-rl2-2026-12-16": "d196195a2981dbf8e6fba64b10013b810430630b818b6652f165494252b53f28",
+    "iryo-gtfs-no-oficial-2026-11-18": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570",
+    "ouigo-gtfs-nap-2026-11-12": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638",
+    "renfe-gtfs-av-ld-md-2026-12-16": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+    "renfe-gtfs-av-ld-md-2026-12-17": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+    "renfe-gtfs-av-ld-md-2026-12-18": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+    "renfe-gtfs-av-ld-md-2026-12-19": "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08",
+    "sncf-horarios-abiertos-2026-12-16": "80e0886fb460c5aa6dfe73a8a7e4e842487469ac10970040abd7af7deb30d676",
+    "sncf-horarios-abiertos-2026-12-17": "3a404f8fcd6f0c249481333d5720bd4ab7f4797ef39163918572ee9f42d9083d",
+    "sncf-horarios-abiertos-2026-12-18": "206ee96aaa81889912d677a2fd2e2288999e57c60cf14006d4d4bf1cf087c1a3"
+  },
+  "fase": "contraste con la importación aislada",
+  "incidencias": {
+    "varios patrones de referencia": 7
+  },
+  "patrones": {
+    "anterior al corte": 40,
+    "discrepancias": 37,
+    "geografía pendiente": 38,
+    "horario parcial": 15,
+    "pendiente de comprobar en producción": 734,
+    "revisar incidencias": 8,
+    "ámbito por contrastar": 14
+  },
+  "sha256_cobertura": "79322211564702ec4ede633ce51dd2261c9b2f0465afe8c5ebd4933266be233e",
+  "sha256_importación": "8bcb52bb1a7f5d2d332fd93b3829b01727f86ea2d2849bbbdeba7023b5499cbd",
+  "sha256_inventario": "796ac889da0ec40740d7d6e4f09d1f7a04baa1406ebbd561224867c09cd86db2",
+  "trenes_día": 83938
+}

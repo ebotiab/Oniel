@@ -1,0 +1,210 @@
+{
+  "commit": "9b435523d73ef8f95492b87b027e84cdbff1b4de",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-21T07:53:05+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-21T06:53:40.400Z",
+    "fin": "2026-12-21T06:55:02.884Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 990,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-plasencia-badajoz",
+        "identificador": "esquema",
+        "t": 5453,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/bif-la-aldihuela",
+        "identificador": "detalle-nodo",
+        "t": 6481,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/la-isla-san-nicolas",
+        "identificador": "esquema",
+        "t": 2735,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+        "identificador": "detalle-tramo",
+        "t": 2728,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026",
+        "identificador": "detalle-tramo",
+        "t": 2015,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-montijo-este:bif-montijo-este-026:bif-montijo-este",
+        "identificador": "detalle-tramo",
+        "t": 1699,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-montijo-oeste:bif-montijo-oeste:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 2644,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:bif-montijo-este:montijo",
+        "identificador": "detalle-tramo",
+        "t": 3857,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 2708,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/caceres/montijo",
+        "identificador": "recorrido",
+        "t": 5445,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/montijo/caceres",
+        "identificador": "recorrido",
+        "t": 3997,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 35,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 23
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 128
+  },
+  "movil": {
+    "inicio": "2026-12-21T06:55:03.204Z",
+    "fin": "2026-12-21T06:56:34.535Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1522,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-plasencia-badajoz",
+        "identificador": "esquema",
+        "t": 4182,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/bif-la-aldihuela",
+        "identificador": "detalle-nodo",
+        "t": 7104,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/la-isla-san-nicolas",
+        "identificador": "esquema",
+        "t": 6925,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+        "identificador": "detalle-tramo",
+        "t": 3819,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026",
+        "identificador": "detalle-tramo",
+        "t": 4443,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-montijo-este:bif-montijo-este-026:bif-montijo-este",
+        "identificador": "detalle-tramo",
+        "t": 3359,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-montijo-oeste:bif-montijo-oeste:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 2771,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:bif-montijo-este:montijo",
+        "identificador": "detalle-tramo",
+        "t": 3628,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 3255,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/caceres/montijo",
+        "identificador": "recorrido",
+        "t": 4547,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/montijo/caceres",
+        "identificador": "recorrido",
+        "t": 2188,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 32,
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 92
+  }
+}
