@@ -278,3 +278,11 @@ test('un tren en la lista, dos franjas en sentidos opuestos en Plasencia y Méri
     expect(await tren.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
   }
 })
+
+test('La Aldihuela distingue la salida de Cáceres por la 026 de la línea 518', async ({ page }) => {
+  await page.goto('/nodo/bif-la-aldihuela')
+  const ficha = page.getByTestId('detalle-nodo')
+  await expect(ficha).toContainText('Los Romanos')
+  await expect(ficha).toContainText('el más corto, la línea 026')
+  await expect(ficha).toContainText('A partir de La Aldihuela vuelven a ser dos vías')
+})
