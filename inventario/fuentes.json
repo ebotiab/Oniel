@@ -11837,5 +11837,101 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-20T18:53:54+01:00",
     "sha256": "a48152cd7bb2c3e49c8ef8b6f090656559b38a33b51d1f23fc310fbf025fa6a0"
+  },
+  "ign-pravia": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Trazado de control de las líneas 740 y 762 en Pravia y de la transición de los regionales de Ferrol a Oviedo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=43.48,-6.12,43.50,-6.10,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-20T19:31:35+01:00",
+    "sha256": "b7819116c3c54a4dc8ea34518820d22f72913ff6bd8b3f290a7b1e24c4acfee0",
+    "archivo": "originales/ign-pravia_2026-12-20.gml.gz"
+  },
+  "osm-pravia-2063423": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/2063423/history",
+    "sha256_descarga": "88fe1806c93f90650ee8ece00910a4bf265fe9021ae8de9fe86f24522277bdd5",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la relación 2063423 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/2063423.json",
+    "consulta": "2026-12-20T19:32:12+01:00",
+    "sha256": "b161650206ed8c7f069ffb5fd22bddd5bb03d1fdd56eab04b9ce45835e513e3c",
+    "archivo": "originales/osm-pravia-2063423_2026-12-20.json.gz"
+  },
+  "osm-pravia-5363066": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/5363066/history",
+    "sha256_descarga": "3eb6faa042a09a6d3c83242b0aa9015c7c3efc2f85377fbc5ba5f52a03c66707",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la relación 5363066 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/5363066.json",
+    "consulta": "2026-12-20T19:32:12+01:00",
+    "sha256": "aac2b567382dc1e8cfe736beb18608f6ba8b44cf8b3e7ffd4f0623fbb1fd3211",
+    "archivo": "originales/osm-pravia-5363066_2026-12-20.json.gz"
+  },
+  "osm-pravia-1208798759": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1208798759/history",
+    "sha256_descarga": "42d44e2a68bb75a3f68e18ea164b4a9ca29e7b2f5b99a86342d49f2fd7eec4ee",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la vía 1208798759 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1208798759/full.json",
+    "consulta": "2026-12-20T19:32:12+01:00",
+    "sha256": "fc5b9979e95f6786dcd0a7823eff659b1ce789617eb3fb1bd6d2f4331dcdb532",
+    "archivo": "originales/osm-pravia-1208798759_2026-12-20.json.gz"
+  },
+  "osm-pravia-232313654": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/232313654/history",
+    "sha256_descarga": "29641323b6d17ee47576a2e5ae72779f84ccdb5d4198352d55ba7f75949bb3cc",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la vía 232313654 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/232313654/full.json",
+    "consulta": "2026-12-20T19:32:13+01:00",
+    "sha256": "32149be50f3575312e929ac431ed738b75262dbfea69160b5f2d4bfb40d0e88b",
+    "archivo": "originales/osm-pravia-232313654_2026-12-20.json.gz"
+  },
+  "osm-pravia-360407490": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/360407490/history",
+    "sha256_descarga": "30fc202878672c2894f77a3c1c9a56fbf60886ad3719be3f280daa35dffe071e",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la vía 360407490 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/360407490/full.json",
+    "consulta": "2026-12-20T19:32:12+01:00",
+    "sha256": "3dbe5ca053206de5b6076f3b7c5f4145e0ad7faa41d2f9d21a67eed27143656a",
+    "archivo": "originales/osm-pravia-360407490_2026-12-20.json.gz"
+  },
+  "osm-pravia-360407500": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/360407500/history",
+    "sha256_descarga": "b88b26dedaf3c5f8cc42b10b05fec1f71fc311146128ac4cd9eb3af9801eeecd",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la vía 360407500 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/360407500/full.json",
+    "consulta": "2026-12-20T19:32:12+01:00",
+    "sha256": "088d01b58fd5389f0efc758edf4d01d567e629108fc9a63dfa732472c112f67b",
+    "archivo": "originales/osm-pravia-360407500_2026-12-20.json.gz"
+  },
+  "osm-pravia-507098345": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/507098345/history",
+    "sha256_descarga": "2b689386ab3e648b3c77d7c454326c6828318ae8decf2c6c12c861742b091957",
+    "uso": "Itinerario de ancho métrico entre Santianes y Beifar por Pravia. Contraste de la vía 507098345 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/507098345/full.json",
+    "consulta": "2026-12-20T19:32:13+01:00",
+    "sha256": "9599180a4270574d8b0f9f9db8e792dbdae093e7abd547edec6417a537adaac6",
+    "archivo": "originales/osm-pravia-507098345_2026-12-20.json.gz"
   }
 }

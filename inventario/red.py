@@ -29,6 +29,7 @@ import jalon
 import llamaquique
 import miranda
 import olmedo
+import pravia
 import romanos
 import salida_avila
 import santiago
@@ -641,6 +642,15 @@ class Network:
             raise ValueError("Correcciones solapadas en el Jalón")
         changed.update(plasencia)
         self.points.update(agujas_jalon)
+        accesos_pravia, parada_pravia = pravia.contrastar(
+            lambda k: checked_path(records, k, base),
+            lambda k: project(lines[k]),
+            self.points["05325"],
+        )
+        if changed.keys() & accesos_pravia.keys():
+            raise ValueError("Correcciones solapadas en Pravia")
+        changed.update(accesos_pravia)
+        self.points["05325"] = parada_pravia
         romanos.exigir(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         tramos_extremadura, chaparral, ajuste_chaparral = extremadura.contrastar(
             lambda k: checked_path(records, k, base),
@@ -706,6 +716,8 @@ class Network:
                 common_metres = round(p["LONGITUD"] * shared762 / path.length)
                 path = substring(path, shared762, path.length)
                 a, b = TRUBIA, SOTO_762
+            if key == pravia.FERROL and (a, b) != ("05245", "05325"):
+                raise ValueError("Revisar el acceso de la 740 a Pravia")
             if key == "087620010":
                 if (a, b) != ("05308", "05325"):
                     raise ValueError("Revisar el paso por Soto de la vía hacia Pravia")
