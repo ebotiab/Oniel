@@ -1,7 +1,8 @@
-"""Una fila por ejecución y una sola copia de las estadísticas que coinciden."""
+"""Historial de cargas y comprobaciones de horarios en cada ejecución."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
 import asyncpg
@@ -89,4 +90,56 @@ async def record_import(
         source_id,
         feed_version,
         record,
+    )
+
+
+@dataclass(slots=True)
+class PendingImport:
+    """Materializa la cabecera antes del primer cambio, una sola vez por fichero."""
+
+    source_id: str
+    version: str
+    stats: Stats
+    run_id: int | None = None
+
+    async def record(self, conn: asyncpg.Connection) -> int:
+        if self.run_id is None:
+            self.run_id = await record_import(conn, self.source_id, self.version, self.stats)
+        return self.run_id
+
+    async def finish(self, conn: asyncpg.Connection, checked: list[int] | None) -> None:
+        """Solo se comparte la última importación si también coinciden sus estadísticas."""
+        if self.run_id is not None:
+            return
+        if checked is not None and self.stats["dataset"]["reused"]:
+            previous = await conn.fetchval(
+                """
+                SELECT id FROM import_runs
+                WHERE command = 'import gtfs' AND status = 'ok'
+                    AND source_id = $1 AND feed_version = $2
+                ORDER BY id DESC LIMIT 1
+                """,
+                self.source_id,
+                self.version,
+            )
+            if previous is not None and await read_stats(conn, previous) == self.stats:
+                checked.append(previous)
+                return
+        await self.record(conn)
+
+
+async def record_checks(conn: asyncpg.Connection, runs: list[int], fingerprint: str) -> None:
+    """Cada referencia identifica una edición verificada en esta transacción."""
+    if not runs:
+        return
+    if not conn.is_in_transaction():
+        raise RuntimeError("Las comprobaciones de horarios requieren una transacción")
+    if len(set(runs)) != len(runs):
+        raise ValueError("Se ha comprobado dos veces la misma importación")
+    await conn.execute(
+        """
+        INSERT INTO import_runs (command, status, finished_at, stats)
+        VALUES ('check gtfs', 'ok', now(), $1)
+        """,
+        {"verified_runs": runs, "fingerprint": fingerprint},
     )
