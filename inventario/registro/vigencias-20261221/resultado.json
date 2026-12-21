@@ -1,0 +1,81 @@
+{
+  "día": "2026-12-21",
+  "incidencias": {
+    "renfe-17beb53306b675": "#691",
+    "renfe-34d98b0ababf4d": "#688",
+    "renfe-48df963e2b2d2c": "#691",
+    "renfe-72774b435a9211": "#691",
+    "renfe-84dee9f0ada195": "#691",
+    "renfe-daf66a1ccb65e5": "#688"
+  },
+  "patrones_con_consultas_conformes": 719,
+  "solo_histórico": [
+    {
+      "destino": "60000",
+      "números": [
+        "02063",
+        "02109",
+        "02149"
+      ],
+      "operador": "renfe",
+      "origen": "54413",
+      "patrón": "renfe-054396bff5a584",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "51003",
+      "números": [
+        "02096",
+        "02156",
+        "02176"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-3c10d8b15a0509",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "51003",
+      "números": [
+        "02070",
+        "02210"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-45f9227ea9142b",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "54413",
+      "números": [
+        "02108",
+        "02188"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-71e345ded415b7",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "54413",
+      "números": [
+        "02162"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-ca8c40f88ef409",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    }
+  ],
+  "vigentes": {
+    "AV": 247,
+    "MD": 501,
+    "ambas": 40,
+    "total": 708
+  }
+}
