@@ -393,31 +393,25 @@ async def _replace_nodes_and_segments(
 async def _replace_connections(conn: asyncpg.Connection, net: BuiltNetwork) -> None:
     line_id = net.spec.line.id
     node_ids = [n.spec.id for n in net.nodes]
-    # Se borran las conexiones que esta línea declaró en la importación anterior (también las que
-    # ya no están en su especificación, aunque cuelguen de un nodo compartido), las de sus nodos
-    # que aún no tienen dueño (anteriores a la columna ``declared_by``), las que declara ahora y
-    # las de los nodos que solo pertenecen a esta línea; las de un nodo compartido que declare
-    # otra línea se conservan.
+    ids = [c.id for c in net.spec.connections]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{line_id}: ids de conexión repetidos")
+    # Solo se retiran las bajas. En un nodo compartido respetamos las de otra
+    # línea, salvo que esta declare el mismo id y pase a ser su titular.
     await conn.execute(
         """
         DELETE FROM connections
-        WHERE declared_by = $1 OR (declared_by IS NULL AND node_id = ANY($2::text[]))
+        WHERE id <> ALL($3::text[])
+          AND (declared_by = $1 OR (
+            node_id = ANY($2::text[]) AND (
+              declared_by IS NULL
+              OR node_id NOT IN (SELECT node_id FROM line_nodes WHERE line_id <> $1)
+            )
+          ))
         """,
         line_id,
         node_ids,
-    )
-    await conn.execute(
-        "DELETE FROM connections WHERE id = ANY($1::text[])",
-        [c.id for c in net.spec.connections],
-    )
-    await conn.execute(
-        """
-        DELETE FROM connections
-        WHERE node_id = ANY($1::text[])
-          AND node_id NOT IN (SELECT node_id FROM line_nodes WHERE line_id <> $2)
-        """,
-        node_ids,
-        line_id,
+        ids,
     )
     for c in net.spec.connections:
         node = net.node(c.node_id)
@@ -438,6 +432,12 @@ async def _replace_connections(conn: asyncpg.Connection, net: BuiltNetwork) -> N
               (id, node_id, name, towards, status, line_id, geometry, declared_by,
                to_node_id, towards_back)
             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+            ON CONFLICT (id) DO UPDATE SET
+              node_id=EXCLUDED.node_id, name=EXCLUDED.name, towards=EXCLUDED.towards,
+              status=EXCLUDED.status, line_id=EXCLUDED.line_id, geometry=EXCLUDED.geometry,
+              declared_by=EXCLUDED.declared_by, to_node_id=EXCLUDED.to_node_id,
+              towards_back=EXCLUDED.towards_back
+            WHERE connections.* IS DISTINCT FROM EXCLUDED.*
             """,
             c.id,
             c.node_id,
