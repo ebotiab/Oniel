@@ -22965,6 +22965,90 @@
       "coverage": "Servicios entre áreas de la E1, del 19 de diciembre de 2026 al 24 de enero de 2027. Hay horarios en 22 de las 37 fechas. La vuelta de Pasaia omite en el GTFS paradas en Arroa que figuran en el cuadro de Euskotren.",
       "notes": "Edición 20261219043158. Extracto de 498 viajes clasificados por cabeceras, con horarios y calendarios de la copia transformada por Transitous. No se incluyen los refuerzos locales, el metro ni los recorridos cortos de clasificación dudosa. Condiciones de reutilización del Consorcio de Transportes de Bizkaia en https://data.ctb.eus/en/dataset/horarios-servicios-euskotren. SHA-256 antes de la selección 70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795.",
       "file": "raw/euskotren/gtfs_euskotren_e1_2026-12-20.zip"
+    },
+    {
+      "id": "renfe-130-19-04280",
+      "name": "Paso del 04280 junto al río Lena el 19/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "4 posiciones distintas entre Ujo y Villallana.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso.",
+      "file": "raw/renfe/renfe_130_04280_2026-12-19.json"
+    },
+    {
+      "id": "renfe-130-19-04110",
+      "name": "Paso del 04110 junto al río Lena el 19/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "3 posiciones distintas entre Ujo y Villallana.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso.",
+      "file": "raw/renfe/renfe_130_04110_2026-12-19.json"
+    },
+    {
+      "id": "renfe-130-19-04140",
+      "name": "Paso del 04140 junto al río Lena el 19/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "5 posiciones distintas entre Ujo y Villallana.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso.",
+      "file": "raw/renfe/renfe_130_04140_2026-12-19.json"
+    },
+    {
+      "id": "renfe-130-20-04110",
+      "name": "Paso del 04110 junto al río Lena el 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "5 posiciones distintas entre Ujo y Villallana.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso. El identificador de tiempo real 0411012026-12-19 difiere del del horario 0411012026-12-18. Se han contrastado el número, el día, la secuencia completa de paradas y las horas en Asturias con el visor de Renfe. Hay una diferencia de un minuto en una salida fuera de Asturias. Se conserva el horario publicado.",
+      "file": "raw/renfe/renfe_130_04110_2026-12-20.json"
+    },
+    {
+      "id": "renfe-130-20-04140",
+      "name": "Paso del 04140 junto al río Lena el 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "5 posiciones distintas entre Ujo y Villallana.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso. El identificador de tiempo real 0414012026-12-20 difiere del del horario 0414012026-12-19. Se han contrastado el número, el día, la secuencia completa de paradas y las horas en Asturias con el visor de Renfe. Hay una diferencia de un minuto en una salida fuera de Asturias. Se conserva el horario publicado.",
+      "file": "raw/renfe/renfe_130_04140_2026-12-20.json"
+    },
+    {
+      "id": "renfe-132-19-04110",
+      "name": "Paso del 04110 por Olloniego el 19/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "4 posiciones distintas en las secciones 061320010 y 061320020 de Adif.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso.",
+      "file": "raw/renfe/renfe_132_04110_2026-12-19.json"
+    },
+    {
+      "id": "renfe-132-20-04140",
+      "name": "Paso del 04140 por Olloniego el 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "6 posiciones distintas en las secciones 061320010 y 061320020 de Adif.",
+      "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso. El identificador de tiempo real 0414012026-12-20 difiere del del horario 0414012026-12-19. Se han contrastado el número, el día, la secuencia completa de paradas y las horas en Asturias con el visor de Renfe. Hay una diferencia de un minuto en una salida fuera de Asturias. Se conserva el horario publicado.",
+      "file": "raw/renfe/renfe_132_04140_2026-12-20.json"
     }
   ]
 }

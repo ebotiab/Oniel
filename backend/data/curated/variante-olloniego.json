@@ -153,6 +153,15 @@
         "line": "leon-oviedo-gijon",
         "node": "padrun-sur"
       }
+    },
+    "15203": {
+      "exits": [
+        "padrun-sur"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "padrun-sur"
+      }
     }
   },
   "corridor_filter": {
@@ -203,6 +212,52 @@
           "date": "2026-12-18",
           "from_stop_id": "15211",
           "source_id": "renfe-132-18-04170"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-19-04110",
+      "description": "Renfe sitúa el 04110 por Olloniego hacia León el 19 de diciembre.",
+      "trip_ids": [
+        "0411012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-19",
+          "from_stop_id": "15211",
+          "source_id": "renfe-132-19-04110"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-20-04140",
+      "description": "Renfe sitúa el 04140 por Olloniego hacia León el 20 de diciembre.",
+      "trip_ids": [
+        "0414012026-12-19"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15203"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15203",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-20",
+          "from_stop_id": "15211",
+          "source_id": "renfe-132-20-04140"
         }
       ]
     }
