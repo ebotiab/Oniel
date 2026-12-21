@@ -1,0 +1,32 @@
+{
+  "commit": "1fcdd79bbdc9d6d295dc65d284a6c5abb075f51b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del acceso de los Intercity a Miranda de Ebro. Se comprueba la continuidad de las dos líneas a ambos lados de la inversión y los dos intervalos de paso. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-21T00:42:20.668Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        16920,
+        24087,
+        24813
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-21T00:42:41.512Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17896,
+        18822,
+        20345
+      ],
+      "errores": 0
+    }
+  ]
+}

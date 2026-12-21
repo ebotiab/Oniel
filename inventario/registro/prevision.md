@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 21:17 en Madrid
+## Corte del 21 de diciembre de 2026 a las 01:42 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 11 a 34 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-119/ejes.tsv) y las [familias de recorridos](preparacion-100/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-120/ejes.tsv) y las [familias de recorridos](preparacion-101/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 115 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 116 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -792,3 +792,9 @@ Van 146 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 15:49:54 hasta la [verificación en el visor](b1c9276/visor.json) a las 21:17:59 transcurrieron 268 min 05 s. El turno de datos empezó a las 20:26:34 y duró 51 min 25 s. La [PR #689](https://github.com/ebotiab/Oniel/pull/689) se abrió a las 20:37:14 y se fusionó a las 21:01:10. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50671835212) y la fusión llevaron 23 min 56 s. El despliegue y su verificación ocuparon 16 min 49 s.Se ensaya el doble paso en Miranda, la asignación de los trenes de Asturias y la separación de las líneas 026 y 518 al sur de Cáceres.
 
 Van 147 entregas verificadas. La mediana desde la apertura de la PR es de 28 min 06 s en 132 ciclos de servidor. Entre entregas de datos hubo 115 intervalos con una mediana de 42 min 13 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La E1 añade 117,904 km y 15 recorridos. Sus horarios proceden de una copia de Transitous y tienen lagunas. Se mantienen los 15 fuera del recuento de horarios vigentes verificados. Se incorporan 50 estaciones de la E1 de Euskotren, incluidas las de la nueva pasante de Donostia. El mapa sigue la vía general de Elgoibar. Se separan 15 patrones interurbanos, 11 locales y tres cortos aún sin clasificar. Hay horario parcial para 22 días de la edición de diciembre. Faltan 15 laborables de enero y hay viajes sin parada registrada en Arroa.
+
+### la inversión de los Intercity en Miranda de Ebro
+
+Desde las 17:28:50 hasta la [verificación en el visor](1fcdd79/visor.json) a las 01:42:34 transcurrieron 493 min 44 s. El turno de datos empezó a las 21:17:59 y duró 264 min 35 s. La [PR #705](https://github.com/ebotiab/Oniel/pull/705) se abrió a las 01:10:45 y se fusionó a las 01:29:34. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50699105320) y la fusión llevaron 18 min 49 s. El despliegue y su verificación ocuparon 13 min 00 s.Se cruzan las posiciones de Asturias con el horario, se comprueba la salida de Cáceres y se enlazan las dos líneas de vía métrica de Pravia.
+
+Van 148 entregas verificadas. La mediana desde la apertura de la PR es de 28 min 23 s en 133 ciclos de servidor. Entre entregas de datos hubo 116 intervalos con una mediana de 42 min 14 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La entrada y la salida de Miranda por la misma aguja se cuentan una vez en la longitud y dos en la secuencia de pasos de cada tren. Los trenes 04687 y 04786 pasan dos veces por la aguja de Haro. La ficha y el simulador muestran la entrada y la salida de Miranda, separadas por la parada. Cada tren cuenta una vez.

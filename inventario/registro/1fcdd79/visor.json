@@ -1,0 +1,98 @@
+{
+  "commit": "1fcdd79bbdc9d6d295dc65d284a6c5abb075f51b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-21T01:40:54+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-21T00:41:25.726Z",
+    "fin": "2026-12-21T00:41:58.476Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 572,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 4778,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 1519,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 2653,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "oniel.vercel.app net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 34
+  },
+  "movil": {
+    "inicio": "2026-12-21T00:41:58.601Z",
+    "fin": "2026-12-21T00:42:34.605Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 910,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 5131,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 4028,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 5594,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 35
+  }
+}
