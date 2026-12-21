@@ -1,8 +1,14 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 21 de diciembre de 2026 a las 01:42 en Madrid
+## Corte del 21 de diciembre de 2026 a las 05:36 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 11 a 34 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 15 a 54 horas naturales**, aproximadamente del **21 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+
+### Hora de cierre de cada entrega
+
+El cálculo toma la última hora de las pruebas conservadas de cada versión, incluidas las comprobaciones del mapa, el visor y los horarios. Las pruebas que coinciden en el tiempo cuentan una sola vez. Si una entrega antigua carece de archivos detallados, se mantiene la hora anotada en [el registro](entregas.tsv). Las tablas originales conservan los tiempos medidos entonces.
+
+Al recalcular las 133 PR de servidor hasta la #705, la mediana entre apertura y verificación pasó de 28 min 23 s a 31 min 08 s. El último cotejo de horarios de Miranda acabó a la 01:47:38 de Madrid, cinco minutos después de las pruebas del visor. En los 116 intervalos entre entregas de datos hasta esa versión la mediana pasó de 42 min 14 s a 42 min 18 s. Las previsiones históricas se conservan con el criterio de su fecha.
 
 ### Muestra
 
@@ -10,22 +16,38 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 - La única línea anterior con reserva y verificación final localizadas es [Pamplona–Altsasu](https://github.com/ebotiab/Oniel/issues/343#issuecomment-7311244186), unos 100 minutos desde las 11:51 a las 13:31 del 1 de diciembre.
 - Como control de las esperas, las PR de líneas y enlaces [#315](https://github.com/ebotiab/Oniel/pull/315), [#326](https://github.com/ebotiab/Oniel/pull/326), [#327](https://github.com/ebotiab/Oniel/pull/327), [#332](https://github.com/ebotiab/Oniel/pull/332), [#333](https://github.com/ebotiab/Oniel/pull/333), [#337](https://github.com/ebotiab/Oniel/pull/337), [#339](https://github.com/ebotiab/Oniel/pull/339) y [#346](https://github.com/ebotiab/Oniel/pull/346) tardaron entre 11 y 64 minutos de apertura a fusión. Ese intervalo parcial no se trata como una entrega completa ni se vuelve a sumar. Los tiempos completos ya incluyen las pruebas, las correcciones y reintentos, la espera de despliegue y la comprobación.
 
+### Calendario de las entregas separadas
+
+Se cruza el [plan de entregas](plan_entregas.tsv) con el [registro de producción](entregas.tsv) por incidencia. Una tarea sigue pendiente al fusionarse, incluso si su prueba local ya terminó. Sale de la cola cuando hay una versión comprobada. La rama del plan indica el trabajo previsto y el registro conserva la versión que se publicó finalmente. Las correcciones del importador para sacar adelante Asturias forman parte del mismo turno. Los tres reintentos anteriores no son tres nuevas entregas.
+
+La tabla de grupos se utiliza para estimar la investigación y las correcciones que siguen abiertas. La cola mide el tiempo que necesitan las entregas individuales, incluidas las pruebas, el CI, los reintentos y el despliegue. Para evitar extrapolar tiempos de la época de un mapa mucho más pequeño, el cálculo de la cola usa los cuartiles inclusivos, redondeados al minuto, de los últimos 20 intervalos entre verificaciones de datos. Incluyen las esperas observadas. Se conserva la mediana de la serie larga para el cálculo por grupos.
+
+- En el escenario rápido, la investigación de lo que falta se solapa con las entregas. Se toma el mayor de dos plazos, el de la tabla y el de la cola más 73 minutos de auditoría.
+- En el escenario lento, la parte sin resolver de los grupos requiere trabajo posterior. Se suma al tiempo de la cola el máximo de la tabla, descontando una vez cada revisión zonal cubierta completamente por la cola. Las zonas que aún tienen más tramos sin resolver permanecen en estudio. La auditoría ya figura en la tabla.
+- Es un intervalo de planificación con confianza baja. El reloj presupone que se puede desplegar y obtener las fuentes. Quedan fuera las esperas de duración desconocida, por ejemplo el relevo de Ouigo o una ampliación de capacidad, y los corredores que se descubran al seguir conciliando el inventario. La única base de tiempos son los controles registrados, sin una reducción supuesta por el trabajo simultáneo.
+
+### Cambio de criterio del 21 de diciembre a las 05:36
+
+La previsión anterior de 11–34 horas agrupaba 14 trabajos. Ya hay 19 entregas identificadas que tienen que pasar por producción por separado. Los últimos 20 intervalos tienen una mediana de 53 min 20 s y cuartiles redondeados de 45 y 75 minutos, incluido el turno de Miranda de casi 266 minutos. La cola sola ocupa 855–1.425 minutos. Las revisiones de Cáceres y Pravia ya están en ella. Con el resto de trabajo y la auditoría resultan 928–3.195 minutos. Hay 116 intervalos en la muestra completa y 133 ciclos desde la apertura de la PR. Esta es una referencia histórica para comparar la previsión tras cada entrega.
+
+En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#714](https://github.com/ebotiab/Oniel/pull/714) y [#718](https://github.com/ebotiab/Oniel/pull/718) se agotó el almacenamiento. Los tres intentos se incorporarán al tiempo de Asturias al verificarla. El ensayo aislado de [#721](https://github.com/ebotiab/Oniel/pull/721) conservó 93 pasos y 19 paradas, verificó 17 ediciones de horarios y creció 64 KiB. Este ensayo no acredita que el servidor admita la carga.
+
 ### Hipótesis de trabajo
 
 Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-120/ejes.tsv) y las [familias de recorridos](preparacion-101/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
-| Ramales y accesos con hasta tres tramos | 3 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
-| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
+| Ramales y accesos con hasta tres tramos | 3 | 41–141 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
+| Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
+| Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
 | Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 116 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
-| Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
+| Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 690–1.998 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 928–3.195 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 

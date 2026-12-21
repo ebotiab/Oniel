@@ -1,6 +1,7 @@
 """Reproduce la proyección sin sumar dos veces los ciclos de datos compartidos."""
 
 import csv
+import json
 import math
 import statistics
 from collections import Counter
@@ -53,6 +54,103 @@ def revisiones(ejes, plan):
     if pendientes := abiertos - asignacion.keys():
         raise ValueError(f"Ejes parciales sin plan: {sorted(pendientes)}")
     return abiertos, activos
+
+
+def fin_comprobado(entrega, directorio=HERE):
+    """Última comprobación de la entrega, sin sumar las esperas que se solapan."""
+    registrado = datetime.fromisoformat(entrega["verificación_madrid"])
+    if registrado.tzinfo is None:
+        raise ValueError("Falta la zona horaria en la entrega")
+    version = entrega["versión"]
+    carpeta = directorio / version[:7]
+    horas = [registrado]
+    # Las entregas antiguas y los cambios exclusivos del visor pueden carecer
+    # de cotejo de horarios. Conservamos las horas originales en los TSV.
+    for nombre in ("servicios", "visor", "mapa"):
+        archivo = carpeta / (nombre + ".json")
+        if not archivo.is_file():
+            continue
+        datos = json.loads(archivo.read_text())
+        if datos.get("commit") not in (None, version):
+            raise ValueError(f"{archivo} corresponde a otra versión")
+        if nombre == "servicios":
+            referencias = [datos.get("fin")]
+        elif nombre == "visor":
+            referencias = [datos.get(vista, {}).get("fin") for vista in ("escritorio", "movil")]
+        else:
+            referencias = [x.get("comprobado") for x in datos.get("equipos", [])]
+        for valor in referencias:
+            if not valor:
+                continue
+            fecha = datetime.fromisoformat(valor)
+            if fecha.tzinfo is None:
+                raise ValueError(f"Falta la zona horaria en {archivo}")
+            horas.append(fecha.astimezone(registrado.tzinfo))
+    return max(horas).replace(microsecond=0)
+
+
+def hasta_verificar(ciclos, finales):
+    """Desde la apertura de cada PR hasta el último control en producción."""
+    duraciones = []
+    for fila in ciclos:
+        inicio = datetime.fromisoformat(fila["apertura_madrid"])
+        fin = finales[fila["PR"]]
+        if fin < inicio:
+            raise ValueError("La comprobación precede a la apertura de la PR")
+        duraciones.append(round((fin - inicio).total_seconds()))
+    return duraciones
+
+
+def pendientes(plan, entregas, grupos, ejes_abiertos):
+    """Una incidencia cubierta vale un turno aunque hayan hecho falta varias PR."""
+    finalizadas = {r["incidencia"] for r in entregas if r["pr"] and r["verificación_madrid"]}
+    zonas = {e: f["grupo"] for f in grupos for e in f["ejes"].split() if e in ejes_abiertos}
+    tareas = set()
+    ramas = set()
+    pendientes = []
+    cubiertas = set()
+    for fila in plan:
+        numero = fila["incidencia"]
+        rama = fila["rama"]
+        if (
+            not numero.isdigit()
+            or numero in tareas
+            or not rama.startswith("codex/")
+            or rama in ramas
+            or not fila["trabajo"].strip()
+        ):
+            raise ValueError(f"Tarea o rama ausente o repetida en {numero}")
+        tareas.add(numero)
+        ramas.add(rama)
+        if numero in finalizadas:
+            continue
+        pendientes.append(numero)
+        if eje := fila["grupo_cubierto_por_completo"]:
+            if (
+                eje not in zonas
+                or zonas[eje] in cubiertas
+                or list(zonas.values()).count(zonas[eje]) != 1
+            ):
+                raise ValueError(f"Revisar el cruce entre la entrega {numero} y el eje {eje}")
+            cubiertas.add(zonas[eje])
+    return pendientes, cubiertas
+
+
+def proyectar(intervalos, cantidad, cubiertas, minimo, maximo, auditoria, por_zona):
+    """Comparar dos calendarios de trabajo. Reservar la auditoría una sola vez."""
+    muestra = intervalos[-20:]
+    if len(muestra) != 20 or min(muestra) <= 0 or not 0 <= cubiertas <= cantidad:
+        raise ValueError("Muestra o solapamiento inválido")
+    # El cuartil inclusivo se mantiene dentro de la muestra de tiempos positivos.
+    p25, _, p75 = statistics.quantiles(muestra, n=4, method="inclusive")
+    cola = (cantidad * round(p25), cantidad * round(p75))
+    # El resto de grupos puede investigarse mientras se verifica la cola.
+    # El escenario lento separa ese trabajo cuando exige otras entregas.
+    bajo = max(minimo, cola[0] + auditoria)
+    alto = cola[1] + maximo - por_zona * cubiertas
+    if bajo > alto:
+        raise ValueError("Previsión invertida")
+    return bajo, alto, cola
 
 
 def estimate() -> None:
@@ -210,15 +308,16 @@ def estimate() -> None:
         "689",
         "705",
     )
-    dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
+    finales = {k: fin_comprobado(v) for k, v in rows.items() if k}
+    dates = [finales[key] for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
     cadence = round(statistics.median(minutes))
-    turn = datetime.fromisoformat("2026-12-16T19:24:42+01:00")
+    turn = max(finales["392"], datetime.fromisoformat("2026-12-16T19:24:42+01:00"))
     end = dates[ids.index("395")]
     quick = round((end - turn).total_seconds() / 60)
     start = datetime.fromisoformat(rows["395"]["inicio_madrid"])
     gross = round((end - start).total_seconds() / 60)
-    border_turn = datetime.fromisoformat("2026-12-16T20:07:04+01:00")
+    border_turn = max(end, datetime.fromisoformat("2026-12-16T20:07:04+01:00"))
     border = dates[ids.index("397")]
     border_start = datetime.fromisoformat(rows["397"]["inicio_madrid"])
     print(
@@ -232,7 +331,7 @@ def estimate() -> None:
     print(
         "Ciclos desde apertura (s)",
         len(cycles),
-        statistics.median(int(row["segundos_hasta_verificar"]) for row in cycles),
+        statistics.median(hasta_verificar(cycles, finales)),
     )
     print(
         "Intervalos entre entregas de datos (min)",
@@ -255,6 +354,14 @@ def estimate() -> None:
         first += count * low
         last += count * high
         print(name, count, low, high)
+    por_hacer, cubiertas = pendientes(
+        read("plan_entregas.tsv"), rows.values(), read("plan_parciales.tsv"), parciales
+    )
+    print("Cálculo por grupos", first, last)
+    first, last, cola = proyectar(minutes, len(por_hacer), len(cubiertas), first, last, 73, 132)
+    print("Preparadas", len(por_hacer), *cola)
+    print("Pendientes", *por_hacer)
+    print("Zonas en la cola", len(cubiertas), sorted(cubiertas))
     print("Minutos", first, last)
     print("Horas", first // 60, math.ceil(last / 60))
 
