@@ -1,0 +1,57 @@
+{
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-21",
+  "selección": "Filas completas de renfe_ld del 00437 y 00438 en el orden de cada original, con una sola cabecera.",
+  "sha256_csv": "d36e47ec88b49f13e1765d6c927b7479ad7248505ee9beb20d710a8ae9402879",
+  "días": {
+    "2026-11-21": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-21.csv.gz",
+      "sha256_gz": "36d0caa05a973f2029c5e6e2d75c061729ce82b314733591b310d45c89f90c4e",
+      "sha256_filas": "f2fc5aaf8ecab8e99a283d2c1e885000b96b1faaa1ccdc76e350a6f9462d3900",
+      "filas": 4953
+    },
+    "2026-11-22": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-22.csv.gz",
+      "sha256_gz": "ce52f94ec77d469a1a12d6cd60af948c0daaf850df270e442e0d67f01c10fd33",
+      "sha256_filas": "fd6ee02fbf76f1693b22a03b78f20a7adc468eff3d08c3cdb689471d8c54eb63",
+      "filas": 5199
+    },
+    "2026-11-23": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-23.csv.gz",
+      "sha256_gz": "c4675c14c9d071e134893f5c7b6a54437a1d72a92edddc9971058eff16696200",
+      "sha256_filas": "0f3f6f4ed9a169190aadb5a92bcce43ebf733526edb6357b6b5a540ac74c2afc",
+      "filas": 9259
+    },
+    "2026-11-28": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-28.csv.gz",
+      "sha256_gz": "f71ea660de080a2fc04c5e99e27275ec7a745e65337192ca1a9e59bde124fa27",
+      "sha256_filas": "2a8478ba15b5d5b08e085a1ae9e225d2d29448403d61e55ecfbb8d353f50215e",
+      "filas": 7458
+    },
+    "2026-11-29": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-29.csv.gz",
+      "sha256_gz": "00b5fe2192223e3fe39714eb79555c62d70369bac129209199996a8dbdb876b9",
+      "sha256_filas": "0c27406f15197bbc2044b0e78bf33a165e741bba828f4e7859a1f6b9f76267d2",
+      "filas": 7140
+    },
+    "2026-12-12": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-12.csv.gz",
+      "sha256_gz": "91da342c0fdab7ca8f8cbb080d363d5562435bc02bcdcaea536832854d109bb0",
+      "sha256_filas": "d3a91009e2838868bba4a35b0348f921be43d440c327fa086c2dd7613d1b407a",
+      "filas": 5046
+    },
+    "2026-12-13": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-13.csv.gz",
+      "sha256_gz": "591bf513f63f7e093bb52d191846a3edeaf79e44c682155522b6588a1c25383a",
+      "sha256_filas": "8c6d8de919c93819c1f8feda113556aa4d046fdb07d49fc3b5fe021fd5d6a50c",
+      "filas": 5154
+    },
+    "2026-12-14": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-14.csv.gz",
+      "sha256_gz": "5bd5a5310610e6d6c179f4ba59698d3724cb39afab2d548beba706bb7c75e592",
+      "sha256_filas": "0020cbf3ac594f05f8dfa11b94e58374e2d5025fdec8e1960ba67d78a5e5b446",
+      "filas": 9507
+    }
+  }
+}
