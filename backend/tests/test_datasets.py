@@ -1223,3 +1223,123 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         ).read_text(encoding="utf-8")
     )
     assert [p["dataset_id"] for p in by_segment["points"]] == [FEED_DATASET_ID]
+
+
+@requires_db
+@in_db
+async def test_history_distinguishes_identical_checks_corrections_and_removals(
+    conn: asyncpg.Connection,
+) -> None:
+    from oniel.gtfs.history import PendingImport, read_stats, record_checks
+    from oniel.gtfs.importer import _write_rows
+
+    columns = [
+        "dataset_id",
+        "service_id",
+        "seq",
+        "stop_id",
+        "stop_name",
+        "arrival_s",
+        "departure_s",
+        "pickup_type",
+        "drop_off_type",
+    ]
+    first = ("a", "1", 1, "X", "Una", 60, 120, None, 1)
+    last = ("a", "1", 2, "Y", "Dos", 180, 240, 1, None)
+    stats: dict[str, Any] = {"dataset": {"reused": True, "id": "a", "sha256": "abc"}, "lines": {}}
+    checked: list[int] = []
+
+    async def load(rows: list[tuple[Any, ...]], info: dict[str, Any] = stats) -> int | None:
+        entry = PendingImport("test", "version", info)
+        await _write_rows(
+            conn,
+            "service_stops",
+            dataset_id="a",
+            records=rows,
+            columns=columns,
+            reused=True,
+            history=entry,
+        )
+        await entry.finish(conn, checked)
+        return entry.run_id
+
+    before = await conn.fetchval("SELECT count(*) FROM import_runs")
+    assert isinstance(before, int)
+    with pytest.raises(RuntimeError, match="deshacer la comprobación"):
+        async with conn.transaction():
+            await conn.execute(
+                "CREATE TEMP TABLE service_stops (LIKE public.service_stops INCLUDING ALL) ON COMMIT DROP"
+            )
+            # Una consulta preparada puede seguir apuntando a la tabla pública
+            # si ya existía el esquema temporal cuando se preparó.
+            await conn.reload_schema_state()
+            original = await load([first, last])
+            assert original is not None
+            assert await load([first, last]) is None
+            assert checked == [original]
+            changed = await load([(*first[:6], 130, *first[7:]), last])
+            assert changed is not None and changed != original
+            assert await read_stats(conn, changed) == stats
+            assert await load([(*first[:6], 130, *first[7:]), last]) is None
+            assert checked == [original, changed]
+            await record_checks(conn, checked, "firma")
+            check = await conn.fetchval(
+                "SELECT stats FROM import_runs WHERE command='check gtfs' ORDER BY id DESC LIMIT 1"
+            )
+            assert check == {"verified_runs": [original, changed], "fingerprint": "firma"}
+            assert await load([last]) is not None
+            assert await load([]) is not None
+            revised = stats | {"lines": {"nueva": {"pasos": 0}}}
+            updated = await load([], revised)
+            assert updated is not None and await read_stats(conn, updated) == revised
+            assert checked == [original, changed]
+            assert await conn.fetchval("SELECT count(*) FROM import_runs") == before + 6
+            with pytest.raises(ValueError, match="dos veces"):
+                await record_checks(conn, [original, original], "firma")
+            raise RuntimeError("deshacer la comprobación")
+    assert await conn.fetchval("SELECT count(*) FROM import_runs") == before
+
+
+@requires_db
+@in_db
+async def test_history_writes_a_service_header_only_after_its_new_import(
+    conn: asyncpg.Connection,
+) -> None:
+    from oniel.gtfs.history import PendingImport
+    from oniel.gtfs.importer import _write_rows
+
+    with pytest.raises(RuntimeError, match="deshacer la carga"):
+        async with conn.transaction():
+            # PostgreSQL exige que ambas tablas de una FK temporal lo sean.
+            await conn.execute(
+                "CREATE TEMP TABLE import_runs (LIKE public.import_runs INCLUDING ALL) ON COMMIT DROP"
+            )
+            await conn.execute("""CREATE TEMP TABLE services (
+                dataset_id text, id text, train_number text,
+                import_run_id int NOT NULL REFERENCES import_runs(id),
+                PRIMARY KEY (dataset_id,id)
+            ) ON COMMIT DROP""")
+            stats: dict[str, Any] = {
+                "dataset": {"reused": True, "id": "a", "sha256": "cde"},
+                "lines": {},
+            }
+            # La conexión también se ha usado con las tablas permanentes.
+            await conn.reload_schema_state()
+            entry = PendingImport("test", "v2", stats)
+            await _write_rows(
+                conn,
+                "services",
+                dataset_id="a",
+                records=[("a", "uno", "00530", None), ("a", "dos", "00533", None)],
+                columns=["dataset_id", "id", "train_number", "import_run_id"],
+                reused=True,
+                history=entry,
+            )
+            assert entry.run_id is not None
+            assert (
+                await conn.fetchval(
+                    "SELECT count(*) FROM services WHERE import_run_id=$1", entry.run_id
+                )
+                == 2
+            )
+            raise RuntimeError("deshacer la carga")

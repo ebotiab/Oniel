@@ -154,6 +154,7 @@ async def _import_all(
     # Importaciones perezosas, como en la CLI: la red y el GTFS cargan dependencias pesadas.
     from oniel.db.migrate import migrate
     from oniel.export.snapshot import export_snapshot
+    from oniel.gtfs.history import record_checks
     from oniel.gtfs.importer import analyze_passes, import_gtfs, load_gtfs_network
     from oniel.network.adif import release_sections
     from oniel.network.annotations import import_annotations
@@ -197,6 +198,7 @@ async def _import_all(
     # referencia: reimportar la red borra los pasos por tramo de todos los conjuntos, así que uno
     # que ya no esté declarado se quedaría sin ellos y se retira.
     network = await load_gtfs_network(conn, specs if feeds else ())
+    checked: list[int] | None = [] if if_changed and len(feeds) > 1 else None
     gtfs = [
         await import_gtfs(
             conn,
@@ -214,9 +216,12 @@ async def _import_all(
             trip_changes=feed.trip_changes,
             active_from=feed.active_from,
             defer_analyze=True,
+            checked=checked,
         )
         for feed in feeds
     ]
+    if checked:
+        await record_checks(conn, checked, fingerprint)
     removed = await conn.fetch(
         "DELETE FROM datasets WHERE NOT (id = ANY($1::text[])) RETURNING id",
         [g["dataset"]["id"] for g in gtfs],

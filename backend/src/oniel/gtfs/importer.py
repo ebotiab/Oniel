@@ -23,7 +23,7 @@ import logfire
 
 from oniel.domain.availability import calendar_limits
 from oniel.domain.schemas import CalendarLimit
-from oniel.gtfs.history import record_import
+from oniel.gtfs.history import PendingImport
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed, rename_stops
 from oniel.gtfs.trips import (
     LoadedLine,
@@ -264,6 +264,7 @@ async def import_gtfs(
     active_from: dt.date | None = None,
     names_stops: bool = True,
     defer_analyze: bool = False,
+    checked: list[int] | None = None,
 ) -> dict[str, Any]:
     """Importa un fichero GTFS como conjunto de datos, sin tocar los demás conjuntos.
 
@@ -465,10 +466,13 @@ async def import_gtfs(
                 "feed_start": feed.feed_start.isoformat(),
                 "feed_end": feed.feed_end.isoformat(),
             }
-            run_id = await record_import(conn, source_id, feed_version, stats)
+            history = PendingImport(source_id, feed_version, stats)
+            if checked is None or not reused:
+                await history.record(conn)
             await _insert_services(
-                conn, plans.values(), feed, dataset_id, operator_id, run_id, reused=reused
+                conn, plans.values(), feed, dataset_id, operator_id, history, reused=reused
             )
+            await history.finish(conn, checked)
             if not defer_analyze:
                 await analyze_passes(conn)
             # Nombre y coordenadas de las paradas asignadas: los pone un fichero con sus propios
@@ -588,6 +592,7 @@ async def _write_rows(
     columns: list[str],
     dataset_id: str,
     reused: bool,
+    history: PendingImport | None = None,
 ) -> None:
     """Copia la primera edición. Al recalcularla solo sustituye las filas distintas.
 
@@ -601,12 +606,14 @@ async def _write_rows(
             await conn.copy_records_to_table(table, records=records, columns=columns)
         return
     if not records:
-        await conn.execute(f"DELETE FROM {table} WHERE dataset_id = $1", dataset_id)
+        status = await conn.execute(f"DELETE FROM {table} WHERE dataset_id = $1", dataset_id)
+        if history is not None and status != "DELETE 0":
+            await history.record(conn)
         return
     primary = ", ".join(("dataset_id", *keys))
     match = " AND ".join(f"t.{k} = n.{k}" for k in ("dataset_id", *keys))
     # La cabecera conserva la referencia a la carga que escribió su contenido.
-    # Cada intento queda registrado en import_runs, aunque coincidan sus datos.
+    # Una comprobación sin cambios comparte cabecera con las otras del mismo lote.
     compare = [c for c in columns if c != "import_run_id"]
     old = ", ".join(f"t.{c}" for c in compare)
     # Enviamos columnas con tipos básicos. No guardamos en la conexión el
@@ -632,15 +639,25 @@ async def _write_rows(
         ), removed AS (
             DELETE FROM {table} t USING delta d WHERE t.ctid = d.obsolete
         )
-        SELECT array_agg(position) FILTER (WHERE position IS NOT NULL) FROM delta
+        SELECT CASE WHEN count(*) > 0 THEN
+            coalesce(array_agg(position) FILTER (WHERE position IS NOT NULL), ARRAY[]::bigint[])
+        END FROM delta
         """,
         dataset_id,
         *zip(*records, strict=True),
     )
+    # NULL indica igualdad. Una lista vacía indica que solo hubo bajas.
+    if changed is None:
+        return
+    if history is not None:
+        await history.record(conn)
     if changed:
-        await conn.copy_records_to_table(
-            table, records=(records[i - 1] for i in changed), columns=columns
-        )
+        rows = (records[i - 1] for i in changed)
+        if history is not None and table == "services":
+            # La clave foránea ha de existir antes de copiar la primera cabecera.
+            assert columns[-1] == "import_run_id" and history.run_id is not None
+            rows = ((*row[:-1], history.run_id) for row in rows)
+        await conn.copy_records_to_table(table, records=rows, columns=columns)
 
 
 async def _insert_services(
@@ -649,7 +666,7 @@ async def _insert_services(
     feed: GtfsFeed,
     dataset_id: str,
     operator_id: str,
-    run_id: int,
+    history: PendingImport,
     *,
     reused: bool,
 ) -> None:
@@ -691,7 +708,7 @@ async def _insert_services(
                 trip.route_id,
                 trip.service_id,
                 plan.resolution,
-                run_id,
+                history.run_id,
             )
         )
         service_dates.extend(
@@ -748,6 +765,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="services",
         records=services,
         columns=[
@@ -772,6 +790,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="service_dates",
         records=service_dates,
         columns=[
@@ -787,6 +806,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="service_stops",
         records=stops,
         columns=[
@@ -817,6 +837,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="service_segment_passes",
         records=passes,
         columns=columns,
@@ -825,6 +846,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="later_segment_passes",
         records=later_passes,
         columns=[*columns, "ordinal"],
@@ -833,6 +855,7 @@ async def _insert_services(
         conn,
         dataset_id=dataset_id,
         reused=reused,
+        history=history,
         table="observed_segment_passes",
         records=observed,
         columns=["dataset_id", "service_id", "segment_id", "source_id"],
