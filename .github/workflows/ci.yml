@@ -263,7 +263,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fragmento: [1, 2]
+        fragmento: [1, 2, 3]
     services:
       postgres:
         # La caché pública de Google sirve la imagen oficial de Docker Hub.
