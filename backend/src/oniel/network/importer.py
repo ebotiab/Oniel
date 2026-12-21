@@ -78,6 +78,8 @@ async def upsert_zones(conn: asyncpg.Connection, zones: list[ZoneSpec]) -> int:
         INSERT INTO zones (id, name, sort_order, cities) VALUES ($1,$2,$3,$4)
         ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, sort_order=EXCLUDED.sort_order,
           cities=EXCLUDED.cities
+        WHERE (zones.name, zones.sort_order, zones.cities)
+          IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.sort_order, EXCLUDED.cities)
         """,
         [(z.id, z.name, z.sort_order, z.cities) for z in zones],
     )
@@ -127,6 +129,8 @@ async def import_network(
                 INSERT INTO operators (id, name, role, source_id, timetable) VALUES ($1,$2,$3,$4,$5)
                 ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, role=EXCLUDED.role,
                   source_id=EXCLUDED.source_id, timetable=EXCLUDED.timetable
+                WHERE (operators.name, operators.role, operators.source_id, operators.timetable)
+                  IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.role, EXCLUDED.source_id, EXCLUDED.timetable)
                 """,
                 [
                     (
@@ -140,11 +144,23 @@ async def import_network(
                 ],
             )
             await _upsert_line(conn, net)
-            # Los operadores de trenes de la especificación son los que circulan por la línea.
-            await conn.execute("DELETE FROM line_operators WHERE line_id = $1", spec.line.id)
-            await conn.executemany(
-                "INSERT INTO line_operators (line_id, operator_id) VALUES ($1, $2)",
-                [(spec.line.id, op.id) for op in spec.operators if op.role == "operador"],
+            operadores = [op.id for op in spec.operators if op.role == "operador"]
+            await conn.execute(
+                "DELETE FROM line_operators WHERE line_id = $1 AND operator_id <> ALL($2::text[])",
+                spec.line.id,
+                operadores,
+            )
+            # EXCEPT ALL conserva las repeticiones de la ficha. La clave primaria
+            # sigue rechazándolas aunque la relación ya existiera en la base.
+            await conn.execute(
+                """
+                INSERT INTO line_operators (line_id, operator_id)
+                SELECT $1::text, unnest($2::text[])
+                EXCEPT ALL
+                SELECT line_id, operator_id FROM line_operators WHERE line_id = $1
+                """,
+                spec.line.id,
+                operadores,
             )
             await _replace_nodes_and_segments(conn, net, refresh_services=refresh_services)
             shared_ids = [s.id for s in net.segments if s.to_node.spec.segment_owner]
