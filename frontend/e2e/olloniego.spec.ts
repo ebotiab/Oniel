@@ -29,10 +29,16 @@ test('las dos vías de El Padrún tienen un esquema propio y se pueden distingui
   await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
 })
 
-test('dos pasos por Olloniego el 18 de diciembre, sin repetirlos en la 130 @api', async ({ request }) => {
+test('cuatro pasos por Olloniego en tres fechas, sin repetirlos en la 130 @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
-  for (const date of ['2026-12-17', '2026-12-18', '2026-12-19']) {
-    const numeros = date === '2026-12-18' ? comprobados : []
+  const jornadas: [string, string[]][] = [
+    ['2026-12-17', []],
+    ['2026-12-18', comprobados],
+    ['2026-12-19', ['04110']],
+    ['2026-12-20', ['04140']],
+    ['2026-12-21', []],
+  ]
+  for (const [date, numeros] of jornadas) {
     for (const segment_id of [arco, directo]) {
       const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
       expect(r.ok()).toBe(true)
@@ -43,7 +49,7 @@ test('dos pasos por Olloniego el 18 de diciembre, sin repetirlos en la 130 @api'
         for (const paso of tramo.passes) {
           expect(paso.km_increasing).toBe(false)
           expect(paso.service.itinerary).toEqual({
-            line_id: 'variante-olloniego', source_id: 'renfe-132-18-' + paso.service.train_number,
+            line_id: 'variante-olloniego', source_id: 'renfe-132-' + date.slice(-2) + '-' + paso.service.train_number,
           })
         }
       } else {
@@ -56,6 +62,7 @@ test('dos pasos por Olloniego el 18 de diciembre, sin repetirlos en la 130 @api'
       expect(c.ok()).toBe(true)
       const cierre = await c.json() as ClosureResult
       expect(cierre.items.map((p) => p.service.train_number).sort()).toEqual(trenes)
+      if (segment_id === arco) expect(cierre.items.map((p) => p.service.itinerary?.line_id)).toEqual(trenes.map(() => 'variante-olloniego'))
     }
   }
 })

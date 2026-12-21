@@ -19,10 +19,16 @@ test('las dos vías de Villallana comparten los extremos y tienen sus propias fi
   await expect(esquema.getByTestId('esquema-nodo-ujo-sur')).toBeVisible()
 })
 
-test('nueve pasos por el río Lena, sin repetirlos por el túnel @api', async ({ request }) => {
+test('catorce pasos por el río Lena, sin repetirlos por el túnel @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
-  for (const date of ['2026-12-17', '2026-12-18', '2026-12-19']) {
-    const numeros = date === '2026-12-18' ? viernes : date === '2026-12-17' ? ['04060', '04170', '04190'] : []
+  const jornadas: [string, string[]][] = [
+    ['2026-12-17', ['04060', '04170', '04190']],
+    ['2026-12-18', viernes],
+    ['2026-12-19', ['04110', '04140', '04280']],
+    ['2026-12-20', ['04110', '04140']],
+    ['2026-12-21', []],
+  ]
+  for (const [date, numeros] of jornadas) {
     for (const segment_id of [arco, directo]) {
       const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
       expect(r.ok()).toBe(true)

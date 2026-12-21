@@ -42,12 +42,24 @@ def test_los_dos_trazados_unen_los_mismos_extremos_y_solo_se_mide_la_parte_separ
     assert line.segments[0].tracks == 1
     assert line.segments[0].max_speed_kmh == 130
     assert "15207" not in spec.stop_mappings
-    assert len(spec.route_overrides) == 2
+    esperado = {
+        (18, "04060"): (3, "0406012026-12-17", "0406012026-12-17"),
+        (18, "04170"): (7, "0417012026-12-18", "0417012026-12-18"),
+        (19, "04110"): (4, "0411012026-12-18", "0411012026-12-18"),
+        (20, "04140"): (6, "0414012026-12-19", "0414012026-12-20"),
+    }
+    assert len(spec.route_overrides) == len(esperado)
+    vistas = set()
     for route in spec.route_overrides:
         assert route.replaces_segment == RECTA
         assert route.observations and route.trip_ids
         (observation,) = route.observations
-        assert observation.from_stop_id == "15211" and observation.date == DIA
+        assert observation.from_stop_id == "15211"
+        key = observation.date.day, observation.train_number
+        assert observation.date == dt.date(2026, 12, key[0])
+        vistas.add(key)
+        count, horario, tiempo_real = esperado[key]
+        assert route.trip_ids == [horario]
         source = next(
             s
             for s in load_sources(DATA_DIR / "curated/sources.json")
@@ -55,18 +67,19 @@ def test_los_dos_trazados_unen_los_mismos_extremos_y_solo_se_mide_la_parte_separ
         )
         assert source.file
         shots = json.loads((DATA_DIR / source.file).read_text())
-        assert len(shots) == {"04060": 3, "04170": 7}[observation.train_number]
+        assert len(shots) == count
         for shot in shots:
-            assert dt.datetime.fromisoformat(shot["consulta"]).date() == DIA
+            assert dt.datetime.fromisoformat(shot["consulta"]).date() == observation.date
             assert (
                 dt.datetime.fromtimestamp(
                     int(shot["header"]["timestamp"]), ZoneInfo("Europe/Madrid")
                 ).date()
-                == DIA
+                == observation.date
             )
             (vehicle,) = shot["entity"]
             assert vehicle["id"] == "VP_" + observation.train_number
-            assert [vehicle["vehicle"]["trip"]["tripId"]] == route.trip_ids
+            assert vehicle["vehicle"]["trip"]["tripId"] == tiempo_real
+    assert vistas == set(esperado)
 
 
 def test_solo_cambia_el_paso_observado_sin_modificar_el_calendario_compartido() -> None:
@@ -137,3 +150,57 @@ def test_dos_posiciones_no_autorizan_reemplazar_un_tramo_dos_veces() -> None:
         with pytest.raises(ValueError):
             _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS, second]}})
         assert [p.segment_id for p in plans["viaje"].passes] == [RECTA]
+
+
+def test_los_cinco_pasos_nuevos_por_el_rio_identifican_dia_viaje_y_sentido() -> None:
+    esperado = {
+        (19, "04280"): ("0428012026-12-18", 4, "15203", "15100"),
+        (19, "04110"): ("0411012026-12-18", 3, "15211", "15100"),
+        (19, "04140"): ("0414012026-12-19+0414022026-12-19+0414032026-12-19", 5, "15203", "15122"),
+        (20, "04110"): ("0411012026-12-18", 5, "15211", "15100"),
+        (20, "04140"): ("0414012026-12-19", 5, "15203", "15122"),
+    }
+    spec = load_network_spec(DATA_DIR / "curated/villallana-ujo.json")
+    fuentes = {s.id: s for s in load_sources(DATA_DIR / "curated/sources.json")}
+    vistas = set()
+    assert len(spec.route_overrides) == 13
+    for route in spec.route_overrides:
+        assert route.replaces_segment == "leon-oviedo-gijon:desvio-villallana:ujo-sur"
+        assert route.observations and route.trip_ids
+        for obs in route.observations:
+            if obs.date <= DIA:
+                continue
+            key = obs.date.day, obs.train_number
+            assert key not in vistas
+            vistas.add(key)
+            viaje, n, origen, destino = esperado[key]
+            assert route.trip_ids == [viaje] and obs.operator_id == "renfe"
+            assert obs.date == dt.date(2026, 12, key[0])
+            assert route.from_stop_id == obs.from_stop_id == origen
+            assert route.to_stop_id == destino
+            archivo = fuentes[obs.source_id].file
+            assert archivo
+            tomas = json.loads((DATA_DIR / archivo).read_bytes())
+            assert len(tomas) == n
+            coords = set()
+            for toma in tomas:
+                assert dt.datetime.fromisoformat(toma["consulta"]).date() == obs.date
+                assert (
+                    dt.datetime.fromtimestamp(
+                        int(toma["header"]["timestamp"]), ZoneInfo("Europe/Madrid")
+                    ).date()
+                    == obs.date
+                )
+                ids = "+".join(z["vehicle"]["trip"]["tripId"] for z in toma["entity"])
+                assert ids == (
+                    viaje
+                    if key[0] == 19
+                    else {"04110": "0411012026-12-19", "04140": "0414012026-12-20"}[key[1]]
+                )
+                assert {z["vehicle"].get("stopId") for z in toma["entity"]} - {None} == {destino}
+                for item in toma["entity"]:
+                    assert item["id"] == "VP_" + obs.train_number
+                    pos = item["vehicle"]["position"]
+                    coords.add((pos["longitude"], pos["latitude"]))
+            assert len(coords) == n
+    assert vistas == set(esperado)
