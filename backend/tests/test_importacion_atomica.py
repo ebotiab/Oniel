@@ -27,6 +27,7 @@ from conftest import (
 from oniel.db.pool import connect
 from oniel.importing import last_import_fingerprint, run_import_all
 from oniel.network import importer
+from oniel.network.spec import load_zones
 
 pytestmark = requires_db
 
@@ -242,3 +243,72 @@ async def test_una_parada_puede_pasar_a_ser_solo_una_salida(
     )
     assert row is not None
     assert tuple(row) == (None, ["puertollano"], "Nombre del fichero")
+
+
+async def test_operadores_y_zonas_solo_se_reescriben_si_cambian(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    writer, reader = connections
+
+    async def huellas() -> dict[tuple[str, str], str]:
+        rows = await reader.fetch(
+            """
+            SELECT 'zona' AS clase, id, xmin::text AS version FROM zones
+            UNION ALL SELECT 'operador', id, xmin::text FROM operators
+            UNION ALL SELECT line_id, operator_id, xmin::text FROM line_operators
+            """
+        )
+        return {(r["clase"], r["id"]): r["version"] for r in rows}
+
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "primera")
+    await _run(writer, [SPEC, CONV_SPEC])
+    antes = await huellas()
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "segunda")
+    assert not (await _run(writer, [SPEC, CONV_SPEC])).get("skipped")
+    assert await huellas() == antes
+
+    original = json.loads(SPEC.read_text(encoding="utf-8"))
+    linea = original["line"]["id"]
+    operadores = original["operators"]
+    iryo = next(op for op in operadores if op["id"] == "iryo")
+    ouigo = next(op for op in operadores if op["id"] == "ouigo")
+    assert (linea, "iryo") in antes
+    assert (linea, "ouigo") in antes
+    assert (linea, "adif") not in antes
+    operadores.remove(iryo)
+    ouigo["name"] = "Prueba de actualización"
+    nueva = tmp_path / SPEC.name
+
+    async def cargar() -> None:
+        nueva.write_text(json.dumps(original), encoding="utf-8")
+        await importer.import_network(writer, nueva, SOURCES, DATA_DIR, refresh_services=True)
+
+    await cargar()
+    despues = await huellas()
+    assert antes.keys() - despues.keys() == {(linea, "iryo")}
+    assert {k for k, valor in despues.items() if antes[k] != valor} == {("operador", "ouigo")}
+    assert await reader.fetchval("SELECT name FROM operators WHERE id='ouigo'") == ouigo["name"]
+
+    # El error de una ficha con un operador repetido revierte también el cambio de nombre.
+    ouigo["name"] = "Este cambio debe revertirse"
+    operadores.append(ouigo)
+    with pytest.raises(asyncpg.UniqueViolationError):
+        await cargar()
+    assert await huellas() == despues
+    await importer.import_network(writer, SPEC, SOURCES, DATA_DIR, refresh_services=True)
+    repuestas = await huellas()
+    assert antes.keys() == repuestas.keys()
+    assert {k for k in antes if antes[k] != repuestas[k]} == {
+        (linea, "iryo"),
+        ("operador", "ouigo"),
+    }
+
+    zona = load_zones(DATA_DIR / importer.ZONES_FILE)[0]
+    assert ("zona", zona.id) in antes
+    cambio = zona.model_copy(update={"cities": [*zona.cities, "Ciudad de prueba"]})
+    assert await importer.upsert_zones(writer, [cambio]) == 1
+    final = await huellas()
+    assert {k for k in repuestas if repuestas[k] != final[k]} == {("zona", zona.id)}
+    assert await reader.fetchval("SELECT cities FROM zones WHERE id=$1", zona.id) == cambio.cities
