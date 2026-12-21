@@ -71,6 +71,8 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
     from oniel.db.migrate import drop_everything
     from oniel.db.pool import connect
     from oniel.gtfs.history import read_stats, record_import
+    from oniel.gtfs.importer import load_gtfs_network
+    from oniel.network.adif import release_sections
     from oniel.network.spec import load_feeds
 
     # La misma edición y los mismos ajustes que en la importación real. Sin ellos
@@ -94,8 +96,18 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
 
         await drop_everything(conn)
         # base vacía: aunque se pida saltar, hay que importar
-        with count_round_trips() as initial:
+        # La red comparte la lectura del original. Se suelta antes de empezar
+        # los horarios para que ambos picos de memoria no se solapen.
+        orden = MagicMock()
+        with (
+            count_round_trips() as initial,
+            patch("oniel.network.adif.release_sections", wraps=release_sections) as liberar,
+            patch("oniel.gtfs.importer.load_gtfs_network", wraps=load_gtfs_network) as horarios,
+        ):
+            orden.attach_mock(liberar, "liberar")
+            orden.attach_mock(horarios, "horarios")
             first = await run(if_changed=True)
+        assert [c[0] for c in orden.mock_calls] == ["liberar", "horarios"]
         # Una copia por tabla con datos, incluidas las segundas pasadas.
         assert initial["copy_records_to_table"] == 5
         assert first["skipped"] is False
