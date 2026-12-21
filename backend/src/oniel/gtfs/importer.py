@@ -623,6 +623,10 @@ async def _write_rows(
     new = ", ".join(
         f"n.{c}::numeric(9,1)" if _TYPES.get(c) == "numeric" else f"n.{c}" for c in compare
     )
+    # Al dar de baja un tren deben desaparecer también sus fechas, paradas y pasos.
+    # Al corregir su cabecera los hijos se cotejan por separado. Borrar la cabecera
+    # los borraría todos en cascada, aunque siguieran siendo idénticos.
+    only_missing = "AND d.position IS NULL" if table == "services" else ""
     # ctid solo identifica la versión leída y borrada dentro de esta sentencia.
     # Se copian también todas las claves repetidas para que falle la restricción
     # de la tabla real, aunque las filas ya estuvieran y fuesen idénticas.
@@ -637,7 +641,7 @@ async def _write_rows(
             FULL JOIN wanted AS n ON {match}
             WHERE n.copies > 1 OR ({old}) IS DISTINCT FROM ({new})
         ), removed AS (
-            DELETE FROM {table} t USING delta d WHERE t.ctid = d.obsolete
+            DELETE FROM {table} t USING delta d WHERE t.ctid = d.obsolete {only_missing}
         )
         SELECT CASE WHEN count(*) > 0 THEN
             coalesce(array_agg(position) FILTER (WHERE position IS NOT NULL), ARRAY[]::bigint[])
@@ -657,6 +661,25 @@ async def _write_rows(
             # La clave foránea ha de existir antes de copiar la primera cabecera.
             assert columns[-1] == "import_run_id" and history.run_id is not None
             rows = ((*row[:-1], history.run_id) for row in rows)
+        if table == "services":
+            headers = list(rows)
+            fields = ", ".join(f"{c} = n.{c}" for c in columns if c not in ("dataset_id", "id"))
+            updated = await conn.fetch(
+                f"""
+                UPDATE services t SET {fields}
+                FROM unnest({params}) WITH ORDINALITY AS n ({names})
+                WHERE t.dataset_id = $1 AND {match}
+                RETURNING n.ordinality
+                """,
+                dataset_id,
+                *zip(*headers, strict=True),
+            )
+            # Cada destino se actualiza una sola vez. Si una clave se repite,
+            # la otra posición llega a COPY y falla la restricción de la tabla.
+            done = {r["ordinality"] for r in updated}
+            if len(done) == len(headers):
+                return
+            rows = (row for i, row in enumerate(headers, 1) if i not in done)
         await conn.copy_records_to_table(table, records=rows, columns=columns)
 
 
