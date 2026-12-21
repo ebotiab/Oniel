@@ -27,6 +27,7 @@ import olmedo
 import orihuela
 import pinar
 import principe_pio
+import romanos
 import sagunt
 import salida_avila as avila
 import travesia_madrid as madrid
@@ -1194,6 +1195,8 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     tolerance=3 if atocha or beniel else 40,
                     fine=part.section.gauge == "ME" or beniel,
                 )
+                if part.section.key == romanos.DIRECTA:
+                    spans, ids, max_d, reference = romanos.comparar(part, alt, segment_lines(model))
                 if (
                     part.section.key == extremadura.GUADIANA
                     and part.b == "san-nicolas-comun"

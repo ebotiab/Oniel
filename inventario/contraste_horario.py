@@ -250,6 +250,77 @@ def enlace_de_gobantes(segments, stops, parts):
     return candidatos
 
 
+def enlaces_de_montijo(segments, stops, parts):
+    """Reconoce el paso por la 520 entre las dos agujas de Montijo.
+
+    La celda geográfica de cada junta alcanza también la vía que no se
+    recorre. Se requieren los tres enlaces y la secuencia completa de
+    secciones hasta Badajoz antes de separar las ramas. Las paradas por
+    sí solas no bastan. Los trenes de La Garrovilla siguen otro recorrido.
+    """
+    if not segments or not any(k.startswith("520-ME:") for k, _ in parts):
+        return segments
+    directa = "lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026"
+    variante = "lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026"
+    granja = "ramal-merida:bif-granja-las-encinas:aljucen"
+    comunes = {
+        "ramal-merida:aljucen:merida",
+        "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla",
+        "enlace-bif-la-isla:bif-la-isla:bif-la-isla-026",
+        "lav-plasencia-badajoz:bif-la-isla-026:bif-montijo-este-026",
+        "enlace-montijo-este:bif-montijo-este-026:bif-montijo-este",
+        "la-isla-san-nicolas:bif-montijo-este:montijo",
+        "la-isla-san-nicolas:montijo:montijo-el-molino",
+        "la-isla-san-nicolas:montijo-el-molino:bif-montijo-oeste",
+        "enlace-montijo-oeste:bif-montijo-oeste:bif-montijo-oeste-026",
+        "lav-plasencia-badajoz:bif-montijo-oeste-026:bif-san-nicolas",
+    }
+    if not comunes <= segments or not stops or not all(stops):
+        return None
+    via = [(k, d) for k, d in parts]
+    llamadas = list(stops)
+    if llamadas[0] == "badajoz":
+        via = [(k, -d) for k, d in reversed(via)]
+        llamadas.reverse()
+    if llamadas[-3:] != ["merida", "montijo", "badajoz"]:
+        return None
+    paso = [
+        "045200130:0-6067",
+        "045200145:0-4560",
+        "045200145:4560-5483",
+        "150260110:0-9027",
+        "520-ME:0-415",
+        "045200147:9497-12059",
+        "045200148:0-610",
+        "045200148:610-1208",
+        "520-MO:0-432",
+        "150260120:1992-2802",
+        "150260130:0-16034",
+        "045200157:16052-17177",
+        "045200160:0-15710",
+    ]
+    n = len(paso)
+    if via[-n:] != [(k, 1) for k in paso] or any(k in paso[1:] for k, _ in via[:-n]):
+        return None
+    # Desde Cáceres se baja a Mérida y se vuelve a Aljucén por la misma vía.
+    # Desde Ciudad Real se pasa una sola vez, sin entrar en el ramal de Granja.
+    if via[:-n][-2:] == [("055100005:0-1487", 1), (paso[0], -1)]:
+        if (
+            granja not in segments
+            or llamadas[-4:-3] != ["caceres"]
+            or any(k.startswith(("055100005:", "045200130:")) for k, _ in via[: -n - 2])
+        ):
+            return None
+        return segments - {directa, variante}
+    if (
+        via[:-n][-1:] == [("045200120:3213-31332", 1)]
+        and llamadas[-4:-3] == ["guarena"]
+        and not any(k.startswith(("055100005:", "045200130:")) for k, _ in via[:-n])
+    ):
+        return segments - {directa, variante, granja}
+    return None
+
+
 def expected_reversal(segments, stops, parts):
     """Retrocesos por un ramal que constan antes de consultar la importación.
 
@@ -739,6 +810,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
         keys = set(trace["tramos_oniel"].split())
         keys = enlaces_del_cim(keys, stops, p.get("tramos", []))
         keys = enlace_de_gobantes(keys, stops, p.get("tramos", []))
+        keys = enlaces_de_montijo(keys, stops, p.get("tramos", []))
         proof = expected_reversal(keys, stops, p.get("tramos", []))
         segments = {segment for segment, _ in proof[1]} if proof else station_path(keys, stops)
         matches = 0

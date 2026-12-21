@@ -1,13 +1,19 @@
 """Longitud compartida en El Chaparral y continuidad real en San Nicolás."""
 
+import gzip
+import json
+from datetime import datetime
 from unittest import TestCase
+from zoneinfo import ZoneInfo
 
 from shapely import LineString, Point
+from shapely.affinity import translate
 from shapely.ops import substring
 
 import extremadura as ex
+import romanos as r
 from ejes import corridors, read_table
-from red import Network
+from red import ROOT, TO_GRID, Network, checked_path
 
 
 class Extremadura(TestCase):
@@ -63,3 +69,71 @@ class Extremadura(TestCase):
             self.assertEqual(ex.llegada_san_nicolas(p, base, *manual), base)
         incompleto = ([(0, p.length - 500)], *base[1:])
         self.assertEqual(ex.llegada_san_nicolas(p, incompleto, via, enlace), incompleto)
+
+    def test_los_romanos_necesita_la_026_completa_y_distinta_de_la_518(self):
+        fuentes = json.loads((ROOT / "fuentes.json").read_text())
+        via = r.cadena(lambda k: checked_path(fuentes, k))
+        directa, antigua = [self.red.sections[k] for k in (r.DIRECTA, r.ANTIGUA)]
+        self.assertEqual((directa.length, antigua.length), (2892, 4190))
+        eje, otra = directa.path, antigua.path
+        self.assertEqual(
+            r.verificar(eje, otra, via),
+            {
+                "cota_de_distancia_m": 3.54,
+                "separación_interior_518_m": 1091.7,
+            },
+        )
+        self.assertIsNone(r.verificar(eje, eje, via))
+        self.assertIsNone(r.verificar(eje, otra, otra))
+        self.assertIsNone(r.verificar(eje, otra, via.reverse()))
+        self.assertIsNone(
+            r.verificar(eje, otra, substring(via, 0, via.project(Point(eje.coords[-1])) - 5))
+        )
+        self.assertIsNone(r.verificar(eje, otra, translate(via, xoff=14, yoff=16)))
+        # Ni siquiera con los extremos correctos basta una recta entre las dos agujas.
+        self.assertIsNone(r.verificar(eje, otra, LineString([eje.coords[0], eje.coords[-1]])))
+
+    def test_posiciones_interiores_de_los_romanos_en_ambos_sentidos(self):
+        fuentes = json.loads((ROOT / "fuentes.json").read_text())
+        directa, antigua = [self.red.sections[k].path for k in (r.DIRECTA, r.ANTIGUA)]
+        claves = set()
+        circulaciones = {}
+        for fila in read_table("los-romanos"):
+            clave = fila["fuente"]
+            self.assertNotIn(clave, claves)
+            claves.add(clave)
+            with gzip.open(checked_path(fuentes, clave)) as f:
+                datos = json.load(f)
+            hora = datetime.fromtimestamp(
+                int(datos["header"]["timestamp"]), ZoneInfo("Europe/Madrid")
+            )
+            dia, tren, viaje = fila["día"], fila["número"], fila["viajes"]
+            self.assertEqual(hora.date().isoformat(), dia)
+            self.assertEqual(viaje[:5], tren)
+            entidades = [
+                e["vehicle"]
+                for e in datos["entity"]
+                if e.get("vehicle", {}).get("trip", {}).get("tripId", "").startswith(tren)
+            ]
+            self.assertEqual(sorted(e["trip"]["tripId"] for e in entidades), viaje.split())
+            (posicion,) = {
+                (e["position"]["longitude"], e["position"]["latitude"]) for e in entidades
+            }
+            punto = Point(*TO_GRID(*posicion))
+            self.assertLess(directa.distance(punto), 0.2)
+            self.assertGreater(antigua.distance(punto), 80)
+            circulaciones.setdefault((dia, tren), []).append((hora, directa.project(punto)))
+        self.assertEqual(len(claves), 25)
+        self.assertEqual(len(circulaciones), 10)
+        self.assertEqual(
+            {n for d, n in circulaciones},
+            {"18775", "00299", "00190", "17902", "17907", "17026", "17012"},
+        )
+        sentidos = set()
+        for tramo in circulaciones.values():
+            tramo.sort()
+            for (inicio, a), (fin, b) in zip(tramo, tramo[1:], strict=False):
+                self.assertLess(inicio, fin)
+                self.assertNotEqual(a, b)
+                sentidos.add(a < b)
+        self.assertEqual(sentidos, {False, True})

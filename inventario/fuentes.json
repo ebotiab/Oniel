@@ -11545,5 +11545,297 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-20T17:03:18+01:00",
     "sha256": "212fd847e96ff70cb0ca5da6634c94968fbd9daa6faaba0d1191cbb6ca100615"
+  },
+  "osm-romanos-1073097170": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1073097170/history",
+    "sha256_descarga": "3d3a9569cdca248c78aa09acb661b70868fa46cd160323e8e6ab1f4a03039e91",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 1073097170 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1073097170/full.json",
+    "consulta": "2026-12-20T19:04:51+01:00",
+    "sha256": "2a6de38237ac739a4bf0efb248dc6eec0dd94bace97024ab9ff3cb0b57533ab0",
+    "archivo": "originales/osm-romanos-1073097170_2026-12-20.json.gz"
+  },
+  "osm-romanos-1079702421": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1079702421/history",
+    "sha256_descarga": "9e547478137f7cb0f3671799fd9b46ec200c5fd7403d182d1057164e6e4fc770",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 1079702421 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1079702421/full.json",
+    "consulta": "2026-12-20T19:04:52+01:00",
+    "sha256": "2541e0ffe1edf86cd09883bd34ef615933eb72028731dde437dd4f67826a5a15",
+    "archivo": "originales/osm-romanos-1079702421_2026-12-20.json.gz"
+  },
+  "osm-romanos-757073064": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/757073064/history",
+    "sha256_descarga": "4fa1416cbefeb7afd9845cf4672def832e321149492e9f54636aadb3184e05e5",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 757073064 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/757073064/full.json",
+    "consulta": "2026-12-20T19:04:51+01:00",
+    "sha256": "b224847634563161ff504b2fd2dfa06680dd7affdbbfaf87bf2caa10aeaa440a",
+    "archivo": "originales/osm-romanos-757073064_2026-12-20.json.gz"
+  },
+  "osm-romanos-757073065": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/757073065/history",
+    "sha256_descarga": "880781d25ec574cd5ffb2a373d4039fb3600fdb7ead5f6008756ced7ecb67161",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 757073065 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/757073065/full.json",
+    "consulta": "2026-12-20T19:04:51+01:00",
+    "sha256": "ff953d5437502eae0f4fcc28a378b2044d737c124c8ad7d8cea882b0fa7f46ac",
+    "archivo": "originales/osm-romanos-757073065_2026-12-20.json.gz"
+  },
+  "osm-romanos-863791523": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/863791523/history",
+    "sha256_descarga": "2faa019bb811a4a541f510babf158fcf895cd6cf2180a62006427124e7fbd54b",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 863791523 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/863791523/full.json",
+    "consulta": "2026-12-20T19:04:51+01:00",
+    "sha256": "fcd08c4454aabbfc9bfd5ed9ad6af885e7cb4126cd4dafece57597935708f2a4",
+    "archivo": "originales/osm-romanos-863791523_2026-12-20.json.gz"
+  },
+  "osm-romanos-863791524": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/863791524/history",
+    "sha256_descarga": "e03cf4e44aba6f55c5e18787ae5d3473ab003cbf208fecf746d9f02897b67159",
+    "uso": "Salida de Cáceres hasta Los Romanos en la línea 026. Contraste de la vía 863791524 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/863791524/full.json",
+    "consulta": "2026-12-20T19:04:51+01:00",
+    "sha256": "b7222b0f7b451c3b6730e935ef48a5f9bd4b8773dafaf4cf4a87356da789067b",
+    "archivo": "originales/osm-romanos-863791524_2026-12-20.json.gz"
+  },
+  "posiciones-2026-12-19_082300": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_082300.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T08:23:00+01:00",
+    "sha256": "ca4880ef931e3eb83fc61f581346318f84db809a7cb4c3e7157ae9da4bbb0fa6"
+  },
+  "posiciones-2026-12-19_082324": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_082324.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T08:23:24+01:00",
+    "sha256": "1dfd3282484bb92b47febba1667fde566291267eeb6a78066815cbbd05f30ffd"
+  },
+  "posiciones-2026-12-19_093844": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_093844.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T09:38:44+01:00",
+    "sha256": "bd5ae631efdc979de707063c77cc75c7f4641bb45af760b8d66859e130151f69"
+  },
+  "posiciones-2026-12-19_130459": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_130459.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T13:04:59+01:00",
+    "sha256": "035022d6411d0e8b2ee8a8bbb0f75bf8b69f3d22ee7614e65047d7c3a153ca82"
+  },
+  "posiciones-2026-12-19_130523": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_130523.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T13:05:23+01:00",
+    "sha256": "cc9470a770b4bfa534cfe0a9102254659fde389a23f128750de633c3527ee79e"
+  },
+  "posiciones-2026-12-19_161244": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_161244.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T16:12:44+01:00",
+    "sha256": "644bf143e3e37c0ff624e23c95cc8594159874439fe9c5df226a691e3cfd7857"
+  },
+  "posiciones-2026-12-19_161308": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_161308.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T16:13:08+01:00",
+    "sha256": "a31a3f310a9be18a58ee8232b94c5fab6449915a11e63698f5fd82ec48e19b97"
+  },
+  "posiciones-2026-12-19_161332": {
+    "archivo": "originales/posiciones_renfe_2026-12-19_161332.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-19T16:13:32+01:00",
+    "sha256": "1d2d2bd590ece4313ba9e0d703c5bd56247483819ee9c0c4f310a5971d5b4729"
+  },
+  "posiciones-2026-12-20_082001": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_082001.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T08:20:01+01:00",
+    "sha256": "eef3b2490cb4a5ddcd9a362bcad04ca605897014a223ec6bb474e76d791b5413"
+  },
+  "posiciones-2026-12-20_082025": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_082025.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T08:20:25+01:00",
+    "sha256": "74e341408a05f05972d727cebdb7c6198875c5c16ebb3ed1a744aad469219207"
+  },
+  "posiciones-2026-12-20_093641": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_093641.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T09:36:41+01:00",
+    "sha256": "b0639d4b26bb1d08210bc4044b88c1b01a49a3205a002b921b150707c29714a4"
+  },
+  "posiciones-2026-12-20_093705": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_093705.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T09:37:05+01:00",
+    "sha256": "d819a65661532c5f2b91db7ac9e1e65252d9c98834099146c1115bd3dda329bf"
+  },
+  "posiciones-2026-12-20_134201": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_134201.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T13:42:02+01:00",
+    "sha256": "ad0b3e2be62a8eaffbc5a77535944bf5684b1ed94f693f4f0b078c978d60f0db"
+  },
+  "posiciones-2026-12-20_134225": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_134225.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T13:42:25+01:00",
+    "sha256": "7b2e67168e9fda421a4842b15cfd28254e57f82206054efac1cffbf8abcfc45f"
+  },
+  "posiciones-2026-12-20_134249": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_134249.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T13:42:49+01:00",
+    "sha256": "b405ab223a825d8ab98ca3d45b6a6662dc24f595b29d14b6f6e6f9b05e525599"
+  },
+  "posiciones-2026-12-20_160807": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_160807.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T16:08:07+01:00",
+    "sha256": "9fda0d114757ab35e6993efc6b14e2af720f2c83fe758049d1e4e3629da59fe3"
+  },
+  "posiciones-2026-12-20_160831": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_160831.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T16:08:31+01:00",
+    "sha256": "62f8df61694192f8ec140f58a1eee322d2ff519a0834c85a79c20ffd6b5c080c"
+  },
+  "posiciones-2026-12-20_160855": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_160855.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T16:08:55+01:00",
+    "sha256": "76a0ce06d6b8d728597c6861ce275c0ce9fc176856d5046a3ac1eb511b9547a9"
+  },
+  "posiciones-2026-12-20_160919": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_160919.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T16:09:19+01:00",
+    "sha256": "522623b19f2ffda9384d0f355bcd19a8c0045d9391baeed484a2182586ce0fba"
+  },
+  "posiciones-2026-12-20_185305": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_185305.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T18:53:05+01:00",
+    "sha256": "9a7ff007e95025469d57fc5952a5d51c41dec3d1aeac014a8187ae3a5ad8ff08"
+  },
+  "posiciones-2026-12-20_185329": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_185329.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T18:53:29+01:00",
+    "sha256": "0580fffecf033354ead67b3c40160231492aad8f24297ce021d852ec0ffd3c08"
+  },
+  "posiciones-2026-12-20_185353": {
+    "archivo": "originales/posiciones_renfe_2026-12-20_185353.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-20T18:53:54+01:00",
+    "sha256": "a48152cd7bb2c3e49c8ef8b6f090656559b38a33b51d1f23fc310fbf025fa6a0"
   }
 }

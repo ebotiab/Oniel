@@ -29,6 +29,7 @@ import jalon
 import llamaquique
 import miranda
 import olmedo
+import romanos
 import salida_avila
 import santiago
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
@@ -640,6 +641,7 @@ class Network:
             raise ValueError("Correcciones solapadas en el Jalón")
         changed.update(plasencia)
         self.points.update(agujas_jalon)
+        romanos.exigir(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         tramos_extremadura, chaparral, ajuste_chaparral = extremadura.contrastar(
             lambda k: checked_path(records, k, base),
             lambda k: project(lines[k]),
