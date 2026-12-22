@@ -828,6 +828,63 @@ async def test_the_active_dataset_is_the_newest_one_valid_that_day(
 
 @requires_db
 @in_db
+async def test_los_billetes_sucesivos_solo_figuran_en_su_parte_del_tren(
+    conn: asyncpg.Connection, two_datasets: dict[str, Any]
+) -> None:
+    from oniel.repo.services_repo import passes_on_segments
+
+    antes = "madrid-avila-valladolid:viana:valladolid-campo-grande"
+    despues = "valladolid-burgos:valladolid-campo-grande:valladolid-universidad"
+    lejos = "burgos-miranda-vitoria:manzanos:la-puebla-de-arganzon"
+    tramos = {antes: "37431", despues: "37631", lejos: None}
+    # El fichero de prueba más reciente conserva los tres números. La otra
+    # edición cubre el mismo día y no se modifica.
+    ids = {
+        row["train_number"]: row["id"]
+        for row in await conn.fetch(
+            """SELECT s.id, s.train_number FROM services s JOIN service_dates d
+                ON d.dataset_id=s.dataset_id AND d.service_id=s.id
+                WHERE s.dataset_id=$1 AND d.service_date=$2
+                  AND s.train_number IN ('00631','37431','37631')""",
+            NEWER_ID,
+            REFERENCE,
+        )
+    }
+    assert set(ids) == {"00631", "37431", "37631"}
+    before = await passes_on_segments(conn, list(tramos), REFERENCE)
+    tx = conn.transaction()
+    await tx.start()
+    try:
+        stmt = """UPDATE service_dates SET train_service_id=$3,seat_order=$4
+                 WHERE dataset_id=$1 AND service_date=$2 AND service_id=$5"""
+        args = (NEWER_ID, REFERENCE, ids["00631"])
+        assert await conn.execute(stmt, *args, 1, ids["37431"]) == "UPDATE 1"
+        with pytest.raises(asyncpg.UniqueViolationError):
+            async with conn.transaction():
+                await conn.execute(stmt, *args, 1, ids["37631"])
+        assert await conn.execute(stmt, *args, 2, ids["37631"]) == "UPDATE 1"
+        assert (
+            await conn.fetchval(
+                """SELECT count(*) FROM service_dates WHERE dataset_id=$1 AND service_date=$2
+               AND train_service_id=$3""",
+                FEED_DATASET_ID,
+                REFERENCE,
+                ids["00631"],
+            )
+            == 0
+        )
+        rows = await passes_on_segments(conn, list(tramos), REFERENCE)
+        for k, numero in tramos.items():
+            items = [p.service for p in rows[k] if p.service.train_number in ids]
+            assert [(s.train_number, s.regional_number) for s in items] == [("00631", numero)]
+            assert len(before[k]) == len(rows[k]) + int(numero is not None)
+    finally:
+        await tx.rollback()
+    assert before == await passes_on_segments(conn, list(tramos), REFERENCE)
+
+
+@requires_db
+@in_db
 async def test_reconcile_a_revision_keeps_other_feeds_and_rolls_back(
     conn: asyncpg.Connection,
 ) -> None:

@@ -71,6 +71,7 @@ class GtfsFeed:
     route_products: frozenset[str] = frozenset()
     #: Billete y día de circulación → viaje del tren en que se vende la plaza.
     shared_runs: dict[tuple[str, dt.date], str] = field(default_factory=dict)
+    seat_order: dict[tuple[str, dt.date], int] = field(default_factory=dict)
 
     def daily_numbers(self) -> dict[dt.date, int]:
         """Números distintos por día tras aplicar las excepciones, antes de recortar por línea."""

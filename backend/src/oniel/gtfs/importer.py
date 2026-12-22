@@ -540,6 +540,7 @@ def _add_passes(
 
 def _check_shared_runs(plans: dict[str, _TripPlan], feed: GtfsFeed) -> None:
     """El billete no puede perder un tramo al contar solo el tren que lo admite."""
+    occupied: dict[tuple[str, dt.date], set[str]] = {}
     for (code, day), vehicle in feed.shared_runs.items():
         ticket = plans.get(code)
         if ticket is None:
@@ -552,6 +553,13 @@ def _check_shared_runs(plans: dict[str, _TripPlan], feed: GtfsFeed) -> None:
         route = {(p.segment_id, p.km_increasing) for p in train.passes}
         if any((p.segment_id, p.km_increasing) not in route for p in ticket.passes):
             raise ValueError(f"La oferta {code} recorre tramos distintos de su tren el {day}")
+        # El intervalo de paradas ya se ha comprobado. Una inversión de
+        # marcha puede hacer que dos intervalos recorran una misma sección.
+        previous = occupied.setdefault((vehicle, day), set())
+        segments = {p.segment_id for p in ticket.passes}
+        if not previous.isdisjoint(segments):
+            raise ValueError(f"Dos billetes del mismo tren coinciden en un tramo el {day}: {code}")
+        previous.update(segments)
 
 
 # Nombres internos. Ni el fichero ni los valores del GTFS forman parte del SQL.
@@ -581,6 +589,7 @@ _TYPES = {
     "exit_margin_s": "numeric",
     "km_increasing": "boolean",
     "ordinal": "smallint",
+    "seat_order": "smallint",
 }
 
 
@@ -742,6 +751,7 @@ async def _insert_services(
                 plan.itinerary_line_id,
                 plan.itinerary_sources.get(d),
                 feed.shared_runs.get((trip.trip_id, d)),
+                feed.seat_order.get((trip.trip_id, d), 1),
             )
             for d in dates
         )
@@ -823,6 +833,7 @@ async def _insert_services(
             "itinerary_line_id",
             "itinerary_source_id",
             "train_service_id",
+            "seat_order",
         ],
     )
     await _write_rows(

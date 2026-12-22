@@ -528,16 +528,16 @@ def keep_rail(
                 raise ValueError(f"La salida no afecta a ningún día de {original}")
 
 
-def _same_journey(train: GtfsTrip, ticket: GtfsTrip) -> bool:
-    """Coinciden las horas útiles y todas las paradas del tramo, en orden.
+def _seat_span(train: GtfsTrip, ticket: GtfsTrip) -> tuple[int, int] | None:
+    """Índices de la primera y última parada de un único trayecto con esas horas.
 
     Un billete que empieza o termina a medio camino no informa de la llegada
     a su origen ni de la salida de su destino. Los permisos se leen por billete.
     """
     offered = ticket.stop_times
     if len(offered) < 2:
-        return False
-    matches = 0
+        return None
+    span = None
     for i, stop in enumerate(train.stop_times):
         if stop.stop_id != offered[0].stop_id:
             continue
@@ -548,14 +548,16 @@ def _same_journey(train: GtfsTrip, ticket: GtfsTrip) -> bool:
             and (j == len(part) - 1 or t.departure_s == s.departure_s)
             for j, (t, s) in enumerate(zip(part, offered, strict=True))
         ):
-            matches += 1
-    return matches == 1
+            if span is not None:
+                return None
+            span = (i, i + len(part) - 1)
+    return span
 
 
 def link_seats(feed: GtfsFeed, changes: Sequence[TripChange]) -> None:
     """Comprueba cada día tras unir los desdoblamientos del mismo número."""
     runs: dict[tuple[str, dt.date], str] = {}
-    occupied: set[tuple[str, dt.date]] = set()
+    occupied: dict[tuple[str, dt.date], list[tuple[int, int, str]]] = {}
     for change in changes:
         seat = change.regional_seat
         if not seat:
@@ -575,23 +577,39 @@ def link_seats(feed: GtfsFeed, changes: Sequence[TripChange]) -> None:
                 or not feed.service_dates.get(ticket.service_id)
             ):
                 raise ValueError(f"No se reconoce el billete {seat.ticket_product} {code}")
-            possible = [t for t in trains if _same_journey(t, ticket)]
+            possible = [(t, span) for t in trains if (span := _seat_span(t, ticket)) is not None]
             for day in feed.service_dates[ticket.service_id]:
-                same_day = [t.trip_id for t in possible if day in feed.service_dates[t.service_id]]
+                same_day = [
+                    (t.trip_id, span)
+                    for t, span in possible
+                    if day in feed.service_dates[t.service_id]
+                ]
                 if len(same_day) != 1:
                     raise ValueError(
                         f"El billete {code} no coincide con un único tren entre {seat.train_numbers} el {day}"
                     )
-                train_id = same_day[0]
+                train_id, (start, end) = same_day[0]
                 if (
                     (code, day) in runs
-                    or (train_id, day) in occupied
                     or (train_id, day) in runs
                     or (code, day) in occupied
+                    or code == train_id
                 ):
                     raise ValueError(f"Billete regional repetido o encadenado el {day}: {code}")
+                # El destino de un billete puede ser el origen del siguiente.
+                # No se admite un trayecto compartido entre ambas ofertas.
+                allocated = occupied.setdefault((train_id, day), [])
+                if any(
+                    start < prev_end and prev_start < end for prev_start, prev_end, _ in allocated
+                ):
+                    raise ValueError(f"Billetes regionales solapados el {day}: {code}")
+                allocated.append((start, end, code))
                 runs[code, day] = train_id
-                occupied.add((train_id, day))
+    feed.seat_order = {
+        (code, day): order
+        for (_, day), seats in occupied.items()
+        for order, (_, _, code) in enumerate(sorted(seats), start=1)
+    }
     feed.shared_runs = runs
     tickets = {code for code, _day in runs}
     for trip in feed.trips.values():
