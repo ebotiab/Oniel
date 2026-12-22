@@ -1,0 +1,32 @@
+{
+  "commit": "5406a8c0e4c55ca7be4611bc5a0b003d36db871e",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Contrastar el encuentro de la 600 y la 620 en L’Aldea En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/tortosa-l-aldea",
+      "comprobado": "2026-12-22T20:30:17.754Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        21727,
+        22392,
+        23387
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/tortosa-l-aldea",
+      "comprobado": "2026-12-22T20:30:33.827Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        13091,
+        14335,
+        15437
+      ],
+      "errores": 0
+    }
+  ]
+}
