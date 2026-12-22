@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 22 de diciembre de 2026 a las 14:37 en Madrid
+## Corte del 22 de diciembre de 2026 a las 15:20 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 19 a 64 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 18 a 62 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-125/ejes.tsv) y las [familias de recorridos](preparacion-106/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-126/ejes.tsv) y las [familias de recorridos](preparacion-107/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 4 | 43–132 | Mediana de los 121 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 4 | 43–132 | Mediana de los 122 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.177–3.786 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 1.108–3.702 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -856,3 +856,9 @@ Van 152 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 20:55:08 hasta el [último control en producción](d3c171b/) a las 14:37:55 transcurrieron 2502 min 47 s. Desde el último control de la entrega anterior a las 13:45:27 transcurrieron 52 min 28 s. La [PR #739](https://github.com/ebotiab/Oniel/pull/739) se abrió a las 13:54:26 y se fusionó a las 14:17:58. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51062646046) y la fusión llevaron 23 min 32 s. El despliegue y su verificación ocuparon 19 min 57 s.Se cotejan los horarios publicados para Navidad, los dos anchos en Antequera AV y los accesos por L’Hospitalet.
 
 Van 153 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 08 s en 138 ciclos de servidor. Entre entregas de datos hubo 121 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 24 entregas separadas. Sus turnos ocuparían entre 1104 y 2016 minutos dentro de la estimación. Se distingue la vía de Sant Andreu de la de Mataró a su paso por La Sagrera. La estación en obras no figura como parada. En La Sagrera la 270 continúa hacia Sant Andreu y la 276 se desvía hacia Mataró. Se contrastan las dos trazas y los trenes de la R11 en ambos sentidos.
+
+### el horario de Navidad de la R11
+
+Desde las 21:31:41 hasta el [último control en producción](1468d31/) a las 15:20:18 transcurrieron 2508 min 37 s. Desde el último control de la entrega anterior a las 14:37:55 transcurrieron 42 min 23 s. La [PR #741](https://github.com/ebotiab/Oniel/pull/741) se abrió a las 14:44:35 y se fusionó a las 14:58:32. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51072938835) y la fusión llevaron 13 min 57 s. El despliegue y su verificación ocuparon 21 min 46 s.Se contrasta la llegada del ancho ibérico a Antequera AV, el paso por L’Hospitalet en ambos sentidos y los horarios festivos de Tortosa.
+
+Van 154 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 08 s en 139 ciclos de servidor. Entre entregas de datos hubo 122 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 23 entregas separadas. Sus turnos ocuparían entre 1035 y 1932 minutos dentro de la estimación. El 15770 sale de Girona en ocho fechas. Los trenes 15862, 15866 y 15868 cambian de hora en los días de coincidencia. El 25 de diciembre se retiran el 15738 y el 15850. Las discrepancias del día 24 quedan señaladas. Para el 15862, el horario de Renfe del 22 corrobora las 12:35 también el día 24. Su incorporación sigue pendiente en #733. El cuadro de Rodalies y el fichero regional coinciden en 46 cambios de hora u origen. Se contrastan las dos supresiones de Navidad con el cuadro de Figueres. El día 24 conserva las horas de los dos ficheros, con el desacuerdo indicado en la ficha.

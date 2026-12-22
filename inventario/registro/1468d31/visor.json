@@ -1,0 +1,196 @@
+{
+  "commit": "1468d3106fd44c12c05df66da41ede9e8bb0a538",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T15:10:36+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T14:11:21.819Z",
+    "fin": "2026-12-22T14:13:26.546Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1115,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/barcelona-sant-andreu",
+        "identificador": "detalle-nodo",
+        "t": 7844,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 3658,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 5359,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 3039,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:bif-arago:barcelona-el-clot",
+        "identificador": "detalle-tramo",
+        "t": 4484,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 5583,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-sant-andreu:granollers-centre",
+        "identificador": "detalle-tramo",
+        "t": 2215,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:colera:portbou",
+        "identificador": "detalle-tramo",
+        "t": 2100,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-el-clot/granollers-centre",
+        "identificador": "recorrido",
+        "t": 3499,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/granollers-centre/barcelona-el-clot",
+        "identificador": "recorrido",
+        "t": 3416,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 14,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11,
+      "oniel.vercel.app net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 118
+  },
+  "movil": {
+    "inicio": "2026-12-22T14:13:26.828Z",
+    "fin": "2026-12-22T14:15:07.649Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2926,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/barcelona-sant-andreu",
+        "identificador": "detalle-nodo",
+        "t": 3415,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 3723,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 4446,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 2579,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:bif-arago:barcelona-el-clot",
+        "identificador": "detalle-tramo",
+        "t": 3172,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 3281,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-sant-andreu:granollers-centre",
+        "identificador": "detalle-tramo",
+        "t": 5400,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:colera:portbou",
+        "identificador": "detalle-tramo",
+        "t": 6945,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-el-clot/granollers-centre",
+        "identificador": "recorrido",
+        "t": 9220,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/granollers-centre/barcelona-el-clot",
+        "identificador": "recorrido",
+        "t": 2185,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 86
+  }
+}
