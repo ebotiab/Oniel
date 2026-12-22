@@ -106,6 +106,8 @@ Un rodeo que se enseña puede ir por una línea sin electrificar o de otro ancho
 
 Las alternativas por una sola línea son las mismas que antes de pasar por el grafo, con los mismos nodos, kilómetros y texto: se comprobó en los 39 tramos, en dos fechas, contra el cálculo anterior (`network_repo.fetch_alternatives`, ya retirado). Lo nuevo son los rodeos por varias líneas.
 
+En los tramos que solo admiten pasos acreditados, el horario de un tren puede estar publicado y su itinerario seguir pendiente. Por ejemplo, los AVE 04384 y 04515 del 11 de diciembre de 2026 tienen el paso por Conxo acreditado. Si para otra fecha no hay ningún paso confirmado, la simulación explica que se desconoce el número de trenes afectados y conserva la alternativa por Santiago. Si falta parte del horario, muestra el aviso de cobertura correspondiente.
+
 Lo que **no** hace la simulación, y haría falta para un desvío real:
 
 1. Decidir qué trenes afectados podrían tomar la alternativa. Depende del material (un AVE de ancho estándar no puede circular por la red convencional de ancho ibérico; un Alvia o un Intercity de ancho variable sí, cambiando de ancho en un cambiador que hoy no está modelado como requisito) y de si el tren tiene paradas intermedias que la alternativa no sirve. El grafo tampoco lo sabe: une alta velocidad y convencional en los nodos comunes sin mirar el ancho de vía.

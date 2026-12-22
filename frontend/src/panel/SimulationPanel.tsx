@@ -117,6 +117,8 @@ function TimedSimulation({ network, segment, operators, referenceDate, feedStart
 
   const affected = result ? result.counts.afectado_publicado + result.counts.afectado_estimado : 0
   const omitted = result?.omitted_alternatives ?? 0
+  const soloAcreditados = network.lines.find((l) => l.id === segment.line_id)?.observed_passes_only
+  const sinPasos = soloAcreditados && result?.items.length === 0
 
   return (
     <section className="detalle simulacion" aria-labelledby="sim-titulo" data-testid="panel-simulacion">
@@ -176,6 +178,11 @@ function TimedSimulation({ network, segment, operators, referenceDate, feedStart
       {result && (
         <div className="resultado" data-testid="sim-resultado" aria-live="polite">
           <TimetableNotice ids={result.missing_operator_ids} partial={result.partial_operator_ids} operators={operators} />
+          {soloAcreditados && result.items.length > 0 && (
+            <p className="suave" data-testid="sim-pasos-acreditados">
+              El cálculo solo incluye los trenes cuyo paso por este tramo está acreditado.
+            </p>
+          )}
           {horarioIncompleto(result) && !affected ? (
             <p className="resumen">
               Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.
@@ -187,6 +194,11 @@ function TimedSimulation({ network, segment, operators, referenceDate, feedStart
                   {result.counts.indeterminado ? ` Quedan ${result.counts.indeterminado} ${result.counts.indeterminado === 1 ? 'caso indeterminado' : 'casos indeterminados'}.` : ''}
                 </>
               )}
+            </p>
+          ) : sinPasos ? (
+            <p className="resumen" data-testid="sim-pasos-acreditados">
+              No hay pasos acreditados por este tramo para el cierre del {result.window_label}.
+              Con los datos disponibles no se puede determinar cuántos trenes se verían afectados.
             </p>
           ) : <p className="resumen">
             <strong>{affected}</strong> {affected === 1 ? 'tren afectado' : 'trenes afectados'} de {result.items.length} considerados en el cierre del{' '}
@@ -235,7 +247,7 @@ function TimedSimulation({ network, segment, operators, referenceDate, feedStart
               )}
             </aside>
           )}
-          {(!horarioIncompleto(result) || result.items.length > 0) && <ul className="contadores">
+          {!sinPasos && (!horarioIncompleto(result) || result.items.length > 0) && <ul className="contadores">
             {ORDER.map((s) => (
               <li key={s} className={STATUS[s].cls}>
                 <strong className="datos">{result.counts[s]}</strong> {STATUS[s].plural.toLowerCase()}

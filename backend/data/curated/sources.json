@@ -15833,6 +15833,230 @@
               "10600"
             ]
           }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3415412026-12-18",
+            "3415412026-12-26",
+            "3415412026-12-31",
+            "3415412027-01-02",
+            "3415412027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "34154",
+            "ticket_product": "Avant",
+            "train_number": "04154",
+            "product": "AVLO",
+            "stops": [
+              "31412",
+              "31400",
+              "22100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3429512026-12-18",
+            "3429512026-12-24",
+            "3429512026-12-26",
+            "3429512026-12-31",
+            "3429512027-01-02",
+            "3429512027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "34295",
+            "ticket_product": "Avant",
+            "train_number": "04295",
+            "product": "AVLO",
+            "stops": [
+              "22100",
+              "31400",
+              "31412"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3431412026-12-18",
+            "3431412026-12-25",
+            "3431412027-01-01",
+            "3431412027-01-06"
+          ],
+          "regional_seat": {
+            "regional_number": "34314",
+            "ticket_product": "Avant",
+            "train_number": "04314",
+            "product": "AVE",
+            "stops": [
+              "31412",
+              "31400",
+              "22100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3433412026-12-18",
+            "3433412026-12-24",
+            "3433412026-12-25",
+            "3433412027-01-01",
+            "3433412027-01-06",
+            "3433422026-12-31",
+            "3433422027-01-05"
+          ],
+          "regional_seat": {
+            "regional_number": "34334",
+            "ticket_product": "Avant",
+            "train_number": "04334",
+            "product": "AVLO",
+            "stops": [
+              "31412",
+              "31400",
+              "22100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3434512026-12-18",
+            "3434512027-01-01",
+            "3434512027-01-25"
+          ],
+          "regional_seat": {
+            "regional_number": "34345",
+            "ticket_product": "Avant",
+            "train_number": "04345",
+            "product": "AVE",
+            "stops": [
+              "22100",
+              "31400",
+              "31412"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3436412026-12-18",
+            "3436412026-12-26",
+            "3436412027-01-02",
+            "3436412027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "34364",
+            "ticket_product": "Avant",
+            "train_number": "04364",
+            "product": "AVE",
+            "stops": [
+              "31412",
+              "31400",
+              "22100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3437512026-12-18",
+            "3437512026-12-25",
+            "3437512027-01-01",
+            "3437512027-01-06"
+          ],
+          "regional_seat": {
+            "regional_number": "34375",
+            "ticket_product": "Avant",
+            "train_number": "04375",
+            "product": "AVE",
+            "stops": [
+              "22100",
+              "31400",
+              "31412"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3439512026-12-18",
+            "3439512026-12-25",
+            "3439512027-01-01",
+            "3439512027-01-06"
+          ],
+          "regional_seat": {
+            "regional_number": "34395",
+            "ticket_product": "Avant",
+            "train_number": "04395",
+            "product": "AVE",
+            "stops": [
+              "22100",
+              "31400",
+              "31412"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3440412026-12-18",
+            "3440412026-12-25",
+            "3440412027-01-01",
+            "3440412027-01-06"
+          ],
+          "regional_seat": {
+            "regional_number": "34404",
+            "ticket_product": "Avant",
+            "train_number": "04404",
+            "product": "AVE",
+            "stops": [
+              "31412",
+              "31400",
+              "22100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3440512026-12-18",
+            "3440512026-12-25",
+            "3440512027-01-01",
+            "3440512027-01-06"
+          ],
+          "regional_seat": {
+            "regional_number": "34405",
+            "ticket_product": "Avant",
+            "train_number": "04405",
+            "product": "AVLO",
+            "stops": [
+              "22100",
+              "31400",
+              "31412"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-plazas-avant-galicia-2026-11",
+          "trip_ids": [
+            "3447512026-12-18",
+            "3447512026-12-26",
+            "3447512027-01-02",
+            "3447512027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "34475",
+            "ticket_product": "Avant",
+            "train_number": "04475",
+            "product": "AVE",
+            "stops": [
+              "22100",
+              "31400"
+            ]
+          }
         }
       ]
     },
@@ -23541,6 +23765,17 @@
       "coverage": "Vía de ancho ibérico entre los nodos 11916000096 y 7118083249 en la salida de Valladolid hacia Universidad.",
       "notes": "Las relaciones regionales 10492086, 14348661 y 14348662 de OpenStreetMap pasan por el nodo de parada 5989227950 y recorren las vías 1284411034 y 1284411035. La conexión con la sección 011000165 de Adif se sitúa junto al nodo 7118083249.",
       "file": "raw/osm/via_1284411035_valladolid_2026-12-21.json"
+    },
+    {
+      "id": "renfe-plazas-avant-galicia-2026-11",
+      "name": "Renfe, plazas Avant en AVE y Avlo entre Ourense, Santiago y A Coruña",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%2017%20noviembre%20SC.pdf",
+      "license": "© Renfe. Consulta pública.",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Identidad de los once pares de billetes en Galicia. Los días, las paradas, los horarios y los permisos proceden del GTFS de cada edición.",
+      "file": "raw/interrupciones/consultas_avant_galicia_2026-12-20.json",
+      "notes": "Se cotejan las relaciones del 17 y del 10 y el 12 de noviembre. Se conservan las referencias de consulta sin redistribuir los cuadros."
     }
   ]
 }
