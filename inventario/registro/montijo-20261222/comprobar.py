@@ -3,6 +3,7 @@
 import csv
 import gzip
 import hashlib
+import importlib
 import io
 import json
 import sys
@@ -15,7 +16,10 @@ from pathlib import Path
 CARPETA = Path(__file__).resolve().parent
 RAIZ = CARPETA.parents[1]
 sys.path.insert(0, str(RAIZ))
-import montijo as m
+try:
+    m = importlib.import_module("montijo")
+finally:
+    sys.path.pop(0)
 
 
 def fecha(segundos):
@@ -23,12 +27,8 @@ def fecha(segundos):
 
 
 def posiciones():
-    doc = json.loads(
-        gzip.decompress((CARPETA / "renfe-17031_2026-12-22.json.gz").read_bytes())
-    )
-    datos = gzip.decompress(
-        (CARPETA / "valfiguer-17031_2026-12-21.csv.gz").read_bytes()
-    )
+    doc = json.loads(gzip.decompress((CARPETA / "renfe-17031_2026-12-22.json.gz").read_bytes()))
+    datos = gzip.decompress((CARPETA / "valfiguer-17031_2026-12-21.csv.gz").read_bytes())
     assert hashlib.sha256(datos).hexdigest() == doc["dia21"]["sha256_seleccion"]
     for row in csv.DictReader(io.StringIO(datos.decode())):
         assert row["source"] == "renfe_ld" and row["trip_id"].startswith("17031")
