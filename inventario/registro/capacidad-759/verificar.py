@@ -21,8 +21,7 @@ for (version, ms, after), affected in zip(
     assert all(value >= 0 and value % 8192 == 0 for value in after)
     assert sum(value != 0 for value in after) == 4
     assert (
-        tuple(i for i, (x, y) in enumerate(zip(before, after, strict=True)) if x != y)
-        == affected
+        tuple(i for i, (x, y) in enumerate(zip(before, after, strict=True)) if x != y) == affected
     )
     print(version, ms, sum(after), sum(before) - sum(after))
     before = after
