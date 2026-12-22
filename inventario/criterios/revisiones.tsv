@@ -79,7 +79,7 @@ I001	AV	2026-12-16	Del cambio de gestor de Adif a LFP, en Llers, a la intersecci
 024	AV	2026-12-16	Cruce de las líneas 040 y 010 por los 5.665 m del tramo 130240010. Se contrastan los AVE con paradas consecutivas en Cuenca y Ciudad Real en los dos sentidos.	-
 200-centre	MD	2026-12-16	Túnel de Aragó compartido hasta B7181. De allí a B7183 y 79400 por el ramal de Glòries. Los regionales que paran en Passeig de Gràcia y Estació de França no pasan por El Clot.	-
 240	MD	2026-12-17	El desvío se confirma por los cuadros de las líneas R15 y R16 en los dos sentidos. Se mide solo la 240 hasta L’Hospitalet de Llobregat.	-
-276-sants	MD	2026-12-17	Paso por la 276 acreditado en dirección Sants. No computa en la cobertura hasta comprobar el otro sentido.	-
+276-sants	MD	2026-12-20	Las posiciones de Renfe separan la 276 de las vías paralelas en ambos sentidos. El 20, el 18093 se dirige a L’Hospitalet y los trenes 15032, 17050, 17056 y 18096 entran en Sants para la fecha de salida del 20. Se asigna cada acceso por día de salida.	-
 068	AV	2026-12-17	Enlace de Vallecas a Los Gavilanes. Tramo 120680010, intercambia la 050 y la 010 sin pasar por Atocha. La relación sur–noreste la acredita Fomento. El patrón sin parada en Madrid enlaza Zaragoza con Córdoba o Ciudad Real. No hay servicios de Iryo con ese par de paradas consecutivas en la edición vigente.	-
 044	AV	2026-12-17	Entre B0323 y A6422, desde la 040 tras invertir en Joaquín Sorolla hasta la 600 hacia Castelló. Desvíos por las obras del canal de acceso. Se verifica por separado el tramo común hacia La Font y el acceso de Nord.	-
 200-valls	MD	2026-12-17	Línea 200 en ambos sentidos por Valls y Roda de Mar. Entre Les Borges y La Plana se conserva únicamente la infraestructura mientras sigue el transbordo.	-

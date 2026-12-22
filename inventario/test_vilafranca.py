@@ -1,9 +1,12 @@
 """El acceso a Sants se comprueba por fecha y sentido, incluido el paso de medianoche."""
 
+import gzip
+import json
 import tempfile
 import unittest
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 from shapely import Point
@@ -11,12 +14,12 @@ from shapely import Point
 from cotejo import calders_platform
 from datos_prueba import horarios_de_prueba
 from ejes import corridors, read_table
-from horarios import combine
+from horarios import ROOT, combine
 from itinerarios import read_rules
 from posiciones import positions
 from programa import CASTELLDEFELS, DIVERTED, Pattern, periods, rail_portion
 from r16 import corregir
-from red import TO_GRID, Network
+from red import TO_GRID, Network, checked_path
 from test_sants import sample
 from vilafranca import diversion, passages
 
@@ -43,6 +46,7 @@ class Vilafranca(unittest.TestCase):
         model = Network.read(
             codes | {"37200", "37700", "04040", "78400", "71801", "60000", "92102", "B4043"}
         )
+        cls.acceso = model.sections["022760200"]
         cls.axes = corridors(model)
         cls.rules = read_rules()
         cls.observations = tuple(positions(model))
@@ -68,7 +72,7 @@ class Vilafranca(unittest.TestCase):
                 days[day, station] += 1
                 (approved if sources else pending).add((train, day))
         self.assertEqual(days, {(d, s): 4 for d in CASTELLDEFELS for s in ("71600", "71801")})
-        self.assertEqual((len(approved), len(pending)), (12, 44))
+        self.assertEqual((len(approved), len(pending)), (18, 38))
         self.assertTrue(approved.isdisjoint(pending))
         self.assertEqual(approved | pending, {(n, d) for n in DIVERTED for d in CASTELLDEFELS})
         self.assertIn(("18096", date(2026, 12, 16)), approved)
@@ -77,11 +81,69 @@ class Vilafranca(unittest.TestCase):
             self.assertIn((numero, date(2026, 12, 17)), approved)
         for numero in ("15032", "17050", "17056", "18096"):
             self.assertIn((numero, date(2026, 12, 18)), approved)
-            self.assertIn((numero, date(2026, 12, 19)), pending)
+            self.assertIn((numero, date(2026, 12, 19)), approved if numero == "15032" else pending)
         for numero in ("17501", "18093"):
             self.assertIn((numero, date(2026, 12, 18)), pending)
         self.assertEqual(len(full), 1)
         self.assertEqual(full[0].dates, {date(2026, 12, 15)})
+
+    def test_sentido_de_los_pasos_del_19_y_20_por_la_276(self):
+        fuentes = json.loads((ROOT / "fuentes.json").read_text())
+        tramo = self.acceso
+        self.assertEqual({tramo.origin, tramo.destination}, {"71801", "72305"})
+        esperado = {
+            ("15032", 19, "71600"): 6,
+            ("15032", 20, "71600"): 6,
+            ("17050", 20, "71600"): 8,
+            ("17056", 20, "71600"): 6,
+            ("18096", 20, "71600"): 3,
+            ("18093", 20, "71801"): 3,
+        }
+        for (numero, dia, desde), cantidad in esperado.items():
+            fuentes_del_tren = self.confirmed[numero, date(2026, 12, dia), desde]
+            if numero == "17056":
+                self.assertEqual(len(fuentes_del_tren), 4)
+                # Las dos consultas siguientes comprueban el sentido del mismo viaje.
+                fuentes_del_tren = set(fuentes_del_tren) | {
+                    "posiciones-2026-12-21_000005",
+                    "posiciones-2026-12-21_000029",
+                }
+            if numero in {"17056", "18096"}:
+                instantes = [
+                    datetime.fromisoformat(fuentes[ref]["consulta"])
+                    for ref in sorted(fuentes_del_tren)
+                ]
+                for antes, despues in pairwise(instantes):
+                    self.assertEqual(despues - antes, timedelta(seconds=24))
+            self.assertEqual(len(fuentes_del_tren), cantidad)
+            distancias = []
+            for ref in sorted(fuentes_del_tren):
+                with gzip.open(checked_path(fuentes, ref)) as f:
+                    datos = json.load(f)
+                if numero in {"17056", "18096"}:
+                    (viaje,) = [
+                        item["vehicle"]["trip"]["tripId"]
+                        for item in datos["entity"]
+                        if item["id"] == "VP_" + numero
+                    ]
+                    self.assertEqual(viaje, numero + "12026-12-19")
+                (posicion,) = [
+                    item["vehicle"]["position"]
+                    for item in datos["entity"]
+                    if item["id"] == "VP_" + numero
+                ]
+                lugar = Point(*TO_GRID(posicion["longitude"], posicion["latitude"]))
+                self.assertLess(lugar.distance(tramo.path), 1)
+                distancias.append(tramo.path.project(lugar))
+            salida_de_sants = desde == "71801"
+            creciente = (tramo.origin == "71801") == salida_de_sants
+            for a, b in pairwise(distancias):
+                self.assertGreater((b - a) if creciente else (a - b), 30)
+            self.assertGreater(abs(distancias[0] - distancias[-1]), 700)
+            self.assertNotIn(
+                (numero, date(2026, 12, dia), "71600" if salida_de_sants else "71801"),
+                self.confirmed,
+            )
 
     def test_no_prolonga_la_observacion_a_la_salida_siguiente(self):
         header = "número\tsalida\tdesde\tfuente\n"
