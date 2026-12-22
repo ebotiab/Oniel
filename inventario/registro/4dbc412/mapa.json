@@ -1,0 +1,32 @@
+{
+  "commit": "4dbc4125edee06beb6a2f7b12a75858f6e7c8a0f",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de los dos sentidos entre L’Hospitalet y Sants y del itinerario desviado por Vilafranca. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/hospitalet-sants",
+      "comprobado": "2026-12-22T15:42:44.434Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        20649,
+        22611,
+        23613
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/hospitalet-sants",
+      "comprobado": "2026-12-22T15:43:10.058Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        22016,
+        23423,
+        24954
+      ],
+      "errores": 0
+    }
+  ]
+}

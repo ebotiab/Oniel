@@ -1,0 +1,3396 @@
+{
+  "commit": "4dbc4125edee06beb6a2f7b12a75858f6e7c8a0f",
+  "consultado": "2026-12-22T15:44:34.382Z",
+  "ids": {
+    "hs1": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+    "sv1": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+    "sv2": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+    "sv3": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+    "sv4": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+    "sv5": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+    "sv6": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/15032"
+      ],
+      "otros_dias": 1
+    },
+    {
+      "date": "2026-12-20",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/15032",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 1
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-06",
+      "segment_id": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    }
+  ],
+  "ejemplos": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "hs1",
+      "trenes": [
+        "renfe/15032"
+      ],
+      "intervalos": [
+        "renfe/15032+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "hs1",
+      "trenes": [
+        "renfe/15032",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17050+",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "hs1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv1",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17050+",
+        "renfe/17505-",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv1",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17050+",
+        "renfe/17505-",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv1",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17050+",
+        "renfe/17505-",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv1",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv2",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv2",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv2",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv2",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv3",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv3",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv3",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv3",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv4",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv4",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv4",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv4",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv5",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv5",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv5",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv5",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "sv6",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "sv6",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "sv6",
+      "trenes": [
+        "renfe/15032",
+        "renfe/15035",
+        "renfe/17050",
+        "renfe/17056",
+        "renfe/17501",
+        "renfe/17505",
+        "renfe/18093",
+        "renfe/18096"
+      ],
+      "intervalos": [
+        "renfe/17501-",
+        "renfe/18093-",
+        "renfe/15032+",
+        "renfe/17505-",
+        "renfe/17050+",
+        "renfe/15035-",
+        "renfe/17056+",
+        "renfe/18096+"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "sv6",
+      "trenes": [],
+      "intervalos": []
+    }
+  ],
+  "rutas": [
+    {
+      "from": "l-hospitalet-de-llobregat",
+      "to": "barcelona-sants",
+      "km": 3.9,
+      "tramos": [
+        "hs1"
+      ]
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "l-hospitalet-de-llobregat",
+      "km": 3.9,
+      "tramos": [
+        "hs1"
+      ]
+    },
+    {
+      "from": "sant-vicenc-de-calders",
+      "to": "l-hospitalet-de-llobregat",
+      "km": 70.9,
+      "tramos": [
+        "sv1",
+        "sv2",
+        "sv3",
+        "sv4",
+        "sv5",
+        "sv6"
+      ]
+    },
+    {
+      "from": "l-hospitalet-de-llobregat",
+      "to": "sant-vicenc-de-calders",
+      "km": 70.9,
+      "tramos": [
+        "sv6",
+        "sv5",
+        "sv4",
+        "sv3",
+        "sv2",
+        "sv1"
+      ]
+    },
+    {
+      "from": "sant-vicenc-de-calders",
+      "to": "barcelona-sants",
+      "km": 74.8,
+      "tramos": [
+        "sv1",
+        "sv2",
+        "sv3",
+        "sv4",
+        "sv5",
+        "sv6",
+        "hs1"
+      ]
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "sant-vicenc-de-calders",
+      "km": 74.8,
+      "tramos": [
+        "hs1",
+        "sv6",
+        "sv5",
+        "sv4",
+        "sv3",
+        "sv2",
+        "sv1"
+      ]
+    },
+    {
+      "from": "castellbisbal-agujas-molins",
+      "to": "barcelona-sants",
+      "km": 18.4,
+      "tramos": [
+        "sv6",
+        "hs1"
+      ]
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "castellbisbal-agujas-molins",
+      "km": 18.4,
+      "tramos": [
+        "hs1",
+        "sv6"
+      ]
+    },
+    {
+      "from": "castellbisbal-agujas-rubi",
+      "to": "l-hospitalet-de-llobregat",
+      "km": 15.9,
+      "tramos": [
+        "sv5",
+        "sv6"
+      ]
+    },
+    {
+      "from": "l-hospitalet-de-llobregat",
+      "to": "castellbisbal-agujas-rubi",
+      "km": 15.9,
+      "tramos": [
+        "sv6",
+        "sv5"
+      ]
+    }
+  ]
+}
