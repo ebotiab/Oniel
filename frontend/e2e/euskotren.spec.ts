@@ -75,3 +75,29 @@ test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horar
     }
   }
 })
+
+test('los trenes cortos de Durango terminan en su cabecera y conservan la oferta parcial', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario se contrasta con la API')
+  const tramos = [
+    'euba-amorebieta:durango', 'durango:trana-abadino', 'cambio-eibar-oeste:eibar',
+    'eibar:azitain-eibar', 'cambio-azitain-este:elgoibar', 'elgoibar:toletxegain-elgoibar',
+  ]
+  for (const [date, hora,indices] of [
+    ['2026-12-20', '07:19', [1, 2,3, 4]],
+    ['2026-12-21', '06:09', [1, 2,3, 4]],
+    ['2026-12-23', '20:41', [0, 1,2]],
+    ['2026-12-24', '20:41', [1, 2]],
+    ['2026-12-25', '20:41', []],
+    ['2026-12-31', '20:41', [1, 2]],
+    ['2027-01-24', '07:19', [1, 2,3, 4]],
+  ] as const) {
+    for (const [i, t] of tramos.entries()) {
+      const res = await request.get('/api/segments/' + linea + ':' + t + '/services', { params: { date } })
+      expect(res.ok()).toBe(true)
+      const dia = await res.json() as SegmentServicesOut
+      expect(dia.partial_operator_ids).toEqual(['euskotren'])
+      const tren = dia.passes.filter((p) => p.service.train_number === 'E1 de las ' + hora)
+      expect(tren, date + ' ' + hora + ' ' + t).toHaveLength(indices.some((j) => j === i) ? 1 : 0)
+    }
+  }
+})
