@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { NodeServicesOut, SegmentServicesOut } from '../src/data/types.ts'
-import { cobertura } from './instantanea.ts'
+import { cobertura, indice } from './instantanea.ts'
 
 const aldea = 'l-aldea-amposta-tortosa'
 const tortosa = 'tortosa-l-aldea:tortosa:campredo'
@@ -168,4 +168,17 @@ test('la R16 respeta las excepciones del 24 y 25 sin repetirlas el 31 y el 1', {
       }
     }
   }
+})
+
+test('el ramal de Tortosa se une al corredor en el mismo punto de L’Aldea', () => {
+  const contorno = (id: string) => {
+    const tramo = indice.segment_features.features.find(f => f.id === id)
+    if (tramo?.geometry.type !== 'LineString') throw new Error(id)
+    return tramo.geometry.coordinates
+  }
+  const estacion = contorno(acceso).at(-1)
+  expect(estacion).toEqual([0.614278, 40.753716])
+  const costa = 'valencia-castello-tarragona:'
+  expect(contorno(costa + 'ulldecona-alcanar-la-senia:' + aldea).at(-1)).toEqual(estacion)
+  expect(contorno(costa + aldea + ':camarles-deltebre')[0]).toEqual(estacion)
 })

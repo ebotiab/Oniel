@@ -83,8 +83,8 @@
       "name": "L'Aldea-Amposta-Tortosa",
       "kind": "estacion",
       "position": {
-        "lon": 0.6145466,
-        "lat": 40.7535866
+        "lon": 0.61427751017,
+        "lat": 40.75371611887
       },
       "shared": true,
       "anchor_geometry": true
