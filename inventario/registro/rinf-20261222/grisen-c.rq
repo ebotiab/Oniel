@@ -1,0 +1,5 @@
+PREFIX era: <http://data.europa.eu/949/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX g: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?s ?p ?o WHERE {<http://data.europa.eu/949/operationalPoint/24040ea402> (era:hasPart|era:netReference|era:validity|^era:opEnd|^era:opStart) ?s . ?s ?p ?o } ORDER BY ?s ?p LIMIT 5000

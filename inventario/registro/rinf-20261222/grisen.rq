@@ -1,0 +1,5 @@
+PREFIX era: <http://data.europa.eu/949/>
+SELECT DISTINCT ?op ?id ?name WHERE {
+ ?op era:opName ?name ; era:uopid ?id .
+ FILTER(REGEX(str(?name), "GRIS[EÉ]N", "i"))
+} LIMIT 20

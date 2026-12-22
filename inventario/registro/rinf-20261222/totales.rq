@@ -1,0 +1,10 @@
+PREFIX era: <http://data.europa.eu/949/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX g: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?codigo (COUNT(DISTINCT ?s) AS ?tramos) (COUNT(DISTINCT ?canon) AS ?n) (COUNT(DISTINCT ?line) AS ?ejes)
+WHERE {
+  ?s a era:SectionOfLine; era:inCountry <http://publications.europa.eu/resource/authority/country/ESP>; era:canonicalURI ?canon ; era:nationalLine ?line .
+  BIND(SUBSTR(STRAFTER(STR(?canon), "sectionOfLine/ESL"), 1, 3) AS ?codigo)
+}
+GROUP BY ?codigo ORDER BY ?codigo LIMIT 2000

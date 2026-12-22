@@ -1,0 +1,304 @@
+código	secciones_rinf	sistemas_lineales	tramos_gestor	catálogo	ejes_revisión_127	siguiente_contraste
+000	0	0	33	0		revisar equivalencia del gestor
+010	32	1	20	1	010	cruzar extremos y servicios
+014	1	1	1	0	014	cruzar extremos y servicios
+016	1	1	1	0	442	cruzar extremos y servicios
+018	2	1	1	0		contrastar uso de viajeros
+020	1	1	1	1	020	cruzar extremos y servicios
+022	1	1	1	0		contrastar uso de viajeros
+024	1	1	1	1	024	cruzar extremos y servicios
+026	13	6	15	0	026 530	cruzar extremos y servicios
+030	8	2	9	1	030	cruzar extremos y servicios
+032	1	1	1	0	428	cruzar extremos y servicios
+036	10	5	9	0	036	cruzar extremos y servicios
+040	24	4	14	1	040	cruzar extremos y servicios
+042	14	2	11	1	042	cruzar extremos y servicios
+044	1	1	1	0	044	cruzar extremos y servicios
+046	7	2	6	0	046	cruzar extremos y servicios
+048	1	1	1	0	048	cruzar extremos y servicios
+050	48	1	32	1	050-l 050-norte 050-sur 050-z	cruzar extremos y servicios
+052	1	1	1	0	052	cruzar extremos y servicios
+054	8	2	5	1	050-sur	cruzar extremos y servicios
+056	4	1	3	1	050-sur	cruzar extremos y servicios
+060	1	1	1	0	060	cruzar extremos y servicios
+066	1	1	1	0		contrastar uso de viajeros
+068	1	1	1	1	068	cruzar extremos y servicios
+070	7	2	5	1	070 204	cruzar extremos y servicios
+072	1	1	1	0		contrastar uso de viajeros
+074	0	0	0	1		solo catálogo
+076	1	1	1	0		contrastar uso de viajeros
+080	20	3	15	1	080-leon 080-norte 080-sur	cruzar extremos y servicios
+082	2	1	3	1	082	cruzar extremos y servicios
+084	5	3	9	0	080-leon 180	cruzar extremos y servicios
+100	112	10	47	1	100 700	cruzar extremos y servicios
+102	19	2	13	1		contrastar uso de viajeros
+104	4	1	1	1		contrastar uso de viajeros
+108	2	1	1	0		contrastar uso de viajeros
+110	14	2	3	1	110	cruzar extremos y servicios
+112	2	1	1	0		contrastar uso de viajeros
+114	2	1	2	0		contrastar uso de viajeros
+116	2	1	2	1		contrastar uso de viajeros
+118	1	1	1	0		contrastar uso de viajeros
+120	28	2	11	1	120	cruzar extremos y servicios
+122	12	1	3	1	122	cruzar extremos y servicios
+128	1	1	1	0	136	cruzar extremos y servicios
+130	64	11	31	1	130 158 164 180 186 800 984	cruzar extremos y servicios
+130-I	0	0	0	0	130-I	solo catálogo
+132	3	1	2	0	132	cruzar extremos y servicios
+134	1	1	1	0		contrastar uso de viajeros
+136	1	1	1	0	136	cruzar extremos y servicios
+138	1	1	1	0		contrastar uso de viajeros
+140	10	2	4	1		contrastar uso de viajeros
+142	1	1	1	0		contrastar uso de viajeros
+144	11	1	4	1	144	cruzar extremos y servicios
+146	1	1	1	0		contrastar uso de viajeros
+148	1	1	2	0		contrastar uso de viajeros
+150	3	2	3	1		contrastar uso de viajeros
+152	1	1	1	0		contrastar uso de viajeros
+154	3	1	3	1		contrastar uso de viajeros
+156	1	1	1	0	158	cruzar extremos y servicios
+158	1	1	1	0	158	cruzar extremos y servicios
+160	48	2	12	1	160	cruzar extremos y servicios
+162	2	1	1	0		contrastar uso de viajeros
+164	2	2	2	0	158 164	cruzar extremos y servicios
+166	1	1	1	0		contrastar uso de viajeros
+168	1	1	1	0		contrastar uso de viajeros
+170	0	0	1	0	170	revisar equivalencia del gestor
+176	1	1	1	0		contrastar uso de viajeros
+180	1	1	1	0	180	cruzar extremos y servicios
+182	1	1	1	0	180	cruzar extremos y servicios
+184	1	1	1	0	186	cruzar extremos y servicios
+186	1	1	1	0	186	cruzar extremos y servicios
+188	1	1	1	0	190	cruzar extremos y servicios
+190	0	0	1	0	190	revisar equivalencia del gestor
+192	1	1	2	0		contrastar uso de viajeros
+200	120	11	56	1	200-aragon 200-centre 200-centro 200-costa 200-este 200-valls 270	cruzar extremos y servicios
+202	6	1	2	1	202	cruzar extremos y servicios
+204	16	3	5	1	204 204-directa	cruzar extremos y servicios
+206	1	1	1	0	206	cruzar extremos y servicios
+208	1	1	1	0		contrastar uso de viajeros
+210	37	4	16	1	210	cruzar extremos y servicios
+212	1	1	1	0	204	cruzar extremos y servicios
+214	7	2	6	1	610	cruzar extremos y servicios
+216	1	1	1	0		contrastar uso de viajeros
+218	2	2	2	0		contrastar uso de viajeros
+220	36	2	9	1		contrastar uso de viajeros
+222	29	4	12	1		contrastar uso de viajeros
+224	1	1	1	1		contrastar uso de viajeros
+230	3	1	1	1	230	cruzar extremos y servicios
+234	1	1	1	1		contrastar uso de viajeros
+238	5	2	4	1		contrastar uso de viajeros
+240	20	3	12	1	240	cruzar extremos y servicios
+242	2	2	2	0		contrastar uso de viajeros
+244	1	1	1	0		contrastar uso de viajeros
+246	11	5	4	1		contrastar uso de viajeros
+250	1	1	1	1		contrastar uso de viajeros
+254	1	1	1	1		contrastar uso de viajeros
+260	1	1	1	1		contrastar uso de viajeros
+270	42	4	21	1	270 270-fr	cruzar extremos y servicios
+276	31	9	12	1	276-sants	cruzar extremos y servicios
+278	1	1	1	0		contrastar uso de viajeros
+280	1	1	1	0		contrastar uso de viajeros
+282	1	1	1	0	052	cruzar extremos y servicios
+284	1	1	1	0	610	cruzar extremos y servicios
+286	1	1	1	0		contrastar uso de viajeros
+288	1	1	1	0		contrastar uso de viajeros
+290	1	1	1	0	060	cruzar extremos y servicios
+294	1	1	1	0		contrastar uso de viajeros
+298	1	1	1	0		contrastar uso de viajeros
+300	60	9	29	1	300-centro 300-sol 300-sur 300-xativa 500	cruzar extremos y servicios
+302	2	1	2	0		contrastar uso de viajeros
+304	1	1	1	0		contrastar uso de viajeros
+308	1	1	1	0		contrastar uso de viajeros
+310	20	2	5	1		contrastar uso de viajeros
+312	1	1	1	1		contrastar uso de viajeros
+314	1	1	1	1		contrastar uso de viajeros
+318	1	1	1	0		contrastar uso de viajeros
+320	13	1	6	1	320	cruzar extremos y servicios
+322	12	3	5	1		contrastar uso de viajeros
+324	1	1	1	0		contrastar uso de viajeros
+326	4	1	4	0		contrastar uso de viajeros
+328	1	1	0	0		revisar equivalencia RINF
+330	14	1	6	1	300-sur 330	cruzar extremos y servicios
+332	1	1	1	0	300-sur	cruzar extremos y servicios
+334	0	0	0	1		solo catálogo
+336	14	2	7	1	336	cruzar extremos y servicios
+338	1	1	0	0		revisar equivalencia RINF
+340	0	0	1	0		revisar equivalencia del gestor
+342	11	1	2	1	342	cruzar extremos y servicios
+344	8	1	3	1		contrastar uso de viajeros
+346	2	1	2	1		contrastar uso de viajeros
+348	0	0	2	0		revisar equivalencia del gestor
+350	1	1	1	0		contrastar uso de viajeros
+352	6	1	2	0	352	cruzar extremos y servicios
+354	5	3	3	0	046 336 352	cruzar extremos y servicios
+360	14	1	1	1		contrastar uso de viajeros
+400	89	4	36	1	400	cruzar extremos y servicios
+402	3	2	3	1	402	cruzar extremos y servicios
+404	1	1	1	0	404	cruzar extremos y servicios
+406	0	0	2	1		revisar equivalencia del gestor
+408	1	1	1	0		contrastar uso de viajeros
+410	25	1	10	1	410	cruzar extremos y servicios
+412	0	0	0	1		solo catálogo
+414	1	1	1	0	414	cruzar extremos y servicios
+416	5	1	5	1	416	cruzar extremos y servicios
+418	2	1	2	0	460 468	cruzar extremos y servicios
+420	20	2	6	1	420	cruzar extremos y servicios
+422	6	1	5	1	422	cruzar extremos y servicios
+426	0	0	0	1		solo catálogo
+428	1	1	1	0	428	cruzar extremos y servicios
+430	24	3	11	1	428 430-sur 460	cruzar extremos y servicios
+432	2	2	2	0		contrastar uso de viajeros
+436	26	1	3	1	430-sur	cruzar extremos y servicios
+440	20	2	8	1	440	cruzar extremos y servicios
+442	1	1	1	0	442	cruzar extremos y servicios
+444	6	1	4	1		contrastar uso de viajeros
+446	2	1	1	1		contrastar uso de viajeros
+450	1	1	1	0		contrastar uso de viajeros
+452	2	1	2	0		contrastar uso de viajeros
+454	1	1	1	0	454	cruzar extremos y servicios
+456	1	1	1	0		contrastar uso de viajeros
+458	1	1	1	0		contrastar uso de viajeros
+460	3	1	3	0	460 468	cruzar extremos y servicios
+464	4	1	1	0		contrastar uso de viajeros
+466	3	1	2	0		contrastar uso de viajeros
+468	0	0	2	0	468	revisar equivalencia del gestor
+470	0	0	1	0		revisar equivalencia del gestor
+490	0	0	1	0		revisar equivalencia del gestor
+492	0	0	1	0		revisar equivalencia del gestor
+500	32	3	17	1	500	cruzar extremos y servicios
+502	4	2	3	1	502	cruzar extremos y servicios
+504	3	1	2	1		contrastar uso de viajeros
+508	0	0	1	1	508	revisar equivalencia del gestor
+510	0	0	1	1	510	revisar equivalencia del gestor
+512	16	1	6	1	512	cruzar extremos y servicios
+514	4	1	2	1		contrastar uso de viajeros
+516	18	2	7	1	512 516	cruzar extremos y servicios
+518	1	1	1	0		contrastar uso de viajeros
+520	32	4	19	1	026 510 520 520-A	cruzar extremos y servicios
+520-LI	0	0	0	0	520	solo catálogo
+520-ME	0	0	0	0	520-ME	solo catálogo
+520-MO	0	0	0	0	520-MO	solo catálogo
+522	7	1	3	1	522	cruzar extremos y servicios
+524	1	1	1	0		contrastar uso de viajeros
+528	12	2	4	1		contrastar uso de viajeros
+530	2	2	2	1	530	cruzar extremos y servicios
+532	1	1	1	0		contrastar uso de viajeros
+534	1	1	1	0	534	cruzar extremos y servicios
+536	1	1	1	0	530	cruzar extremos y servicios
+600	45	8	21	1	600	cruzar extremos y servicios
+602	1	1	3	0		contrastar uso de viajeros
+604	1	1	0	0		revisar equivalencia RINF
+606	4	2	4	0		contrastar uso de viajeros
+608	1	1	1	0		contrastar uso de viajeros
+610	42	3	15	1	610	cruzar extremos y servicios
+612	1	1	1	0		contrastar uso de viajeros
+614	1	1	0	0		revisar equivalencia RINF
+620	2	1	1	1	620	cruzar extremos y servicios
+622	1	1	1	0		contrastar uso de viajeros
+624	2	2	2	0		contrastar uso de viajeros
+630	4	1	3	0	630	cruzar extremos y servicios
+632	1	1	1	0	632	cruzar extremos y servicios
+634	1	1	0	0		revisar equivalencia RINF
+640	2	2	2	0	600	cruzar extremos y servicios
+677000	0	0	0	0	677000	solo catálogo
+700	56	4	18	1	700	cruzar extremos y servicios
+702	1	1	1	1	702	cruzar extremos y servicios
+704	1	1	1	0		contrastar uso de viajeros
+710	24	1	7	1	710	cruzar extremos y servicios
+712	1	1	1	0	712	cruzar extremos y servicios
+720	15	3	7	1		contrastar uso de viajeros
+722	9	1	1	1		contrastar uso de viajeros
+724	1	1	1	1		contrastar uso de viajeros
+726	2	2	2	0		contrastar uso de viajeros
+740	86	1	11	1	740	cruzar extremos y servicios
+750	30	1	6	1		contrastar uso de viajeros
+752	23	1	8	1		contrastar uso de viajeros
+754	3	1	2	1		contrastar uso de viajeros
+756	1	1	1	1		contrastar uso de viajeros
+758	1	1	1	1		contrastar uso de viajeros
+760	8	1	2	1	760 762	cruzar extremos y servicios
+762	12	2	3	1	762	cruzar extremos y servicios
+764	27	2	7	1		contrastar uso de viajeros
+770	74	2	16	1	770	cruzar extremos y servicios
+772	4	1	2	0		contrastar uso de viajeros
+774	1	1	1	0		contrastar uso de viajeros
+776	1	1	1	0		contrastar uso de viajeros
+778	0	0	0	1		solo catálogo
+780	42	3	11	1	780	cruzar extremos y servicios
+782	1	1	1	0		contrastar uso de viajeros
+784	1	1	1	0		contrastar uso de viajeros
+786	0	0	0	1		solo catálogo
+788	0	0	0	1		solo catálogo
+790	82	3	11	1	790	cruzar extremos y servicios
+792	1	1	1	1		contrastar uso de viajeros
+794	1	1	1	1		contrastar uso de viajeros
+800	64	5	20	1	800 804	cruzar extremos y servicios
+802	2	1	2	0		contrastar uso de viajeros
+804	10	1	1	1	804	cruzar extremos y servicios
+810	27	3	9	1	810 810-mino 824	cruzar extremos y servicios
+812	3	2	1	1	810-mino	cruzar extremos y servicios
+814	3	1	3	1	814	cruzar extremos y servicios
+816	1	1	1	0	816	cruzar extremos y servicios
+818	5	1	2	0	818	cruzar extremos y servicios
+820	9	2	3	1	820	cruzar extremos y servicios
+822	47	4	18	1	082 820 822-ant 822-norte 982	cruzar extremos y servicios
+824	16	2	10	1	824 850	cruzar extremos y servicios
+826	3	1	4	0		contrastar uso de viajeros
+828	3	1	2	1	828	cruzar extremos y servicios
+830	1	1	1	0		contrastar uso de viajeros
+832	1	1	1	0		contrastar uso de viajeros
+834	2	2	2	0		contrastar uso de viajeros
+836	2	1	2	1	180 800	cruzar extremos y servicios
+838	2	1	2	1	180 800	cruzar extremos y servicios
+840	1	1	1	0		contrastar uso de viajeros
+842	1	1	1	0	842	cruzar extremos y servicios
+848	1	1	1	0		contrastar uso de viajeros
+850	2	1	2	0	850	cruzar extremos y servicios
+871	1	1	0	0		revisar equivalencia RINF
+872	2	1	0	0		revisar equivalencia RINF
+873	1	1	0	0		revisar equivalencia RINF
+874	1	1	0	0		revisar equivalencia RINF
+875	2	2	0	0		revisar equivalencia RINF
+876	1	1	0	0		revisar equivalencia RINF
+879	1	1	0	0		revisar equivalencia RINF
+881	2	2	0	0		revisar equivalencia RINF
+883	3	3	0	0		revisar equivalencia RINF
+884	1	1	0	0		revisar equivalencia RINF
+885	1	1	0	0		revisar equivalencia RINF
+886	3	1	0	0		revisar equivalencia RINF
+887	1	1	0	0		revisar equivalencia RINF
+888	1	1	0	0		revisar equivalencia RINF
+890	1	1	0	0		revisar equivalencia RINF
+892	1	1	1	0		contrastar uso de viajeros
+893	23	7	0	0		revisar equivalencia RINF
+894	1	1	1	0		contrastar uso de viajeros
+895	1	1	0	0		revisar equivalencia RINF
+896	3	2	0	0		revisar equivalencia RINF
+897	3	3	0	0		revisar equivalencia RINF
+898	2	2	0	0		revisar equivalencia RINF
+900	3	1	1	1	900	cruzar extremos y servicios
+902	5	4	3	1		contrastar uso de viajeros
+904	2	1	1	0		contrastar uso de viajeros
+906	1	1	1	0		contrastar uso de viajeros
+908	2	1	1	1		contrastar uso de viajeros
+910	13	3	8	1	910 910-sur	cruzar extremos y servicios
+912	2	2	2	0		contrastar uso de viajeros
+914	1	1	1	0		contrastar uso de viajeros
+916	2	2	2	1		contrastar uso de viajeros
+920	22	3	6	1		contrastar uso de viajeros
+924	1	1	1	0		contrastar uso de viajeros
+930	10	3	6	1	930	cruzar extremos y servicios
+932	1	1	3	0		contrastar uso de viajeros
+934	2	2	2	1		contrastar uso de viajeros
+936	2	1	2	0		contrastar uso de viajeros
+940	0	0	2	1		revisar equivalencia del gestor
+942	2	1	2	1		contrastar uso de viajeros
+944	1	1	1	1		contrastar uso de viajeros
+946	1	1	1	1		contrastar uso de viajeros
+948	1	1	2	0		contrastar uso de viajeros
+982	13	9	15	0	190 820 982	cruzar extremos y servicios
+984	5	1	4	0	984	cruzar extremos y servicios
+E1	0	0	0	0	E1	solo catálogo
+I001	0	0	0	1	I001	solo catálogo
+RL2	0	0	0	0	206	solo catálogo
