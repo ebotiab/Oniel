@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 21 de diciembre de 2026 a las 08:00 en Madrid
+## Corte del 22 de diciembre de 2026 a las 12:44 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 15 a 54 horas naturales**, aproximadamente del **21 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 17 a 59 horas naturales**, aproximadamente del **23 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-122/ejes.tsv) y las [familias de recorridos](preparacion-103/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-123/ejes.tsv) y las [familias de recorridos](preparacion-104/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 43–132 | Mediana de los 118 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 4 | 43–132 | Mediana de los 119 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 947–3.214 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 1.039–3.534 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -832,3 +832,9 @@ Van 149 entregas verificadas. La mediana desde la apertura de la PR es de 30 min
 Desde las 19:00:09 hasta el [último control en producción](9b43552/) a las 08:00:31 transcurrieron 780 min 22 s. Desde el último control de la entrega anterior a las 06:01:20 transcurrieron 119 min 11 s. La [PR #728](https://github.com/ebotiab/Oniel/pull/728) se abrió a las 07:32:42 y se fusionó a las 07:40:55. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50743787615) y la fusión llevaron 8 min 13 s. El despliegue y su verificación ocuparon 19 min 36 s.Se comprueban los enlaces de Pravia, las excepciones de Navidad de la R16 y el paso por La Sagrera en los dos sentidos.
 
 Van 150 entregas verificadas. La mediana desde la apertura de la PR es de 30 min 38 s en 135 ciclos de servidor. Entre entregas de datos hubo 118 intervalos con una mediana de 42 min 37 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 19 entregas separadas. Sus turnos ocuparían entre 874 y 1444 minutos dentro de la estimación. La 026 suma 2,892 km en los dos cortes. Se cuentan una sola vez las plazas de Regional que comparten tren con el Alvia. Al sur de Cáceres la vía electrificada de la línea 026 mide 2,892 km entre la aguja del kilómetro 82,2 y la bifurcación de Los Romanos. La antigua 518 da un rodeo de 4,190 km. Se contrastan las dos en toda su longitud, 25 posiciones de Renfe y las vías de acceso a Montijo.
+
+### Continuidad de la vía métrica en Pravia
+
+Desde las 19:32:51 hasta el [último control en producción](4e24301/) a las 12:44:20 transcurrieron 2471 min 29 s. Desde el último control de la entrega anterior a las 08:00:31 transcurrieron 1723 min 49 s. La [PR #734](https://github.com/ebotiab/Oniel/pull/734) se abrió a las 10:06:25 y se fusionó a las 10:16:22. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51018046283) y la fusión llevaron 9 min 57 s. Desde la fusión hasta el último control pasaron 147 min 58 s. La [primera comprobación](https://github.com/ebotiab/Oniel/issues/732#issuecomment-7945433025) terminó a las 10:30. Los tiempos incluyen la pausa entre los dos días y la [repetición de los controles](4e24301/recuperacion.md). Se cotejan los horarios de la R16, el recorrido de la R11 por La Sagrera y los regionales entre Tortosa y València.
+
+Van 151 entregas verificadas. La mediana desde la apertura de la PR es de 30 min 53 s en 136 ciclos de servidor. Entre entregas de datos hubo 119 intervalos con una mediana de 42 min 39 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 21 entregas separadas. Sus turnos ocuparían entre 966 y 1764 minutos dentro de la estimación. El enlace de Pravia une las líneas 740 y 762 en el andén de los regionales de Ferrol a Oviedo. En Pravia seguía habiendo un salto de 47 m entre la llegada desde Ribadeo y la vía hacia Trubia. Los dos trazados de ancho métrico comparten ahora el punto de parada del andén. Se comprueban los trenes que invierten la marcha en Trubia en ambos sentidos.

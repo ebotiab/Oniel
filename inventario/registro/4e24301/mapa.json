@@ -1,0 +1,32 @@
+{
+  "commit": "4e24301e49566b674bb91845546158f36b1ccdda",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de las líneas 740 y 762 en el andén de Pravia. Se incluye el paso de los regionales entre Ferrol y Oviedo. En móvil se amplió la zona de Pravia para incluir el tramo norte-sur. El encuadre inicial de la costa apenas ocupaba nueve franjas horizontales y dejó nombres solapados. En la vista ampliada se distinguen las estaciones entre Muros del Nalón y Aces. En cada muestra se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/ribadeo-pravia",
+      "comprobado": "2026-12-22T11:38:10.913Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        20406,
+        21038,
+        21719
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/ribadeo-pravia",
+      "comprobado": "2026-12-22T11:38:24.991Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        11612,
+        12483,
+        13588
+      ],
+      "errores": 0
+    }
+  ]
+}

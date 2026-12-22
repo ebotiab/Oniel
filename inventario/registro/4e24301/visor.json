@@ -1,0 +1,169 @@
+{
+  "commit": "4e24301e49566b674bb91845546158f36b1ccdda",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T12:31:29+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T11:32:20.880Z",
+    "fin": "2026-12-22T11:33:34.065Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 973,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/pravia",
+        "identificador": "detalle-nodo",
+        "t": 3071,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ribadeo-pravia",
+        "identificador": "esquema",
+        "t": 5564,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/pravia-trubia",
+        "identificador": "esquema",
+        "t": 4815,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ribadeo-pravia:santianes:pravia",
+        "identificador": "detalle-tramo",
+        "t": 3922,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/pravia-trubia:pravia:beifar",
+        "identificador": "detalle-tramo",
+        "t": 4136,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia",
+        "identificador": "detalle-tramo",
+        "t": 4299,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ferrol/oviedo",
+        "identificador": "recorrido",
+        "t": 4478,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/ferrol",
+        "identificador": "recorrido",
+        "t": 4579,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 2,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 112
+  },
+  "movil": {
+    "inicio": "2026-12-22T11:33:34.271Z",
+    "fin": "2026-12-22T11:34:59.164Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 904,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/pravia",
+        "identificador": "detalle-nodo",
+        "t": 4033,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ribadeo-pravia",
+        "identificador": "esquema",
+        "t": 5739,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/pravia-trubia",
+        "identificador": "esquema",
+        "t": 3246,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ribadeo-pravia:santianes:pravia",
+        "identificador": "detalle-tramo",
+        "t": 6497,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/pravia-trubia:pravia:beifar",
+        "identificador": "detalle-tramo",
+        "t": 8346,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia",
+        "identificador": "detalle-tramo",
+        "t": 7284,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ferrol/oviedo",
+        "identificador": "recorrido",
+        "t": 5285,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/ferrol",
+        "identificador": "recorrido",
+        "t": 2101,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 5,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "oniel.vercel.app net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 104
+  }
+}
