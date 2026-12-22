@@ -1,0 +1,20 @@
+{
+  "commit": "07d74b7340236258e9a0d2aaed4abbeb1a997764",
+  "metros_en_estudio": {
+    "AV": {
+      "por revisar": 1841287,
+      "contrastado": 7254045,
+      "sin correspondencia": 10291
+    },
+    "MD": {
+      "contrastado": 12009441,
+      "por revisar": 929702,
+      "sin correspondencia": 23878
+    },
+    "total": {
+      "contrastado": 13361763,
+      "sin correspondencia": 30887,
+      "por revisar": 7815
+    }
+  }
+}
