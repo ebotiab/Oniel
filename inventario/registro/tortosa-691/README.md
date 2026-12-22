@@ -20,7 +20,7 @@ Se reservan los patrones de los 18093 y 18096 hasta el 16 de enero, el de los 14
 
 ## Horas que mostró Renfe el 22 de diciembre
 
-El [visor de Renfe](https://tiempo-real.largorecorrido.renfe.com/renfe-visor/trenesConEstacionesLD.json) permite contrastar los horarios del día. La [muestra](consultas.tsv) recoge 122 respuestas diferentes y un error HTTP 503. La primera consulta fue a las 12:30 y la última a las 22:42, hora de Madrid. La lectura se cerró a las 23:15. Se comparó el campo `hs` con la salida en el cuadro de Navidad y en los GTFS del 22 de diciembre de Renfe y del 18 de Rodalies.
+El [visor de Renfe](https://tiempo-real.largorecorrido.renfe.com/renfe-visor/trenesConEstacionesLD.json) permite contrastar los horarios del día. La [muestra](consultas.tsv) recoge 128 respuestas diferentes y un error HTTP 503. La primera consulta fue a las 12:30 y la última a las 23:56, hora de Madrid. Las seis respuestas de la última hora de muestreo mantienen los mismos resultados para las 24 salidas. Se comparó el campo `hs` con la salida en el cuadro de Navidad y en los GTFS del 22 de diciembre de Renfe y del 18 de Rodalies.
 
 De las [24 salidas examinadas](salidas.tsv), en seis coinciden las tres fuentes, en siete solo coinciden el visor y el cuadro, y en seis el visor ofrece una tercera hora. En otras cinco faltó la observación. En L’Aldea se separan las visitas anterior y posterior a Tortosa. El 18093 figura a las 12:01 y a las 12:42. El 18096 figura a las 19:54 en Vinaròs, a las 20:12 en Ulldecona y a las 20:43 y las 21:14 en L’Aldea.
 
@@ -32,7 +32,7 @@ Para cotejar otra copia conservada del día se necesita el PDF citado arriba y l
 
 ```sh
 PYTHONPATH=. uv run python registro/tortosa-691/pruebas.py
-PYTHONPATH=. uv run python registro/tortosa-691/visor.py /ruta/a/consultas /ruta/al/cuadro.pdf /tmp/r16-2212 --hasta 2026-12-22T23:15:00+01:00
+PYTHONPATH=. uv run python registro/tortosa-691/visor.py /ruta/a/consultas /ruta/al/cuadro.pdf /tmp/r16-2212 --hasta 2026-12-22T23:59:59+01:00
 diff -u registro/tortosa-691/consultas.tsv /tmp/r16-2212/consultas.tsv
 diff -u registro/tortosa-691/salidas.tsv /tmp/r16-2212/salidas.tsv
 ```
