@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 22 de diciembre de 2026 a las 16:49 en Madrid
+## Corte del 22 de diciembre de 2026 a las 18:44 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 16 a 57 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 16 a 62 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-128/ejes.tsv) y las [familias de recorridos](preparacion-109/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-129/ejes.tsv) y las [familias de recorridos](preparacion-110/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 124 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 125 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 997–3.402 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 973–3.678 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -874,3 +874,9 @@ Van 155 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 22:42:26 hasta el [último control en producción](4dbc412/) a las 16:49:06 transcurrieron 2526 min 40 s. Desde el último control de la entrega anterior a las 16:06:54 transcurrieron 42 min 12 s. La [PR #745](https://github.com/ebotiab/Oniel/pull/745) se abrió a las 16:13:31 y se fusionó a las 16:29:48. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51092604371) y la fusión llevaron 16 min 17 s. El despliegue y su verificación ocuparon 19 min 18 s.Se cruzan los horarios Salamanca–Zaragoza con la oferta regional y se revisan los accesos por Grisén y Majarabique.
 
 Van 156 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 24 s en 141 ciclos de servidor. Entre entregas de datos hubo 124 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 21 entregas separadas. Sus turnos ocuparían entre 924 y 1764 minutos dentro de la estimación. Las posiciones de Renfe acreditan el paso del 15032 el 19 de diciembre y de los trenes 15032, 17050, 17056, 18093 y 18096 con salida el día 20. El 18093 circuló desde Barcelona hacia Tortosa. El 18096 entró en Barcelona ya el día 21. Hay evidencia de 18 de los 56 accesos. Los otros 38 conservan su indicación de horario parcial. Las posiciones de Renfe permiten contrastar el paso por la 276 de cinco números de tren en seis circulaciones del 19 y 20 de diciembre. Se conserva la incertidumbre de las demás fechas.
+
+### el soporte para billetes regionales sucesivos
+
+Desde las 23:22:04 hasta el [último control en producción](07d74b7/) a las 18:44:15 transcurrieron 2602 min 11 s. Desde el último control de la entrega anterior a las 16:49:06 transcurrieron 115 min 09 s. La [PR #748](https://github.com/ebotiab/Oniel/pull/748) se abrió a las 18:15:26 y se fusionó a las 18:25:14. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51120359715) y la fusión llevaron 9 min 48 s. El despliegue y su verificación ocuparon 19 min 01 s.Se contrasta la continuidad en Valladolid y la oferta de Euskotren por Durango.
+
+Van 157 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 16 s en 142 ciclos de servidor. Entre entregas de datos hubo 125 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 20 entregas separadas. Sus turnos ocuparían entre 900 y 2040 minutos dentro de la estimación. Se conserva cada enlace anterior entre un tren y un billete. La nueva comprobación rechaza tramos compartidos, solapes o cadenas de billetes. La base admite varios billetes regionales sobre un mismo tren si los trayectos no se solapan. Cada billete figura solo donde tiene validez. La [PR #746](https://github.com/ebotiab/Oniel/pull/746) quedó pendiente de despliegue por falta de espacio. En la copia local se ha probado el arranque en dos pasos con las dos versiones de la API. Sigue activa la versión 4dbc412.
