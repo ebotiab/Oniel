@@ -1,0 +1,41 @@
+{
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-22",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "ventanas": {
+    "Moreda": [
+      -3.32607,
+      37.41295,
+      -3.29558,
+      37.44024
+    ],
+    "Maravillas": [
+      -4.73904,
+      37.02851,
+      -4.68378,
+      37.05518
+    ],
+    "Villallana": [
+      -5.82271,
+      43.17713,
+      -5.78063,
+      43.21467
+    ],
+    "Padrún": [
+      -5.84616,
+      43.25768,
+      -5.79438,
+      43.30901
+    ]
+  },
+  "selección": "Filas completas de renfe_ld con posición dentro de las ventanas, en orden de fecha y de aparición. Una sola cabecera.",
+  "días": {
+    "20261221": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261221.csv.gz",
+      "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
+      "sha256_filas": "d21864f30186d3ffaded7120a0c43cf7202c375cbca90763273f4fc9f081c72f",
+      "filas": 784
+    }
+  },
+  "sha256_csv": "cc4e329e7268aafc1e1e3415495c58c60421b3ceb1bbc6bafa210152f0a9c494"
+}
