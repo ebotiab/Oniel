@@ -72,7 +72,7 @@ def test_de_merida_al_enlace_de_los_rosales_sin_anadir_paradas_de_cercanias(
         assert s.attributes["mando"].value == ("ctc" if i < 7 else "sin_ctc")
 
 
-@pytest.mark.parametrize("edicion", ["2026-11-08", "2026-12-18"])
+@pytest.mark.parametrize("edicion", ["2026-11-08", "2026-12-18", "2026-12-19"])
 def test_el_enlace_de_madrid_termina_en_zafra_y_los_regionales_llegan_en_tren_a_los_rosales(
     redes: dict[str, BuiltNetwork], edicion: str
 ) -> None:
@@ -115,8 +115,8 @@ def test_el_enlace_de_madrid_termina_en_zafra_y_los_regionales_llegan_en_tren_a_
             esperados = regional.segments[7:8]
         assert Counter(p.segment_id for p in pasos) == Counter(s.id for s in esperados)
         assert all(p.km_increasing is ida for p in pasos)
-    if edicion == "2026-12-18":
-        inicio = date(2026, 12, 18)
+    if edicion in {"2026-12-18", "2026-12-19"}:
+        inicio = date.fromisoformat(edicion)
         dias = [inicio + timedelta(days=i) for i in range((date(2027, 1, 24) - inicio).days + 1)]
         for d in dias:
             activos = Counter(t.train_number for t in viajes if d in f.service_dates[t.service_id])

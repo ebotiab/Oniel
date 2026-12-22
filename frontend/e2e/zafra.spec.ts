@@ -55,6 +55,7 @@ test('los regionales a Sevilla figuran en el comparador sin los enlaces por carr
 test('solo los regionales que cruzan la Sierra Norte continúan al sur de Zafra @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Hace falta consultar el calendario.')
   for (const [date, ida, cortos] of [
+    ['2026-12-15', '18773', ['17815', '17823']],
     ['2026-12-18', '18773', ['17815', '17823']],
     ['2026-12-19', '18775', ['17817']],
     ['2026-12-24', '18773', ['17815']],
@@ -67,11 +68,21 @@ test('solo los regionales que cruzan la Sierra Norte continúan al sur de Zafra 
       const r = await request.get('/api/segments/' + linea + ':' + lado + '/services', { params: { date } })
       expect(r.ok()).toBe(true)
       const { passes } = await r.json() as { passes: { service: { train_number: string } }[] }
-      const regionales = [ida, '18779']
+      const regionales: string[] = [ida, '18779']
+      if (date === '2026-12-15') regionales.push('18775')
       if (lado === 'zafra-feria:zafra') regionales.push('17902', '17907', ...cortos)
+      else if (date === '2026-12-15') regionales.push('13086', '13087', '13089')
       else if (['2026-12-18', '2026-12-25', '2027-01-01'].includes(date)) regionales.push('13086', '13089')
       else if (['2026-12-19', '2027-01-24'].includes(date)) regionales.push('13086', '13087')
       expect(passes.map(p => p.service.train_number).sort()).toEqual(regionales.sort())
     }
   }
+})
+
+test('la ficha de Zafra distingue el enlace de Madrid de los trenes a Sevilla', async ({ page }) => {
+  await page.goto('/nodo/zafra')
+  const ficha = page.getByText('El regional de Madrid termina aquí.', { exact: false }).first()
+  await expect(ficha).toBeAttached()
+  await expect(ficha).toContainText('enlace por carretera')
+  await expect(ficha).toContainText('en tren por Llerena y Los Rosales')
 })
