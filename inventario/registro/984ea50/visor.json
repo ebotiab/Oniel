@@ -1,0 +1,210 @@
+{
+  "commit": "984ea5092db65bc9a49666f635308ca8b963aada",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T20:03:55+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T19:04:16.477Z",
+    "fin": "2026-12-22T19:06:39.376Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2186,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/medina-del-campo-salamanca",
+        "identificador": "esquema",
+        "t": 6621,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/valladolid-burgos",
+        "identificador": "esquema",
+        "t": 7177,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-acceso-salamanca:salamanca",
+        "identificador": "detalle-tramo",
+        "t": 6896,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-del-campo-salamanca:medina-del-campo:cambio-tension-medina",
+        "identificador": "detalle-tramo",
+        "t": 3744,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:viana:valladolid-campo-grande",
+        "identificador": "detalle-tramo",
+        "t": 7239,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valladolid-burgos:valladolid-campo-grande:valladolid-universidad",
+        "identificador": "detalle-tramo",
+        "t": 3577,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 10278,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:miranda-de-ebro:manzanos",
+        "identificador": "detalle-tramo",
+        "t": 4100,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/salamanca/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 3412,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/salamanca",
+        "identificador": "recorrido",
+        "t": 2712,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 4873,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 25
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 165
+  },
+  "movil": {
+    "inicio": "2026-12-22T19:06:39.619Z",
+    "fin": "2026-12-22T19:08:50.762Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1412,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/medina-del-campo-salamanca",
+        "identificador": "esquema",
+        "t": 7147,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/valladolid-burgos",
+        "identificador": "esquema",
+        "t": 3840,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-acceso-salamanca:salamanca",
+        "identificador": "detalle-tramo",
+        "t": 3032,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-del-campo-salamanca:medina-del-campo:cambio-tension-medina",
+        "identificador": "detalle-tramo",
+        "t": 4897,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:viana:valladolid-campo-grande",
+        "identificador": "detalle-tramo",
+        "t": 3928,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valladolid-burgos:valladolid-campo-grande:valladolid-universidad",
+        "identificador": "detalle-tramo",
+        "t": 5544,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 2854,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:miranda-de-ebro:manzanos",
+        "identificador": "detalle-tramo",
+        "t": 3824,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/salamanca/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 1993,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/salamanca",
+        "identificador": "recorrido",
+        "t": 7104,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 3849,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 14,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8,
+      "oniel.vercel.app net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 97
+  }
+}

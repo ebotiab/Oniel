@@ -1,0 +1,32 @@
+{
+  "commit": "984ea5092db65bc9a49666f635308ca8b963aada",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de los dos extremos de la vía ibérica en Valladolid-Campo Grande. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/valladolid-burgos",
+      "comprobado": "2026-12-22T19:04:46.962Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        20342,
+        23529,
+        24552
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/valladolid-burgos",
+      "comprobado": "2026-12-22T19:05:24.433Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        33693,
+        35271,
+        36765
+      ],
+      "errores": 0
+    }
+  ]
+}
