@@ -76,16 +76,25 @@ def _declared_feeds(sources: Path = SOURCES_DEFAULT) -> list[FeedSpec]:
 
 
 @db_app.command("migrate")
-def db_migrate() -> None:
+def db_migrate(
+    before_import: Annotated[
+        bool,
+        typer.Option(
+            "--before-import",
+            help="Preparar solo los cambios compatibles con la API anterior antes de la carga",
+        ),
+    ] = False,
+) -> None:
     """Aplica las migraciones pendientes."""
-    from oniel.db.migrate import migrate
+    from oniel.db.migrate import migrate, prepare_for_import
 
     async def go() -> list[str]:
         async with connect(settings.database_url) as conn:
-            return await migrate(conn)
+            return await prepare_for_import(conn) if before_import else await migrate(conn)
 
     applied = _run(go)
-    typer.echo(f"Migraciones aplicadas: {applied or 'ninguna (al día)'}")
+    empty = "ninguna por anticipado" if before_import else "ninguna (al día)"
+    typer.echo(f"Migraciones aplicadas: {applied or empty}")
 
 
 @db_app.command("reset")
