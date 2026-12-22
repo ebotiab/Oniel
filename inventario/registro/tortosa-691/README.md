@@ -17,3 +17,22 @@ diff -u registro/tortosa-691/fechas.tsv /tmp/contraste-r16.tsv
 - Para otras siete combinaciones no aparece el candidato. El 14016 falta el 24 y el 31 de diciembre. El 14018 falta el 25 y 26 de diciembre y el 1, 2 y 6 de enero, además de los dos domingos. El fichero nacional ofrece un 14014 los días 26 de diciembre, 2 y 6 de enero que carece de fila propia en el cuadro. Su ausencia en la tabla no justifica suprimirlo.
 
 Se reservan los patrones de los 18093 y 18096 hasta el 16 de enero, el de los 14018, 14022 y 14304, y el del 14016. Quedan fuera del indicador de horario verificado mientras persistan las diferencias. El aviso no permite deducir horarios después del 6 de enero, la identidad de los números diferentes ni cambios en el trazado. Se conservan las fechas de los GTFS a falta de una rectificación confirmada.
+
+## Horas que mostró Renfe el 22 de diciembre
+
+El [visor de Renfe](https://tiempo-real.largorecorrido.renfe.com/renfe-visor/trenesConEstacionesLD.json) permite contrastar los horarios del día. La [muestra](consultas.tsv) recoge 122 respuestas diferentes y un error HTTP 503. La primera consulta fue a las 12:30 y la última a las 22:42, hora de Madrid. La lectura se cerró a las 23:15. Se comparó el campo `hs` con la salida en el cuadro de Navidad y en los GTFS del 22 de diciembre de Renfe y del 18 de Rodalies.
+
+De las [24 salidas examinadas](salidas.tsv), en seis coinciden las tres fuentes, en siete solo coinciden el visor y el cuadro, y en seis el visor ofrece una tercera hora. En otras cinco faltó la observación. En L’Aldea se separan las visitas anterior y posterior a Tortosa. El 18093 figura a las 12:01 y a las 12:42. El 18096 figura a las 19:54 en Vinaròs, a las 20:12 en Ulldecona y a las 20:43 y las 21:14 en L’Aldea.
+
+El 14304 figura a las 19:00 en L’Aldea y a las 19:14 en Ulldecona. El cuadro muestra allí las 18:38 y las 18:51 para el 33704, y el GTFS nacional, las 18:51 y las 19:13 para el 14304. El 14016 también difiere en L’Aldea. Se mantienen los identificadores por separado. Estas horas describen el contenido del visor durante la muestra. Quedan por acreditar la hora efectiva de paso, la identidad de los servicios con números diferentes y la aplicación a los demás días.
+
+### Repetir el contraste
+
+Para cotejar otra copia conservada del día se necesita el PDF citado arriba y los mensajes originales con la forma `pasos-ld-20261222-HHMMSS.json` y su registro `.json.meta` al lado. El registro contiene la URL, el estado HTTP, el código de salida y la huella SHA-256. Se comprueban la fecha y las huellas antes de agrupar por tren, estación y visita. Los archivos TSV incluyen los hechos del contraste y las referencias a los mensajes. El servicio en directo cambia con el tiempo y no se puede recuperar esta muestra descargándolo otro día.
+
+```sh
+PYTHONPATH=. uv run python registro/tortosa-691/pruebas.py
+PYTHONPATH=. uv run python registro/tortosa-691/visor.py /ruta/a/consultas /ruta/al/cuadro.pdf /tmp/r16-2212 --hasta 2026-12-22T23:15:00+01:00
+diff -u registro/tortosa-691/consultas.tsv /tmp/r16-2212/consultas.tsv
+diff -u registro/tortosa-691/salidas.tsv /tmp/r16-2212/salidas.tsv
+```
