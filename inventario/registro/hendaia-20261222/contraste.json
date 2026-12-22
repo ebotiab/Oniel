@@ -1,0 +1,569 @@
+{
+  "edición_anterior": {
+    "versión": "20261221043258",
+    "desde": "2026-12-21",
+    "hasta": "2027-01-30",
+    "trenes_día": {
+      "41": 156,
+      "E1": 2791,
+      "E3": 1517,
+      "E3a": 268,
+      "E4": 822,
+      "FCC": 285,
+      "FE": 3036,
+      "L3": 1724,
+      "T0": 1130,
+      "T1": 2818,
+      "TG1": 5233,
+      "TG2": 5390,
+      "TR": 6413
+    },
+    "fcc_con_lezama": 285,
+    "días_sin_E1": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22",
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29"
+    ],
+    "directos_en_ambos_sentidos": 0,
+    "salidas_a_hendaia": [
+      [
+        "ES:Euskotren:Journey:15709190:",
+        "T1",
+        "Lasarte-Oria",
+        "20:35:00",
+        "21:02:00",
+        "21:27:00"
+      ]
+    ]
+  },
+  "edición_nueva": {
+    "versión": "20261222043201",
+    "desde": "2026-12-22",
+    "hasta": "2027-01-31",
+    "trenes_día": {
+      "41": 157,
+      "E1": 2740,
+      "E3": 1459,
+      "E3a": 234,
+      "E4": 782,
+      "FCC": 288,
+      "FE": 3026,
+      "L3": 1824,
+      "T0": 1097,
+      "T1": 2836,
+      "TG1": 5228,
+      "TG2": 5385,
+      "TR": 6260
+    },
+    "fcc_con_lezama": 287,
+    "días_sin_E1": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22",
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29"
+    ],
+    "directos_en_ambos_sentidos": 1,
+    "salidas_a_hendaia": [
+      [
+        "ES:Euskotren:Journey:15790310:",
+        "T1",
+        "Lasarte-Oria",
+        "20:20:00",
+        "20:47:00",
+        "21:12:00"
+      ],
+      [
+        "ES:Euskotren:Journey:15791310:",
+        "FCC",
+        "Matiko-Bilbao",
+        "17:52:00",
+        "20:58:00",
+        "21:24:00"
+      ],
+      [
+        "ES:Euskotren:Journey:15790350:",
+        "T1",
+        "Lasarte-Oria",
+        "20:35:00",
+        "21:02:00",
+        "21:27:00"
+      ]
+    ]
+  },
+  "bajas_E1": {
+    "2026-12-21": 169,
+    "2027-01-02": 1
+  },
+  "altas_E1": {
+    "2027-01-31": 119
+  },
+  "anterior": "ES:Euskotren:Journey:15710120:",
+  "nuevo": {
+    "id": "ES:Euskotren:Journey:15791310:",
+    "línea": "FCC",
+    "sentido": "1",
+    "fechas": [
+      "2027-01-02"
+    ],
+    "geometría": "ES:Euskotren:RoutePoints:9167:"
+  },
+  "número_de_paradas": 60,
+  "cambio_hasta_pasaia": {
+    "antes": [
+      [
+        "Pasaia",
+        "20:55:00",
+        "20:55:00"
+      ]
+    ],
+    "después": [
+      [
+        "Altzola-Elgoibar",
+        "19:26:00",
+        "19:26:00"
+      ],
+      [
+        "Pasaia",
+        "20:55:00",
+        "20:58:00"
+      ]
+    ]
+  },
+  "horas_en_la_prolongación": [
+    [
+      "ES:Euskotren:StopPlace:2667:",
+      "Pasaia",
+      "20:55:00",
+      "20:58:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2610:",
+      "Galtzaraborda-Errenteria",
+      "21:00:00",
+      "21:00:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2665:",
+      "Errenteria",
+      "21:02:00",
+      "21:02:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2625:",
+      "Fanderia-Errenteria",
+      "21:03:00",
+      "21:03:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2612:",
+      "Oiartzun",
+      "21:05:00",
+      "21:06:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2654:",
+      "Gaintxurizketa-Lezo",
+      "21:10:00",
+      "21:10:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2632:",
+      "Bentak-Irun",
+      "21:15:00",
+      "21:15:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2636:",
+      "Belaskoenea-Irun",
+      "21:17:00",
+      "21:17:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2589:",
+      "Irun",
+      "21:19:00",
+      "21:20:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2649:",
+      "Ficoba-Irun",
+      "21:22:00",
+      "21:22:00"
+    ],
+    [
+      "ES:Euskotren:StopPlace:2582:",
+      "Hendaia",
+      "21:24:00",
+      "21:24:00"
+    ]
+  ],
+  "ida": {
+    "relación": 10025269,
+    "extensión_española_m": 13500.52,
+    "frontera": [
+      -1.7855653,
+      43.3500313
+    ],
+    "paradas_españolas": [
+      {
+        "nodo": 14023250579,
+        "nombre": "Pasaia",
+        "gtfs": "ES:Euskotren:StopPlace:2667:",
+        "desde_pasaia_m": 0.0,
+        "distancia_a_parada_gtfs_m": 39.9
+      },
+      {
+        "nodo": 4851790872,
+        "nombre": "Galtzaraborda",
+        "gtfs": "ES:Euskotren:StopPlace:2610:",
+        "desde_pasaia_m": 1096.79,
+        "distancia_a_parada_gtfs_m": 35.0
+      },
+      {
+        "nodo": 276370172,
+        "nombre": "Errenteria",
+        "gtfs": "ES:Euskotren:StopPlace:2665:",
+        "desde_pasaia_m": 1753.83,
+        "distancia_a_parada_gtfs_m": 50.6
+      },
+      {
+        "nodo": 1494791209,
+        "nombre": "Fanderia",
+        "gtfs": "ES:Euskotren:StopPlace:2625:",
+        "desde_pasaia_m": 2603.5,
+        "distancia_a_parada_gtfs_m": 17.2
+      },
+      {
+        "nodo": 5171434484,
+        "nombre": "Oiartzun",
+        "gtfs": "ES:Euskotren:StopPlace:2612:",
+        "desde_pasaia_m": 3420.13,
+        "distancia_a_parada_gtfs_m": 44.1
+      },
+      {
+        "nodo": 6786551621,
+        "nombre": "Gaintxurizketa",
+        "gtfs": "ES:Euskotren:StopPlace:2654:",
+        "desde_pasaia_m": 6199.9,
+        "distancia_a_parada_gtfs_m": 7.8
+      },
+      {
+        "nodo": 4947356498,
+        "nombre": "Bentak",
+        "gtfs": "ES:Euskotren:StopPlace:2632:",
+        "desde_pasaia_m": 10029.74,
+        "distancia_a_parada_gtfs_m": 21.4
+      },
+      {
+        "nodo": 539388900,
+        "nombre": "Belaskoenea",
+        "gtfs": "ES:Euskotren:StopPlace:2636:",
+        "desde_pasaia_m": 11354.34,
+        "distancia_a_parada_gtfs_m": 11.5
+      },
+      {
+        "nodo": 1597575159,
+        "nombre": "Irun Colon",
+        "gtfs": "ES:Euskotren:StopPlace:2589:",
+        "desde_pasaia_m": 12217.66,
+        "distancia_a_parada_gtfs_m": 23.5
+      },
+      {
+        "nodo": 964060301,
+        "nombre": "Irun Ficoba",
+        "gtfs": "ES:Euskotren:StopPlace:2649:",
+        "desde_pasaia_m": 13389.45,
+        "distancia_a_parada_gtfs_m": 32.5
+      }
+    ],
+    "vías_hasta_el_límite": [
+      1582475303,
+      974786621,
+      974851365,
+      493251047,
+      493249818,
+      493251046,
+      25460710,
+      791160033,
+      791160032,
+      25460708,
+      723589383,
+      25359309,
+      447890375,
+      25413450,
+      878232215,
+      723589381,
+      878232217,
+      25551939,
+      96594902,
+      146466384,
+      25551940,
+      146392618,
+      146392622,
+      120719847,
+      120719846,
+      723595965,
+      25555225,
+      723589380,
+      25579638,
+      1351846279,
+      1351846278,
+      26434025,
+      447966124,
+      723578171,
+      447890366,
+      43088018,
+      723578172,
+      878232218,
+      447890376,
+      447890369,
+      1351846261,
+      1351846262,
+      447890383,
+      1351846258,
+      1351846257,
+      878232219,
+      447890363,
+      878232221,
+      878232220,
+      43067358,
+      43067359,
+      878232222,
+      43088020,
+      723589379,
+      723591343,
+      43088021,
+      723589378,
+      146481787,
+      723589377,
+      146481789,
+      36331220
+    ],
+    "etiquetas_observadas": {
+      "gauge": {
+        "1000": 61
+      },
+      "voltage": {
+        "1500": 61
+      },
+      "frequency": {
+        "0": 61
+      },
+      "electrified": {
+        "contact_line": 61
+      },
+      "maxspeed": {
+        "30": 6,
+        "40": 5,
+        "50": 2,
+        "65": 5,
+        "70": 3,
+        "90": 36,
+        "sin dato": 4
+      }
+    }
+  },
+  "vuelta": {
+    "relación": 10025159,
+    "extensión_española_m": 13516.13,
+    "frontera": [
+      -1.7855653,
+      43.3500313
+    ],
+    "paradas_españolas": [
+      {
+        "nodo": 14023250578,
+        "nombre": "Pasaia",
+        "gtfs": "ES:Euskotren:StopPlace:2667:",
+        "desde_pasaia_m": 0.0,
+        "distancia_a_parada_gtfs_m": 39.4
+      },
+      {
+        "nodo": 4851790873,
+        "nombre": "Galtzaraborda",
+        "gtfs": "ES:Euskotren:StopPlace:2610:",
+        "desde_pasaia_m": 1098.08,
+        "distancia_a_parada_gtfs_m": 34.4
+      },
+      {
+        "nodo": 6786551616,
+        "nombre": "Errenteria",
+        "gtfs": "ES:Euskotren:StopPlace:2665:",
+        "desde_pasaia_m": 1756.04,
+        "distancia_a_parada_gtfs_m": 52.1
+      },
+      {
+        "nodo": 1596659945,
+        "nombre": "Fanderia",
+        "gtfs": "ES:Euskotren:StopPlace:2625:",
+        "desde_pasaia_m": 2613.17,
+        "distancia_a_parada_gtfs_m": 19.7
+      },
+      {
+        "nodo": 2497005866,
+        "nombre": "Oiartzun",
+        "gtfs": "ES:Euskotren:StopPlace:2612:",
+        "desde_pasaia_m": 3427.11,
+        "distancia_a_parada_gtfs_m": 44.5
+      },
+      {
+        "nodo": 1597575155,
+        "nombre": "Gaintxurizketa",
+        "gtfs": "ES:Euskotren:StopPlace:2654:",
+        "desde_pasaia_m": 6213.58,
+        "distancia_a_parada_gtfs_m": 4.3
+      },
+      {
+        "nodo": 540049064,
+        "nombre": "Bentak",
+        "gtfs": "ES:Euskotren:StopPlace:2632:",
+        "desde_pasaia_m": 10047.53,
+        "distancia_a_parada_gtfs_m": 19.4
+      },
+      {
+        "nodo": 539388900,
+        "nombre": "Belaskoenea",
+        "gtfs": "ES:Euskotren:StopPlace:2636:",
+        "desde_pasaia_m": 11371.34,
+        "distancia_a_parada_gtfs_m": 11.5
+      },
+      {
+        "nodo": 6786551623,
+        "nombre": "Irun Colon",
+        "gtfs": "ES:Euskotren:StopPlace:2589:",
+        "desde_pasaia_m": 12235.12,
+        "distancia_a_parada_gtfs_m": 24.3
+      },
+      {
+        "nodo": 964060301,
+        "nombre": "Irun Ficoba",
+        "gtfs": "ES:Euskotren:StopPlace:2649:",
+        "desde_pasaia_m": 13405.06,
+        "distancia_a_parada_gtfs_m": 32.5
+      }
+    ],
+    "vías_hasta_el_límite": [
+      1582475302,
+      974786622,
+      974851364,
+      43663742,
+      43663741,
+      493251046,
+      25460710,
+      791160033,
+      791160032,
+      25460708,
+      723589383,
+      723589382,
+      25359310,
+      447890367,
+      25413450,
+      878232215,
+      723589381,
+      878232216,
+      146466382,
+      146466383,
+      146392621,
+      146392629,
+      146392623,
+      146392620,
+      146392619,
+      146392625,
+      723595967,
+      146392616,
+      723589380,
+      25579638,
+      1351846279,
+      1351846278,
+      26434025,
+      723578170,
+      723578171,
+      447890366,
+      43088018,
+      723578172,
+      447890361,
+      447890359,
+      1351846259,
+      1351846260,
+      447890362,
+      1351846256,
+      1351846255,
+      723578173,
+      447890363,
+      878232221,
+      878232220,
+      43067358,
+      43067359,
+      878232222,
+      43088020,
+      447966122,
+      723591344,
+      447966120,
+      723589378,
+      146481787,
+      723589377,
+      146481789,
+      36331220
+    ],
+    "etiquetas_observadas": {
+      "gauge": {
+        "1000": 61
+      },
+      "voltage": {
+        "1500": 61
+      },
+      "frequency": {
+        "0": 61
+      },
+      "electrified": {
+        "contact_line": 61
+      },
+      "maxspeed": {
+        "30": 10,
+        "40": 2,
+        "50": 2,
+        "65": 5,
+        "70": 2,
+        "90": 34,
+        "sin dato": 6
+      }
+    }
+  },
+  "distancia_entre_ejes_hausdorff_m": 9.68,
+  "separación_en_el_límite_m": 0.0,
+  "distancia_del_cruce_gtfs_m": 2.86,
+  "estado": "Pendiente de corroboración del servicio. No computado"
+}

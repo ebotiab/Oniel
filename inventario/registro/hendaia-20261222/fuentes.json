@@ -1,0 +1,66 @@
+{
+  "euskotren-20261221": {
+    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
+    "consulta": "2026-12-22T19:30:06+01:00",
+    "sha256": "c746c60814c35463881e5943836fb0265f3a6cf802ef2a9b45c09a66db999cd3",
+    "autor": "Eusko Trenbideak, copia de Transitous",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/euskotren-20261221.zip"
+  },
+  "euskotren-20261222": {
+    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
+    "consulta": "2026-12-22T20:30:04+01:00",
+    "sha256": "e37ef521d35d8edd7cdccd98f53c3bc2c29dd5751cfa6af9435197b3479ef648",
+    "autor": "Eusko Trenbideak, copia de Transitous",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/euskotren-20261222.zip"
+  },
+  "osm-10025269": {
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/10025269/full.json",
+    "consulta": "2026-12-22T20:34:49+01:00",
+    "sha256": "8f718dba8965a28ee3d311e1e7e6920a6872af20036d519e45da45a1529cb2f8",
+    "autor": "Colaboradores de OpenStreetMap",
+    "licencia": "ODbL 1.0",
+    "fichero": "originales/osm-10025269.json.gz"
+  },
+  "osm-10025159": {
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/10025159/full.json",
+    "consulta": "2026-12-22T20:35:01+01:00",
+    "sha256": "bd892392c66f1f836e4b881d3aa0e973511fbf72c2e7ef9264c9c28e3126243c",
+    "autor": "Colaboradores de OpenStreetMap",
+    "licencia": "ODbL 1.0",
+    "fichero": "originales/osm-10025159.json.gz"
+  },
+  "ign-bidasoa": {
+    "origen": "https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=43.342,-1.80,43.365,-1.77,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-22T20:35:18+01:00",
+    "sha256": "9200382f7d3896f6633ee4e5a07e38089e797ffbd953c09ad22a0ec73e6942ad",
+    "autor": "Instituto Geográfico Nacional",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/ign-bidasoa.gml.gz"
+  },
+  "ctb": {
+    "origen": "https://data.ctb.eus/api/3/action/package_show?id=horarios-servicios-euskotren",
+    "consulta": "2026-12-22T20:45:00+01:00",
+    "sha256": "8fb14f8434bf4cb85123872e66dce3fd929d20a31e11f463ef3bacd2509dbc50",
+    "autor": "Consorcio de Transportes de Bizkaia"
+  },
+  "t1": {
+    "origen": "https://euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/T1_LasarteOria-Hendaia_CARTEL_50x70cm_Invierno_2026.pdf",
+    "consulta": "2026-12-22T20:39:21+01:00",
+    "sha256": "8c771dda76c554e6ae25b1ff30bdc2f540a86bb8d7b5c83ecdda589b53652483",
+    "autor": "Euskotren"
+  },
+  "e1": {
+    "origen": "https://euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Matiko-Pasaia.pdf",
+    "consulta": "2026-12-22T20:39:21+01:00",
+    "sha256": "ec9130008b90308603ed67d2c17d154416c61407d43d1cbe7d69633a97de4a99",
+    "autor": "Euskotren"
+  },
+  "red": {
+    "origen": "https://www.euskadi.eus/gobierno-vasco/-/noticia/2026/el-nuevo-topo-contara-con-cerca-de-300-circulaciones-cada-dia-para-ofrecer-a-ciudadania-trenes-cada-7-5-minutos-en-once-estaciones-de-donostialdea/",
+    "consulta": "2026-12-22T20:39:04+01:00",
+    "sha256": "7db83dbb587732990270ca0e89f55bfa8076cc1ac69d519db6eaf8ff1463356e",
+    "autor": "Gobierno Vasco"
+  }
+}
