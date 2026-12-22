@@ -8,6 +8,8 @@
 set -eu
 
 if [ "${ONIEL_IMPORT_ON_START:-0}" = "1" ]; then
+  # El índice anterior se libera al confirmar el cambio compatible de esquema.
+  oniel-data db migrate --before-import
   echo "[oniel] ONIEL_IMPORT_ON_START=1: ejecutando 'oniel-data import all --if-changed --no-snapshot' antes de arrancar la API"
   # Con una lectura de métricas cada 10 s, y no cada minuto, se ve cuánta memoria y procesador
   # usa la importación mientras carga.
