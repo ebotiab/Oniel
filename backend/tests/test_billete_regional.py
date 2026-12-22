@@ -383,3 +383,61 @@ def test_los_regionales_de_salamanca_y_miranda_se_relevan_en_valladolid() -> Non
             assert extremo.departure_s == va.departure_s
         assert va.departure_s - va.arrival_s == 120
     assert comprobados == {(n, DIA + dt.timedelta(days=i)) for n in partes for i in range(37)}
+
+
+def test_los_billetes_avant_de_galicia_terminan_donde_acaba_la_oferta() -> None:
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    frecuencias = {
+        "34154": 28,
+        "34295": 28,
+        "34314": 28,
+        "34334": 20,
+        "34345": 76,
+        "34364": 22,
+        "34375": 28,
+        "34395": 28,
+        "34404": 17,
+        "34405": 28,
+        "34475": 28,
+    }
+    contados: Counter[str] = Counter()
+    fechas: set[tuple[str, dt.date]] = set()
+    for billete in feed.trips.values():
+        n = billete.train_number
+        if n not in frecuencias:
+            continue
+        assert billete.product == "Avant" and billete.shared_ticket
+        paradas = ["22100", "31400", "31412"]
+        if n == "34475":
+            paradas.pop()
+        if int(n) % 2 == 0:
+            paradas.reverse()
+        assert [p.stop_id for p in billete.stop_times] == paradas
+        for dia in feed.service_dates[billete.service_id]:
+            assert (n, dia) not in fechas
+            fechas.add((n, dia))
+            tren = feed.trips[feed.shared_runs[billete.trip_id, dia]]
+            assert dia in feed.service_dates[tren.service_id]
+            assert tren.train_number == "0" + n[1:]
+            assert tren.product == ("AVLO" if n in {"34154", "34295", "34334", "34405"} else "AVE")
+            estaciones = [p.stop_id for p in tren.stop_times]
+            i = estaciones.index(paradas[0])
+            assert estaciones[i : i + len(paradas)] == paradas
+            assert tren.stop_times[i].departure_s == billete.stop_times[0].departure_s
+            assert (
+                tren.stop_times[i + len(paradas) - 1].arrival_s == billete.stop_times[-1].arrival_s
+            )
+            if n == "34475":
+                assert estaciones[-2:] == ["23004", "08223"]
+            if dia > dt.date(2027, 1, 24):
+                assert n == "34345"
+            contados[n] += 1
+    assert contados == frecuencias
+    assert sum(d > dt.date(2027, 1, 24) for _, d in fechas) == 56
+    assert ("34345", dt.date(2027, 4, 29)) in fechas
+    assert ("34404", dt.date(2026, 12, 24)) not in fechas

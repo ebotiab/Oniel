@@ -1,0 +1,23 @@
+{
+  "descripcion": "Consultas a Renfe sobre los billetes Avant en Galicia. Se guardan los enlaces, las fechas, las huellas y un resumen propio.",
+  "consultas": [
+    {
+      "source_id": "renfe-plazas-avant-galicia-2026-11",
+      "titulo": "Trenes de servicios comerciales del 17 de noviembre",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%2017%20noviembre%20SC.pdf",
+      "consulta": "2026-12-20T23:15:24+01:00",
+      "sha256": "051543cf619bb05e63605d91a617cdb7d70e27c2fdf8b2f84fd17ef9139ba7b9",
+      "resumen": "Las relaciones de servicios de Renfe (páginas 6, 7 y 10) reúnen los números de Avant y larga distancia en la misma circulación. Los 34154, 34314, 34334, 34364 y 34404 salen de A Coruña. Los 34295, 34345, 34375, 34395, 34405 y 34475 salen de Ourense. El 34475 termina en Santiago y el 04475 sigue a Vigo."
+    },
+    {
+      "source_id": "renfe-plazas-avant-galicia-2026-11",
+      "titulo": "Trenes de servicios comerciales del 10 y 12 de noviembre",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2010%20y%2012%20noviembre%202026.pdf",
+      "consulta": "2026-12-20T23:15:24+01:00",
+      "sha256": "9013f3daef1073c96c3fb6c17578d9498e43085d50f79059f99a805ff83c1436",
+      "resumen": "Las relaciones de servicios de Renfe (páginas 10 a 12, 28, 29 y 32) reúnen los números de Avant y larga distancia en la misma circulación. Los 34154, 34314, 34334, 34364 y 34404 salen de A Coruña. Los 34295, 34345, 34375, 34395, 34405 y 34475 salen de Ourense. El 34475 termina en Santiago y el 04475 sigue a Vigo."
+    }
+  ]
+}
