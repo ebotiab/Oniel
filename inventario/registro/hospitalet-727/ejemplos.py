@@ -19,6 +19,14 @@ class Control(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No avanza"):
             resumen([self.a, (215, 210, 555, 0.5, 31)], 2)
 
+    def test_salida(self):
+        serie = [self.a, (215, 210, 555, 0.5, 31)]
+        self.assertEqual(resumen(serie, 2, salida=True)["desplazamiento_m"], 130)
+
+    def test_entrada_no_es_salida(self):
+        with self.assertRaisesRegex(ValueError, "No avanza"):
+            resumen([self.a, self.b], 2, salida=True)
+
     def test_salto(self):
         with self.assertRaisesRegex(ValueError, "discontinua"):
             resumen([self.a, (246, 245, 299, 0.2, 18)], 2)
