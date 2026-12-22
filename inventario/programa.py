@@ -18,6 +18,7 @@ from el_chorro import contrastar as contrastar_chorro
 from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
 from huercal import contrastar as contrastar_huercal
+from navidad_r11 import locales_r11, navidad_r11
 from navidad_r16 import navidad
 from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
@@ -279,6 +280,11 @@ def rail_portion(train: Train, stops):
             else:
                 seq = without_end(seq, "71600", "79400")
                 notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
+        if (
+            train.number in {"15770", "15862", "15866", "15868"}
+            and date(2026, 12, 24) in train.dates
+        ):
+            notes.append("R11 de Nochebuena, diferencia entre el cuadro y las dos ofertas GTFS")
         if train.number in {"15904", "15916", "15918"} and "79316" in train.sequence:
             notes.append("R11 a Cerbère con diferencias en las horas o el último tramo")
         if train.label == "Regional":
@@ -419,9 +425,11 @@ def patterns(downloads: Path | None = None):
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
             grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             grouped = navidad(grouped, ficheros["rodalies"][0], issues)
+            grouped = list(navidad_r11(grouped, ficheros["rodalies"][0], issues))
             reference = grouped
         elif source == "rodalies":
             grouped = separar(grouped, reference, issues, SUBSETS)
+            grouped = list(locales_r11(grouped, reference, issues))
         services = (
             regional_sections(
                 comparar_r11(
