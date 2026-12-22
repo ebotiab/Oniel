@@ -75,6 +75,26 @@ def check():
         raise ValueError("Cambios en el catálogo de paradas")
     end = min(max(k[0] for k in source) for source in (original, update))
     a, b = ({k: v for k, v in x.items() if CORTE <= k[0] <= end} for x in (original, update))
+    bus = json.loads((HERE / "autocar.json").read_bytes())
+    [trip] = bus["trips"]
+    [route] = bus["routes"]
+    [calendar] = bus["calendar_dates"]
+    stops = sorted(bus["stop_times"], key=lambda r: int(r["stop_sequence"]))
+    if (
+        route["route_short_name"] != "K8"
+        or trip["route_id"] != route["route_id"]
+        or trip["trip_headsign"] != "459994"
+        or [trip["trip_id"]] != meta["criterion"]["excluded_coaches"]
+        or calendar != {"service_id": trip["service_id"], "date": "20261222", "exception_type": "1"}
+        or {r["trip_id"] for r in stops} != {trip["trip_id"]}
+        or [(r["stop_id"], r["departure_time"]) for r in stops]
+        != [
+            ("StopPoint:OCECar TER-71793150", "16:15:00"),
+            ("StopPoint:OCECar TER-87785006", "16:35:00"),
+        ]
+        or (CORTE, "459994") in b
+    ):
+        raise ValueError("Revisar el autocar de la K8")
     if b.keys() - a.keys():
         raise ValueError("Hay altas sin revisar")
     lost = []

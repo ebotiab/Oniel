@@ -22,4 +22,7 @@ incidencia	rama	grupo_cubierto_por_completo	trabajo
 727	codex/727-hospitalet-historico		Cuatro llegadas a Barcelona por L’Hospitalet
 729	codex/729-reanudacion-haro		Reanudaciones por Haro tras los cortes de la línea 700
 730	codex/730-transbordos-haro		Separar tren y autobús en los dos fines de semana de Haro
+282	codex/282-horarios-ouigo-diciembre		Incorporar el horario de Ouigo del 15 de diciembre al 8 de agosto y mantener visible el intervalo sin datos
+737	codex/737-sncf-portbou-diciembre		Revisar el paso de los TER por Portbou y los cambios de SNCF para los TGV
+733	codex/733-renfe-cambio-servicio		Reconciliar los cambios del horario de Renfe y sus transbordos por carretera
 735	codex/735-pasos-villallana-olloniego		Contrastar veinte pasos adicionales en las variantes del río Lena y El Padrún
