@@ -1,0 +1,50 @@
+{
+  "pasos": 38,
+  "por_trazado": {
+    "variante-olloniego": {
+      "2026-12-15": 1,
+      "2026-12-16": 2,
+      "2026-12-17": 1,
+      "2026-12-18": 2,
+      "2026-12-19": 1,
+      "2026-12-20": 2
+    },
+    "villallana-ujo": {
+      "2026-12-15": 3,
+      "2026-12-16": 6,
+      "2026-12-17": 6,
+      "2026-12-18": 6,
+      "2026-12-19": 4,
+      "2026-12-20": 4
+    }
+  },
+  "ediciones": {
+    "renfe-gtfs-av-ld-md-2026-12-16": 12,
+    "renfe-gtfs-av-ld-md-2026-12-17": 7,
+    "renfe-gtfs-av-ld-md-2026-12-18": 8,
+    "renfe-gtfs-av-ld-md-2026-12-19": 11
+  },
+  "viajes_adicionales": 16,
+  "pasos_adicionales": 20,
+  "plazas_regionales": [
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "sin_horario": [
+    [
+      "villallana-ujo",
+      "2026-12-15",
+      "04080"
+    ],
+    [
+      "villallana-ujo",
+      "2026-12-15",
+      "04140"
+    ],
+    [
+      "villallana-ujo",
+      "2026-12-15",
+      "04170"
+    ]
+  ]
+}
