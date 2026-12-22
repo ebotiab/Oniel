@@ -1,0 +1,15 @@
+{
+  "descripcion": "Cuadro de Navidad de Rodalies de Catalunya. Resumen propio y huella del PDF consultado.",
+  "consultas": [
+    {
+      "source_id": "rodalies-r16-navidad-2026",
+      "titulo": "Horario de Navidad de la R16 entre Barcelona y Tortosa",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R16-A3-A-partir-22-16-26-NADAL.pdf",
+      "consulta": "2026-12-20T20:05:48+01:00",
+      "sha256": "8123915b1277f77a9ea32775e9a2c12e39038a54b3cc81acc64de530d7c96945",
+      "alcance": "Del 22 de diciembre de 2026 al 6 de enero de 2027. El cuadro de la R16 indica dos trenes que no circulan en Nochebuena y Navidad.",
+      "resumen": "El 24 de diciembre no sale el 18135 de Barcelona de las 20:45 (página 1, azul). El 25 no sale el 18120 de Tortosa de las 5:44 (página 2, amarillo). Se distinguen las fechas de las menciones generales a las fiestas de fin de año. El PDF se cita sin redistribuirlo."
+    }
+  ]
+}
