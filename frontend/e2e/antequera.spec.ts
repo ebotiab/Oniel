@@ -23,6 +23,9 @@ test('el esquema de Las Maravillas lleva de una estación a otra sin perder la s
   for (const id of [ana, 'aguja-las-maravillas', 'bif-las-maravillas', centro]) {
     await expect(esquema.getByTestId('esquema-nodo-' + id)).toBeVisible()
   }
+  // En móvil el primer párrafo también está en Más detalle.
+  await page.getByTestId('mas-detalle').locator('summary').click()
+  await expect(page.getByText(/Por La Verónica llega a la vía 11 de Antequera AV/).first()).toBeVisible()
   await page.goto('/linea/' + enlace)
   await expect(esquema.getByTestId('esquema-nodo-cambiador-antequera')).toBeVisible()
   await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(2)
