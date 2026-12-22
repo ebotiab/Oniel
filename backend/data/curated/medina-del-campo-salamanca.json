@@ -10,7 +10,7 @@
     "tracks": 1,
     "gauge_mm": 1668,
     "max_speed_kmh": 155,
-    "description": "La línea une la estación convencional de Medina del Campo con Salamanca. La usan los trenes de Valladolid y Palencia y los servicios que Renfe publica entre Zaragoza y Salamanca.\n\nEn Arroyo de la Golosa se incorporan los trenes de Madrid que han parado en Medina del Campo Alta Velocidad. El horario distingue los servicios directos de los regionales que atienden las ocho paradas del corredor.\n\nEn la entrada de Salamanca se une la línea de Ávila. Los dos caminos comparten el acceso a la estación principal. Algunos regionales continúan hasta Salamanca-La Alamedilla. Cada ficha de tren muestra su última parada publicada.",
+    "description": "La línea une la estación convencional de Medina del Campo con Salamanca. La usan los trenes de Valladolid y Palencia y los servicios que Renfe publica entre Zaragoza y Salamanca. Los Intercity de Zaragoza también llevan plazas de Regional. En el horario del 19 de diciembre de 2026 hay un billete regional entre Salamanca y Valladolid y otro entre Valladolid y Miranda de Ebro. En Valladolid cambia el número del Regional y se puede seguir en el mismo tren.\n\nEn Arroyo de la Golosa se incorporan los trenes de Madrid que han parado en Medina del Campo Alta Velocidad. El horario distingue los servicios directos de los regionales que atienden las ocho paradas del corredor.\n\nEn la entrada de Salamanca se une la línea de Ávila. Los dos caminos comparten el acceso a la estación principal. Algunos regionales continúan hasta Salamanca-La Alamedilla. Cada ficha de tren muestra su última parada publicada.",
     "geometry_source": {
       "source_id": "osm-relation-6016262",
       "parts": [
