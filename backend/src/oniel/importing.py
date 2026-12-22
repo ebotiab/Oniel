@@ -93,6 +93,8 @@ async def run_import_all(
     Todo va dentro de un tramo «import all» que lleva el resultado en ``outcome`` (``skipped``,
     ``completed`` o ``failed``) y los recuentos: es lo que lee `oniel-data obs estado`.
     """
+    from oniel.db.migrate import lock_import
+
     # El tramo solo se envía al terminar; este aviso deja ver una importación en curso.
     logfire.info("import all started", if_changed=if_changed)
     with logfire.span("import all", if_changed=if_changed) as span:
@@ -100,9 +102,7 @@ async def run_import_all(
             async with conn.transaction():
                 # Dos arranques pueden llegar a la vez, incluso a una base sin tablas.
                 # El segundo comprueba la huella después de que termine el primero.
-                await conn.execute(
-                    "SELECT pg_advisory_xact_lock(hashtextextended('oniel.import.all', 0))"
-                )
+                await lock_import(conn)
                 result = await _import_all(
                     conn,
                     specs=specs,
