@@ -1,0 +1,32 @@
+{
+  "commit": "7cdc5a55430514073439706fb88a6ac0b0e716f4",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de los trazados que unen Antequera-Santa Ana y Antequera AV. Se contrasta el extremo del andén y se separan los dos anchos. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/antequera-av-las-maravillas",
+      "comprobado": "2026-12-22T15:00:23.419Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10086,
+        10832,
+        11356
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/antequera-av-las-maravillas",
+      "comprobado": "2026-12-22T15:00:45.444Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        19587,
+        20534,
+        21617
+      ],
+      "errores": 0
+    }
+  ]
+}

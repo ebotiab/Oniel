@@ -1,0 +1,167 @@
+{
+  "commit": "7cdc5a55430514073439706fb88a6ac0b0e716f4",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T15:59:31+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T15:00:07.568Z",
+    "fin": "2026-12-22T15:01:26.746Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2563,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "detalle-nodo",
+        "t": 4320,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/antequera-av-las-maravillas",
+        "identificador": "esquema",
+        "t": 3605,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "identificador": "detalle-tramo",
+        "t": 2708,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-la-veronica:antequera-av",
+        "identificador": "detalle-tramo",
+        "t": 2867,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-bobadilla:antequera-av",
+        "identificador": "detalle-tramo",
+        "t": 4211,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:antequera-av:bif-archidona",
+        "identificador": "detalle-tramo",
+        "t": 4283,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/antequera-av/antequera-santa-ana",
+        "identificador": "recorrido",
+        "t": 2174,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/antequera-santa-ana/antequera-av",
+        "identificador": "recorrido",
+        "t": 3467,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 18,
+      "oniel.vercel.app net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 89
+  },
+  "movil": {
+    "inicio": "2026-12-22T15:01:27.520Z",
+    "fin": "2026-12-22T15:02:34.145Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1837,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "detalle-nodo",
+        "t": 3058,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/antequera-av-las-maravillas",
+        "identificador": "esquema",
+        "t": 5081,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "identificador": "detalle-tramo",
+        "t": 3295,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-la-veronica:antequera-av",
+        "identificador": "detalle-tramo",
+        "t": 4427,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-bobadilla:antequera-av",
+        "identificador": "detalle-tramo",
+        "t": 4270,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:antequera-av:bif-archidona",
+        "identificador": "detalle-tramo",
+        "t": 7289,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/antequera-av/antequera-santa-ana",
+        "identificador": "recorrido",
+        "t": 3090,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/antequera-santa-ana/antequera-av",
+        "identificador": "recorrido",
+        "t": 1636,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 83
+  }
+}
