@@ -108,6 +108,65 @@ def test_se_contrasta_el_recorrido_fisico_del_billete_y_su_sentido() -> None:
             _check_shared_runs(planes, feed)
 
 
+def _continuacion(feed: GtfsFeed, origen: int = 3) -> TripChange:
+    tren = feed.trips["viaje"]
+    siguiente = replace(
+        feed.trips["oferta"],
+        trip_id="segunda",
+        train_number="38",
+        stop_times=tren.stop_times[origen:],
+    )
+    feed.trips[siguiente.trip_id] = siguiente
+    return TripChange(
+        source_id="prueba",
+        trip_ids=["segunda"],
+        regional_seat=RegionalSeat(
+            regional_number="38",
+            train_number="04",
+            product="Intercity",
+            stops=tuple(s.stop_id for s in siguiente.stop_times),
+        ),
+    )
+
+
+def test_dos_billetes_consecutivos_solo_comparten_la_estacion() -> None:
+    feed = _viajes()
+    cambio = _continuacion(feed)
+    for orden in ([CAMBIO, cambio], [cambio, CAMBIO]):
+        link_seats(feed, orden)
+        assert feed.shared_runs == {("oferta", DIA): "viaje", ("segunda", DIA): "viaje"}
+        assert feed.seat_order == {("oferta", DIA): 1, ("segunda", DIA): 2}
+    paso = SegmentPass("a-b", "estimado", 1200, 1550, 42, 45, False, "Paso intermedio")
+    vuelta = replace(paso, km_increasing=True)
+    otro = replace(paso, segment_id="c-fin")
+    a = _TripPlan(feed.trips["oferta"], [], [paso])
+    b = _TripPlan(feed.trips["segunda"], [], [otro])
+    planes = {
+        "oferta": a,
+        "segunda": b,
+        "viaje": _TripPlan(feed.trips["viaje"], [], [paso, otro, vuelta]),
+    }
+    _check_shared_runs(planes, feed)
+    for compartido in (paso, vuelta):
+        b.passes = [compartido]
+        with pytest.raises(ValueError, match="coinciden en un tramo"):
+            _check_shared_runs(planes, feed)
+    link_seats(feed, [cambio])
+    assert feed.seat_order == {("segunda", DIA): 1}
+    link_seats(feed, [])
+    assert not feed.shared_runs and not feed.seat_order
+
+
+@pytest.mark.parametrize("origen", [0, 1, 2])
+def test_si_los_billetes_se_solapan_no_se_admite_la_segunda_oferta(origen: int) -> None:
+    feed = _viajes()
+    cambio = _continuacion(feed, origen)
+    for orden in ([cambio, CAMBIO], [CAMBIO, cambio]):
+        with pytest.raises(ValueError, match="solapados"):
+            link_seats(feed, orden)
+    assert not feed.shared_runs and not feed.seat_order
+
+
 def test_intercity_con_plazas_regionales_entre_caceres_y_badajoz() -> None:
     config = next(
         f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
