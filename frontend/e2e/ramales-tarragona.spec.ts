@@ -145,3 +145,27 @@ test('los cierres durante las obras usan la hora del tren en Sant Vicenç', { ta
     await expect(tren).toContainText(hora)
   }
 })
+
+test('la R16 respeta las excepciones del 24 y 25 sin repetirlas el 31 y el 1', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El calendario requiere la API.')
+  for (const [date, count, omitted] of [
+    ['2026-12-23', 28, null],
+    ['2026-12-24', 26, '18135'],
+    ['2026-12-25', 26, '18120'],
+    ['2026-12-26', 27, null],
+    ['2026-12-31', 27, null],
+    ['2027-01-01', 27, null],
+  ] as const) {
+    for (const id of [tortosa, acceso]) {
+      const res = await request.get('/api/segments/' + id + '/services', { params: { date } })
+      expect(res.ok()).toBe(true)
+      const data = await res.json() as SegmentServicesOut
+      const trains = data.passes.map(p => p.service.train_number)
+      expect(Object.values(data.counts).reduce((a, b) => a + b)).toBe(count)
+      expect(new Set(trains).size).toBe(count)
+      for (const number of ['18120', '18121', '18134', '18135', '35869', '35968']) {
+        expect(trains.filter(n => n === number)).toHaveLength(number === omitted ? 0 : 1)
+      }
+    }
+  }
+})
