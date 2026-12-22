@@ -128,7 +128,7 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
         assert not route.observed_sources(t, days, "ouigo")
         for day, source in route.observed_sources(t, days, "renfe").items():
             confirmed.add((t.train_number, day.day))
-            assert not route.reversed and day.month == 12
+            assert route.reversed == (t.train_number == "18093") and day.month == 12
             assert source == f"renfe-276-{day.day}-{t.train_number}"
             file = sources[source].file
             assert file
@@ -140,7 +140,8 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
                 ]
             else:
                 assert any(i["id"] == f"VP_{t.train_number}" for i in data["entity"])
-            whole = part + _passes(t, feed, link, line)
+            access = _passes(t, feed, link, line)
+            whole = access + part if route.reversed else part + access
             assert all(a.exit_s == pytest.approx(b.enter_s, abs=1) for a, b in pairwise(whole))
     assert counts == {
         (dt.date(2026, 12, d), reverse): 4 for d in range(15, 22) for reverse in (True, False)
@@ -152,6 +153,8 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
             16: ("17050", "17056", "18096"),
             17: ("17050", "17056", "18096"),
             18: ("15032", "17050", "17056", "18096"),
+            19: ("15032",),
+            20: ("15032", "17050", "17056", "18093", "18096"),
         }.items()
         for number in numbers
     }
@@ -177,9 +180,14 @@ def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> Non
     assert {t.train_number for t in trips} == NUMBERS
     expected = {
         (number, dt.date(2026, 12, day))
-        for day in range(first, 19)
-        for number in ("15032", "17050", "17056", "18096")
-        if number != "15032" or day == 18
+        for day, numbers in {
+            17: ("17050", "17056", "18096"),
+            18: ("15032", "17050", "17056", "18096"),
+            19: ("15032",),
+            20: ("15032", "17050", "17056", "18093", "18096"),
+        }.items()
+        if day >= first
+        for number in numbers
     }
     assert {t.train_number for t in select_trips_for_spec(feed, link.spec)} == {
         number for number, _ in expected
@@ -197,7 +205,7 @@ def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> Non
             if (t.train_number, d) in expected
         }
         if found:
-            assert not route.reversed
+            assert route.reversed == (t.train_number == "18093")
             seen.update((t.train_number, d) for d in found)
         counts.update((day, route.reversed) for day in days)
         _passes(t, feed, line, link)

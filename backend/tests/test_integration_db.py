@@ -4011,11 +4011,18 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 7  # Cinco pasos por Villallana y dos por Olloniego los días 19 y 20
             + 1  # Cuadro de Navidad de la R16 entre Barcelona y Tortosa
             + 1  # Horarios de Navidad de la R11 y dos supresiones expresas
+            + 6  # pasos de la 276 del 19 y 20 de diciembre
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
     assert {
         "rodalies-r11-navidad-2026",
+        "renfe-276-19-15032",
+        "renfe-276-20-15032",
+        "renfe-276-20-17050",
+        "renfe-276-20-17056",
+        "renfe-276-20-18096",
+        "renfe-276-20-18093",
         "renfe-130-19-04280",
         "renfe-130-19-04110",
         "renfe-130-19-04140",
