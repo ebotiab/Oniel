@@ -18,3 +18,13 @@ python3 ouigo.py ouigo_2026-12-21_0920.zip ouigo_transitous_2026-12-22_1230.zip 
 [El resultado](ouigo.json) incluye las huellas SHA-256 y el desglose por mes. Las dos copias tienen distinta codificación. Coinciden los 8.963 trenes por fecha al aplicar los días de la semana y las excepciones, con el mismo número, paradas en orden, horas y permisos de subida y bajada. Hay 237 días con servicio, 8.728 circulaciones desde el día del corte y 35 ese día.
 
 La edición previa de Oniel llega al 12 de diciembre. Las nuevas tablas dejan el 13 y el 14 sin datos suficientes. No se asignan circulaciones a esos días ni se deduce una suspensión del servicio. [Seguimiento en #282](https://github.com/ebotiab/Oniel/issues/282). Esta comparación externa se mantiene separada de las mediciones de producción.
+
+## Segunda comprobación del 22 de diciembre a las 14:04
+
+La [siguiente copia de elguardagujas](https://raw.githubusercontent.com/elguardagujas/ouigo-gtfs-archive/caf9595744dcd87621fc16579abf2fa5a19a6851/data/ouigo_2026-12-22_09-30.zip), de las 09:30 UTC, procede del mismo conjunto 1515. Se conserva sin modificar, con la misma atribución y licencia. [El contraste](siguiente.json) recorre todo el calendario. Si cambia un horario, una parada o un permiso desde el corte, el programa devuelve un error y enumera los trenes por fecha.
+
+```sh
+python3 siguiente.py ouigo_2026-12-21_0920.zip ouigo_2026-12-22_0930.zip | diff -u siguiente.json -
+```
+
+La copia del 22 contiene 8.930 circulaciones. Coinciden **las 8.728 desde el 22 de diciembre** hasta el 8 de agosto de 2027, en ambos sentidos, incluidos los fines de semana. Las 33 ausencias corresponden a fechas pasadas. Faltan los 27 trenes del 15 de diciembre y los TGV 6578 y 6619 de los días 17, 18 y 19. Se mantiene la edición del 21 que conserva esa oferta y coincide con la copia de Transitous. La desaparición posterior de un registro no acredita la cancelación del tren. Las posiciones de Renfe Data archivadas por Valfiguer para esos cuatro días solo identifican fuentes de Renfe y no resuelven la discrepancia de Ouigo.
