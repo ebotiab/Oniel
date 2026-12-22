@@ -1,0 +1,39 @@
+{
+  "ediciones": [
+    {
+      "consulta": "12:30",
+      "sha256": "fe616a78ce899cd2ecde8ae5cae6b67efba7608913dcee45d546445e7059b340",
+      "desde": "20261221",
+      "hasta": "20270531",
+      "revisión": "1797885715"
+    },
+    {
+      "consulta": "22:31",
+      "sha256": "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636",
+      "desde": "20261222",
+      "hasta": "20270531",
+      "revisión": "1797972242"
+    }
+  ],
+  "contraste": {
+    "fuera_de_periodo": 18,
+    "iguales_en_periodo_común": 2828,
+    "llegadas_a_Portbou": {
+      "86979": {
+        "llegada": "18:44",
+        "figura_por_la_noche": false
+      },
+      "86983": {
+        "llegada": "13:46",
+        "figura_por_la_noche": true
+      }
+    },
+    "trenes_del_23": [
+      "86983",
+      "9704",
+      "9708",
+      "9711",
+      "9715"
+    ]
+  }
+}
