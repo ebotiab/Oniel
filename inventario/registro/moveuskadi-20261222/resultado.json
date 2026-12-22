@@ -1,0 +1,162 @@
+{
+  "comparación_euskotren": {
+    "routes": {
+      "filas": 13,
+      "diferencias_en_campos_comunes": {
+        "route_text_color": 7
+      }
+    },
+    "trips": {
+      "filas": 9446,
+      "diferencias_en_campos_comunes": {}
+    },
+    "calendar": {
+      "filas": 32,
+      "diferencias_en_campos_comunes": {}
+    },
+    "calendar_dates": {
+      "filas": 26,
+      "diferencias_en_campos_comunes": {}
+    },
+    "stops": {
+      "filas": 812,
+      "diferencias_en_campos_comunes": {
+        "location_type": 236,
+        "stop_lat": 569,
+        "stop_name": 3,
+        "wheelchair_boarding": 117
+      }
+    },
+    "stop_times": {
+      "filas": 152677,
+      "diferencias_en_campos_comunes": {
+        "shape_dist_traveled": 27991
+      }
+    },
+    "shapes": {
+      "filas": 60831,
+      "diferencias_en_campos_comunes": {
+        "shape_dist_traveled": 24028,
+        "shape_pt_lat": 44381
+      }
+    }
+  },
+  "permisos_de_subida_y_bajada": [
+    [
+      "0",
+      "0",
+      152677
+    ]
+  ],
+  "viaje_de_interés": {
+    "viaje": "ES:Euskotren:Journey:15791310:",
+    "ruta": "FCC",
+    "fechas": [
+      "2027-01-02"
+    ],
+    "paradas": 60,
+    "origen": [
+      "Matiko-Bilbao",
+      "17:52:00",
+      "17:52:00"
+    ],
+    "destino": [
+      "Hendaia",
+      "21:24:00",
+      "21:24:00"
+    ],
+    "parada_en_altzola": [
+      [
+        "Altzola-Elgoibar",
+        "19:26:00",
+        "19:26:00"
+      ]
+    ],
+    "desde_pasaia_con_subida_y_bajada": [
+      [
+        "ES:Euskotren:StopPlace:2667:",
+        "Pasaia",
+        "20:55:00",
+        "20:58:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2610:",
+        "Galtzaraborda-Errenteria",
+        "21:00:00",
+        "21:00:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2665:",
+        "Errenteria",
+        "21:02:00",
+        "21:02:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2625:",
+        "Fanderia-Errenteria",
+        "21:03:00",
+        "21:03:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2612:",
+        "Oiartzun",
+        "21:05:00",
+        "21:06:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2654:",
+        "Gaintxurizketa-Lezo",
+        "21:10:00",
+        "21:10:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2632:",
+        "Bentak-Irun",
+        "21:15:00",
+        "21:15:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2636:",
+        "Belaskoenea-Irun",
+        "21:17:00",
+        "21:17:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2589:",
+        "Irun",
+        "21:19:00",
+        "21:20:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2649:",
+        "Ficoba-Irun",
+        "21:22:00",
+        "21:22:00"
+      ],
+      [
+        "ES:Euskotren:StopPlace:2582:",
+        "Hendaia",
+        "21:24:00",
+        "21:24:00"
+      ]
+    ]
+  },
+  "tablas_iguales_a_las_de_renfe": [
+    "agency.txt",
+    "calendar.txt",
+    "calendar_dates.txt",
+    "routes.txt",
+    "stop_times.txt",
+    "stops.txt",
+    "trips.txt"
+  ],
+  "viajes_de_renfe_por_marca_en_el_original": {
+    "AVANT": 674,
+    "AVANT EXP": 4,
+    "AVE": 777,
+    "AVE Euromed": 42,
+    "AVLO": 115,
+    "Intercity": 536,
+    "Regional": 3072
+  }
+}

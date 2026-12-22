@@ -1,0 +1,48 @@
+{
+  "catálogo": {
+    "consulta": "2026-12-22T20:30:03+01:00",
+    "url": "https://opendata.euskadi.eus/catalogo/-/moveuskadi-datos-de-la-red-de-transporte-publico-de-euskadi-operadores-horarios-paradas-calendario-tarifas-etc/",
+    "sha256": "4cdb94a5638fb9c902808a8a25da2c3129064b60a4c1bc18630584bb385ef7c0",
+    "autor": "Gobierno Vasco"
+  },
+  "índice": {
+    "consulta": "2026-12-22T21:12:10+01:00",
+    "url": "https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json",
+    "sha256": "f298311ff28bb4510edeb3d7cb322bb131b4ea59d492924bb1009ce11ab0cc85",
+    "autor": "Gobierno Vasco"
+  },
+  "euskotren": {
+    "consulta": "2026-12-22T21:12:44+01:00",
+    "url": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+    "sha256": "18b1c3bb78c2fe83f1b3d1352e6471c68578aff04288a0cf6743fe28306fde9a",
+    "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
+    "actualización_del_índice": "2026-12-22 07:01:23",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/euskotren.zip"
+  },
+  "renfe_media": {
+    "consulta": "2026-12-22T21:12:44+01:00",
+    "url": "https://opendata.euskadi.eus/transport/moveuskadi/renfe_media/gtfs_renfe_media.zip",
+    "sha256": "360223fb0688964ba2e7bc137452852e2398fbff032080ae9ac51e105460649c",
+    "autor": "Renfe Viajeros, Gobierno Vasco (Moveuskadi)",
+    "actualización_del_índice": "2026-12-22 07:01:22",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/renfe_media.zip"
+  },
+  "renfe": {
+    "consulta": "2026-12-22T20:30:02+01:00",
+    "url": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+    "sha256": "1b50df38d8e321cca81ac3c57774c8c08fab367b8e3d632589eee49569c9aa4e",
+    "autor": "Renfe Viajeros",
+    "tablas": {
+      "agency.txt": "74aff280bfa08a66455f5bffe8b882e80841fd6b32e85ae65ecc2abcea6c1675",
+      "calendar.txt": "462c5524664a228ce65e31d62e30788fdc826ac71bec19b201932d2768661dda",
+      "calendar_dates.txt": "fbedb7c6e2b9f495b1d8c3c7b11b55b8ec414bda46afcbf889581df6f045e8d5",
+      "routes.txt": "383f8c4ebacb74a9e49cd5720aa00cb053984cd73e2abb7d857ffaaa1092a225",
+      "stop_times.txt": "378234490ac1e4eedea918ab395f3dcd397783792f385f87adbbcda287681b0c",
+      "stops.txt": "e94733f2a0ac9d66eedbb9230ad315b1e27b1bbd33ef3bcbca8e0e0ccdd5d202",
+      "trips.txt": "af7e7493a5aecfa22fb429c3540a5878d4f9af28d63226b785573c1f5c958f7e"
+    },
+    "sha256_ensayo_733": "a83acae490ceb152d58da573d56558cc31be3d94bcd46dce9c99ab665e2c402e"
+  }
+}
