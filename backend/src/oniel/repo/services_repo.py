@@ -86,11 +86,12 @@ PASSES_SQL = f"""
                  ORDER BY l.ordinal) AS later_passes
     FROM dated_segment_passes p
     JOIN services s ON s.dataset_id = p.dataset_id AND s.id = p.service_id
-    LEFT JOIN service_dates rd ON rd.dataset_id = p.dataset_id AND rd.train_service_id = p.service_id
-      AND rd.service_date = p.service_date
-    LEFT JOIN service_segment_passes rp ON rp.dataset_id = rd.dataset_id AND rp.service_id = rd.service_id
-      AND rp.segment_id = p.segment_id
-    LEFT JOIN services regional ON regional.dataset_id = rp.dataset_id AND regional.id = rp.service_id
+    LEFT JOIN (
+        service_dates rd
+        JOIN service_segment_passes rp ON rp.dataset_id = rd.dataset_id AND rp.service_id = rd.service_id
+        JOIN services regional ON regional.dataset_id = rp.dataset_id AND regional.id = rp.service_id
+    ) ON rd.dataset_id = p.dataset_id AND rd.train_service_id = p.service_id
+      AND rd.service_date = p.service_date AND rp.segment_id = p.segment_id
     WHERE p.service_date = $2 AND p.dataset_id IN {active_ids_sql("$2")}
 """
 PASS_SQL = PASSES_SQL + " AND p.segment_id = $1"
