@@ -27,6 +27,7 @@ from conftest import (
 from oniel.db.pool import connect
 from oniel.importing import last_import_fingerprint, run_import_all
 from oniel.network import importer
+from oniel.network.annotations import import_annotations
 from oniel.network.spec import load_zones
 
 pytestmark = requires_db
@@ -312,3 +313,97 @@ async def test_operadores_y_zonas_solo_se_reescriben_si_cambian(
     final = await huellas()
     assert {k for k in repuestas if repuestas[k] != final[k]} == {("zona", zona.id)}
     assert await reader.fetchval("SELECT cities FROM zones WHERE id=$1", zona.id) == cambio.cities
+
+
+async def test_anotaciones_sin_cambios_conservan_la_fila_y_los_hitos(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection], tmp_path: Path
+) -> None:
+    writer, reader = connections
+    await _run(writer, [SPEC])
+    path = tmp_path / "avisos.json"
+    original = json.loads((DATA_DIR / "curated/anotaciones.json").read_text(encoding="utf-8"))
+    a, b = [v for v in original["annotations"] if v.get("line_id") == "lav-madrid-sevilla"]
+    hito = {"date": a["start_date"], "text": "Inicio del corte.", "source_id": a["source_ids"][0]}
+    a["milestones"] = [hito]
+
+    async def cargar(*avisos: dict[str, Any]) -> dict[str, str]:
+        path.write_text(json.dumps({"annotations": avisos}), encoding="utf-8")
+        resultado = await import_annotations(writer, path, SOURCES, DATA_DIR)
+        assert resultado["ids"] == [x["id"] for x in avisos]
+        return {
+            r["id"]: r["version"]
+            for r in await reader.fetch("SELECT id, xmin::text AS version FROM annotations")
+        }
+
+    antes = await cargar(a, b)
+    assert len(antes) == 2
+    assert await cargar(b, a) == antes
+    hito["text"] = "Aviso revisado."
+    despues = await cargar(a, b)
+    assert antes[a["id"]] != despues[a["id"]]
+    assert antes[b["id"]] == despues[b["id"]]
+    assert await reader.fetchval("SELECT milestones FROM annotations WHERE id=$1", a["id"]) == [
+        hito
+    ]
+    with pytest.raises(ValueError, match="repetidos"):
+        await cargar(a, a)
+    with pytest.raises(ValueError, match="no encaja"):
+        await cargar({**a, "from_node": "nodo-desconocido"})
+    assert await cargar(a, b) == despues
+    assert await cargar(a) == {a["id"]: despues[a["id"]]}
+    assert await cargar() == {}
+
+
+async def test_conexiones_conservan_titular_y_extremos_y_rechazan_duplicados(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection], tmp_path: Path
+) -> None:
+    writer, reader = connections
+    await _run(writer, [SPEC, CONV_SPEC])
+    a = {
+        "id": "prueba-ida",
+        "node_id": "cordoba",
+        "name": "Prueba",
+        "towards": "Madrid",
+        "to_node_id": "madrid-puerta-de-atocha",
+        "towards_back": "Córdoba",
+        "sketch": [[-4.5, 38.9], [-3.689, 40.406]],
+    }
+    b = {"id": "prueba-enlace", "node_id": "cordoba", "name": "Enlace", "towards": "Norte"}
+
+    async def cargar(base: Path, *enlaces: dict[str, Any]) -> dict[str, str]:
+        path = tmp_path / base.name
+        spec = json.loads(base.read_text(encoding="utf-8"))
+        spec["connections"] = [*spec.get("connections", []), *enlaces]
+        path.write_text(json.dumps(spec), encoding="utf-8")
+        await importer.import_network(writer, path, SOURCES, DATA_DIR)
+        return {
+            r["id"]: r["version"]
+            for r in await reader.fetch(
+                "SELECT id, xmin::text AS version FROM connections WHERE id LIKE 'prueba-%'"
+            )
+        }
+
+    antes = await cargar(SPEC, a, b)
+    assert len(antes) == 2
+    assert await cargar(SPEC, b, a) == antes
+    assert await cargar(CONV_SPEC) == antes
+    corregida = {**a, "towards_back": "Córdoba Central", "sketch": [[-4.3, 39.2], [-3.689, 40.406]]}
+    despues = await cargar(SPEC, corregida, b)
+    assert antes["prueba-ida"] != despues["prueba-ida"]
+    assert antes["prueba-enlace"] == despues["prueba-enlace"]
+    assert (
+        await reader.fetchval("SELECT towards_back FROM connections WHERE id='prueba-ida'")
+        == "Córdoba Central"
+    )
+    with pytest.raises(ValueError, match="ids de conexión repetidos"):
+        await cargar(SPEC, a, a)
+    assert await cargar(SPEC, corregida, b) == despues
+    traspaso = await cargar(CONV_SPEC, b)
+    assert traspaso["prueba-enlace"] != despues["prueba-enlace"]
+    assert (
+        await reader.fetchval("SELECT declared_by FROM connections WHERE id='prueba-enlace'")
+        == json.loads(CONV_SPEC.read_text(encoding="utf-8"))["line"]["id"]
+    )
+    assert await cargar(SPEC) == {"prueba-enlace": traspaso["prueba-enlace"]}
+    await writer.execute("UPDATE connections SET declared_by=NULL WHERE id='prueba-enlace'")
+    assert await cargar(SPEC) == {}
