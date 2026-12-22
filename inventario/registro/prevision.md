@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 22 de diciembre de 2026 a las 21:36 en Madrid
+## Corte del 23 de diciembre de 2026 a las 00:30 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 13 a 52 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 12 a 60 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-133/ejes.tsv) y las [familias de recorridos](preparacion-114/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-134/ejes.tsv) y las [familias de recorridos](preparacion-115/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 129 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 130 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 804–3.100 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 777–3.542 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -904,3 +904,9 @@ Van 160 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 01:32:55 hasta el [último control en producción](5406a8c/) a las 21:36:31 transcurrieron 2643 min 36 s. Desde el último control de la entrega anterior a las 20:53:03 transcurrieron 43 min 28 s. La [PR #754](https://github.com/ebotiab/Oniel/pull/754) se abrió a las 21:06:42 y se fusionó a las 21:17:46. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51157333285) y la fusión llevaron 11 min 04 s. El despliegue y su verificación ocuparon 18 min 45 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
 
 Van 161 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 27 s en 146 ciclos de servidor. Entre entregas de datos hubo 129 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 17 entregas separadas. Sus turnos ocuparían entre 731 y 1462 minutos dentro de la estimación. La parada de L’Aldea se proyecta en el eje del corredor a la altura de los andenes de viajeros. La separación de 22,99 m desaparece y no añade longitud a la red. El ramal de Tortosa llega al punto de encuentro de los tramos de Ulldecona y Camarles. Se conservan las vías de andén agrupadas a la altura de la estación.
+
+### las plazas Avant en los AVE y Avlo de Galicia
+
+Desde las 02:10:05 hasta el [último control en producción](49bef0d/) a las 00:30:41 transcurrieron 2780 min 36 s. Desde el último control de la entrega anterior a las 21:36:31 transcurrieron 174 min 10 s. La [PR #760](https://github.com/ebotiab/Oniel/pull/760) se abrió a las 23:54:40 y se fusionó a las 00:08:06. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51191571345) y la fusión llevaron 13 min 26 s. El despliegue y su verificación ocuparon 22 min 35 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
+
+Van 162 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 28 s en 147 ciclos de servidor. Entre entregas de datos hubo 130 intervalos con una mediana de 43 min 20 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 16 entregas separadas. Sus turnos ocuparían entre 704 y 1904 minutos dentro de la estimación. La relación entre el billete Avant y el tren comercial se verifica día a día en las paradas y los tramos comunes. Se eliminan 2.536 pasos duplicados en las fechas publicadas. Un único tren puede tener dos números de venta en parte de su recorrido. La oferta Avant del 04475 termina en Santiago y el AVE continúa a Vigo. Los despliegues de [#756](https://github.com/ebotiab/Oniel/pull/756) y [#758](https://github.com/ebotiab/Oniel/pull/758) agotaron el almacenamiento. El [ensayo de actualización](https://github.com/ebotiab/Oniel/tree/fd3a212a2f0f94e8aafa913530ec2f3b52e496b0/inventario/registro/capacidad-759) usa el esquema de [#759](https://github.com/ebotiab/Oniel/issues/759) y obtiene 57 trenes en A Coruña–Uxes el 21 de diciembre frente a los 67 de la API anterior. Pendiente de verificación en producción.

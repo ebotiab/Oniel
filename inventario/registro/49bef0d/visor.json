@@ -1,0 +1,140 @@
+{
+  "commit": "49bef0dff44a6b4b44977facbed6202c3554a186",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T00:19:56+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T23:20:07.851Z",
+    "fin": "2026-12-22T23:20:47.217Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 576,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-ourense-santiago",
+        "identificador": "esquema",
+        "t": 1315,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-ourense-santiago:bif-conxo:santiago",
+        "identificador": "detalle-tramo",
+        "t": 813,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:a-coruna:uxes",
+        "identificador": "detalle-tramo",
+        "t": 1492,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:santiago:bif-rio-sar",
+        "identificador": "detalle-tramo",
+        "t": 1770,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/a-coruna",
+        "identificador": "recorrido",
+        "t": 1675,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/a-coruna/ourense",
+        "identificador": "recorrido",
+        "t": 1340,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 15,
+      "oniel.vercel.app net::ERR_ABORTED": 18,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 98
+  },
+  "movil": {
+    "inicio": "2026-12-22T23:20:47.335Z",
+    "fin": "2026-12-22T23:21:24.642Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 559,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-ourense-santiago",
+        "identificador": "esquema",
+        "t": 2450,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-ourense-santiago:bif-conxo:santiago",
+        "identificador": "detalle-tramo",
+        "t": 1839,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:a-coruna:uxes",
+        "identificador": "detalle-tramo",
+        "t": 1249,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:santiago:bif-rio-sar",
+        "identificador": "detalle-tramo",
+        "t": 1826,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/a-coruna",
+        "identificador": "recorrido",
+        "t": 998,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/a-coruna/ourense",
+        "identificador": "recorrido",
+        "t": 829,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 15,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 72
+  }
+}

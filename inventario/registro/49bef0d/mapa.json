@@ -1,0 +1,32 @@
+{
+  "commit": "49bef0dff44a6b4b44977facbed6202c3554a186",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Comprobar las plazas Avant compartidas en Galicia En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-ourense-santiago",
+      "comprobado": "2026-12-22T23:20:39.438Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10695,
+        11245,
+        11862
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-ourense-santiago",
+      "comprobado": "2026-12-22T23:20:48.364Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7242,
+        8007,
+        8679
+      ],
+      "errores": 0
+    }
+  ]
+}
