@@ -122,7 +122,8 @@
         "lon": 2.1938582,
         "lat": 41.4362694
       },
-      "reference_pk_km": 113.215
+      "reference_pk_km": 113.215,
+      "description": "Desde El Clot, los regionales de la R11 pasan por el interior de La Sagrera sin detenerse allí. La línea 270 sigue por Sant Andreu hacia Granollers y Girona. Las vías de la 276 se separan hacia la costa por Mataró."
     },
     {
       "id": "granollers-centre",

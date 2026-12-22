@@ -139,6 +139,18 @@ def test_nodes_stations_and_dashed_lines(line: BuiltNetwork) -> None:
     assert all(n.offset_m < 70 for n in line.nodes)
 
 
+def test_r11_uses_line_270_without_a_stop_at_la_sagrera(line: BuiltNetwork) -> None:
+    clot = NODES.index("barcelona-el-clot")
+    segment = line.segments[clot]
+    assert segment.id == f"{LINE}:barcelona-el-clot:barcelona-sant-andreu"
+    assert segment.from_node.spec.adif_code == "79009"
+    assert segment.to_node.spec.adif_code == "79004"
+    assert segment.tracks == 2
+    assert segment.length_km == pytest.approx(3.21, abs=0.03)
+    assert "La Sagrera sin detenerse" in (segment.to_node.spec.description or "")
+    assert not any(n.spec.adif_code == "79002" for n in line.nodes)
+
+
 def test_it_shares_sants_and_girona_with_the_high_speed_line(line: BuiltNetwork) -> None:
     """Barcelona-Sants y Girona las define la alta velocidad, que va antes en la importación: esta
     línea las incorpora sin moverlas, y aquella ya no sale a trazos desde Girona. Figueres no es

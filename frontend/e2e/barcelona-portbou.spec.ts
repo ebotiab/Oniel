@@ -49,6 +49,15 @@ test.describe('La línea Barcelona – Girona – Portbou', () => {
     await expect(ficha).not.toContainText('Línea convencional Girona – Portbou')
   })
 
+  test('la R11 sigue por Sant Andreu y la línea de Mataró se separa', async ({ page }) => {
+    await page.goto('/nodo/barcelona-sant-andreu')
+    const ficha = page.getByTestId('detalle-nodo')
+    await expect(ficha.getByRole('heading', { name: 'Barcelona-Sant Andreu' })).toBeVisible()
+    await expect(ficha).toContainText('La Sagrera sin detenerse allí')
+    await expect(ficha).toContainText('La línea 270 sigue por Sant Andreu hacia Granollers')
+    await expect(ficha).toContainText('Las vías de la 276 se separan hacia la costa por Mataró')
+  })
+
   test('Portbou distingue los dos anchos de vía hasta la frontera', async ({ page }) => {
     await page.goto('/nodo/portbou')
     const ficha = page.getByTestId('detalle-nodo')
