@@ -342,3 +342,44 @@ def test_los_regionales_de_miranda_usan_el_mismo_cambiador_que_el_intercity() ->
     assert fechas == {
         (n, DIA + dt.timedelta(days=i)) for n in ("37437", "37438") for i in range(37)
     }
+
+
+def test_los_regionales_de_salamanca_y_miranda_se_relevan_en_valladolid() -> None:
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    partes = {
+        "37431": ("00631", 1, ["30100", "32004", "32003", "32002", "10500", "10600"]),
+        "37631": ("00631", 2, ["10600", "11014", "11200"]),
+        "37632": ("00632", 1, ["11200", "11014", "10600"]),
+        "37432": ("00632", 2, ["10600", "10504", "10503", "10502", "10501", "10500", "30100"]),
+    }
+    comprobados = set()
+    for (codigo, dia), viaje in feed.shared_runs.items():
+        billete = feed.trips[codigo]
+        numero = billete.train_number
+        if numero not in partes:
+            continue
+        tren = feed.trips[viaje]
+        comercial, orden, paradas = partes[numero]
+        assert tren.train_number == comercial and tren.product == "Intercity"
+        assert billete.product == "Regional" and billete.shared_ticket
+        assert feed.seat_order[codigo, dia] == orden
+        assert [p.stop_id for p in billete.stop_times] == paradas
+        assert (
+            dia in feed.service_dates[billete.service_id]
+            and dia in feed.service_dates[tren.service_id]
+        )
+        assert (numero, dia) not in comprobados
+        comprobados.add((numero, dia))
+        va = next(p for p in tren.stop_times if p.stop_id == "10600")
+        extremo = billete.stop_times[-1] if orden == 1 else billete.stop_times[0]
+        if orden == 1:
+            assert extremo.arrival_s == va.arrival_s
+        else:
+            assert extremo.departure_s == va.departure_s
+        assert va.departure_s - va.arrival_s == 120
+    assert comprobados == {(n, DIA + dt.timedelta(days=i)) for n in partes for i in range(37)}

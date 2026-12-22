@@ -15758,6 +15758,81 @@
               "2026-12-24"
             ]
           }
+        },
+        {
+          "source_id": "renfe-salamanca-zaragoza-2026-11",
+          "trip_ids": [
+            "3743112026-12-18",
+            "3743112027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37431",
+            "train_number": "00631",
+            "product": "Intercity",
+            "stops": [
+              "30100",
+              "32004",
+              "32003",
+              "32002",
+              "10500",
+              "10600"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-salamanca-zaragoza-2026-11",
+          "trip_ids": [
+            "3743212026-12-18",
+            "3743212027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37432",
+            "train_number": "00632",
+            "product": "Intercity",
+            "stops": [
+              "10600",
+              "10504",
+              "10503",
+              "10502",
+              "10501",
+              "10500",
+              "30100"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-salamanca-zaragoza-2026-11",
+          "trip_ids": [
+            "3763112026-12-18",
+            "3763112027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37631",
+            "train_number": "00631",
+            "product": "Intercity",
+            "stops": [
+              "10600",
+              "11014",
+              "11200"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-salamanca-zaragoza-2026-11",
+          "trip_ids": [
+            "3763212026-12-18",
+            "3763212027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37632",
+            "train_number": "00632",
+            "product": "Intercity",
+            "stops": [
+              "11200",
+              "11014",
+              "10600"
+            ]
+          }
         }
       ]
     },
@@ -23407,6 +23482,17 @@
       "coverage": "Posición del regional 18093 a las 09:59:29 del 20 de diciembre en 41.36681°, 2.112737°.",
       "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet. El campo de próxima parada menciona Vilanova pese al desvío. Se comprueba el movimiento desde Sants hacia L’Hospitalet por las coordenadas de las tres consultas.",
       "file": "raw/renfe/posiciones_renfe_2026-12-20_095929.json"
+    },
+    {
+      "id": "renfe-salamanca-zaragoza-2026-11",
+      "name": "Renfe, plazas regionales en el Intercity de Salamanca a Zaragoza",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%2017%20noviembre%20SC.pdf",
+      "license": "© Renfe. Consulta pública.",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Identidad de las ofertas de Regional de Salamanca a Valladolid y de Valladolid a Miranda de Ebro en ambos sentidos. Los días, las paradas, los horarios y los permisos proceden del GTFS de cada edición.",
+      "file": "raw/interrupciones/consultas_salamanca_2026-12-20.json",
+      "notes": "La relación del 17 de noviembre, página 10, reúne los tres números por sentido. Se han contrastado también las del 10, 11 y 12. Se citan los cuadros sin redistribuirlos."
     },
     {
       "id": "renfe-276-20-17056",
