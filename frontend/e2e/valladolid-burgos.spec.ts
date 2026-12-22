@@ -73,3 +73,16 @@ test('cada tren por Magaz recorre dos veces la entrada de Palencia y cuenta una 
   const cierre = await respuesta.json() as ClosureResult
   expect(cierre.items.map(x => x.service.train_number).sort()).toEqual(sentido)
 })
+
+test('el mapa conserva el punto de parada de la 100 en ambos lados de Valladolid', () => {
+  const indice = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as NetworkIndexOut
+  const contorno = (id: string) => {
+    const tramo = indice.segment_features.features.find(f => f.id === id)
+    if (tramo?.geometry.type !== 'LineString') throw new Error(id)
+    return tramo.geometry.coordinates
+  }
+  const desdeViana = contorno('madrid-avila-valladolid:viana:valladolid-campo-grande')
+  const aUniversidad = contorno('valladolid-burgos:valladolid-campo-grande:valladolid-universidad')
+  expect(desdeViana.at(-1)).toEqual([-4.726861, 41.641874])
+  expect(aUniversidad[0]).toEqual(desdeViana.at(-1))
+})
