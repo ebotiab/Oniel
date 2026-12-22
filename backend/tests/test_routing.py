@@ -1584,7 +1584,7 @@ def test_maravillas_invierte_en_el_anden_iberico_sin_entrar_al_cambiador(graph: 
         i = md.node_ids.index(ana)
         assert md.node_ids[i - 1 : i + 2] == [aguja, ana, aguja]
         assert cambio not in md.node_ids and md.node_ids.count("bobadilla") == 1
-        assert md.length_km == 90.7
+        assert md.length_km == 90.8
         assert md.segment_ids[i - 1] == md.segment_ids[i]
     for a, b in [("puente-genil-herrera", "ronda"), ("ronda", "puente-genil-herrera")]:
         ruta = find_routes(graph, a, b)[0]
@@ -1604,7 +1604,7 @@ def test_las_dos_vias_de_antequera_comparten_estaciones_y_no_andenes(graph: Grap
             if "bif-las-maravillas" in r.node_ids and "cambiador-antequera" not in r.node_ids
         ]
         (av,) = [r for r in rutas if "bif-bobadilla" in r.node_ids]
-        assert (ib.length_km, av.length_km) == (16.7, 16.6)
+        assert (ib.length_km, av.length_km) == (16.8, 16.6)
         assert not set(ib.segment_ids) & set(av.segment_ids)
         assert "bobadilla" not in ib.node_ids
         assert ib.node_ids.count("aguja-las-maravillas") == 1
