@@ -23359,6 +23359,78 @@
       "coverage": "Del 22 de diciembre de 2026 al 6 de enero de 2027. Dos salidas anuladas en Navidad y cuatro horarios hacia Barcelona contrastados con el GTFS regional.",
       "notes": "El 25 de diciembre no salen el 15738 de Barcelona a las 20:46 (página 2) ni el 15850 de Figueres a las 6:41 (página 4). En las páginas 3 y 4 figuran los trenes 15862 y 15866 desde Portbou a las 12:35 y 14:35. Los laborables el 15770 sale de Girona a las 6:14 y el 15868 de Figueres a las 15:46. El 24 de diciembre los dos GTFS difieren del cuadro en estas cuatro salidas y se mantienen las horas de los ficheros. Se cita el PDF sin redistribuirlo.",
       "file": "raw/interrupciones/consultas_2026-12-20_r11.json"
+    },
+    {
+      "id": "renfe-276-19-15032",
+      "name": "Paso del 15032 hacia Sants por la línea 276, salida del 19/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "Posición del regional 15032 a las 12:40:11 del 19 de diciembre en 41.36743°, 2.114515°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-19_124011.json"
+    },
+    {
+      "id": "renfe-276-20-15032",
+      "name": "Paso del 15032 hacia Sants por la línea 276, salida del 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Posición del regional 15032 a las 12:59:12 del 20 de diciembre en 41.367855°, 2.1159248°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-20_125912.json"
+    },
+    {
+      "id": "renfe-276-20-17050",
+      "name": "Paso del 17050 hacia Sants por la línea 276, salida del 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Posición del regional 17050 a las 17:30:35 del 20 de diciembre en 41.367958°, 2.1164286°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-20_173035.json"
+    },
+    {
+      "id": "renfe-276-20-18093",
+      "name": "Paso del 18093 hacia L’Hospitalet por la línea 276, salida del 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Posición del regional 18093 a las 09:59:29 del 20 de diciembre en 41.36681°, 2.112737°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet. El campo de próxima parada menciona Vilanova pese al desvío. Se comprueba el movimiento desde Sants hacia L’Hospitalet por las coordenadas de las tres consultas.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-20_095929.json"
+    },
+    {
+      "id": "renfe-276-20-17056",
+      "name": "Paso del 17056 hacia Sants por la línea 276, salida del 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Posición del regional 17056 a las 23:59:41 del 20 de diciembre en 41.36772°, 2.1154191°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-20_235941.json"
+    },
+    {
+      "id": "renfe-276-20-18096",
+      "name": "Paso del 18096 hacia Sants por la línea 276, salida del 20/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Posición del regional 18096 a las 00:04:29 del 21 de diciembre en 41.368004°, 2.1166656°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-21_000429.json"
     }
   ]
 }

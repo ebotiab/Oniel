@@ -14,7 +14,7 @@
     "reference_length_km": 3.964,
     "status": "disponible",
     "verification_source_id": "adif-tramos-v68",
-    "description": "Este tramo une el final de la línea de Vilafranca con Barcelona-Sants. En L’Hospitalet también se puede seguir por el enlace de Bellvitge.\n\nEl horario de los regionales desviados por Vilafranca no distingue los dos accesos. Aquí solo se cuentan las circulaciones que Renfe situó en este tramo el día del viaje. Un tren sin confirmación conserva su horario en las estaciones.",
+    "description": "Este tramo une el final de la línea de Vilafranca con Barcelona-Sants. En L’Hospitalet también se puede seguir por el enlace de Bellvitge.\n\nEl horario de los regionales desviados por Vilafranca no distingue los dos accesos. Aquí solo se cuentan las circulaciones que Renfe situó en este tramo el día del viaje. Un tren sin confirmación conserva su horario en las estaciones. El 20 de diciembre de 2026 se comprobó el paso en ambos sentidos. El 18093 iba de Barcelona a Tortosa y los trenes 15032, 17050, 17056 y 18096 entraron en Sants por aquí.",
     "geometry_source": {
       "source_id": "adif-tramos-v68",
       "parts": [
@@ -266,6 +266,48 @@
           "date": "2026-12-18",
           "from_stop_id": "71600",
           "source_id": "renfe-276-18-18096"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "15032",
+          "date": "2026-12-19",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-19-15032"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "15032",
+          "date": "2026-12-20",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-20-15032"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "17050",
+          "date": "2026-12-20",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-20-17050"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "18093",
+          "date": "2026-12-20",
+          "from_stop_id": "71801",
+          "source_id": "renfe-276-20-18093"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "17056",
+          "date": "2026-12-20",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-20-17056"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "18096",
+          "date": "2026-12-20",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-20-18096"
         }
       ]
     }

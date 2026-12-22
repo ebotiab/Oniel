@@ -91,13 +91,15 @@ test('el comparador mantiene los horarios sin atribuir el acceso de los trenes p
   }
 })
 
-test('la API separa los 56 viajes del plan y los doce pasos comprobados por la 276 @api', async ({ request }) => {
+test('la API separa los 56 viajes del plan y los dieciocho pasos comprobados por la 276 @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Requiere las consultas por fecha de la API.')
   const confirmados: Record<string, string[]> = {
     '15': ['17050', '18096'],
     '16': ['17050', '17056', '18096'],
     '17': ['17050', '17056', '18096'],
     '18': ['15032', '17050', '17056', '18096'],
+    '19': ['15032'],
+    '20': ['15032', '17050', '17056', '18093', '18096'],
   }
   for (const dia of ['11', '15', '16', '17', '18', '19', '20', '21', '22']) {
     const date = '2026-12-' + dia
@@ -115,7 +117,10 @@ test('la API separa los 56 viajes del plan y los doce pasos comprobados por la 2
     expect(interior.passes.map((p) => p.service.train_number).sort()).toEqual(enObras ? numeros : [])
     expect(interior.passes.filter((p) => p.km_increasing)).toHaveLength(enObras ? 4 : 0)
     expect(final.passes.map((p) => p.service.train_number).sort()).toEqual(confirmados[dia] ?? [])
-    expect(final.passes.every((p) => p.km_increasing && p.service.itinerary?.source_id)).toBe(true)
+    for (const p of final.passes) {
+      expect(p.km_increasing).toBe(p.service.train_number !== '18093')
+      expect(p.service.itinerary?.source_id).toBe('renfe-276-' + dia + '-' + p.service.train_number)
+    }
     for (const p of interior.passes) {
       const numero = p.service.train_number
       expect(p.service.itinerary).toEqual({ line_id: entrada, source_id: confirmados[dia]?.includes(numero) ? 'renfe-276-' + dia + '-' + numero : null })
@@ -131,7 +136,7 @@ test('la API separa los 56 viajes del plan y los doce pasos comprobados por la 2
       const { items } = await respuesta.json() as ClosureResult
       const ayer = items.filter((p) => p.from_previous_day)
       const hoy = items.filter((p) => !p.from_previous_day)
-      expect(ayer.map((p) => p.service.train_number)).toEqual(dia >= '16' && dia <= '19' ? ['18096'] : [])
+      expect(ayer.map((p) => p.service.train_number)).toEqual((dia >= '16' && dia <= '19') || dia === '21' ? ['18096'] : [])
       expect(hoy.map((p) => p.service.id).sort()).toEqual(final.passes.map((p) => p.service.id).sort())
       expect(items.every((p) => !p.from_next_day)).toBe(true)
       if (ayer.length) {
