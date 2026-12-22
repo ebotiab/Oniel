@@ -1,0 +1,38 @@
+{
+  "corte": "2026-12-22",
+  "sha256_anterior": "be7e6538663cbbcff60b458c207e308390c5987a67bc2bf6aff09e5277adb953",
+  "entrega_siguiente": {
+    "sha256": "77d3763f6c67dbfc20af7970a331d026d1ad1e86b49c04d017850c8987ae588d",
+    "estaciones": 16,
+    "rutas": 11,
+    "viajes": 65,
+    "fechas_activas": 236,
+    "primer_día": "2026-12-16",
+    "último_día": "2027-08-08",
+    "circulaciones": 8930,
+    "desde_el_corte": 8728,
+    "día_del_corte": 35,
+    "por_mes": {
+      "2026-12": 541,
+      "2027-01": 1087,
+      "2027-02": 1064,
+      "2027-03": 1217,
+      "2027-04": 1218,
+      "2027-05": 1257,
+      "2027-06": 1219,
+      "2027-07": 1239,
+      "2027-08": 88
+    }
+  },
+  "en_ambas_desde_el_corte": 8728,
+  "solo_en_la_anterior": {
+    "anteriores": 0,
+    "desde_el_corte": 0,
+    "por_fecha": {}
+  },
+  "solo_en_la_siguiente": {
+    "anteriores": 0,
+    "desde_el_corte": 0,
+    "por_fecha": {}
+  }
+}

@@ -28,3 +28,19 @@ python3 siguiente.py ouigo_2026-12-21_0920.zip ouigo_2026-12-22_0930.zip | diff 
 ```
 
 La copia del 22 contiene 8.930 circulaciones. Coinciden **las 8.728 desde el 22 de diciembre** hasta el 8 de agosto de 2027, en ambos sentidos, incluidos los fines de semana. Las 33 ausencias corresponden a fechas pasadas. Faltan los 27 trenes del 15 de diciembre y los TGV 6578 y 6619 de los días 17, 18 y 19. Se mantiene la edición del 21 que conserva esa oferta y coincide con la copia de Transitous. La desaparición posterior de un registro no acredita la cancelación del tren. Las posiciones de Renfe Data archivadas por Valfiguer para esos cuatro días solo identifican fuentes de Renfe y no resuelven la discrepancia de Ouigo.
+
+## Comprobación de las 15:30 del 22 de diciembre, hora de Madrid
+
+El [índice de Rail Radar](https://rubendominguez-bit.github.io/rail-radar-data/ouigo.json) pasó a referir la actualización del 22 a las 09:22 UTC. La [copia](https://rubendominguez-bit.github.io/rail-radar-data/ouigo-77d3763f6c67dbfc20af7970a331d026d1ad1e86b49c04d017850c8987ae588d.zip) procede de un intermediario y se atribuye al [Punto de Acceso Nacional](https://nap.transportes.gob.es/ConjuntoDato/Detail/1515), Ouigo y MITRAMS, con las [condiciones de reutilización del Ministerio](https://nap.transportes.gob.es/licencia-datos). La consulta directa del portal siguió devolviendo 403. Se conservan los [metadatos relevantes](radar/origen.json), el [archivo sin modificar](radar/ouigo_2026-12-22_1530.zip) y la [comparación](radar/contraste.json).
+
+El ZIP tiene otra huella, pero el contenido de cada uno de los diez ficheros coincide byte a byte con la entrega de las 09:30 UTC. Se confirman las 8.728 circulaciones desde el día 22. Se mantiene la edición del 21 que conserva 33 circulaciones anteriores adicionales. Quedan fuera el 13 y el 14.
+
+```sh
+python3 siguiente.py ouigo_2026-12-22_0930.zip radar/ouigo_2026-12-22_1530.zip | diff -u radar/contraste.json -
+python3 - <<'PY'
+from zipfile import ZipFile
+with ZipFile('ouigo_2026-12-22_0930.zip') as a, ZipFile('radar/ouigo_2026-12-22_1530.zip') as b:
+    assert sorted(a.namelist()) == sorted(b.namelist())
+    assert len(a.namelist()) == 10 and all(a.read(f) == b.read(f) for f in a.namelist())
+PY
+```
