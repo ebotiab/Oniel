@@ -375,6 +375,43 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             segment_counts(actual, cov, [f])
 
+    def test_dos_billetes_no_pueden_coincidir_en_un_tramo_o_par_de_paradas(self):
+        day = "2026-12-21"
+        rec = {
+            "número": "37431",
+            "otro": "00631",
+            "producto": "Regional",
+            "servicio": "Intercity",
+            "desde": "a",
+            "hasta": "b",
+            "paradas": "2",
+            "fechas": day,
+            "estado": "plazas documentadas #698",
+            "huella": "sha",
+        }
+        next_rec = rec | {"número": "37631", "desde": "b", "hasta": "c"}
+        calls = [("a", 0, 10), ("b", 60, 70), ("c", 120, 130)]
+        passes = [("L:a:b", True), ("L:b:c", True)]
+        src = {"edición": "fecha", "producto": "Regional", "sha256": "sha"}
+        second = src | {"paradas": calls[1:], "pasos": passes[1:]}
+        rows = {
+            ("renfe", "37431", day): [src | {"paradas": calls[:2], "pasos": passes[:1]}],
+            ("renfe", "37631", day): [second],
+            ("renfe", "00631", day): [
+                src | {"producto": "Intercity", "paradas": calls, "pasos": passes}
+            ],
+        }
+        for order in [[rec, next_rec], [next_rec, rec]]:
+            self.assertEqual(
+                plazas_por_dia(rows, {"fecha"}, day, order), {"37431": "00631", "37631": "00631"}
+            )
+        second["pasos"] = passes[:1]
+        with self.assertRaisesRegex(ValueError, "Se solapan"):
+            plazas_por_dia(rows, {"fecha"}, day, [rec, next_rec])
+        second.update({"paradas": calls[:2], "pasos": passes[1:]})
+        with self.assertRaisesRegex(ValueError, "Se solapan"):
+            plazas_por_dia(rows, {"fecha"}, day, [rec, rec | {"número": "37631"}])
+
     def test_plazas_documentadas_exigen_el_mismo_tren_y_sentido_en_esa_edicion(self):
         day = "2026-12-21"
         rec = {

@@ -169,7 +169,7 @@ def validate_coverage(coverage, api):
 def plazas_por_dia(compiled, active, day, records):
     """Solo agrupar billetes comprobados en el inventario de la edición correspondiente."""
     linked = {}
-    seen = set()
+    seen = {}
     for rec in records:
         if not rec["estado"].startswith("plazas documentadas #") or day not in rec["fechas"].split(
             ","
@@ -193,7 +193,6 @@ def plazas_por_dia(compiled, active, day, records):
             number in linked
             or number in seen
             or train in linked
-            or train in seen
             or number == train
             or run["edición"] != ticket["edición"]
             or run["producto"] != rec["servicio"]
@@ -219,8 +218,15 @@ def plazas_por_dia(compiled, active, day, records):
         sections = {(p[0], p[1]) for p in ticket["pasos"] or ()}
         if not sections or not sections <= {(p[0], p[1]) for p in run["pasos"] or ()}:
             raise ValueError(f"Tramos o sentido distintos en {number} el {day}")
+        # Dos números de venta pueden encontrarse en Valladolid. Ni los
+        # intervalos entre paradas ni la vía recorrida pueden coincidir.
+        used_stops, used_sections = seen.setdefault(train, (set(), set()))
+        ids = {section for section, _ in sections}
+        if not used_stops.isdisjoint(legs) or not used_sections.isdisjoint(ids):
+            raise ValueError(f"Se solapan los billetes del {train} el {day}")
+        used_stops.update(legs)
+        used_sections.update(ids)
         linked[number] = train
-        seen.add(train)
     return linked
 
 

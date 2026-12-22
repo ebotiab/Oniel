@@ -48,7 +48,16 @@ MIRANDA = {
     ("37437", "00437"): ("11200", "04040", 37),
     ("37438", "00438"): ("04040", "11200", 37),
 }
-DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD | MIRANDA
+# Renfe agrupa las dos ofertas, una a cada lado de Valladolid, con
+# el número de la circulación en los cuadros de los días 10, 11, 12 y 17.
+SALAMANCA = {
+    ("37431", "00631"): ("30100", "10600", 37),
+    ("37432", "00632"): ("10600", "30100", 37),
+    ("37631", "00631"): ("10600", "11200", 37),
+    ("37632", "00632"): ("11200", "10600", 37),
+}
+PARADAS_SALAMANCA = {"37431": 6, "37432": 7, "37631": 3, "37632": 3}
+DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD | MIRANDA | SALAMANCA
 
 
 def solapes(trains, start):
@@ -113,6 +122,7 @@ def informe(pairs, numbers):
                 or service != ("AVE" if avant else comercial)
                 or (avant and key[6] != 2)
                 or ((code, other) in MIRANDA and key[6] != 7)
+                or ((code, other) in SALAMANCA and key[6] != PARADAS_SALAMANCA[code])
             ):
                 raise ValueError(f"Ha cambiado el servicio de {code}")
             if common != days:
@@ -126,6 +136,8 @@ def informe(pairs, numbers):
                 state = "plazas documentadas #671"
             if (code, other) in MIRANDA:
                 state = "plazas documentadas #676"
+            if (code, other) in SALAMANCA:
+                state = "plazas documentadas #698"
             if usados[code] & days:
                 raise ValueError(f"Más de un tren asignado a {code} en la misma fecha")
             usados[code].update(days)

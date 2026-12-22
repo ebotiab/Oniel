@@ -5,7 +5,16 @@ from datetime import timedelta
 from unittest import TestCase
 
 from horarios import Call, Train
-from plazas import CALATAYUD, CORTE, DOCUMENTADAS, EXTREMADURA, MIRANDA, informe, solapes
+from plazas import (
+    CALATAYUD,
+    CORTE,
+    DOCUMENTADAS,
+    EXTREMADURA,
+    MIRANDA,
+    PARADAS_SALAMANCA,
+    informe,
+    solapes,
+)
 
 
 class Coincidencias(TestCase):
@@ -69,7 +78,15 @@ class BilletesComprobados(TestCase):
             if (c, n) in CALATAYUD:
                 pares[c, "AVANT", n, "AVE", a, b, 2] = fechas
             else:
-                pares[c, "Regional", n, producto, a, b, 7 if (c, n) in MIRANDA else 2] = fechas
+                pares[
+                    c,
+                    "Regional",
+                    n,
+                    producto,
+                    a,
+                    b,
+                    7 if (c, n) in MIRANDA else PARADAS_SALAMANCA.get(c, 2),
+                ] = fechas
             dias.setdefault(c, set()).update(fechas)
             dias[n] = fechas
         pares["17999", "Regional", "00999", "Intercity", "35400", "37606", 2] = {CORTE}
@@ -80,6 +97,7 @@ class BilletesComprobados(TestCase):
         self.assertEqual(len(EXTREMADURA), 8)
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #671"), 171)
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #676"), 74)
+        self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #698"), 148)
         self.assertEqual(len(dias["34963"]), 23)
         dias["37392"] = dias["37392"] - {CORTE}
         with self.assertRaisesRegex(ValueError, "Faltan billetes"):
