@@ -11969,5 +11969,41 @@
     "consulta": "2026-12-20T20:57:31+01:00",
     "sha256": "427733f5fd65fe021d1e77b8b022a0e8fba4aae71771a77c2f85d6290cf847cd",
     "archivo": "originales/osm-clot-18371631_2026-12-20.json.gz"
+  },
+  "ign-antequera-andenes": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Situación del haz ferroviario de Antequera AV. El eje FFCC_TR290000001131 se utiliza para acotar la separación entre plataformas. No identifica el punto de parada.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=37.02794,-4.56447,37.03077,-4.55851,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:02:37+01:00",
+    "sha256": "83a9adf8e84a4a3c7af608724c2deb807de1d6847dc1b2ae12d51fdffba52717",
+    "archivo": "originales/ign-antequera-andenes_2026-12-19.gml.gz"
+  },
+  "osm-antequera-20332963": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/20332963/history",
+    "sha256_descarga": "c8b4759972b9865b098658d0d8f7b6bd131bc1a8624af48e5b9f8f0d7b52f6a4",
+    "uso": "Situar el punto de parada del andén de ancho ibérico dentro de la estación 02030 y distinguir la topera y las vías de alta velocidad. Se omiten los nombres e identificadores de usuarios.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/20332963/full.json",
+    "consulta": "2026-12-20T22:17:40+01:00",
+    "sha256": "827e9e297c8ac7baa37b994b554ecf23030f3eecb9150bace2fba8560f55d956",
+    "archivo": "originales/osm-antequera-20332963_2026-12-20.json.gz"
+  },
+  "osm-antequera-20962535": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/20962535/history",
+    "sha256_descarga": "872073509f1d61826d487960460ac8b7d09aa41c4856eedc469b0dad133a9d7d",
+    "uso": "Situar el punto de parada del andén de ancho ibérico dentro de la estación 02030 y distinguir la topera y las vías de alta velocidad. Se omiten los nombres e identificadores de usuarios.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/20962535/full.json",
+    "consulta": "2026-12-20T22:17:26+01:00",
+    "sha256": "82071479a15542a1d9681b135828e1a44dee982ddd9a95ffef79980ed309caa3",
+    "archivo": "originales/osm-antequera-20962535_2026-12-20.json.gz"
   }
 }

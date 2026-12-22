@@ -21,6 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
+import anden_antequera
 import bilbao_pasaia
 import clot
 import eje_atlantico as atlantico
@@ -147,6 +148,7 @@ class Section:
     granada: Contraste036 | None = None
     san_nicolas: tuple[LineString, LineString] | None = None
     clot: clot.Paso | None = None
+    extremo_468: Point | None = None
 
 
 @dataclass(frozen=True)
@@ -653,6 +655,9 @@ class Network:
             raise ValueError("Correcciones solapadas en Pravia")
         changed.update(accesos_pravia)
         self.points["05325"] = parada_pravia
+        anden = anden_antequera.contrastar(
+            lambda k: checked_path(records, k, base), project(lines[anden_antequera.SECCION])
+        )
         control_clot = clot.preparar(
             lambda k: checked_path(records, k, base), lambda k: project(lines[k])
         )
@@ -809,6 +814,7 @@ class Network:
                 via_712=via_712 if key == "017120010" else None,
                 granada=control_granada.get(key),
                 clot=control_clot.get(key),
+                extremo_468=anden if key == anden_antequera.SECCION else None,
             )
             if key == miranda.ENTRADA:
                 # A partir de la aguja la 700 comparte la 100 hasta 11200.

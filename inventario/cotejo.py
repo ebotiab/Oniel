@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 import altsasu
+import anden_antequera
 import clot
 import eje_atlantico
 import extremadura
@@ -1253,6 +1254,16 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if (
+                    part.section.extremo_468 is not None
+                    and part.start == 0
+                    and part.end == part.section.length
+                    and spans == [(0, part.length)]
+                ):
+                    modelo = manifest[f"lines/{anden_antequera.LINEA}.json"]
+                    anden_antequera.comprobar_extremo(
+                        part.section.extremo_468, segment_lines(modelo)
+                    )
                 if (
                     part.section.key == orihuela.MONFORTE
                     and orihuela.LAV in lines
