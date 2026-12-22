@@ -451,6 +451,21 @@ class Contraste(unittest.TestCase):
             ("renfe", "04", day): [ave],
         }
         self.assertEqual(plazas_por_dia(pareja, {"fecha"}, day, [avant]), {"37": "04"})
+        ticket_avlo = avant | {
+            "servicio": "AVLO",
+            "estado": "plazas documentadas #710",
+            "número": "34154",
+            "otro": "04154",
+        }
+        ofertas = {
+            ("renfe", "34154", day): [corto | {"producto": "Avant"}],
+            ("renfe", "04154", day): [largo],
+        }
+        self.assertEqual(plazas_por_dia(ofertas, {"fecha"}, day, [ticket_avlo]), {"34154": "04154"})
+        for cambio in ({"estado": "plazas documentadas #671"}, {"servicio": "AVE"}):
+            with self.assertRaisesRegex(ValueError, "incoherente"):
+                plazas_por_dia(ofertas, {"fecha"}, day, [ticket_avlo | cambio])
+
         with self.assertRaisesRegex(ValueError, "incoherente"):
             link(ave, avant)
         with self.assertRaisesRegex(ValueError, "incoherente"):

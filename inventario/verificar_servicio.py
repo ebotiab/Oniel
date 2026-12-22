@@ -24,6 +24,7 @@ import pasillo
 from contraste_horario import FRENCH_STATIONS, declared, load_services, read_tsv
 from control import dump, table
 from cotejo import verify_release
+from plazas import AVLO_GALICIA, GALICIA
 
 PROD = "https://oniel-api-5e63.onrender.com"
 LOCAL = "http://127.0.0.1:8022"
@@ -188,7 +189,9 @@ def plazas_por_dia(compiled, active, day, records):
         if len(tickets) != 1 or len(runs) != 1:
             raise ValueError(f"No hay una única pareja de tren y billete para {number} el {day}")
         ticket, run = tickets[0], runs[0]
-        avant = rec["estado"] == "plazas documentadas #671"
+        galicia = rec["estado"] == "plazas documentadas #710"
+        avant = rec["estado"] == "plazas documentadas #671" or galicia
+        marca = "AVLO" if galicia and train in AVLO_GALICIA else "AVE"
         if (
             number in linked
             or number in seen
@@ -198,7 +201,8 @@ def plazas_por_dia(compiled, active, day, records):
             or run["producto"] != rec["servicio"]
             or ticket["producto"] != ("Avant" if avant else "Regional")
             or rec["producto"] != ("AVANT" if avant else "Regional")
-            or (avant and run["producto"] != "AVE")
+            or (avant and run["producto"] != marca)
+            or (galicia and (number, train) not in GALICIA)
         ):
             raise ValueError(f"Relación de billetes incoherente para {number} el {day}")
         calls = ticket["paradas"]

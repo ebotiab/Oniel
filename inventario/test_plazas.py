@@ -10,6 +10,7 @@ from plazas import (
     CORTE,
     DOCUMENTADAS,
     EXTREMADURA,
+    GALICIA,
     MIRANDA,
     PARADAS_SALAMANCA,
     informe,
@@ -77,6 +78,9 @@ class BilletesComprobados(TestCase):
             producto = "AVLO" if c in ("37121", "37190") else "Intercity"
             if (c, n) in CALATAYUD:
                 pares[c, "AVANT", n, "AVE", a, b, 2] = fechas
+            elif (c, n) in GALICIA:
+                marca = "AVLO" if c in ("34154", "34295", "34334", "34405") else "AVE"
+                pares[c, "AVANT", n, marca, a, b, 2 if c == "34475" else 3] = fechas
             else:
                 pares[
                     c,
@@ -99,9 +103,20 @@ class BilletesComprobados(TestCase):
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #676"), 74)
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #698"), 148)
         self.assertEqual(len(dias["34963"]), 23)
+        self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #710"), 331)
         dias["37392"] = dias["37392"] - {CORTE}
         with self.assertRaisesRegex(ValueError, "Faltan billetes"):
             list(informe(pares, dias))
+
+    def test_ourense_y_santiago_conservan_la_marca_y_el_extremo_del_billete(self):
+        for c, n, p, b, t in [
+            ("34475", "04475", "AVE", "31412", 3),
+            ("34154", "04154", "AVE", "22100", 3),
+            ("34295", "04295", "AVLO", "31412", 2),
+        ]:
+            k = (c, "AVANT", n, p, GALICIA[c, n][0], b, t)
+            with self.assertRaisesRegex(ValueError, "Ha cambiado el servicio"):
+                list(informe({k: {CORTE}}, {c: {CORTE}, n: {CORTE}}))
 
     def test_no_basta_el_numero_si_cambia_el_producto_o_el_recorrido(self):
         for p, a, b in [

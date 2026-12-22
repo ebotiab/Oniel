@@ -57,7 +57,23 @@ SALAMANCA = {
     ("37632", "00632"): ("11200", "10600", 37),
 }
 PARADAS_SALAMANCA = {"37431": 6, "37432": 7, "37631": 3, "37632": 3}
-DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD | MIRANDA | SALAMANCA
+# Números agrupados por Renfe en los cuadros del 10, 12 y 17 de noviembre.
+# La marca corresponde al horario contrastado de diciembre.
+GALICIA = {
+    ("34154", "04154"): ("31412", "22100", 28),
+    ("34295", "04295"): ("22100", "31412", 28),
+    ("34314", "04314"): ("31412", "22100", 28),
+    ("34334", "04334"): ("31412", "22100", 20),
+    ("34345", "04345"): ("22100", "31412", 76),
+    ("34364", "04364"): ("31412", "22100", 22),
+    ("34375", "04375"): ("22100", "31412", 28),
+    ("34395", "04395"): ("22100", "31412", 28),
+    ("34404", "04404"): ("31412", "22100", 17),
+    ("34405", "04405"): ("22100", "31412", 28),
+    ("34475", "04475"): ("22100", "31400", 28),
+}
+AVLO_GALICIA = {"04154", "04295", "04334", "04405"}
+DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD | MIRANDA | SALAMANCA | GALICIA
 
 
 def solapes(trains, start):
@@ -114,13 +130,15 @@ def informe(pairs, numbers):
         common = days & numbers.get(code, set()) & numbers.get(other, set())
         state = "revisar"
         if (code, other) in DOCUMENTADAS:
-            avant = (code, other) in CALATAYUD
+            galicia = (code, other) in GALICIA
+            avant = (code, other) in CALATAYUD or galicia
+            marca = "AVLO" if other in AVLO_GALICIA else "AVE"
             comercial = "AVLO" if other in {"04121", "04190"} else "Intercity"
             if (
                 (first, last) != (DOCUMENTADAS[code, other][:2])
                 or product != ("AVANT" if avant else "Regional")
-                or service != ("AVE" if avant else comercial)
-                or (avant and key[6] != 2)
+                or service != (marca if avant else comercial)
+                or (avant and key[6] != (3 if galicia and code != "34475" else 2))
                 or ((code, other) in MIRANDA and key[6] != 7)
                 or ((code, other) in SALAMANCA and key[6] != PARADAS_SALAMANCA[code])
             ):
@@ -133,7 +151,7 @@ def informe(pairs, numbers):
                 else "plazas documentadas #594"
             )
             if avant:
-                state = "plazas documentadas #671"
+                state = "plazas documentadas #710" if galicia else "plazas documentadas #671"
             if (code, other) in MIRANDA:
                 state = "plazas documentadas #676"
             if (code, other) in SALAMANCA:
