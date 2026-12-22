@@ -17,6 +17,12 @@ from oniel.db.pool import connect
 
 REGIONAL = "0024_billetes_consecutivos"
 NUMERO = "0025_indice_numero_tren"
+CONSULTAS = [
+    "0026_paradas_por_bloques",
+    "0027_indice_paradas",
+    "0028_indice_fechas",
+    "0029_indice_pasos",
+]
 
 
 @asynccontextmanager
@@ -40,6 +46,14 @@ async def anterior() -> AsyncGenerator[asyncpg.Connection]:
             CREATE UNIQUE INDEX service_dates_regional_idx
                 ON service_dates (dataset_id, train_service_id, service_date)
                 WHERE train_service_id IS NOT NULL;
+            CREATE INDEX service_dates_date_idx ON service_dates (service_date, dataset_id);
+            CREATE TEMP TABLE service_stops (stop_id text);
+            INSERT INTO service_stops VALUES ('60911'), ('60911'), ('60913');
+            CREATE INDEX service_stops_stop_idx ON service_stops (stop_id);
+            CREATE TEMP TABLE service_segment_passes (segment_id text);
+            CREATE INDEX service_segment_passes_segment_idx
+                ON service_segment_passes (segment_id);
+            INSERT INTO service_segment_passes VALUES ('acceso'), ('acceso'), ('otro');
             INSERT INTO service_dates VALUES ('edición', '00631', '2026-12-21');
             """)
         await conn.execute(
@@ -53,7 +67,7 @@ async def anterior() -> AsyncGenerator[asyncpg.Connection]:
 async def test_preparar_libera_el_bloqueo_y_conserva_los_billetes() -> None:
     async with anterior() as conn:
         limit = await conn.fetchval("SHOW lock_timeout")
-        assert await migrate.prepare_for_import(conn) == [REGIONAL, NUMERO]
+        assert await migrate.prepare_for_import(conn) == [REGIONAL, NUMERO, *CONSULTAS]
         assert not conn.is_in_transaction()
         assert await conn.fetchval("SHOW lock_timeout") == limit
         assert await conn.fetchval("SELECT seat_order FROM service_dates") == 1
@@ -116,7 +130,7 @@ async def test_no_prepara_esquemas_incompletos() -> None:
 
 
 @requires_db
-async def test_desde_0024_solo_cambia_el_indice_de_numero() -> None:
+async def test_desde_0024_solo_cambia_la_definicion_del_indice_de_numero() -> None:
     async with anterior() as conn:
         await migrate._apply(conn, migrate.MIGRATIONS_DIR / f"{REGIONAL}.sql")
         await conn.execute("""
@@ -125,7 +139,7 @@ async def test_desde_0024_solo_cambia_el_indice_de_numero() -> None:
                 FROM generate_series(1, 20000) n
         """)
         before = await conn.fetch("SELECT * FROM services ORDER BY dataset_id, id")
-        assert await migrate.prepare_for_import(conn) == [NUMERO]
+        assert await migrate.prepare_for_import(conn) == [NUMERO, *CONSULTAS]
         assert not conn.is_in_transaction()
         assert await conn.fetchval("SELECT to_regclass('services_train_number_idx') IS NULL")
         assert (
@@ -186,6 +200,135 @@ async def test_una_version_fuera_de_secuencia_no_se_adelanta() -> None:
         assert await migrate.prepare_for_import(conn) == []
         assert REGIONAL not in await migrate.applied_versions(conn)
         assert await conn.fetchval("SELECT to_regclass('services_train_number_idx') IS NOT NULL")
+
+
+@requires_db
+async def test_si_no_caben_los_dos_indices_se_conservan_los_trenes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with anterior() as conn:
+        original = migrate._apply
+        await original(conn, migrate.MIGRATIONS_DIR / f"{REGIONAL}.sql")
+        estados = []
+
+        async def espacio_limitado(db: asyncpg.Connection, path: Path) -> None:
+            if path.stem == NUMERO:
+                existe = await db.fetchval(
+                    "SELECT to_regclass('services_train_number_idx') IS NOT NULL"
+                )
+                estados.append(existe)
+                if existe:
+                    raise asyncpg.DiskFullError("no caben los dos índices")
+                assert (
+                    await db.fetchval("SELECT count(*) FROM services WHERE train_number='04475'")
+                    == 2
+                )
+            await original(db, path)
+
+        monkeypatch.setattr(migrate, "_apply", espacio_limitado)
+        assert await migrate.prepare_for_import(conn) == [NUMERO, *CONSULTAS]
+        assert estados == [True, False]
+        assert await conn.fetchval("SELECT to_regclass('services_train_number_brin') IS NOT NULL")
+        assert await conn.fetchval("SELECT count(*) FROM services WHERE train_number='04475'") == 2
+        assert await migrate.prepare_for_import(conn) == []
+
+
+@requires_db
+async def test_una_interrupcion_tras_liberar_espacio_se_puede_reanudar(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with anterior() as conn:
+        await migrate._apply(conn, migrate.MIGRATIONS_DIR / f"{REGIONAL}.sql")
+        with monkeypatch.context() as m:
+            m.setattr(migrate, "_apply", AsyncMock(side_effect=asyncpg.DiskFullError()))
+            with pytest.raises(asyncpg.DiskFullError):
+                await migrate.prepare_for_import(conn)
+        assert NUMERO not in await migrate.applied_versions(conn)
+        assert await conn.fetchval("SELECT to_regclass('services_train_number_idx') IS NULL")
+        assert await conn.fetchval("SELECT count(*) FROM services WHERE train_number='04475'") == 2
+        with pytest.raises(asyncpg.UniqueViolationError):
+            await conn.execute("INSERT INTO services VALUES ('edición','a','99999')")
+        assert await migrate.prepare_for_import(conn) == [NUMERO, *CONSULTAS]
+
+
+@requires_db
+async def test_no_se_libera_un_indice_de_otra_columna_ni_uno_unico(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with anterior() as conn:
+        await migrate._apply(conn, migrate.MIGRATIONS_DIR / f"{REGIONAL}.sql")
+        monkeypatch.setattr(migrate, "_apply", AsyncMock(side_effect=asyncpg.DiskFullError()))
+        for ddl in (
+            "CREATE INDEX services_train_number_idx ON services (dataset_id)",
+            "CREATE UNIQUE INDEX services_train_number_idx ON services (id)",
+        ):
+            await conn.execute("DROP INDEX pg_temp.services_train_number_idx")
+            await conn.execute(ddl)
+            with pytest.raises(asyncpg.DiskFullError):
+                await migrate.prepare_for_import(conn)
+            assert await conn.fetchval(
+                "SELECT to_regclass('services_train_number_idx') IS NOT NULL"
+            )
+        assert NUMERO not in await migrate.applied_versions(conn)
+
+
+@requires_db
+async def test_el_fallo_antes_de_la_0024_conserva_los_dos_indices(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with anterior() as conn:
+        monkeypatch.setattr(migrate, "_apply", AsyncMock(side_effect=asyncpg.DiskFullError()))
+        with pytest.raises(asyncpg.DiskFullError):
+            await migrate.prepare_for_import(conn)
+        for name in ("services_train_number_idx", "service_dates_regional_idx"):
+            assert await conn.fetchval("SELECT to_regclass($1) IS NOT NULL", name)
+        assert not {REGIONAL, NUMERO} & await migrate.applied_versions(conn)
+
+
+@requires_db
+@pytest.mark.parametrize("fallo", CONSULTAS)
+async def test_cada_paso_recupera_el_espacio_sin_perder_las_consultas(
+    fallo: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async with anterior() as conn:
+        original = migrate._apply
+
+        async def indices() -> list[str]:
+            return [
+                r["def"]
+                for r in await conn.fetch("""
+                    SELECT pg_get_indexdef(indexrelid) AS def FROM pg_index
+                    WHERE indrelid IN ('service_stops'::regclass, 'service_dates'::regclass,
+                                       'service_segment_passes'::regclass)
+                      AND NOT indisunique ORDER BY indexrelid::regclass::text
+                    """)
+            ]
+
+        async def interrumpir(db: asyncpg.Connection, path: Path) -> None:
+            await original(db, path)
+            if path.stem == fallo:
+                raise RuntimeError("interrupción de prueba")
+
+        antes = await indices()
+        assert len(antes) == 3
+        with monkeypatch.context() as m:
+            m.setattr(migrate, "_apply", interrumpir)
+            with pytest.raises(RuntimeError, match="interrupción"):
+                await migrate.prepare_for_import(conn)
+        pendientes = CONSULTAS[CONSULTAS.index(fallo) :]
+        assert not set(pendientes) & await migrate.applied_versions(conn)
+        assert len(await indices()) == 3
+        assert await conn.fetchval("SELECT count(*) FROM service_stops WHERE stop_id='60911'") == 2
+        assert await conn.fetchval("SELECT count(*) FROM service_dates WHERE seat_order=1") == 1
+        assert (
+            await conn.fetchval(
+                "SELECT count(*) FROM service_segment_passes WHERE segment_id='acceso'"
+            )
+            == 2
+        )
+        assert await migrate.prepare_for_import(conn) == pendientes
+        assert await indices() == antes
+        assert await migrate.prepare_for_import(conn) == []
 
 
 def test_solo_el_arranque_prepara_el_indice(monkeypatch: pytest.MonkeyPatch) -> None:
