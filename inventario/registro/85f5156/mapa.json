@@ -1,0 +1,32 @@
+{
+  "commit": "85f51568aa798668a11b1997dcbd3d78ee4acf10",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la R16 entre L’Aldea y Tortosa. Se contrasta el calendario de las dos supresiones de Navidad. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/tortosa-l-aldea",
+      "comprobado": "2026-12-22T12:39:46.832Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        11520,
+        12215,
+        12805
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/tortosa-l-aldea",
+      "comprobado": "2026-12-22T12:39:58.056Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9075,
+        9896,
+        10795
+      ],
+      "errores": 0
+    }
+  ]
+}

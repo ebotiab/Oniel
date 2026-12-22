@@ -1,0 +1,122 @@
+{
+  "commit": "85f51568aa798668a11b1997dcbd3d78ee4acf10",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T13:39:06+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T12:39:23.984Z",
+    "fin": "2026-12-22T12:40:10.852Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1222,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/tortosa-l-aldea",
+        "identificador": "esquema",
+        "t": 3282,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:tortosa:campredo",
+        "identificador": "detalle-tramo",
+        "t": 2402,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa",
+        "identificador": "detalle-tramo",
+        "t": 1725,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/tortosa/camarles-deltebre",
+        "identificador": "recorrido",
+        "t": 1770,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/camarles-deltebre/tortosa",
+        "identificador": "recorrido",
+        "t": 1562,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 43
+  },
+  "movil": {
+    "inicio": "2026-12-22T12:40:11.116Z",
+    "fin": "2026-12-22T12:40:53.661Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 474,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/tortosa-l-aldea",
+        "identificador": "esquema",
+        "t": 3259,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:tortosa:campredo",
+        "identificador": "detalle-tramo",
+        "t": 3066,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa",
+        "identificador": "detalle-tramo",
+        "t": 2861,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/tortosa/camarles-deltebre",
+        "identificador": "recorrido",
+        "t": 1422,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/camarles-deltebre/tortosa",
+        "identificador": "recorrido",
+        "t": 2303,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 44
+  }
+}

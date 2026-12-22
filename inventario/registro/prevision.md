@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 22 de diciembre de 2026 a las 13:19 en Madrid
+## Corte del 22 de diciembre de 2026 a las 13:45 en Madrid
 
 Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 19 a 64 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-123/ejes.tsv) y las [familias de recorridos](preparacion-104/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-124/ejes.tsv) y las [familias de recorridos](preparacion-105/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 4 | 43–132 | Mediana de los 119 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 4 | 43–132 | Mediana de los 120 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.039–3.534 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 1.177–3.786 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -844,3 +844,9 @@ Van 151 entregas verificadas. La mediana desde la apertura de la PR es de 30 min
 Se añaden tres entregas al [plan](plan_entregas.tsv). Se ha recuperado una edición [de Ouigo](horarios-20261222/) que coincide con la copia de Transitous en 8.963 circulaciones por fecha, aparecen 14 bajas de TER en [Portbou](sncf-20261222/) y cambian ocho números de [Renfe](renfe-20261222/). El 459994 de las 16:15 de Portbou a Cerbère figura como autocar y se excluye aunque la ruta K8 esté tipificada como tren.
 
 Con la misma muestra de 119 intervalos, los cuartiles de los 20 más recientes sitúan los 24 turnos entre 1.104 y 2.016 minutos. Tras el cruce con las cuatro zonas restantes y con la auditoría, el intervalo de trabajo identificado se sitúa entre 1.177 y 3.786 minutos. El cálculo incluye la R16, que sigue en pruebas tras agotar el tiempo disponible una comprobación de navegación en móvil. Su repetición aislada ha terminado en 46,5 segundos. No se han aumentado los límites de tiempo. El resultado depende del almacenamiento disponible y de las nuevas ediciones de horarios. El siguiente ajuste se hará al verificar la R16.
+
+### la R16 en Nochebuena y Navidad
+
+Desde las 20:16:47 hasta el [último control en producción](85f5156/) a las 13:45:27 transcurrieron 2488 min 40 s. Desde el último control de la entrega anterior a las 12:44:20 transcurrieron 61 min 07 s. La [PR #736](https://github.com/ebotiab/Oniel/pull/736) se abrió a las 13:02:04 y se fusionó a las 13:27:06. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51052328267) y la fusión llevaron 25 min 02 s. El despliegue y su verificación ocuparon 18 min 21 s.Se contrastan los trenes de Navidad de la R11, las dos cabeceras de Antequera AV y los avisos de la R16 entre Tortosa y Vinaròs. La cola incluye la revisión de CP en Badajoz del día 22. Los cuatro regionales conservan las horas en Badajoz y Elvas. Para el 481 y el 482 ya no consta el paso por la frontera en la fuente actual.
+
+Van 152 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 08 s en 137 ciclos de servidor. Entre entregas de datos hubo 120 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 24 entregas separadas. Sus turnos ocuparían entre 1104 y 2016 minutos dentro de la estimación. Se excluyen únicamente el 18135 de Nochebuena y el 18120 del día de Navidad. Siguen en revisión cuatro patrones de la R16 en #691. Rodalies retira el último regional de Barcelona a Tortosa el 24 de diciembre y el primero de regreso el 25. Se cotejan las circulaciones de las fechas contiguas y las del cambio de año.
