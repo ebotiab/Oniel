@@ -345,6 +345,12 @@ El 15639 sale de Cervera a las 19:17. Coinciden los nueve puntos y minutos con e
 
 `horarios_cargados.sql` conserva los días originales y los que efectivamente tiene cada viaje tras el relevo. Se cotejan los identificadores de edición, las huellas, la ausencia de solapes, las retiradas y las altas. El contraste de los días anteriores al cambio utiliza el calendario conservado. Para el [control publicado](registro/47d53cc/servicios.json) se contrastan las respuestas de la API con la importación aislada y los recuentos del viernes 15 de enero de 2027. El [control adicional](registro/47d53cc/relevo.json) atraviesa la fecha efectiva de cambio, la frontera de Portbou y los límites de vigencia. La edición de Ouigo acaba el 12 de diciembre.
 
+### Dos trenes de la R16 en Navidad
+
+El [aviso de Rodalies](https://rodalies.gencat.cat/ca/detalls/article/12_17_Reduccio_Nadal) rige del 22 de diciembre de 2026 al 6 de enero de 2027. El [cuadro de la R16](https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R16-A3-A-partir-22-16-26-NADAL.pdf) especifica que no sale el 18135 de Barcelona-Estació de França a Tortosa el 24 de diciembre (20:45, página 1, azul) ni el 18120 de Tortosa a Barcelona el 25 (5:44, página 2, amarillo). Se consultó el 20 de diciembre de 2026 a las 20:05:48 de Madrid. La huella SHA-256 es `8123915b1277f77a9ea32775e9a2c12e39038a54b3cc81acc64de530d7c96945`. El cuadro de la Generalitat se cita sin reproducirlo.
+
+[El control de esas dos fechas](navidad_r16.py) se aplica después de cotejar los dos ficheros de Renfe. Ambos mantienen los trenes. Si desaparecen de alguno, o si cambian los extremos o las horas, se exige revisar el aviso. El plan de Castelldefels ya había terminado. El cartel general menciona cambios también el 31 de diciembre y el 1 de enero, pero el cuadro de esta línea solo retira los dos trenes en las fechas señaladas.
+
 ### Horas ferroviarias de Sant Vicenç de Calders durante las obras
 
 El [contraste del plan](castelldefels.py) distingue las horas de llegada y de salida en Sant Vicenç de Calders (71600) del 15 al 21 de diciembre, ambos inclusive. Son 24 trenes en cada uno de los siete días. Se comprueban también el sábado y el domingo. Se usa el horario de obras de cada línea y la oferta nacional. El GTFS regional, filtrado por servicio, permite repetir el cotejo del 16 al 21. No cubre el 15. Se mantienen los límites de validez de cada fuente.

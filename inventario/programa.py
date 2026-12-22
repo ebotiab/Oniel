@@ -18,6 +18,7 @@ from el_chorro import contrastar as contrastar_chorro
 from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
 from huercal import contrastar as contrastar_huercal
+from navidad_r16 import navidad
 from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
 from r16 import DESVIOS, corregir, regional
@@ -417,6 +418,7 @@ def patterns(downloads: Path | None = None):
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
             grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
+            grouped = navidad(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         elif source == "rodalies":
             grouped = separar(grouped, reference, issues, SUBSETS)

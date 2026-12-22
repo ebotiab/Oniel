@@ -6,6 +6,7 @@ from unittest import TestCase
 from castelldefels import ajustar
 from datos_prueba import horarios_de_prueba
 from horarios import combine
+from navidad_r16 import navidad
 from ordinario import COMPLETOS, FECHAS, cotejar, resto, unir_18098, verificar_oferta
 from r16 import corregir, por_fecha
 
@@ -76,3 +77,28 @@ class Ordinario(TestCase):
         ]:
             with self.assertRaises(ValueError):
                 verificar_oferta(replace(t, calls=(*t.calls[:i], c, *t.calls[i + 1 :])), local)
+
+    def test_navidad_excluye_dos_fechas_sin_afectar_a_las_otras_50_salidas(self):
+        salidas = navidad(self.cotejados, self.regionales, Counter())
+        dias = por_fecha(t for t in salidas if t.number in {"18120", "18135"})
+        self.assertEqual(
+            {k for k in dias if k[0] in FECHAS},
+            {(d, n) for d in FECHAS for n in ("18120", "18135")}
+            - {(date(2026, 12, 24), "18135"), (date(2026, 12, 25), "18120")},
+        )
+        self.assertEqual(
+            {k for k in dias if k[0] not in FECHAS},
+            {
+                k
+                for k in por_fecha(t for t in self.cotejados if t.number in {"18120", "18135"})
+                if k[0] not in FECHAS
+            },
+        )
+
+    def test_si_el_gtfs_se_corrige_o_cambia_de_hora_hace_falta_revisar_el_aviso(self):
+        dia = date(2026, 12, 25)
+        tren = next(t for t in self.cotejados if t.number == "18120" and dia in t.dates)
+        for otro in (replace(tren, dates=tren.dates - {dia}), replace(tren, calls=tren.calls[1:])):
+            modificados = [otro if t is tren else t for t in self.cotejados]
+            with self.assertRaisesRegex(ValueError, "Navidad"):
+                navidad(modificados, self.regionales, Counter())
