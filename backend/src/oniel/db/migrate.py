@@ -32,27 +32,34 @@ async def lock_import(conn: asyncpg.Connection) -> None:
 
 
 async def prepare_for_import(conn: asyncpg.Connection) -> list[str]:
-    """Adelanta solo el cambio compatible 0023 → 0024 y libera sus bloqueos al terminar."""
+    """Adelanta solo los índices compatibles con la API anterior y libera sus bloqueos."""
     if conn.is_in_transaction():
         raise RuntimeError("La preparación necesita una transacción independiente")
-    target = "0024_billetes_consecutivos"
-    previous = {p.stem for p in list_migrations() if p.stem < target}
+    regional = "0024_billetes_consecutivos"
+    number = "0025_indice_numero_tren"
+    previous = {p.stem for p in list_migrations() if p.stem < regional}
     async with conn.transaction():
         if not await conn.fetchval("SELECT to_regclass('schema_migrations') IS NOT NULL"):
             return []
         rows = await conn.fetch("SELECT version FROM schema_migrations")
-        if {row["version"] for row in rows} != previous:
+        done = {row["version"] for row in rows}
+        if done == previous:
+            pending = [regional, number]
+        elif done == previous | {regional}:
+            pending = [number]
+        else:
             return []
         await lock_import(conn)
         # Otro arranque puede haber terminado la migración mientras esperábamos.
-        if await applied_versions(conn) != previous:
+        if await applied_versions(conn) != done:
             return []
         # El índice anterior solo libera espacio al confirmar. Evitar que su
         # sustitución bloquee las lecturas durante toda la carga de horarios.
         await conn.execute("SET LOCAL lock_timeout = '1500ms'")
         await conn.execute("SET LOCAL statement_timeout = '10s'")
-        await _apply(conn, MIGRATIONS_DIR / f"{target}.sql")
-        return [target]
+        for target in pending:
+            await _apply(conn, MIGRATIONS_DIR / f"{target}.sql")
+        return pending
 
 
 async def _apply(conn: asyncpg.Connection, path: Path) -> None:
