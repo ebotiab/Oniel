@@ -1,0 +1,168 @@
+{
+  "commit": "d3c171ba6805faf779fa2d914c82d849ce47ae58",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T14:29:27+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T13:30:15.244Z",
+    "fin": "2026-12-22T13:31:51.053Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2869,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/barcelona-sant-andreu",
+        "identificador": "detalle-nodo",
+        "t": 14197,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 4064,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:bif-arago:barcelona-el-clot",
+        "identificador": "detalle-tramo",
+        "t": 5285,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 6011,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-sant-andreu:granollers-centre",
+        "identificador": "detalle-tramo",
+        "t": 5930,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:colera:portbou",
+        "identificador": "detalle-tramo",
+        "t": 7704,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-el-clot/granollers-centre",
+        "identificador": "recorrido",
+        "t": 4629,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/granollers-centre/barcelona-el-clot",
+        "identificador": "recorrido",
+        "t": 2730,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 22,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 96
+  },
+  "movil": {
+    "inicio": "2026-12-22T13:31:51.369Z",
+    "fin": "2026-12-22T13:33:03.073Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 578,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/barcelona-sant-andreu",
+        "identificador": "detalle-nodo",
+        "t": 6184,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 7114,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:bif-arago:barcelona-el-clot",
+        "identificador": "detalle-tramo",
+        "t": 4293,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-el-clot:barcelona-sant-andreu",
+        "identificador": "detalle-tramo",
+        "t": 3204,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:barcelona-sant-andreu:granollers-centre",
+        "identificador": "detalle-tramo",
+        "t": 2905,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-girona-portbou:colera:portbou",
+        "identificador": "detalle-tramo",
+        "t": 3077,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-el-clot/granollers-centre",
+        "identificador": "recorrido",
+        "t": 6701,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/granollers-centre/barcelona-el-clot",
+        "identificador": "recorrido",
+        "t": 2456,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "oniel.vercel.app net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 70
+  }
+}

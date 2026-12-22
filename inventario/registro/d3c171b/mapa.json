@@ -1,0 +1,32 @@
+{
+  "commit": "d3c171ba6805faf779fa2d914c82d849ce47ae58",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la 270 entre Barcelona y Portbou. Se distingue el paso por Sant Andreu de la salida hacia Mataró. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/barcelona-girona-portbou",
+      "comprobado": "2026-12-22T13:30:53.619Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        27328,
+        28139,
+        28907
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/barcelona-girona-portbou",
+      "comprobado": "2026-12-22T13:31:32.010Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        33126,
+        34867,
+        36902
+      ],
+      "errores": 0
+    }
+  ]
+}
