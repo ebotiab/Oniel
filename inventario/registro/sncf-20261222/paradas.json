@@ -1,0 +1,50 @@
+[
+  {
+    "tren": "86985",
+    "respuesta": "2026-12-22T12:06:48.238Z",
+    "paradas": [
+      {
+        "parada": "Narbonne",
+        "hora_programada": "2026-12-22T13:53:00+01:00",
+        "anulada": false,
+        "mensaje": "EstimatedCall"
+      },
+      {
+        "parada": "Cerbère",
+        "hora_programada": "2026-12-22T15:33:00+01:00",
+        "anulada": true,
+        "mensaje": "EstimatedCall"
+      },
+      {
+        "parada": "Port-Bou",
+        "hora_programada": "2026-12-22T15:47:00+01:00",
+        "anulada": true,
+        "mensaje": "EstimatedCall"
+      }
+    ]
+  },
+  {
+    "tren": "86994",
+    "respuesta": "2026-12-22T16:53:09.185Z",
+    "paradas": [
+      {
+        "parada": "Port-Bou",
+        "hora_programada": "2026-12-22T16:02:00+01:00",
+        "anulada": true,
+        "mensaje": "RecordedCall"
+      },
+      {
+        "parada": "Cerbère",
+        "hora_programada": "2026-12-22T16:23:00+01:00",
+        "anulada": true,
+        "mensaje": "RecordedCall"
+      },
+      {
+        "parada": "Narbonne",
+        "hora_programada": "2026-12-22T18:07:00+01:00",
+        "anulada": false,
+        "mensaje": "EstimatedCall"
+      }
+    ]
+  }
+]

@@ -17,3 +17,17 @@ PYTHONPATH=. uv run --locked python registro/sncf-20261222/verificar.py | diff -
 [El resultado por tren y fecha](resultado.json) se obtiene de la edición del 18 en `originales`, de [la selección del 22](recorte.zip) y del [mensaje SIRI ET comprimido sin cambios](previsiones.xml.gz). Las huellas, la procedencia y los criterios del [recorte](seleccion.json) permiten comprobar las entradas de la comparación. Del [GTFS oficial](https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip) se preserva el recorte de los trenes internacionales completos de la ruta Paris - Espagne TGV y de los trenes entre Portbou y Cerbère. Se excluyen los autobuses. El emisor renueva los dos ficheros de origen en las mismas direcciones.
 
 Datos de SNCF Voyageurs, GTFS y [SIRI ET Lite](https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-estimated-timetable), bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). La selección y las bases derivadas de esta carpeta se ofrecen bajo la misma licencia. Esta carpeta mide los cambios de la fuente y se mantiene separada de las mediciones de producción.
+
+### Anulaciones en Portbou el 22 de diciembre
+
+La [respuesta de la tarde](tarde.xml.gz) de SNCF Voyageurs a las 17:53 de Madrid permite resolver la discrepancia con la tabla de SNCF Connect. El TER **86994** tenía programada la salida de Portbou a las 16:02. Su parada ya figura anulada en el registro de paso (`RecordedCall` con `Cancellation=true`). La de Cerbère también está anulada y el origen del servicio es Narbonne. En el sentido contrario, la [previsión de las 13:06](previsiones.xml.gz) del **86985** lleva la misma indicación para Cerbère y la llegada de las 15:47 a Portbou. En este caso se trata de una previsión (`EstimatedCall`).
+
+El [contraste de las paradas](paradas.json) respalda las dos bajas del GTFS del día 22. Se mantienen los otros trenes de la frontera y el histórico. Estos dos mensajes no acreditan el movimiento de los doce trenes del 23.
+
+El archivo de la tarde conserva sin cambios el XML de [SIRI ET Lite](https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-estimated-timetable), comprimido con gzip. Respuesta del 22 de diciembre de 2026 a las 16:53:09 UTC, consultada a las 17:54 de Madrid. La huella SHA-256 del XML descomprimido figura en [vuelta.py](vuelta.py). El original de SNCF Voyageurs y la base derivada se ofrecen bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+Después de verificar el GTFS, reproducir el control por parada desde `inventario`.
+
+```sh
+uv run --locked python registro/sncf-20261222/vuelta.py | diff -u registro/sncf-20261222/paradas.json -
+```
