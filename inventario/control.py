@@ -11,6 +11,7 @@ from pathlib import Path
 
 import alamedilla
 import pasillo
+import valladolid_100
 from accesos import REFERENCES, verify_pair
 from agujas import sin_repetir
 from catalogo import compare_catalogue
@@ -513,6 +514,23 @@ def compare(path, asof, output, material, *, local=False):
             data.update(segment_lines(manifest[name]))
     identified = verify_pair(refs, g.sections, data)
     dump(output, "villaverde", identified)
+    via, cota = valladolid_100.comprobar(
+        lambda k: checked_path(records, k), g.sections["011000165"].path
+    )
+    accesos = {}
+    for tramo in (valladolid_100.LLEGADA, valladolid_100.SALIDA):
+        clave = "lines/" + tramo.split(":")[0] + ".json"
+        if clave in manifest:
+            accesos.update(segment_lines(manifest[clave]))
+    paso = None
+    mismatches_100 = []
+    if {valladolid_100.LLEGADA, valladolid_100.SALIDA} <= accesos.keys():
+        paso = valladolid_100.comparar(
+            via, accesos[valladolid_100.LLEGADA], accesos[valladolid_100.SALIDA]
+        )
+        if not paso["continuo"]:
+            mismatches_100 = [("paso por el andén", "10600", str(paso))]
+
     same_ends = parallels(g)
     pairs = parallel_rules(g.sections, same_ends, links)
     results = contrast(axes, manifest, links, identified, pairs, g.sections)
@@ -548,7 +566,7 @@ def compare(path, asof, output, material, *, local=False):
     for x in results:
         bypart[f"{x['sección']}:{x['desde']}-{x['hasta']}"].append(x)
         ids.update(x["referencias"])
-    mismatches = []
+    mismatches = list(mismatches_100)
     anchors = []
     for key, lines in links.items():
         axis = axes[key]
@@ -713,6 +731,7 @@ def compare(path, asof, output, material, *, local=False):
         "diferencias": dict(Counter(i[0] for i in mismatches)),
         "catálogo_en_estudio": totals,
         "comprobaciones_de_integridad_fallidas": len(problems),
+        "control_100": {"cota_ign_m": round(cota, 3), "valladolid": paso},
         "cobertura_nacional": None,
     }
     dump(output, "resumen", summary)

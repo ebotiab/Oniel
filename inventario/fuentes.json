@@ -12325,5 +12325,65 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-21T00:04:53+01:00",
     "sha256": "2133b32d474d55d1364c9c62cedb042a9799ce3b683954da1566124294289f9e"
+  },
+  "osm-100-valladolid-1284411034": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1284411034/history",
+    "sha256_descarga": "1840675cf927a518e59ee5606d4a87e21d91931039301083c0854e2ad438551b",
+    "uso": "Paso de la línea 100 por Valladolid-Campo Grande en ancho ibérico. Contraste de la vía 1284411034 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1284411034/full.json",
+    "consulta": "2026-12-21T00:24:05+01:00",
+    "sha256": "89619fc04fe8b32f9d042a620b56dc6c74aaf778c831d2283846e4241b59a837",
+    "archivo": "originales/osm-100-valladolid-1284411034_2026-12-21.json.gz"
+  },
+  "osm-100-valladolid-1284411035": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1284411035/history",
+    "sha256_descarga": "48d2f413ea7faf740c34d64b58644525e772e03e136b53e2d503a4e9fd1694e7",
+    "uso": "Paso de la línea 100 por Valladolid-Campo Grande en ancho ibérico. Contraste de la vía 1284411035 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1284411035/full.json",
+    "consulta": "2026-12-21T00:24:49+01:00",
+    "sha256": "c464bafe4f5bac4663cea05295fd841f13b2a26fdb14e3f5ec193c62965d2dc3",
+    "archivo": "originales/osm-100-valladolid-1284411035_2026-12-21.json.gz"
+  },
+  "osm-100-valladolid-10492086": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/10492086/history",
+    "sha256_descarga": "c2ce30bf2c319326c752954d2e1cf1097f0a12e5448b0c52006e5d2803e9a6ac",
+    "uso": "Paso de la línea 100 por Valladolid-Campo Grande en ancho ibérico. Contraste de la relación 10492086 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/10492086.json",
+    "consulta": "2026-12-21T00:26:17+01:00",
+    "sha256": "1c2d77229e5af804654130d1beb72ec98d248be0687b89db5762197ab017766a",
+    "archivo": "originales/osm-100-valladolid-10492086_2026-12-21.json.gz"
+  },
+  "osm-100-valladolid-14348661": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/14348661/history",
+    "sha256_descarga": "46180dad317b8941137b714174fda1b8b9af7b40b75b6315fd08b470d9c7a915",
+    "uso": "Paso de la línea 100 por Valladolid-Campo Grande en ancho ibérico. Contraste de la relación 14348661 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/14348661.json",
+    "consulta": "2026-12-21T00:26:17+01:00",
+    "sha256": "2e833574db318754b3dd2f26ef91dd50e6e8696a7c34c3983e24ab67a747d1c3",
+    "archivo": "originales/osm-100-valladolid-14348661_2026-12-21.json.gz"
+  },
+  "osm-100-valladolid-14348662": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/14348662/history",
+    "sha256_descarga": "643e15667a5879a83264d7e319a4fe13e7e056ab2c40bbec895648c31508d683",
+    "uso": "Paso de la línea 100 por Valladolid-Campo Grande en ancho ibérico. Contraste de la relación 14348662 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/14348662.json",
+    "consulta": "2026-12-21T00:26:17+01:00",
+    "sha256": "fe2954dcf812a8f3c40dbb2f2e9c25c0f4ab751508118e7e7fdc46f21282fb3a",
+    "archivo": "originales/osm-100-valladolid-14348662_2026-12-21.json.gz"
   }
 }
