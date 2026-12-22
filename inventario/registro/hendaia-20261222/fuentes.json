@@ -18,18 +18,20 @@
   "osm-10025269": {
     "origen": "https://api.openstreetmap.org/api/0.6/relation/10025269/full.json",
     "consulta": "2026-12-22T20:34:49+01:00",
-    "sha256": "8f718dba8965a28ee3d311e1e7e6920a6872af20036d519e45da45a1529cb2f8",
+    "sha256": "40da97ba72a72c416ff23386b4fb8494d2c447a1f64d1fc301fdfc1123355f81",
     "autor": "Colaboradores de OpenStreetMap",
     "licencia": "ODbL 1.0",
-    "fichero": "originales/osm-10025269.json.gz"
+    "fichero": "originales/osm-10025269.json.gz",
+    "sha256_descarga": "8f718dba8965a28ee3d311e1e7e6920a6872af20036d519e45da45a1529cb2f8"
   },
   "osm-10025159": {
     "origen": "https://api.openstreetmap.org/api/0.6/relation/10025159/full.json",
     "consulta": "2026-12-22T20:35:01+01:00",
-    "sha256": "bd892392c66f1f836e4b881d3aa0e973511fbf72c2e7ef9264c9c28e3126243c",
+    "sha256": "33b8cf0ecf544e68db05e81121223dde2487e1c71c35faad9ec51e6816932432",
     "autor": "Colaboradores de OpenStreetMap",
     "licencia": "ODbL 1.0",
-    "fichero": "originales/osm-10025159.json.gz"
+    "fichero": "originales/osm-10025159.json.gz",
+    "sha256_descarga": "bd892392c66f1f836e4b881d3aa0e973511fbf72c2e7ef9264c9c28e3126243c"
   },
   "ign-bidasoa": {
     "origen": "https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=43.342,-1.80,43.365,-1.77,urn:ogc:def:crs:EPSG::4258",

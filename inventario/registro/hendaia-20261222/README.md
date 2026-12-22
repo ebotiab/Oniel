@@ -54,7 +54,7 @@ PYTHONPATH=../.. ../../.venv/bin/python -m unittest pruebas
 
 [El resultado](contraste.json) conserva las correspondencias de las paradas, los dos
 itinerarios y las diferencias de calendario. [El manifiesto](fuentes.json) da la URL, la
-consulta y el SHA-256 de cada original antes de la compresión local. Las copias del GTFS
+consulta y el SHA-256 de cada fichero antes de la compresión local. En las dos relaciones de OSM se han omitido el nombre y el identificador de cuenta y la referencia al conjunto de cambios. El campo `sha256_descarga` conserva la huella de la respuesta íntegra. Las copias del GTFS
 proceden de Transitous, distribuidor independiente. Los datos de Eusko Trenbideak se
 atribuyen al operador conforme a [la ficha del CTB](https://data.ctb.eus/api/3/action/package_show?id=horarios-servicios-euskotren) y a la
 [licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). El límite procede del

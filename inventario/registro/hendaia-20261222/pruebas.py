@@ -1,5 +1,6 @@
 """Pruebas del contraste de la prolongación excepcional a Hendaia."""
 
+import gzip
 import json
 import unittest
 from datetime import date
@@ -11,6 +12,16 @@ class Bidasoa(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.d = json.loads(json.dumps(comparar(), ensure_ascii=False))
+
+    def test_los_elementos_de_osm_se_archivan_sin_autoria_individual(self):
+        fuentes = json.loads((BASE / "fuentes.json").read_bytes())
+        for nombre in ("osm-10025269", "osm-10025159"):
+            ficha = fuentes[nombre]
+            self.assertRegex(ficha["sha256_descarga"], "^[0-9a-f]{64}$")
+            archivo = BASE / ficha["fichero"]
+            datos = json.loads(gzip.decompress(archivo.read_bytes()))
+            for elemento in datos["elements"]:
+                self.assertTrue({"user", "uid", "changeset"}.isdisjoint(elemento))
 
     def test_informe(self):
         self.assertEqual(self.d, json.loads((BASE / "contraste.json").read_bytes()))
