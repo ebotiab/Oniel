@@ -397,6 +397,21 @@ def keep_rail(
                 if change.road is None:
                     # El billete solo se retira tras cotejar todas las fechas y paradas.
                     continue
+            if cancelled := change.cancelled_train:
+                # Es una excepción del calendario. No hay transbordo por carretera.
+                train = trips[code]
+                calls = train.stop_times
+                if (
+                    train.train_number != cancelled.number
+                    or len(calls) < 2
+                    or calls[0].stop_id != cancelled.origin
+                    or calls[-1].stop_id != cancelled.destination
+                    or calls[0].departure_s != cancelled.departure_s
+                    or calls[-1].arrival_s != cancelled.arrival_s
+                ):
+                    raise ValueError(f"El tren no coincide con la supresión publicada: {code}")
+                del trips[code]
+                continue
             if change.road == "todo":
                 del trips[code]
                 continue

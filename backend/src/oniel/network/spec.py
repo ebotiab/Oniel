@@ -720,6 +720,17 @@ class SharedSection(BaseModel):
         return self
 
 
+class CancelledTrain(BaseModel):
+    """Tren que el horario publicado excluye expresamente en una fecha."""
+
+    model_config = ConfigDict(extra="forbid")
+    number: str = Field(min_length=1)
+    origin: str = Field(min_length=1)
+    destination: str = Field(min_length=1)
+    departure_s: int = Field(ge=0)
+    arrival_s: int = Field(ge=0)
+
+
 class ConfirmedDeparture(BaseModel):
     """Salida cotejada con otro cuadro y, cuando consta, la hora de llegada."""
 
@@ -788,6 +799,7 @@ class TripChange(BaseModel):
     # solo si las llegadas restantes coinciden con las del segundo tren.
     transfer_to: str | None = Field(default=None, min_length=1)
     additional_call: AdditionalCall | None = None
+    cancelled_train: CancelledTrain | None = None
     confirmed_departure: ConfirmedDeparture | None = None
     regional_offer: RegionalOffer | None = None
     regional_seat: RegionalSeat | None = None
@@ -806,6 +818,7 @@ class TripChange(BaseModel):
             self.skipped_stop or self.transfer_to,
             self.extension_of,
             self.additional_call,
+            self.cancelled_train,
             self.confirmed_departure,
             self.regional_offer,
             self.regional_seat,
@@ -845,6 +858,10 @@ class TripChange(BaseModel):
                 or not all(seat.stops)
             ):
                 raise ValueError("Revisar el tren y la oferta regional de cada variante")
+        if self.cancelled_train and (
+            len(self.trip_ids) != 1 or not self.period or self.period[0] != self.period[1]
+        ):
+            raise ValueError("la supresión requiere un solo viaje y un día exacto")
         if self.confirmed_departure and not self.period:
             raise ValueError("la salida confirmada necesita su vigencia")
         if self.additional_call and not self.period:

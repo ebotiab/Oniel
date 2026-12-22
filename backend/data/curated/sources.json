@@ -15532,6 +15532,40 @@
               "04040"
             ]
           }
+        },
+        {
+          "source_id": "rodalies-r16-navidad-2026",
+          "trip_ids": [
+            "1813512026-12-22"
+          ],
+          "cancelled_train": {
+            "number": "18135",
+            "origin": "79400",
+            "destination": "65400",
+            "departure_s": 74700,
+            "arrival_s": 84720
+          },
+          "period": [
+            "2026-12-24",
+            "2026-12-24"
+          ]
+        },
+        {
+          "source_id": "rodalies-r16-navidad-2026",
+          "trip_ids": [
+            "1812012026-12-22"
+          ],
+          "cancelled_train": {
+            "number": "18120",
+            "origin": "65400",
+            "destination": "79400",
+            "departure_s": 20640,
+            "arrival_s": 30420
+          },
+          "period": [
+            "2026-12-25",
+            "2026-12-25"
+          ]
         }
       ]
     },
@@ -23109,6 +23143,18 @@
       "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 3649543198 y 3649544028.",
       "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
       "file": "raw/osm/via_232313654_pravia_2026-12-20.json"
+    },
+    {
+      "id": "rodalies-r16-navidad-2026",
+      "name": "Horario de Navidad de la R16 entre Barcelona y Tortosa",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R16-A3-A-partir-22-16-26-NADAL.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-20",
+      "coverage": "Del 22 de diciembre de 2026 al 6 de enero de 2027. El cuadro de la R16 indica dos trenes que no circulan en Nochebuena y Navidad.",
+      "notes": "El 24 de diciembre no sale el 18135 de Barcelona de las 20:45 (página 1, azul). El 25 no sale el 18120 de Tortosa de las 5:44 (página 2, amarillo). Se distinguen las fechas de las menciones generales a las fiestas de fin de año. El PDF se cita sin redistribuirlo.",
+      "file": "raw/interrupciones/consultas_2026-12-20_r16.json"
     }
   ]
 }

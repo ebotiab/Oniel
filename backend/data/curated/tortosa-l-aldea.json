@@ -15,7 +15,7 @@
     "reference_length_km": 13.096,
     "status": "disponible",
     "verification_source_id": "adif-declaracion-red-2026-mapas",
-    "description": "La estación de Tortosa queda al final de la vía que remonta el Ebro desde L'Aldea. Por el camino está Campredó, donde solo paran algunos regionales.\n\nUn tren de Vinaròs a Barcelona que entra en Tortosa recorre el ramal dos veces. Pasa por L'Aldea a la ida, cambia de sentido en Tortosa y vuelve a L'Aldea para tomar la vía de Cambrils. En la lista de cada tramo se pueden consultar los dos pasos del mismo tren.",
+    "description": "La estación de Tortosa queda al final de la vía que remonta el Ebro desde L'Aldea. Por el camino está Campredó, donde solo paran algunos regionales.\n\nUn tren de Vinaròs a Barcelona que entra en Tortosa recorre el ramal dos veces. Pasa por L'Aldea a la ida, cambia de sentido en Tortosa y vuelve a L'Aldea para tomar la vía de Cambrils. En la lista de cada tramo se pueden consultar los dos pasos del mismo tren.\n\nEn Nochebuena, el 24 de diciembre de 2026, no sale de Barcelona-Estació de França el Regional de las 20:45 a Tortosa. El día de Navidad no sale de Tortosa el de las 5:44 a Barcelona, según el horario especial de la R16 publicado por Rodalies de Catalunya.",
     "geometry_source": {
       "source_id": "adif-tramos-v68",
       "parts": [

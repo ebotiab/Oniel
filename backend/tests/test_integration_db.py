@@ -4009,6 +4009,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Túnel de El Cortijo, IGR-RT del IGN
             + 1  # Túnel de Santa Marina, IGR-RT del IGN
             + 7  # Cinco pasos por Villallana y dos por Olloniego los días 19 y 20
+            + 1  # Cuadro de Navidad de la R16 entre Barcelona y Tortosa
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
