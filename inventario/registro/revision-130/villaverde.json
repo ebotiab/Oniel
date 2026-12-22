@@ -1,0 +1,30 @@
+{
+  "033000045": {
+    "línea": "300",
+    "mediana_línea_paralela_m": 6.33,
+    "mediana_otro_trazado_m": 10.46,
+    "máxima_vía_propia_m": 0.06,
+    "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez"
+  },
+  "033000055": {
+    "línea": "300",
+    "mediana_línea_paralela_m": 5.24,
+    "mediana_otro_trazado_m": 9.77,
+    "máxima_vía_propia_m": 0.07,
+    "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez"
+  },
+  "055000010": {
+    "línea": "500",
+    "mediana_línea_paralela_m": 10.44,
+    "mediana_otro_trazado_m": 10.47,
+    "máxima_vía_propia_m": 0.04,
+    "tramo": "madrid-plasencia:bif-planetario:leganes"
+  },
+  "055000020": {
+    "línea": "500",
+    "mediana_línea_paralela_m": 9.78,
+    "mediana_otro_trazado_m": 9.78,
+    "máxima_vía_propia_m": 0.05,
+    "tramo": "madrid-plasencia:bif-planetario:leganes"
+  }
+}

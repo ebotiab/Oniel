@@ -1,0 +1,32 @@
+{
+  "commit": "4d4cfa608091b1ec5ffa45824b30a9b2da410e92",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del tren entre Salamanca y Miranda con dos billetes regionales sucesivos. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/medina-del-campo-salamanca",
+      "comprobado": "2026-12-22T18:23:51.651Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        45686,
+        46552,
+        47246
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/medina-del-campo-salamanca",
+      "comprobado": "2026-12-22T18:24:23.580Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        28066,
+        29375,
+        31115
+      ],
+      "errores": 0
+    }
+  ]
+}
