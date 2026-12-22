@@ -178,23 +178,26 @@ test('Navalmoral ↔ Cáceres permite elegir los tres recorridos y seguir el enl
   await expect(page.getByTestId('lista-servicios')).not.toContainText('00194')
 })
 
-test('las fichas de El Chaparral, Arroyo, Monfragüe y Plasencia distinguen el enlace y las paradas', async ({ page }) => {
-  for (const [nodo, otra] of [[chaparral, 'madrid-plasencia'], [arroyo, 'lav-plasencia-badajoz']]) {
+for (const [nodo, otra] of [[chaparral, 'madrid-plasencia'], [arroyo, 'lav-plasencia-badajoz']]) {
+  test(`la ficha de ${nodo} lleva al esquema del enlace de Extremadura`, async ({ page }) => {
     await page.goto('/nodo/' + nodo)
     await abrirPanel(page)
     for (const linea of [enlace, otra]) await expect(page.getByTestId('nodo-linea-' + linea)).toBeVisible()
     await page.getByTestId('nodo-linea-' + enlace).click()
     await expect(page.getByRole('heading', { name: nombreEnlace })).toBeVisible()
-  }
-  for (const [nodo, presente, ausente, hora] of [['monfrague', '00190', '00194', '11:40'], ['plasencia', '00194', '00190', '21:47']] as const) {
+  })
+}
+
+for (const [nodo, presente, ausente, hora] of [['monfrague', '00190', '00194', '11:40'], ['plasencia', '00194', '00190', '21:47']] as const) {
+  test(`la ficha de ${nodo} distingue las paradas del 00190 y el 00194`, async ({ page }) => {
     await page.goto('/nodo/' + nodo)
     await abrirPanel(page)
     const lista = page.locator('.lista-servicios li')
     await expect(lista.filter({ hasText: presente })).toHaveCount(1)
     await expect(lista.filter({ hasText: presente })).toContainText(hora)
     await expect(lista.filter({ hasText: ausente })).toHaveCount(0)
-  }
-})
+  })
+}
 
 test('el 20 de noviembre la API conserva las paradas, permisos y pasos en ambos sentidos @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API.')
