@@ -45,9 +45,7 @@ def calendario(z):
         if r["date"] != fecha:
             continue
         comprobar(r["exception_type"] in ("1", "2"), "excepción")
-        (activos.add if r["exception_type"] == "1" else activos.discard)(
-            r["service_id"]
-        )
+        (activos.add if r["exception_type"] == "1" else activos.discard)(r["service_id"])
     return activos
 
 
@@ -72,12 +70,9 @@ def servicios(archivo):
                         r.get("drop_off_type", "0"),
                     )
                 )
-    comprobar(
-        set(llamadas) == set(por_viaje) and set(por_viaje.values()) == NUMEROS, archivo
-    )
+    comprobar(set(llamadas) == set(por_viaje) and set(por_viaje.values()) == NUMEROS, archivo)
     return {
-        n: {t: sorted(llamadas[t]) for t in por_viaje if por_viaje[t] == n}
-        for n in sorted(NUMEROS)
+        n: {t: sorted(llamadas[t]) for t in por_viaje if por_viaje[t] == n} for n in sorted(NUMEROS)
     }
 
 
@@ -129,9 +124,7 @@ def identificar(puntos, raw, tren, numero, destino):
         coordenadas = {(r["lon"], r["lat"]) for r in registros}
         comprobar(len(coordenadas) == 1 and not coordenadas & vistos, (numero, hora))
         vistos.update(coordenadas)
-        comprobar(
-            {r["trip_id"] for r in registros} == set(tren), (numero, hora, "viaje")
-        )
+        comprobar({r["trip_id"] for r in registros} == set(tren), (numero, hora, "viaje"))
         comprobar(
             {r["stop_id"] for r in registros} in ({destino}, {"", destino}),
             (numero, hora, "parada"),
@@ -158,8 +151,7 @@ def calcular(inventario, registro=BASE):
     finally:
         DIAS[:] = previos
     comprobar(
-        json.loads(json.dumps(control))
-        == json.loads((registro / "contraste.json").read_bytes()),
+        json.loads(json.dumps(control)) == json.loads((registro / "contraste.json").read_bytes()),
         "control espacial",
     )
     salida = []

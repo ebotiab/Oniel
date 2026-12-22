@@ -1,0 +1,32 @@
+{
+  "commit": "22d343d022f3d842776de10f709459e5009d7d2a",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de los recorridos cortos de la E1 y de sus dos excepciones de Navidad. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/bilbao-pasaia",
+      "comprobado": "2026-12-22T19:52:44.201Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        13160,
+        13759,
+        14265
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/bilbao-pasaia",
+      "comprobado": "2026-12-22T19:53:03.316Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17077,
+        17755,
+        18839
+      ],
+      "errores": 0
+    }
+  ]
+}

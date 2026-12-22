@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 22 de diciembre de 2026 a las 20:14 en Madrid
+## Corte del 22 de diciembre de 2026 a las 20:53 en Madrid
 
 Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 14 a 59 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-131/ejes.tsv) y las [familias de recorridos](preparacion-112/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-132/ejes.tsv) y las [familias de recorridos](preparacion-113/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 127 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 128 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 883–3.492 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 865–3.492 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -892,3 +892,9 @@ Van 158 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 00:25:43 hasta el [último control en producción](984ea50/) a las 20:14:27 transcurrieron 2628 min 44 s. Desde el último control de la entrega anterior a las 19:33:02 transcurrieron 41 min 25 s. La [PR #750](https://github.com/ebotiab/Oniel/pull/750) se abrió a las 19:40:15 y se fusionó a las 19:52:23. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51138858058) y la fusión llevaron 12 min 08 s. El despliegue y su verificación ocuparon 22 min 04 s.Se contrastan los pasos por Grisén y Majarabique y las diferencias de calendario en Tortosa y Portbou.
 
 Van 159 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 27 s en 144 ciclos de servidor. Entre entregas de datos hubo 127 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 18 entregas separadas. Sus turnos ocuparían entre 810 y 1854 minutos dentro de la estimación. La vía ibérica utiliza la misma posición de parada en las dos fichas, sin mover el eje de alta velocidad. La corrección no añade kilómetros de referencia. El itinerario de ancho ibérico pasa por la misma posición de parada al norte y al sur de Valladolid-Campo Grande. Se contrasta el primer tramo con la cartografía del IGN.
+
+### los servicios de la E1 entre Durango y Elgoibar
+
+Desde las 00:55:40 hasta el [último control en producción](22d343d/) a las 20:53:03 transcurrieron 2637 min 23 s. Desde el último control de la entrega anterior a las 20:14:27 transcurrieron 38 min 36 s. La [PR #751](https://github.com/ebotiab/Oniel/pull/751) se abrió a las 20:20:57 y se fusionó a las 20:31:20. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51147645878) y la fusión llevaron 10 min 23 s. El despliegue y su verificación ocuparon 21 min 43 s.Se revisan las diferencias horarias de Navidad y los enlaces pendientes.
+
+Van 160 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 28 s en 145 ciclos de servidor. Entre entregas de datos hubo 128 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 18 entregas separadas. Sus turnos ocuparían entre 792 y 1854 minutos dentro de la estimación. Las salidas de Durango a las 06:09 y de Elgoibar a las 07:19 coinciden con los cuadros de Euskotren. El tren de Eibar de las 20:41 del 24 y 31 llega a Durango a las 21:11. Las dos excepciones se apoyan solo en la copia transformada. Los 18 patrones permanecen fuera del recuento de horarios plenamente verificados. Se incorporan ocho viajes de tres patrones entre Durango y Elgoibar y de Eibar a Durango. Con sus fechas suman 16 circulaciones adicionales. Los once patrones de proximidad siguen excluidos.

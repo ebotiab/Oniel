@@ -1,0 +1,163 @@
+{
+  "commit": "22d343d022f3d842776de10f709459e5009d7d2a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-22T20:43:44+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T19:44:20.922Z",
+    "fin": "2026-12-22T19:48:06.228Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1982,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/bilbao-pasaia",
+        "identificador": "esquema",
+        "t": 14313,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:bilbao-matiko:uribarri-bilbao",
+        "identificador": "detalle-tramo",
+        "t": 7525,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:altza-donostia:pasaia-euskotren",
+        "identificador": "detalle-tramo",
+        "t": 4039,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:durango:trana-abadino",
+        "identificador": "detalle-tramo",
+        "t": 4120,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:eibar:azitain-eibar",
+        "identificador": "detalle-tramo",
+        "t": 4913,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "operador-euskotren",
+        "t": 3525,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bilbao-matiko/pasaia-euskotren",
+        "identificador": "recorrido",
+        "t": 4940,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/pasaia-euskotren/bilbao-matiko",
+        "identificador": "recorrido",
+        "t": 7672,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 74
+  },
+  "movil": {
+    "inicio": "2026-12-22T19:48:06.625Z",
+    "fin": "2026-12-22T19:50:26.130Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2449,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/bilbao-pasaia",
+        "identificador": "esquema",
+        "t": 9397,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:bilbao-matiko:uribarri-bilbao",
+        "identificador": "detalle-tramo",
+        "t": 8147,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:altza-donostia:pasaia-euskotren",
+        "identificador": "detalle-tramo",
+        "t": 5371,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:durango:trana-abadino",
+        "identificador": "detalle-tramo",
+        "t": 6035,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:eibar:azitain-eibar",
+        "identificador": "detalle-tramo",
+        "t": 5243,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "operador-euskotren",
+        "t": 3502,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bilbao-matiko/pasaia-euskotren",
+        "identificador": "recorrido",
+        "t": 5008,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/pasaia-euskotren/bilbao-matiko",
+        "identificador": "recorrido",
+        "t": 3364,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 51
+  }
+}
