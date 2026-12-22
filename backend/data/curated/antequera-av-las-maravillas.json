@@ -13,7 +13,7 @@
     "reference_length_km": 17.077,
     "status": "disponible",
     "verification_source_id": "adif-tramos-v68",
-    "description": "Las dos estaciones de Antequera se comunican por dos trazados. Por el de ancho ibérico, el tren sale de Antequera-Santa Ana hacia Bobadilla y gira al este hacia la bifurcación de Las Maravillas. Sigue hasta el andén de vía convencional de Antequera AV por La Verónica. Los trenes de alta velocidad a Granada siguen otro recorrido.\n\nLos regionales de Algeciras hacen el viaje en autobús mientras duran las obras. Los trenes de Sevilla a Málaga siguen usando las vías comunes de Antequera-Santa Ana.",
+    "description": "Las dos estaciones de Antequera se comunican por dos trazados. Por el de ancho ibérico, el tren sale de Antequera-Santa Ana hacia Bobadilla y gira al este hacia la bifurcación de Las Maravillas. Por La Verónica llega a la vía 11 de Antequera AV. El andén de esta vía queda más al este que los de alta velocidad. Los trenes de alta velocidad a Granada siguen otro recorrido.\n\nLos regionales de Algeciras hacen el viaje en autobús mientras duran las obras. Los trenes de Sevilla a Málaga siguen usando las vías comunes de Antequera-Santa Ana.",
     "geometry_source": {
       "source_id": "osm-relation-20962536",
       "parts": [
@@ -55,8 +55,8 @@
             37.043745
           ],
           "to": [
-            -4.5613719,
-            37.029483
+            -4.5604194,
+            37.0292640
           ]
         }
       ]
@@ -148,15 +148,15 @@
         "lon": -4.58361811612515,
         "lat": 37.0339278515872
       },
-      "description": "La vía convencional entra desde el oeste en Antequera AV. El andén de ancho ibérico se encuentra junto a los de alta velocidad."
+      "description": "La vía convencional entra desde el oeste en Antequera AV. Termina en la vía 11, sin enlace con las vías de ancho estándar hacia Granada."
     },
     {
       "id": "antequera-av",
       "name": "Antequera AV",
       "kind": "estacion",
       "position": {
-        "lon": -4.5613719,
-        "lat": 37.029483
+        "lon": -4.5604194,
+        "lat": 37.0292640
       },
       "shared": true,
       "anchor_geometry": true
