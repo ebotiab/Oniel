@@ -1,0 +1,51 @@
+{
+  "corte": "2026-12-22",
+  "archivo": {
+    "sha256": "5e24e4bfbc1c4b40c8ef7e6f7e71b772481e7966bb526a7ca4e8b124e443de4a",
+    "estaciones": 16,
+    "rutas": 11,
+    "viajes": 65,
+    "fechas_activas": 237,
+    "primer_día": "2026-12-15",
+    "último_día": "2027-08-08",
+    "circulaciones": 8963,
+    "desde_el_corte": 8728,
+    "día_del_corte": 35,
+    "por_mes": {
+      "2026-12": 574,
+      "2027-01": 1087,
+      "2027-02": 1064,
+      "2027-03": 1217,
+      "2027-04": 1218,
+      "2027-05": 1257,
+      "2027-06": 1219,
+      "2027-07": 1239,
+      "2027-08": 88
+    }
+  },
+  "contraste": {
+    "sha256": "e1db98ecb5eeebd9a6aadf67d4067727254ed527dcc240fc4e3aae4fb66a5f6d",
+    "estaciones": 16,
+    "rutas": 11,
+    "viajes": 65,
+    "fechas_activas": 237,
+    "primer_día": "2026-12-15",
+    "último_día": "2027-08-08",
+    "circulaciones": 8963,
+    "desde_el_corte": 8728,
+    "día_del_corte": 35,
+    "por_mes": {
+      "2026-12": 574,
+      "2027-01": 1087,
+      "2027-02": 1064,
+      "2027-03": 1217,
+      "2027-04": 1218,
+      "2027-05": 1257,
+      "2027-06": 1219,
+      "2027-07": 1239,
+      "2027-08": 88
+    }
+  },
+  "solo_en_archivo": 0,
+  "solo_en_contraste": 0
+}
