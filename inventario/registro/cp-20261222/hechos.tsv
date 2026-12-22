@@ -1,0 +1,5 @@
+tren	sentido	primero	último	llegada_elvas_pt	salida_elvas_pt	paso_frontera_pt	falta_en_gtfs	badajoz_es
+481	a Badajoz	2026-12-13	2027-12-11	11:39:00	11:40:00	11:50:00	2026-12-25	12:55:00
+485	a Badajoz	2026-12-13	2027-12-11	16:15:00	16:16:00			17:31:00
+482	a Elvas	2026-12-13	2027-12-11	13:24:30	13:25:30	13:14:00	2026-12-25	14:09:00
+486	a Elvas	2026-12-13	2027-12-11	18:56:30	18:57:30			19:41:00

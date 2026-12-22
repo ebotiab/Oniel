@@ -1,0 +1,24 @@
+{
+  "consulta": "2026-12-22",
+  "días_por_tren": {
+    "481": 363,
+    "482": 363,
+    "485": 364,
+    "486": 364
+  },
+  "combinaciones": 1454,
+  "trenes_el_25_de_diciembre": [
+    "485",
+    "486"
+  ],
+  "pasos_retirados_desde_el_corte": {
+    "481": 354,
+    "482": 354
+  },
+  "último_día": "2027-12-11",
+  "huellas": [
+    "8ae6810bf8230971b3f7bd2d0a051a6850d58317b39b13771dfc85c6c89d8c4b",
+    "97e8f9c4cbbff982488aec315e67260de8832e6707ae05f883f30a3ef4332fbe",
+    "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf"
+  ]
+}
