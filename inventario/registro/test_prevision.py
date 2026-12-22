@@ -77,6 +77,24 @@ class Plazos(unittest.TestCase):
     def control(self, nombre, **datos):
         (self.carpeta / f"{nombre}.json").write_text(json.dumps(datos))
 
+    def test_las_consultas_de_billetes_pueden_terminar_despues_del_cotejo_general(self):
+        self.control("servicios", fin="2026-12-21T00:02:00+01:00")
+        self.control(
+            "billetes", commit=self.entrega["versión"], consultado="2026-12-20T23:05:13.270Z"
+        )
+        self.control("otros", fin="2026-12-22T13:00:00+01:00")
+        self.assertEqual(
+            fin_comprobado(self.entrega, self.raiz).isoformat(), "2026-12-21T00:05:13+01:00"
+        )
+
+    def test_la_consulta_especifica_necesita_la_version_y_la_zona_horaria(self):
+        self.control("billetes", commit="a" * 40, consultado="2026-12-21T00:12:52+01:00")
+        with self.assertRaisesRegex(ValueError, "otra versión"):
+            fin_comprobado(self.entrega, self.raiz)
+        self.control("billetes", commit=self.entrega["versión"], consultado="2026-12-21T00:12:52")
+        with self.assertRaisesRegex(ValueError, "zona horaria"):
+            fin_comprobado(self.entrega, self.raiz)
+
     def test_sin_archivo_se_conserva_el_registro(self):
         self.assertEqual(
             fin_comprobado(self.entrega, self.raiz).isoformat(), self.entrega["verificación_madrid"]

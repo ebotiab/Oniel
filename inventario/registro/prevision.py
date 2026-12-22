@@ -66,19 +66,26 @@ def fin_comprobado(entrega, directorio=HERE):
     horas = [registrado]
     # Las entregas antiguas y los cambios exclusivos del visor pueden carecer
     # de cotejo de horarios. Conservamos las horas originales en los TSV.
-    for nombre in ("servicios", "visor", "mapa"):
-        archivo = carpeta / (nombre + ".json")
-        if not archivo.is_file():
-            continue
+    # Las consultas específicas a la API pueden terminar después del visor
+    # y del cotejo general. Cada entrega guarda esas consultas con su propio nombre.
+    for archivo in carpeta.glob("*.json"):
+        nombre = archivo.stem
         datos = json.loads(archivo.read_text())
+        if nombre not in ("servicios", "visor", "mapa"):
+            if not isinstance(datos, dict) or "consultado" not in datos:
+                continue
+            if datos.get("commit") != version:
+                raise ValueError(f"{archivo} corresponde a otra versión")
         if datos.get("commit") not in (None, version):
             raise ValueError(f"{archivo} corresponde a otra versión")
         if nombre == "servicios":
             referencias = [datos.get("fin")]
         elif nombre == "visor":
             referencias = [datos.get(vista, {}).get("fin") for vista in ("escritorio", "movil")]
-        else:
+        elif nombre == "mapa":
             referencias = [x.get("comprobado") for x in datos.get("equipos", [])]
+        else:
+            referencias = [datos["consultado"]]
         for valor in referencias:
             if not valor:
                 continue
