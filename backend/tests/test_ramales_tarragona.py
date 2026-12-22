@@ -108,6 +108,22 @@ def test_salou_solo_incluye_los_regionales_de_la_r17(fecha: dt.date) -> None:
                 assert {t.stop_times[0].stop_id, t.stop_times[-1].stop_id} == {"65411", "71600"}
 
 
+def test_l_aldea_comparte_el_punto_del_mapa_entre_la_600_y_la_620() -> None:
+    costa = _linea("valencia-castello-tarragona")
+    ramal = _linea("tortosa-l-aldea")
+    aldea = "l-aldea-amposta-tortosa"
+    (entrada,) = [s for s in costa.segments if s.to_node.spec.id == aldea]
+    (salida,) = [s for s in costa.segments if s.from_node.spec.id == aldea]
+    assert entrada.from_node.spec.id == "ulldecona-alcanar-la-senia"
+    assert salida.to_node.spec.id == "camarles-deltebre"
+    extremo = ramal.segments[-1]
+    assert extremo.from_node.spec.id == "campredo"
+    for xy in [entrada.coords[-1], salida.coords[0], extremo.coords[-1]]:
+        assert xy == pytest.approx((0.61427751017, 40.75371611887), abs=1e-8)
+    assert entrada.coords[-1] == salida.coords[0]
+    assert entrada.coords[-1] == pytest.approx(extremo.coords[-1], abs=1e-9)
+
+
 def test_cambio_de_sentido_en_tortosa_y_continuidad_en_l_aldea() -> None:
     ramal = _linea("tortosa-l-aldea")
     costa = _linea("valencia-castello-tarragona")
