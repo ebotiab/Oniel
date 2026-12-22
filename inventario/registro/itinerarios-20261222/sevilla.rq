@@ -1,0 +1,8 @@
+PREFIX era: <http://data.europa.eu/949/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX g: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?a ?b ?codigo ?km ?name WHERE {
+  VALUES ?a {"ES37805" "ESB5101" "ESB5073" "ESB5102" "ESB5119" "ES51003"}
+  ?s era:opStart/era:uopid ?a ; era:opEnd/era:uopid ?b ; era:canonicalURI ?codigo ; era:lengthOfSectionOfLine ?km ; rdfs:label ?name .
+} ORDER BY ?a ?b LIMIT 100
