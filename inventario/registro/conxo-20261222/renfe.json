@@ -1,0 +1,104 @@
+{
+  "fuente": "Renfe Data (data.renfe.com), CC BY 4.0",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+  "selección": "Consulta y huella del fichero de Renfe, header.timestamp, tripId, latitud y longitud del VP_04384, sin corregir la hora de cabecera.",
+  "posiciones": [
+    {
+      "consulta": "2026-12-20T18:16:13+01:00",
+      "sha256": "df4d8d3c1945e1417ce0710951738d6549c7a11f2a757c4c12a98798637ef500",
+      "cabecera": "1797783371",
+      "viaje": "0438412026-12-19",
+      "lat": 42.859066,
+      "lon": -8.56882
+    },
+    {
+      "consulta": "2026-12-20T18:16:37+01:00",
+      "sha256": "c2003358307d8fce43ca607b405e363130b1e5888b5ba20f09181386ea2ef88c",
+      "cabecera": "1797783386",
+      "viaje": "0438412026-12-19",
+      "lat": 42.859066,
+      "lon": -8.56882
+    },
+    {
+      "consulta": "2026-12-20T18:17:01+01:00",
+      "sha256": "f6511da772eca9d08a527f28f0d639fc4311c35da822578fc54613c89e035b1e",
+      "cabecera": "1797783416",
+      "viaje": "0438412026-12-19",
+      "lat": 42.857754,
+      "lon": -8.562898
+    },
+    {
+      "consulta": "2026-12-20T18:17:25+01:00",
+      "sha256": "e6549b35b5d52eeca3718bdee85e2f6224f93a4463ba7157098108820a2fed2e",
+      "cabecera": "1797783431",
+      "viaje": "0438412026-12-19",
+      "lat": 42.857754,
+      "lon": -8.562898
+    },
+    {
+      "consulta": "2026-12-20T18:17:49+01:00",
+      "sha256": "5a80cb34099b07f7f3244d749e6d5f9444d4009809084ae3c409d3e93b030140",
+      "cabecera": "1797783461",
+      "viaje": "0438412026-12-19",
+      "lat": 42.857204,
+      "lon": -8.554743
+    },
+    {
+      "consulta": "2026-12-20T18:18:13+01:00",
+      "sha256": "e99c023a445ac3e6bf6f23b096b753cdc18d501c1e60a471bff83508b40e0517",
+      "cabecera": "1797783492",
+      "viaje": "0438412026-12-19",
+      "lat": 42.8572,
+      "lon": -8.548472
+    },
+    {
+      "consulta": "2026-12-20T18:18:37+01:00",
+      "sha256": "eb94cc79682bc85f2b2866fc901a852cda845e0983e2a128fd58ca1c6542aa1e",
+      "cabecera": "1797783507",
+      "viaje": "0438412026-12-19",
+      "lat": 42.8572,
+      "lon": -8.548472
+    },
+    {
+      "consulta": "2026-12-20T18:19:01+01:00",
+      "sha256": "9722c9b77e1977dadbf848cbb5dd2f5b20c86afef2b5fe8045c52d3dc0b81595",
+      "cabecera": "1797783536",
+      "viaje": "0438412026-12-19",
+      "lat": 42.855118,
+      "lon": -8.543353
+    },
+    {
+      "consulta": "2026-12-20T18:19:25+01:00",
+      "sha256": "7a8c94897cef3a552294de7af3d2fa08cb581dba11ac05819ad4608f955e2563",
+      "cabecera": "1797783551",
+      "viaje": "0438412026-12-19",
+      "lat": 42.855118,
+      "lon": -8.543353
+    },
+    {
+      "consulta": "2026-12-20T18:19:49+01:00",
+      "sha256": "b21038eaf6b322e4c07392c1b1141cf7469ee9ad72a69373324066aad41938cf",
+      "cabecera": "1797783582",
+      "viaje": "0438412026-12-19",
+      "lat": 42.85482,
+      "lon": -8.539446
+    },
+    {
+      "consulta": "2026-12-20T18:20:13+01:00",
+      "sha256": "0f1ed898dc4080f1b27085f1d9aba47e0606551d536a084836f0dc2d87b1ba78",
+      "cabecera": "1797783612",
+      "viaje": "0438412026-12-19",
+      "lat": 42.85918,
+      "lon": -8.530319
+    },
+    {
+      "consulta": "2026-12-20T18:20:37+01:00",
+      "sha256": "542af6ec12e2b543c57d84203d1267a56705d955a05ff18e97b2324b87b5fbb5",
+      "cabecera": "1797783626",
+      "viaje": "0438412026-12-19",
+      "lat": 42.85918,
+      "lon": -8.530319
+    }
+  ]
+}

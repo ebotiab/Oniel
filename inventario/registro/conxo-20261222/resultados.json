@@ -1,0 +1,49 @@
+[
+  {
+    "fecha": "2026-12-20",
+    "numero": "04384",
+    "viaje_posiciones": "0438412026-12-19",
+    "viaje_gtfs": "0438412026-12-18",
+    "origen": "23008",
+    "salida": 64800,
+    "destino": "22100",
+    "llegada": 67920,
+    "antes": "2026-12-20T18:17:53+01:00",
+    "enlace": "2026-12-20T18:18:23+01:00",
+    "despues": "2026-12-20T18:19:38+01:00",
+    "distancia_m": 0.2,
+    "otra_seccion_m": 108.7,
+    "consulta_directa": "2026-12-20T18:18:13+01:00",
+    "cabecera_directa": "2026-12-20T17:18:12+01:00"
+  },
+  {
+    "fecha": "2026-12-21",
+    "numero": "04384",
+    "viaje_posiciones": "0438412026-12-20",
+    "viaje_gtfs": "0438412026-12-18",
+    "origen": "23008",
+    "salida": 64800,
+    "destino": "22100",
+    "llegada": 67920,
+    "antes": "2026-12-21T18:21:39+01:00",
+    "enlace": "2026-12-21T18:22:39+01:00",
+    "despues": "2026-12-21T18:23:39+01:00",
+    "distancia_m": 0.1,
+    "otra_seccion_m": 96.0
+  },
+  {
+    "fecha": "2026-12-21",
+    "numero": "04515",
+    "viaje_posiciones": "0451512026-12-20",
+    "viaje_gtfs": "0451512026-12-18",
+    "origen": "22100",
+    "salida": 49320,
+    "destino": "23008",
+    "llegada": 52740,
+    "antes": "2026-12-21T14:22:16+01:00",
+    "enlace": "2026-12-21T14:24:01+01:00",
+    "despues": "2026-12-21T14:24:31+01:00",
+    "distancia_m": 0.1,
+    "otra_seccion_m": 142.1
+  }
+]

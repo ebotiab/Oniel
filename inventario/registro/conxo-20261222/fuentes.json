@@ -1,0 +1,21 @@
+{
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-22",
+  "selección": "Filas completas de renfe_ld del 04515 y 04384 en el orden de cada original, con una sola cabecera.",
+  "sha256_csv": "47597f2211a4de3cacc847479585eac58c17cb920cd7ce67f0fe608f32616d99",
+  "días": {
+    "2026-12-20": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-20.csv.gz",
+      "sha256_gz": "d74a6aebe86ddb5afa0849f0b7a817e30cec0edc5e79d74ffeb5a7aaf6a09cde",
+      "sha256_filas": "a8fbfc226791525efa10cb31bdb1fd39c2dafca8de18a71d990552784837b0e9",
+      "filas": 464
+    },
+    "2026-12-21": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
+      "sha256_filas": "91e0a2b53a9f91abdbfa516b9ebb607982984929cb14664a712048ff080f40a2",
+      "filas": 914
+    }
+  }
+}
