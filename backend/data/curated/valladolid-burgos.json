@@ -19,6 +19,34 @@
       "source_id": "adif-tramos-v68",
       "parts": [
         {
+          "source_id": "osm-way-1284411034",
+          "file": "raw/osm/via_1284411034_valladolid_2026-12-21.json",
+          "way_id": 1284411034,
+          "from": [
+            -4.7268608,
+            41.6418742
+          ],
+          "to": [
+            -4.7257365,
+            41.6422714
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-1284411035",
+          "file": "raw/osm/via_1284411035_valladolid_2026-12-21.json",
+          "way_id": 1284411035,
+          "from": [
+            -4.7257365,
+            41.6422714
+          ],
+          "to": [
+            -4.7228394,
+            41.6433142
+          ],
+          "trim": true
+        },
+        {
           "adif_sections": [
             "011000165",
             "011000175",
@@ -32,8 +60,8 @@
             "011000240"
           ],
           "from": [
-            -4.7267531,
-            41.6418234
+            -4.7228394,
+            41.6433142
           ],
           "source_id": "adif-tramos-v68",
           "to": [
@@ -67,11 +95,10 @@
       "name": "Valladolid-Campo Grande",
       "kind": "estacion",
       "position": {
-        "lon": -4.7269507,
-        "lat": 41.6421265
+        "lon": -4.7268608,
+        "lat": 41.6418742
       },
       "shared": true,
-      "anchor_geometry": true,
       "reference_pk_km": 248.7
     },
     {

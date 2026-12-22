@@ -16,7 +16,7 @@ from oniel.gtfs.trips import (
     route_for_trip,
     select_trips_for_spec,
 )
-from oniel.network.build import build_network
+from oniel.network.build import BuiltNetwork, build_network
 from oniel.network.spec import load_feeds, load_network_spec
 from oniel.sim.passes import resolve_passes
 from oniel.validate import loaded_line
@@ -203,3 +203,28 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
                 "18065",
             }
     assert vistos == set(ediciones)
+
+
+def test_la_linea_100_atraviesa_el_anden_de_valladolid_sin_saltar_a_la_080() -> None:
+    def red(linea: str) -> BuiltNetwork:
+        return build_network(load_network_spec(DATA_DIR / f"curated/{linea}.json"), DATA_DIR)
+
+    llegada = red("madrid-avila-valladolid").segments[-1]
+    salida = red("valladolid-burgos").segments[0]
+    parada = (-4.7268608, 41.6418742)
+    assert llegada.coords[-1] == salida.coords[0] == parada
+    assert salida.coords[1:6] == [
+        (-4.7260222, 41.642164),
+        (-4.7257365, 41.6422714),
+        (-4.7250995, 41.6425108),
+        (-4.7232958, 41.6431323),
+        (-4.7228394, 41.6433142),
+    ]
+    assert salida.source_id == "adif-tramos-v68"
+    assert salida.other_geometry_source_ids == ["osm-way-1284411034", "osm-way-1284411035"]
+    assert round(salida.length_km, 3) == 2.909
+    # La máxima del mapa de Adif y la velocidad de las vías con dato son distintas.
+    assert salida.max_speed_kmh == 160
+    assert salida.typical_speed_kmh == 90
+    assert red("lav-madrid-valladolid").segments[-1].coords[-1] != parada
+    assert red("lav-valladolid-leon").segments[0].coords[0] != parada

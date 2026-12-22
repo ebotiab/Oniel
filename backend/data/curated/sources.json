@@ -23517,6 +23517,30 @@
       "coverage": "Posición del regional 18096 a las 00:04:29 del 21 de diciembre en 41.368004°, 2.1166656°.",
       "notes": "Hora local de consulta del fichero de Renfe. La cabecera recibida indica una hora menos. La posición se contrasta con todos los trazados de Adif en el entorno de L’Hospitalet.",
       "file": "raw/renfe/posiciones_renfe_2026-12-21_000429.json"
+    },
+    {
+      "id": "osm-way-1284411034",
+      "name": "Vía 1284411034 de la línea 100 en Valladolid-Campo Grande en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1284411034/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Vía de ancho ibérico entre los nodos 5989227950 y 11916000096 en la salida de Valladolid hacia Universidad.",
+      "notes": "Las relaciones regionales 10492086, 14348661 y 14348662 de OpenStreetMap pasan por el nodo de parada 5989227950 y recorren las vías 1284411034 y 1284411035. La conexión con la sección 011000165 de Adif se sitúa junto al nodo 7118083249.",
+      "file": "raw/osm/via_1284411034_valladolid_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-1284411035",
+      "name": "Vía 1284411035 de la línea 100 en Valladolid-Campo Grande en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1284411035/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Vía de ancho ibérico entre los nodos 11916000096 y 7118083249 en la salida de Valladolid hacia Universidad.",
+      "notes": "Las relaciones regionales 10492086, 14348661 y 14348662 de OpenStreetMap pasan por el nodo de parada 5989227950 y recorren las vías 1284411034 y 1284411035. La conexión con la sección 011000165 de Adif se sitúa junto al nodo 7118083249.",
+      "file": "raw/osm/via_1284411035_valladolid_2026-12-21.json"
     }
   ]
 }

@@ -8251,7 +8251,7 @@
           "to_node_id": "burgos-rosa-manzano",
           "to_name": "Burgos-Rosa Manzano",
           "length_km": 124.8,
-          "time_min": 47,
+          "time_min": 48,
           "single_track_km": 20.4,
           "line_ids": [
             "valladolid-burgos"
@@ -8265,7 +8265,7 @@
               "to_node_id": "burgos-rosa-manzano",
               "to_name": "Burgos-Rosa Manzano",
               "length_km": 124.8,
-              "time_min": 47,
+              "time_min": 48,
               "single_track_km": 20.4
             }
           ],
@@ -8317,7 +8317,7 @@
           "to_node_id": "burgos-rosa-manzano",
           "to_name": "Burgos-Rosa Manzano",
           "length_km": 139.8,
-          "time_min": 53,
+          "time_min": 54,
           "single_track_km": 28.8,
           "line_ids": [
             "valladolid-burgos",
@@ -8332,7 +8332,7 @@
               "to_node_id": "venta-de-banos",
               "to_name": "Venta de Baños",
               "length_km": 36.7,
-              "time_min": 14,
+              "time_min": 15,
               "single_track_km": 9.8
             },
             {
@@ -8450,7 +8450,7 @@
               "to_node_id": "venta-de-banos",
               "to_name": "Venta de Baños",
               "length_km": 36.7,
-              "time_min": 14,
+              "time_min": 15,
               "single_track_km": 9.8
             },
             {
@@ -8892,7 +8892,7 @@
           "to_node_id": "valladolid-campo-grande",
           "to_name": "Valladolid-Campo Grande",
           "length_km": 124.8,
-          "time_min": 47,
+          "time_min": 48,
           "single_track_km": 20.4,
           "line_ids": [
             "valladolid-burgos"
@@ -8906,7 +8906,7 @@
               "to_node_id": "valladolid-campo-grande",
               "to_name": "Valladolid-Campo Grande",
               "length_km": 124.8,
-              "time_min": 47,
+              "time_min": 48,
               "single_track_km": 20.4
             }
           ],
@@ -8958,7 +8958,7 @@
           "to_node_id": "valladolid-campo-grande",
           "to_name": "Valladolid-Campo Grande",
           "length_km": 139.8,
-          "time_min": 53,
+          "time_min": 54,
           "single_track_km": 28.8,
           "line_ids": [
             "valladolid-burgos",
@@ -9006,7 +9006,7 @@
               "to_node_id": "valladolid-campo-grande",
               "to_name": "Valladolid-Campo Grande",
               "length_km": 36.7,
-              "time_min": 14,
+              "time_min": 15,
               "single_track_km": 9.8
             }
           ],
@@ -9146,7 +9146,7 @@
               "to_node_id": "valladolid-campo-grande",
               "to_name": "Valladolid-Campo Grande",
               "length_km": 36.7,
-              "time_min": 14,
+              "time_min": 15,
               "single_track_km": 9.8
             }
           ],
@@ -9533,7 +9533,7 @@
           "to_node_id": "burgos-rosa-manzano",
           "to_name": "Burgos-Rosa Manzano",
           "length_km": 124.8,
-          "time_min": 47,
+          "time_min": 48,
           "single_track_km": 20.4,
           "line_ids": [
             "valladolid-burgos"
@@ -9547,7 +9547,7 @@
               "to_node_id": "burgos-rosa-manzano",
               "to_name": "Burgos-Rosa Manzano",
               "length_km": 124.8,
-              "time_min": 47,
+              "time_min": 48,
               "single_track_km": 20.4
             }
           ],
