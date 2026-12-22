@@ -1,0 +1,41 @@
+{
+  "descripcion": "Consultas a Renfe sobre los billetes regionales de Salamanca a Miranda de Ebro. Se guardan los enlaces, las fechas, las huellas y un resumen propio.",
+  "consultas": [
+    {
+      "source_id": "renfe-salamanca-zaragoza-2026-11",
+      "titulo": "Trenes de servicios comerciales del 17 de noviembre",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%2017%20noviembre%20SC.pdf",
+      "consulta": "2026-12-20T23:15:24+01:00",
+      "sha256": "051543cf619bb05e63605d91a617cdb7d70e27c2fdf8b2f84fd17ef9139ba7b9",
+      "resumen": "En las dos filas de la relación de Renfe (página 10) se agrupan el 37431, el 00631 y el 37631 hacia Zaragoza y el 00632, el 37432 y el 37632 hacia Salamanca."
+    },
+    {
+      "source_id": "renfe-salamanca-zaragoza-2026-11",
+      "titulo": "Trenes de servicios comerciales del 11 de noviembre",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2011%20noviembre%202026.pdf",
+      "consulta": "2026-12-20T23:15:01+01:00",
+      "sha256": "b93da3641bbf9bfd652d0186f7423ef54231b299319f2558f17fa582b995515f",
+      "resumen": "En las dos filas de la relación de Renfe (página 18) se agrupan el 37431, el 00631 y el 37631 hacia Zaragoza y el 00632, el 37432 y el 37632 hacia Salamanca."
+    },
+    {
+      "source_id": "renfe-salamanca-zaragoza-2026-11",
+      "titulo": "Trenes de servicios comerciales del 10 y 12 de noviembre",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2010%20y%2012%20noviembre%202026.pdf",
+      "consulta": "2026-12-20T23:15:24+01:00",
+      "sha256": "9013f3daef1073c96c3fb6c17578d9498e43085d50f79059f99a805ff83c1436",
+      "resumen": "En las dos filas de la relación de Renfe (páginas 12 y 32) se agrupan el 37431, el 00631 y el 37631 hacia Zaragoza y el 00632, el 37432 y el 37632 hacia Salamanca."
+    },
+    {
+      "source_id": "renfe-salamanca-zaragoza-2026-11",
+      "titulo": "Modificación del servicio Salamanca-Barcelona",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/modificacion-servicio-salamanca-barcelona",
+      "consulta": "2026-12-20T23:15:01+01:00",
+      "sha256": "7ef719d3c12cba8b65a87d59ea29fa0e5fdfdc0c3c8bfed37dbe145e118a93ff",
+      "resumen": "El aviso del 6 de abril de 2026 atribuye al tren de larga distancia de Salamanca a Zaragoza las paradas de Media Distancia entre Salamanca y Valladolid."
+    }
+  ]
+}
