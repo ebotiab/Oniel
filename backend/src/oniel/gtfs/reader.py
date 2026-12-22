@@ -271,7 +271,7 @@ def read_feed(
     ``stop_id_aliases`` se cambian por el código de Adif los que el fichero trae con otro.
     """
     from oniel.gtfs.changes import keep_rail, link_seats
-    from oniel.gtfs.regional import RegionalFiles, supplement
+    from oniel.gtfs.regional import RegionalFiles, revise_timetable, supplement
     from oniel.gtfs.variants import merge_same_day_trips
 
     aliases = stop_id_aliases or {}
@@ -349,6 +349,8 @@ def read_feed(
         if change.regional_offer:
             anchor = change.trip_ids[0] if change.trip_ids else None
             supplement(feed, path, anchor, change.regional_offer, files)
+        elif change.regional_revision:
+            revise_timetable(feed, path, change, files)
     if active_from is not None:
         # Una edición puede traer solo una parte de los trenes de días ya pasados.
         # El límite se aplica tras las correcciones y antes de combinar variantes.

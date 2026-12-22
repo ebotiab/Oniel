@@ -15566,6 +15566,198 @@
             "2026-12-25",
             "2026-12-25"
           ]
+        },
+        {
+          "source_id": "rodalies-r11-navidad-2026",
+          "trip_ids": [
+            "1573812026-12-21"
+          ],
+          "cancelled_train": {
+            "number": "15738",
+            "origin": "71801",
+            "destination": "79309",
+            "departure_s": 74760,
+            "arrival_s": 81780
+          },
+          "period": [
+            "2026-12-25",
+            "2026-12-25"
+          ]
+        },
+        {
+          "source_id": "rodalies-r11-navidad-2026",
+          "trip_ids": [
+            "1585012026-12-18"
+          ],
+          "cancelled_train": {
+            "number": "15850",
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 24060,
+            "arrival_s": 31200
+          },
+          "period": [
+            "2026-12-25",
+            "2026-12-25"
+          ]
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1577012026-12-21",
+            "1577012027-01-04"
+          ],
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5155M15770R11",
+              "5156X15770R11",
+              "5161L15770R11",
+              "5162M15770R11",
+              "5163X15770R11",
+              "5164J15770R11",
+              "5168L15770R11",
+              "5169M15770R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15770",
+            "previous_origin": "79309",
+            "previous_departure_s": 20460,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 22440,
+            "arrival_s": 27600,
+            "except_dates": [
+              "2026-12-24"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586212026-12-18",
+            "1586212027-01-01"
+          ],
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5155M15862R11",
+              "5156X15862R11",
+              "5158V15862R11",
+              "5159S15862R11",
+              "5160D15862R11",
+              "5161L15862R11",
+              "5162M15862R11",
+              "5163X15862R11",
+              "5164J15862R11",
+              "5165V15862R11",
+              "5166S15862R11",
+              "5167D15862R11",
+              "5168L15862R11",
+              "5169M15862R11",
+              "5170X15862R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15862",
+            "previous_origin": "79315",
+            "previous_departure_s": 43500,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 45300,
+            "arrival_s": 54600,
+            "except_dates": [
+              "2026-12-24"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586612026-12-18",
+            "1586612027-01-01"
+          ],
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5155M15866R11",
+              "5156X15866R11",
+              "5158V15866R11",
+              "5159S15866R11",
+              "5160D15866R11",
+              "5161L15866R11",
+              "5162M15866R11",
+              "5163X15866R11",
+              "5164J15866R11",
+              "5165V15866R11",
+              "5166S15866R11",
+              "5167D15866R11",
+              "5168L15866R11",
+              "5169M15866R11",
+              "5170X15866R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15866",
+            "previous_origin": "79315",
+            "previous_departure_s": 50700,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 52500,
+            "arrival_s": 61800,
+            "except_dates": [
+              "2026-12-24"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586822026-12-21",
+            "1586822027-01-04"
+          ],
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5155M15868R11",
+              "5156X15868R11",
+              "5161L15868R11",
+              "5162M15868R11",
+              "5163X15868R11",
+              "5164J15868R11",
+              "5168L15868R11",
+              "5169M15868R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15868",
+            "previous_origin": "79309",
+            "previous_departure_s": 54900,
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 56760,
+            "arrival_s": 63600,
+            "except_dates": [
+              "2026-12-24"
+            ]
+          }
         }
       ]
     },
@@ -23155,6 +23347,18 @@
       "coverage": "Del 22 de diciembre de 2026 al 6 de enero de 2027. El cuadro de la R16 indica dos trenes que no circulan en Nochebuena y Navidad.",
       "notes": "El 24 de diciembre no sale el 18135 de Barcelona de las 20:45 (página 1, azul). El 25 no sale el 18120 de Tortosa de las 5:44 (página 2, amarillo). Se distinguen las fechas de las menciones generales a las fiestas de fin de año. El PDF se cita sin redistribuirlo.",
       "file": "raw/interrupciones/consultas_2026-12-20_r16.json"
+    },
+    {
+      "id": "rodalies-r11-navidad-2026",
+      "name": "Horario de Navidad de la R11 entre Barcelona, Girona y Portbou",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R11_2026-A3-a-partir-22-12-26-NADAL.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-20",
+      "coverage": "Del 22 de diciembre de 2026 al 6 de enero de 2027. Dos salidas anuladas en Navidad y cuatro horarios hacia Barcelona contrastados con el GTFS regional.",
+      "notes": "El 25 de diciembre no salen el 15738 de Barcelona a las 20:46 (página 2) ni el 15850 de Figueres a las 6:41 (página 4). En las páginas 3 y 4 figuran los trenes 15862 y 15866 desde Portbou a las 12:35 y 14:35. Los laborables el 15770 sale de Girona a las 6:14 y el 15868 de Figueres a las 15:46. El 24 de diciembre los dos GTFS difieren del cuadro en estas cuatro salidas y se mantienen las horas de los ficheros. Se cita el PDF sin redistribuirlo.",
+      "file": "raw/interrupciones/consultas_2026-12-20_r11.json"
     }
   ]
 }

@@ -4010,10 +4010,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Túnel de Santa Marina, IGR-RT del IGN
             + 7  # Cinco pasos por Villallana y dos por Olloniego los días 19 y 20
             + 1  # Cuadro de Navidad de la R16 entre Barcelona y Tortosa
+            + 1  # Horarios de Navidad de la R11 y dos supresiones expresas
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
     assert {
+        "rodalies-r11-navidad-2026",
         "renfe-130-19-04280",
         "renfe-130-19-04110",
         "renfe-130-19-04140",

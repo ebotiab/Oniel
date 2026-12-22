@@ -128,13 +128,14 @@ def _split_period(
     dates: dict[str, set[dt.date]] | None,
     code: str,
     period: tuple[dt.date, dt.date],
+    omit: frozenset[dt.date] = frozenset(),
 ) -> str:
     """Divide solo este viaje, sin tocar el calendario que pueden compartir otros."""
     trip = trips[code]
     if dates is None or not (original := dates.get(trip.service_id)):
         raise ValueError(f"Viaje sin calendario: {code}")
     start, end = period
-    affected = {d for d in original if start <= d <= end}
+    affected = {d for d in original if start <= d <= end and d not in omit}
     if not affected:
         raise ValueError(f"El aviso no afecta a ningún día del viaje {code}")
     if affected == original:
@@ -362,6 +363,7 @@ def keep_rail(
             change.additional_call
             or change.confirmed_departure
             or change.regional_offer
+            or change.regional_revision
             or change.regional_seat
         ):
             continue
