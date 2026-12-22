@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 import alamedilla
+import aldea
 import pasillo
 import valladolid_100
 from accesos import REFERENCES, verify_pair
@@ -567,6 +568,21 @@ def compare(path, asof, output, material, *, local=False):
         bypart[f"{x['sección']}:{x['desde']}-{x['hasta']}"].append(x)
         ids.update(x["referencias"])
     mismatches = list(mismatches_100)
+    centro = aldea.referencia(
+        lambda k: checked_path(records, k),
+        [g.sections[k].path for k in ("036000140", "036000145", "036200010")],
+    )
+    tramos_aldea = {}
+    control_aldea = None
+    ids_aldea = (aldea.LLEGADA, aldea.SALIDA, aldea.RAMAL)
+    for nombre in {i.split(":")[0] for i in ids_aldea}:
+        clave = f"lines/{nombre}.json"
+        if clave in manifest:
+            tramos_aldea.update(segment_lines(manifest[clave]))
+    if set(ids_aldea) <= tramos_aldea.keys():
+        control_aldea = aldea.contraste(centro, tramos_aldea)
+        if not control_aldea["continuo"]:
+            mismatches.append(("L’Aldea", "65402", str(control_aldea)))
     anchors = []
     for key, lines in links.items():
         axis = axes[key]
@@ -732,6 +748,7 @@ def compare(path, asof, output, material, *, local=False):
         "catálogo_en_estudio": totals,
         "comprobaciones_de_integridad_fallidas": len(problems),
         "control_100": {"cota_ign_m": round(cota, 3), "valladolid": paso},
+        "control_aldea": control_aldea,
         "cobertura_nacional": None,
     }
     dump(output, "resumen", summary)

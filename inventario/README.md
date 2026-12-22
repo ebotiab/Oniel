@@ -355,6 +355,14 @@ Las páginas 2 y 4 excluyen expresamente el 15738 y el 15850 el 25. Para los tre
 
 Una segunda publicación con iguales fechas, horas y paradas puede omitir las prohibiciones de subir o bajar en Barcelona. Se conserva la restricción expresa de la oferta nacional y se evita duplicar ese tren. Si se altera una sola hora o parada se vuelve a contrastar. Los enlaces con Francia se comprueban por separado en [la R11 a Cerbère](r11.py).
 
+### La 600 y el ramal de Tortosa en L’Aldea
+
+El [contraste de los andenes](aldea.py) del 21 de diciembre de 2026 revisa la sección de parada de L’Aldea (65402). Se toman por separado la [estación](https://www.openstreetmap.org/node/2056581884) y los puntos de las vías 3, 4 y 5. El IGN los sitúa a menos de un metro de los arcos 632, 1890, 1893 y 1891 de la red de transportes de Tarragona. Las secciones 036000140, 036000145 y 036200010 de Adif terminan en la misma zona.
+
+Las seis relaciones de OpenStreetMap distinguen la R16 de Barcelona a Tortosa y a Ulldecona y los regionales entre València y Tortosa, en ambos sentidos. En estos últimos se recorre dos veces el tramo de andén al invertir la marcha. Las relaciones sirven para cotejar el trazado. Los horarios y permisos de parada se extraen de los calendarios ferroviarios.
+
+Se proyecta el nodo de estación sobre la vía 2 de la descarga de ese día. Los tres puntos de parada quedan dentro de un metro de esa sección longitudinal. Se comprueba que las geometrías que llegan de Ulldecona, Camarles y Campredó coincidan entre sí y queden a menos de medio metro de la referencia. La comprobación de la versión anterior daba 22,99 m de separación. El punto común del mapa no asigna una vía a cada tren ni añade longitud a la red.
+
 ### Dos trenes de la R16 en Navidad
 
 El [aviso de Rodalies](https://rodalies.gencat.cat/ca/detalls/article/12_17_Reduccio_Nadal) rige del 22 de diciembre de 2026 al 6 de enero de 2027. El [cuadro de la R16](https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_17_Reduccio_Nadal/R16-A3-A-partir-22-16-26-NADAL.pdf) especifica que no sale el 18135 de Barcelona-Estació de França a Tortosa el 24 de diciembre (20:45, página 1, azul) ni el 18120 de Tortosa a Barcelona el 25 (5:44, página 2, amarillo). Se consultó el 20 de diciembre de 2026 a las 20:05:48 de Madrid. La huella SHA-256 es `8123915b1277f77a9ea32775e9a2c12e39038a54b3cc81acc64de530d7c96945`. El cuadro de la Generalitat se cita sin reproducirlo.
