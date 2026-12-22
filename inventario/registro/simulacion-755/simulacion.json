@@ -1,0 +1,135 @@
+{
+  "commit": "0cc46f29814cddfc3035531a71905bb5905c93d8",
+  "datos": "5406a8c0e4c55ca7be4611bc5a0b003d36db871e",
+  "origen": "https://oniel.vercel.app",
+  "consultas": [
+    {
+      "equipo": "movil",
+      "tipo": "pendiente",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2027-01-15/13:30-19:00",
+      "ms": 7575,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:40:40.224Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "pendiente",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-23/13:30-19:00",
+      "ms": 4210,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:40:44.659Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "observado",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-11/13:30-19:00",
+      "ms": 4650,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:40:50.097Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "parcial",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-14/13:30-19:00",
+      "ms": 4031,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:40:54.867Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "vacío",
+      "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-11/02:00-04:00",
+      "ms": 5979,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:41:01.934Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "interrupción",
+      "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches/cierre/2026-11-20/07:00-10:00",
+      "ms": 7301,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:41:09.235Z"
+    },
+    {
+      "equipo": "movil",
+      "tipo": "estimado",
+      "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+      "ms": 6317,
+      "ancho": 412,
+      "contenido": 412,
+      "hora": "2026-12-22T20:41:15.552Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "pendiente",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2027-01-15/13:30-19:00",
+      "ms": 7431,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:23.215Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "pendiente",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-23/13:30-19:00",
+      "ms": 4161,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:27.580Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "observado",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-11/13:30-19:00",
+      "ms": 2326,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:31.051Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "parcial",
+      "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-14/13:30-19:00",
+      "ms": 4109,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:38.232Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "vacío",
+      "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-11/02:00-04:00",
+      "ms": 4932,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:43.972Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "interrupción",
+      "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches/cierre/2026-11-20/07:00-10:00",
+      "ms": 5956,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:49.928Z"
+    },
+    {
+      "equipo": "escritorio",
+      "tipo": "estimado",
+      "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+      "ms": 5736,
+      "ancho": 1440,
+      "contenido": 1440,
+      "hora": "2026-12-22T20:41:55.664Z"
+    }
+  ],
+  "inicio": "2026-12-22T20:40:32.147Z",
+  "fin": "2026-12-22T20:41:55.693Z"
+}
