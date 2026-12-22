@@ -91,7 +91,10 @@ async def import_annotations(
                 raise ValueError(
                     f"{path.name} no encaja con la red cargada: " + "; ".join(problems)
                 )
-            await conn.execute("DELETE FROM annotations")
+            await conn.execute(
+                "DELETE FROM annotations WHERE id <> ALL($1::text[])",
+                [a.id for a in annotations],
+            )
             for a in annotations:
                 await conn.execute(
                     """
@@ -99,6 +102,16 @@ async def import_annotations(
                         node_id, geometry, start_date, expected_end_date, expected_end_text,
                         ended_on, title, reason, note, source_ids, checked_on, milestones)
                     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)
+                    ON CONFLICT (id) DO UPDATE SET
+                      kind=EXCLUDED.kind, status=EXCLUDED.status, line_id=EXCLUDED.line_id,
+                      from_node_id=EXCLUDED.from_node_id, to_node_id=EXCLUDED.to_node_id,
+                      node_id=EXCLUDED.node_id, geometry=EXCLUDED.geometry,
+                      start_date=EXCLUDED.start_date, expected_end_date=EXCLUDED.expected_end_date,
+                      expected_end_text=EXCLUDED.expected_end_text, ended_on=EXCLUDED.ended_on,
+                      title=EXCLUDED.title, reason=EXCLUDED.reason, note=EXCLUDED.note,
+                      source_ids=EXCLUDED.source_ids, checked_on=EXCLUDED.checked_on,
+                      milestones=EXCLUDED.milestones
+                    WHERE annotations.* IS DISTINCT FROM EXCLUDED.*
                     """,
                     a.id,
                     a.kind,
