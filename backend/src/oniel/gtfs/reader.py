@@ -216,6 +216,41 @@ def rename_stops(feed: GtfsFeed, names: Mapping[str, str]) -> None:
             feed.stops[stop_id] = replace(stop, name=name)
 
 
+def _is_e1_short(trip: GtfsTrip, dates: set[dt.date]) -> bool:
+    """Trenes parciales de las dos relaciones interurbanas, hasta Durango."""
+    route = (
+        "ETS-2618",
+        "ETS-2603",
+        "ETS-2600",
+        "ETS-2655",
+        "ETS-2666",
+        "ETS-2602",
+        "ETS-2627",
+        "ETS-2594",
+        "ETS-2635",
+        "ETS-2656",
+        "ETS-2619",
+        "ETS-2640",
+        "ETS-2622",
+    )
+    stops = tuple(t.stop_id for t in trip.stop_times)
+    first, last = trip.stop_times[0], trip.stop_times[-1]
+    if stops == route:
+        expected = 6 * 3600 + 9 * 60, 6 * 3600 + 51 * 60
+        days = {dt.date(2026, 12, d) for d in (21, 22, 23, 24, 28, 29, 30, 31)}
+    elif stops == route[::-1]:
+        expected = 7 * 3600 + 19 * 60, 7 * 3600 + 58 * 60 + 59
+        days = {dt.date(2026, 12, 20), dt.date(2026, 12, 27)}
+        days.update(dt.date(2027, 1, d) for d in (3, 10, 17, 24))
+    elif stops == route[10::-1]:
+        # Los días 24 y 31 la salida de Eibar a las 20:41 termina en Durango.
+        expected = 20 * 3600 + 41 * 60, 21 * 3600 + 11 * 60
+        days = {dt.date(2026, 12, 24), dt.date(2026, 12, 31)}
+    else:
+        return False
+    return bool(dates) and dates <= days and (first.departure_s, last.arrival_s) == expected
+
+
 def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> None:
     """FGC y Euskotren dan la línea y la hora de salida, sin número comercial.
 
@@ -244,7 +279,11 @@ def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> No
                 cabeceras & {"ETS-2619", "ETS-2622", "ETS-2633", "ETS-2667"}
             )
             desde_pasaia = "ETS-2667" in cabeceras and bool(cabeceras & {"ETS-2618", "ETS-2633"})
-            if not (desde_matiko or desde_pasaia):
+            if not (
+                desde_matiko
+                or desde_pasaia
+                or _is_e1_short(trip, feed.service_dates.get(trip.service_id, set()))
+            ):
                 raise ValueError(f"Cabeceras sin validar en la E1: {trip.trip_id}")
         hour, rest = divmod(trip.stop_times[0].departure_s, 3600)
         minute, second = divmod(rest, 60)

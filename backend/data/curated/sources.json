@@ -15837,10 +15837,10 @@
       ]
     },
     {
-      "file": "raw/euskotren/gtfs_euskotren_e1_2026-12-20.zip",
+      "file": "raw/euskotren/gtfs_euskotren_e1_2026-12-21.zip",
       "operator_id": "euskotren",
       "source_id": "euskotren-e1-gtfs",
-      "retrieved_on": "2026-12-20",
+      "retrieved_on": "2026-12-21",
       "product": "Regional",
       "names_stops": false,
       "stop_id_aliases": {
@@ -23262,10 +23262,10 @@
       "url": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "retrieved_on": "2026-12-20",
+      "retrieved_on": "2026-12-21",
       "coverage": "Servicios entre áreas de la E1, del 19 de diciembre de 2026 al 24 de enero de 2027. Hay horarios en 22 de las 37 fechas. La vuelta de Pasaia omite en el GTFS paradas en Arroa que figuran en el cuadro de Euskotren.",
-      "notes": "Edición 20261219043158. Extracto de 498 viajes clasificados por cabeceras, con horarios y calendarios de la copia transformada por Transitous. No se incluyen los refuerzos locales, el metro ni los recorridos cortos de clasificación dudosa. Condiciones de reutilización del Consorcio de Transportes de Bizkaia en https://data.ctb.eus/en/dataset/horarios-servicios-euskotren. SHA-256 antes de la selección 70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795.",
-      "file": "raw/euskotren/gtfs_euskotren_e1_2026-12-20.zip"
+      "notes": "Edición 20261219043158. Extracto de 506 viajes clasificados por cabeceras, paradas y calendario, con horarios y calendarios de la copia transformada por Transitous. Se incluyen los servicios entre Durango y Elgoibar y el de Eibar a Durango del 24 y 31 de diciembre. Se excluyen los refuerzos locales, el metro y la lanzadera entre Ermua y Eibar. Condiciones de reutilización del Consorcio de Transportes de Bizkaia en https://data.ctb.eus/en/dataset/horarios-servicios-euskotren. SHA-256 antes de la selección 70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795.",
+      "file": "raw/euskotren/gtfs_euskotren_e1_2026-12-21.zip"
     },
     {
       "id": "renfe-130-19-04280",

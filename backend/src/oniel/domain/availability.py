@@ -10,6 +10,9 @@ from typing import Literal, TypedDict
 from oniel.domain.schemas import CalendarLimit, DatasetOut, LineSummary
 
 _DAY = dt.timedelta(days=1)
+# Dos extracciones de la publicación 20261219043158 del CTB.
+E1_498 = "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02"
+E1_506 = "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225"
 
 
 def calendar_limits(
@@ -282,11 +285,7 @@ def availability(
                 # Hay oferta, pero el fichero omite paradas de Arroa que sí
                 # figuran en el cuadro de Euskotren. Los huecos de enero se
                 # resuelven antes con calendar_limits.
-                or (
-                    current.source_id == "euskotren-e1-gtfs"
-                    and current.sha256
-                    == "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02"
-                )
+                or (current.source_id == "euskotren-e1-gtfs" and current.sha256 in {E1_498, E1_506})
             ):
                 partial.append(current)
     return Availability(missing, partial)

@@ -216,6 +216,7 @@ async def _import_all(
             trip_changes=feed.trip_changes,
             active_from=feed.active_from,
             defer_analyze=True,
+            sole_extract=sum(f.source_id == feed.source_id for f in feeds) == 1,
             checked=checked,
         )
         for feed in feeds

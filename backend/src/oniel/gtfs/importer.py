@@ -21,7 +21,7 @@ from typing import Any, Literal
 import asyncpg
 import logfire
 
-from oniel.domain.availability import calendar_limits
+from oniel.domain.availability import E1_498, E1_506, calendar_limits
 from oniel.domain.schemas import CalendarLimit
 from oniel.gtfs.history import PendingImport
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed, rename_stops
@@ -175,20 +175,49 @@ async def upsert_dataset(
     valid_from: dt.date,
     valid_to: dt.date,
     limits: tuple[CalendarLimit, ...],
+    sole_extract: bool = False,
 ) -> tuple[str, bool]:
     """Crea el conjunto de datos de un fichero o reutiliza el que ya tiene su SHA-256.
 
     Devuelve su id y si se ha reutilizado. El id es legible y estable (fuente y fecha de descarga);
     si otro fichero distinto de la misma fuente y el mismo día ya lo ocupa, se le añade el
-    principio del SHA-256.
+    principio del SHA-256. Dos recortes crecientes de la misma publicación de la E1
+    conservan el identificador de la primera descarga en la carga completa.
     """
     observations = [item.model_dump(mode="json") for item in limits]
     existing: str | None = await conn.fetchval("SELECT id FROM datasets WHERE sha256 = $1", sha256)
+    # Los dos recortes de la E1 pertenecen a la misma publicación. El segundo
+    # añade ocho viajes. Solo al sustituir el único recorte declarado en el lote
+    # se conserva su clave inicial, también si se parte de una base vacía.
+    first_seen = retrieved_on
+    if (
+        sole_extract
+        and source_id == "euskotren-e1-gtfs"
+        and operator_id == "euskotren"
+        and sha256 == E1_506
+        and retrieved_on == dt.date(2026, 12, 21)
+        and (valid_from, valid_to) == (dt.date(2026, 12, 19), dt.date(2027, 1, 24))
+    ):
+        first_seen = dt.date(2026, 12, 20)
+        if existing is None:
+            existing = await conn.fetchval(
+                """SELECT id FROM datasets
+                   WHERE id=$1 AND sha256=$2 AND source_id=$3 AND operator_id=$4
+                     AND retrieved_on=$5 AND valid_from=$6 AND valid_to=$7
+                   FOR UPDATE""",
+                f"{source_id}-{first_seen.isoformat()}",
+                E1_498,
+                source_id,
+                operator_id,
+                first_seen,
+                valid_from,
+                valid_to,
+            )
     if existing is not None:
         await conn.execute(
             """
             UPDATE datasets SET source_id=$2, operator_id=$3, file=$4, retrieved_on=$5, valid_from=$6,
-                                valid_to=$7, calendar_limits=$8, imported_at=now()
+                                valid_to=$7, calendar_limits=$8, sha256=$9, imported_at=now()
             WHERE id=$1
             """,
             existing,
@@ -199,9 +228,10 @@ async def upsert_dataset(
             valid_from,
             valid_to,
             observations,
+            sha256,
         )
         return existing, True
-    dataset_id = f"{source_id}-{retrieved_on.isoformat()}"
+    dataset_id = f"{source_id}-{first_seen.isoformat()}"
     if await conn.fetchval("SELECT 1 FROM datasets WHERE id = $1", dataset_id):
         dataset_id = f"{dataset_id}-{sha256[:8]}"
     await conn.execute(
@@ -264,6 +294,7 @@ async def import_gtfs(
     active_from: dt.date | None = None,
     names_stops: bool = True,
     defer_analyze: bool = False,
+    sole_extract: bool = False,
     checked: list[int] | None = None,
 ) -> dict[str, Any]:
     """Importa un fichero GTFS como conjunto de datos, sin tocar los demás conjuntos.
@@ -440,6 +471,7 @@ async def import_gtfs(
                 retrieved_on=retrieved,
                 valid_from=feed.feed_start,
                 valid_to=feed.feed_end,
+                sole_extract=batch and sole_extract,
                 limits=calendar_limits(
                     source_id, feed.feed_start, feed.feed_end, feed.daily_numbers()
                 ),

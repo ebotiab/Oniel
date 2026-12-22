@@ -1469,3 +1469,61 @@ async def test_corregir_el_calendario_conserva_los_hijos_del_mismo_tren(
             assert await load([]) is not None
             assert await conn.fetchval("SELECT count(*) FROM pasos") == 0
             raise RuntimeError("deshacer la carga")
+
+
+@requires_db
+@in_db
+async def test_la_e1_solo_comparte_clave_al_ampliar_su_unico_recorte(
+    conn: asyncpg.Connection,
+) -> None:
+    from oniel.domain.availability import E1_498, E1_506
+    from oniel.gtfs.importer import upsert_dataset
+
+    clave = "euskotren-e1-gtfs-2026-12-20"
+
+    async def recorte(dia: int, sha: str, unico: bool = True) -> tuple[str, bool]:
+        return await upsert_dataset(
+            conn,
+            source_id="euskotren-e1-gtfs",
+            operator_id="euskotren",
+            file=f"raw/euskotren/gtfs_euskotren_e1_2026-12-{dia}.zip",
+            sha256=sha,
+            retrieved_on=dt.date(2026, 12, dia),
+            valid_from=dt.date(2026, 12, 19),
+            valid_to=dt.date(2027, 1, 24),
+            limits=(),
+            sole_extract=unico,
+        )
+
+    for caso in ("nueva", "ampliar", "dos", "otra", "anterior"):
+        tr = conn.transaction()
+        await tr.start()
+        try:
+            if caso == "nueva":
+                assert await recorte(21, E1_506) == (clave, False)
+            else:
+                anterior = E1_498 if caso != "anterior" else "a" * 64
+                assert await recorte(20, anterior) == (clave, False)
+                if caso == "ampliar":
+                    assert await recorte(21, E1_506) == (clave, True)
+                else:
+                    actual = E1_506 if caso != "otra" else "b" * 64
+                    nueva, reusada = await recorte(21, actual, caso != "dos")
+                    assert not reusada and nueva != clave
+                    assert (
+                        await conn.fetchval("SELECT sha256 FROM datasets WHERE id=$1", clave)
+                        == anterior
+                    )
+                    continue
+            assert await recorte(21, E1_506) == (clave, True)
+            fila = await conn.fetchrow(
+                "SELECT sha256, retrieved_on, file FROM datasets WHERE id=$1", clave
+            )
+            assert fila is not None
+            assert tuple(fila) == (
+                E1_506,
+                dt.date(2026, 12, 21),
+                "raw/euskotren/gtfs_euskotren_e1_2026-12-21.zip",
+            )
+        finally:
+            await tr.rollback()
