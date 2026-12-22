@@ -723,6 +723,57 @@ def checked_leon_train(pattern, days, segments):
     )
 
 
+def checked_zafra_train(pattern, days, proof):
+    """El plan de Madrid no corta el paso de los regionales de Cáceres y Plasencia.
+
+    Se aplica una vez cotejados horas, permisos, paradas y pasos en cada fecha.
+    La 516 acaba aquí en 40100. La inversión del viaje es la de Plasencia.
+    """
+    ventana = "2026-12-15/2027-01-24"
+    if (
+        pattern["observaciones"] != ["carretera entre Zafra y Sevilla"]
+        or pattern["operador"] != "renfe"
+        or pattern["ámbito"] != "MD"
+        or pattern["servicios"] != ["Regional"]
+        or days != expand(ventana)
+        or not proof
+    ):
+        return False
+
+    codes = "18000 35001 35005 35105 35200 35203 35206 30000 30002 35400 37500 40002 40004 40005 40006 40008 40100".split()
+    if pattern["calendario"] == {"17902": ventana}:
+        direction = 1
+    elif pattern["calendario"] == {"17907": ventana}:
+        direction = -1
+    else:
+        return False
+    if pattern["paradas"] != codes[::direction]:
+        return False
+
+    tramo = "045160010:"
+    limites = (0, 6462, 29570, 43734, 56781, 63880, 65190)
+    via = [tramo + f"{a}-{b}" for a, b in zip(limites[:-1], limites[1:], strict=True)]
+    recorrido = [(s, sentido * direction) for s, sentido in pattern["tramos"][::direction]]
+    if recorrido[-6:] != [(s, 1) for s in via] or any(
+        s.startswith("04516") for s, _ in recorrido[:-6]
+    ):
+        return False
+
+    nodos, pasos = proof
+    final = "merida fin-catenaria-merida calamonte almendralejo villafranca-de-los-barros los-santos-de-maimona zafra-feria zafra".split()
+    if list(nodos[::direction][-len(final) :]) != final:
+        return False
+    ramal = "lav-plasencia-badajoz:plasencia:bif-san-esteban"
+    if (
+        len(pasos) != 32
+        or len({s for s, _ in pasos}) != 31
+        or [crece for s, crece in pasos if s == ramal] != [False, True]
+    ):
+        return False
+    aviso = json.loads((ROOT / "fuentes.json").read_bytes()).get("zafra", {})
+    return aviso.get("sha256") == "c0690241f2d4ad9c3934219eda8da5fe53bb2e4f9f5e72bc7faccd5396ade24b"
+
+
 def checked_sol_train(pattern, days, segments):
     """El plan prolongó por carretera dos regionales los días 15 y 16.
 
@@ -866,6 +917,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
             checked_mino_train(p, dates, segments)
             or checked_leon_train(p, dates, segments)
             or checked_sol_train(p, dates, segments)
+            or checked_zafra_train(p, dates, proof)
         ):
             status = "revisar incidencias"
         elif matches:
