@@ -43,6 +43,8 @@ def cruzar():
     if hashlib.sha256(entrega.read_bytes()).hexdigest() != HUELLA:
         raise ValueError("Se necesita el GTFS de Renfe vigente el 20 y el 21")
     servicios, _, _ = read_trains("renfe", entrega)
+    if any(t.number == "04515" and date(2026, 12, 20) in t.dates for t in servicios):
+        raise ValueError("Revisar la excepción del 04515 el día 20")
     dato, cabecera = directo()
     filas = []
     pasos = conxo.pasos(AQUI)

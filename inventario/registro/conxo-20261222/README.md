@@ -8,7 +8,7 @@ El archivo de posiciones permite asignar la línea 842 a tres circulaciones de l
 | 21/12 | 04384 | Vilagarcía de Arousa → Ourense | 18:00–18:52 | 18:22:39 |
 | 21/12 | 04515 | Ourense → Vilagarcía de Arousa | 13:42–14:39 | 14:24:01 |
 
-Todas las horas son de Madrid. La última columna indica cuándo recibió Valfiguer la posición seleccionada. Puede ser una estimación del operador. No identifica una parada, una hora programada ni la hora exacta de paso. No extrapolamos el 04515 al día 20 ni a otras fechas.
+Todas las horas son de Madrid. La última columna indica cuándo recibió Valfiguer la posición seleccionada. Puede ser una estimación del operador. No identifica una parada, una hora programada ni la hora exacta de paso. El 04515 figura los domingos en el calendario semanal, pero la excepción del 20 de diciembre lo retira expresamente. No se asigna a otras fechas.
 
 ## Cómo se identifica el recorrido
 
