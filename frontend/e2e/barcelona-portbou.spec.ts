@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import type { NodeServicesOut } from '../src/data/types.ts'
 import { fraseOtroCamino } from './instantanea.ts'
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
@@ -98,4 +99,41 @@ test.describe('La línea Barcelona – Girona – Portbou', () => {
     await expect(recorridos.nth(0)).toContainText('Recorre dos líneas')
     await expect(recorridos.nth(1)).toContainText('142,3 km')
   })
+})
+
+test('el cuadro de la R11 separa los cambios de hora y el día de Navidad', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Se comprueba el calendario de cada día.')
+  async function paradas(id: string, date: string) {
+    const res = await request.get('/api/nodes/' + id + '/services', { params: { date } })
+    expect(res.ok()).toBe(true)
+    return (await res.json() as NodeServicesOut).calls
+  }
+  for (const [date, primera, segunda] of [
+    ['2026-12-21', '12:05', '14:05'],
+    ['2026-12-22', '12:35', '14:35'],
+    ['2026-12-24', '12:05', '14:05'],
+    ['2026-12-25', '12:35', '14:35'],
+    ['2027-01-06', '12:35', '14:35'],
+    ['2027-01-07', '12:05', '14:05'],
+  ] as const) {
+    const portbou = await paradas('portbou', date)
+    for (const [numero, hora] of [['15862', primera], ['15866', segunda]]) {
+      const tren = portbou.filter(c => c.train_number === numero)
+      expect(tren).toHaveLength(1)
+      expect(tren[0]).toMatchObject({ departure: hora, boards: true, alights: false })
+    }
+  }
+  const figueres = await paradas('figueres', '2026-12-22')
+  expect(figueres.some(c => c.train_number === '15770')).toBe(false)
+  expect(figueres.find(c => c.train_number === '15868')?.departure).toBe('15:46')
+  const girona = await paradas('girona', '2026-12-22')
+  expect(girona.find(c => c.train_number === '15770')).toMatchObject({
+    departure: '06:14', boards: true, alights: false,
+  })
+  for (const date of ['2026-12-24', '2026-12-25', '2026-12-26']) {
+    const oferta = await paradas('figueres', date)
+    for (const numero of ['15738', '15850']) {
+      expect(oferta.filter(c => c.train_number === numero)).toHaveLength(date === '2026-12-25' ? 0 : 1)
+    }
+  }
 })

@@ -1,4 +1,4 @@
-"""Circulaciones de la R11 y la R13 publicadas solo en el horario regional de Renfe."""
+"""Circulaciones y horarios de la R11 y la R13 contrastados con el GTFS regional de Renfe."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from oniel.gtfs.reader import (
     expand_calendar,
     parse_gtfs_time,
 )
-from oniel.network.spec import RegionalOffer
+from oniel.network.spec import RegionalOffer, TripChange
 
 
 def _check_times(trip: GtfsTrip, rows: list[dict[str, str]]) -> None:
@@ -197,3 +197,94 @@ def supplement(
         trip, trip_id=name, service_id=name, stop_times=list(trip.stop_times)
     )
     feed.service_dates[name] = dates
+
+
+def revise_timetable(feed: GtfsFeed, path: Path, change: TripChange, files: RegionalFiles) -> None:
+    """Coteja un horario publicado con dos GTFS sin trasladar permisos entre ellos."""
+    from oniel.gtfs.changes import _split_period
+
+    revision = change.regional_revision
+    period = change.period
+    if not revision or not period:
+        raise ValueError("La revisión regional necesita su vigencia")
+    data = files.load(path.with_name(revision.file))
+    ids = set(revision.trips)
+    routes = data.routes.get(revision.route, set())
+    matches = [r for r in data.trips if r["trip_id"] in ids]
+    if (
+        not ids
+        or len(matches) != len(revision.trips)
+        or len(ids) != len(matches)
+        or {row["trip_id"] for row in matches} != ids
+    ):
+        raise ValueError("Revisar las referencias del horario regional")
+    # Cada referencia debe respaldar las mismas paradas y horas. Las fechas se
+    # cotejan contra las variantes nacionales antes de dividir un solo calendario.
+    dates: set[dt.date] = set()
+    schedule: tuple[tuple[str, int, int], ...] = ()
+    for row in matches:
+        ref = row["trip_id"]
+        days = data.dates.get(row["service_id"], set())
+        if (
+            row["route_id"] not in routes
+            or not ref.endswith(revision.number + revision.route)
+            or not days
+            or dates & days
+        ):
+            raise ValueError(f"Revisar el número o los días de {ref}")
+        dates.update(days)
+        ordered = sorted(data.stops.get(ref, []), key=lambda x: int(x["stop_sequence"]))
+        clocks = tuple(
+            (x["stop_id"], parse_gtfs_time(x["arrival_time"]), parse_gtfs_time(x["departure_time"]))
+            for x in ordered
+        )
+        if (
+            len(clocks) < 2
+            or len({int(x["stop_sequence"]) for x in ordered}) != len(ordered)
+            or any(x.get("pickup_type") or x.get("drop_off_type") for x in ordered)
+            or (schedule and schedule != clocks)
+            or clocks[0][0] != revision.origin
+            or clocks[0][2] != revision.departure_s
+            or clocks[-1][0] != revision.destination
+            or clocks[-1][1] != revision.arrival_s
+            or any(arr > dep for _, arr, dep in clocks)
+            or any(a[2] > b[1] for a, b in zip(clocks, clocks[1:], strict=False))
+        ):
+            raise ValueError(f"Revisar las horas del horario regional {ref}")
+        schedule = clocks
+    expected: set[dt.date] = set()
+    variants: dict[str, list[GtfsStopTime]] = {}
+    for key in change.trip_ids:
+        train = feed.trips.get(key)
+        if train is None or not train.stop_times or train.service_id not in feed.service_dates:
+            raise ValueError(f"Revisar el recorrido nacional {key}")
+        days = {
+            day for day in feed.service_dates[train.service_id] if period[0] <= day <= period[1]
+        }
+        stops = train.stop_times[-len(schedule) :]
+        if (
+            train.train_number != revision.number
+            or train.stop_times[0].stop_id != revision.previous_origin
+            or train.stop_times[0].departure_s != revision.previous_departure_s
+            or [s.stop_id for s in stops] != [p[0] for p in schedule]
+            or days & expected
+            or not days
+        ):
+            raise ValueError(f"Revisar el recorrido nacional {key}")
+        expected.update(days)
+        # Una salida desde una estación posterior no admite bajada en el nuevo origen.
+        variants[key] = [
+            replace(
+                stop,
+                arrival_s=arr,
+                departure_s=dep,
+                drop_off_type=1 if i == 0 else stop.drop_off_type,
+            )
+            for i, (stop, (_, arr, dep)) in enumerate(zip(stops, schedule, strict=True))
+        ]
+    omitted = frozenset(revision.except_dates)
+    if not omitted <= expected or dates != expected - omitted:
+        raise ValueError(f"Revisar las fechas de {revision.number} en los dos horarios")
+    for key, times in variants.items():
+        updated = _split_period(feed.trips, feed.service_dates, key, period, omitted)
+        feed.trips[updated].stop_times = times

@@ -264,8 +264,12 @@ def validate_operators(
                 problems.append(
                     f"{feed.file}: fuente del cambio de servicio desconocida {leg.source_id}"
                 )
-            elif leg.regional_offer is not None:
-                sibling = Path(feed.file).with_name(leg.regional_offer.file)
+            elif regional := leg.regional_offer or leg.regional_revision:
+                if leg.regional_revision and leg.regional_revision.notice not in sources:
+                    problems.append(
+                        f"{feed.file}: aviso regional desconocido {leg.regional_revision.notice}"
+                    )
+                sibling = Path(feed.file).with_name(regional.file)
                 if sources[leg.source_id] != sibling.as_posix():
                     problems.append(
                         f"{feed.file}: el fichero regional no coincide con {leg.source_id}"

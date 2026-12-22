@@ -678,6 +678,20 @@ class RegionalOffer(BaseModel):
     trips: list[str] = Field(min_length=1)
 
 
+class RegionalRevision(RegionalOffer):
+    """Oferta regional contrastada con un aviso para el mismo tren nacional."""
+
+    number: str = Field(min_length=1)
+    previous_origin: str = Field(min_length=1)
+    previous_departure_s: int = Field(ge=0)
+    origin: str = Field(min_length=1)
+    destination: str = Field(min_length=1)
+    departure_s: int = Field(ge=0)
+    arrival_s: int = Field(ge=0)
+    except_dates: list[dt.date] = Field(default_factory=list)
+    notice: str = Field(min_length=1)
+
+
 class RailTerminal(BaseModel):
     """Extremo del tren en un transbordo. Horas de la oferta conjunta y del tren en segundos."""
 
@@ -802,6 +816,7 @@ class TripChange(BaseModel):
     cancelled_train: CancelledTrain | None = None
     confirmed_departure: ConfirmedDeparture | None = None
     regional_offer: RegionalOffer | None = None
+    regional_revision: RegionalRevision | None = None
     regional_seat: RegionalSeat | None = None
     # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
     period: tuple[dt.date, dt.date] | None = None
@@ -821,6 +836,7 @@ class TripChange(BaseModel):
             self.cancelled_train,
             self.confirmed_departure,
             self.regional_offer,
+            self.regional_revision,
             self.regional_seat,
         )
         if sum(x is not None for x in actions) != 1:
@@ -862,6 +878,8 @@ class TripChange(BaseModel):
             len(self.trip_ids) != 1 or not self.period or self.period[0] != self.period[1]
         ):
             raise ValueError("la supresión requiere un solo viaje y un día exacto")
+        if self.regional_revision and not self.period:
+            raise ValueError("la revisión regional necesita su vigencia")
         if self.confirmed_departure and not self.period:
             raise ValueError("la salida confirmada necesita su vigencia")
         if self.additional_call and not self.period:
