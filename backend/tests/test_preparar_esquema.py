@@ -16,6 +16,7 @@ from oniel.db import migrate
 from oniel.db.pool import connect
 
 REGIONAL = "0024_billetes_consecutivos"
+NUMERO = "0025_indice_numero_tren"
 
 
 @asynccontextmanager
@@ -28,6 +29,11 @@ async def anterior() -> AsyncGenerator[asyncpg.Connection]:
         await conn.execute("""
             SET search_path TO pg_temp;
             CREATE TEMP TABLE schema_migrations (version text PRIMARY KEY);
+            CREATE TEMP TABLE services (
+                dataset_id text, id text, train_number text NOT NULL, PRIMARY KEY (dataset_id, id)
+            );
+            CREATE INDEX services_train_number_idx ON services (train_number);
+            INSERT INTO services VALUES ('edición','a','04475'),('edición','b','04475');
             CREATE TEMP TABLE service_dates (
                 dataset_id text, train_service_id text, service_date date
             );
@@ -47,7 +53,7 @@ async def anterior() -> AsyncGenerator[asyncpg.Connection]:
 async def test_preparar_libera_el_bloqueo_y_conserva_los_billetes() -> None:
     async with anterior() as conn:
         limit = await conn.fetchval("SHOW lock_timeout")
-        assert await migrate.prepare_for_import(conn) == [REGIONAL]
+        assert await migrate.prepare_for_import(conn) == [REGIONAL, NUMERO]
         assert not conn.is_in_transaction()
         assert await conn.fetchval("SHOW lock_timeout") == limit
         assert await conn.fetchval("SELECT seat_order FROM service_dates") == 1
@@ -94,7 +100,7 @@ async def test_un_fallo_no_deja_media_migracion(monkeypatch: pytest.MonkeyPatch)
 
 
 @requires_db
-async def test_solo_prepara_la_transicion_de_0023_a_0024() -> None:
+async def test_no_prepara_esquemas_incompletos() -> None:
     async with anterior() as conn:
         async with conn.transaction():
             with pytest.raises(RuntimeError, match="independiente"):
@@ -107,6 +113,79 @@ async def test_solo_prepara_la_transicion_de_0023_a_0024() -> None:
         await conn.execute("DROP TABLE pg_temp.schema_migrations")
         assert await migrate.prepare_for_import(conn) == []
         assert await conn.fetchval("SELECT to_regclass('schema_migrations') IS NULL")
+
+
+@requires_db
+async def test_desde_0024_solo_cambia_el_indice_de_numero() -> None:
+    async with anterior() as conn:
+        await migrate._apply(conn, migrate.MIGRATIONS_DIR / f"{REGIONAL}.sql")
+        await conn.execute("""
+            INSERT INTO services
+                SELECT 'otra', n::text, lpad((n % 100)::text, 5, '0')
+                FROM generate_series(1, 20000) n
+        """)
+        before = await conn.fetch("SELECT * FROM services ORDER BY dataset_id, id")
+        assert await migrate.prepare_for_import(conn) == [NUMERO]
+        assert not conn.is_in_transaction()
+        assert await conn.fetchval("SELECT to_regclass('services_train_number_idx') IS NULL")
+        assert (
+            await conn.fetchval("""
+            SELECT am.amname FROM pg_class c JOIN pg_am am ON am.oid = c.relam
+            WHERE c.oid = 'services_train_number_brin'::regclass
+        """)
+            == "brin"
+        )
+        assert await conn.fetch("SELECT * FROM services ORDER BY dataset_id, id") == before
+        # Ejercitar la comprobación de igualdad, incluso con dos ofertas del
+        # mismo número y con números posteriores a la construcción del índice.
+        await conn.execute("INSERT INTO services VALUES ('tercera','c','04475')")
+        async with conn.transaction():
+            await conn.execute("SET LOCAL enable_seqscan = off")
+            query = "SELECT id FROM services WHERE train_number=$1"
+            plan = await conn.fetch("EXPLAIN " + query, "04475")
+            assert any("services_train_number_brin" in r[0] for r in plan)
+            assert sorted(r[0] for r in await conn.fetch(query, "04475")) == ["a", "b", "c"]
+            assert not await conn.fetch(query, "99999")
+            assert (
+                await conn.fetchval("SELECT count(*) FROM services WHERE train_number='00003'")
+                == 200
+            )
+        assert await migrate.prepare_for_import(conn) == []
+        with pytest.raises(asyncpg.UniqueViolationError):
+            await conn.execute("INSERT INTO services VALUES ('tercera','c','00001')")
+        assert await conn.fetchval("SELECT seat_order FROM service_dates") == 1
+
+
+@requires_db
+async def test_un_fallo_en_el_segundo_indice_revierte_los_dos_cambios(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async with anterior() as conn:
+        original = migrate._apply
+
+        async def cortar(db: asyncpg.Connection, path: Path) -> None:
+            await original(db, path)
+            if path.stem == NUMERO:
+                raise RuntimeError("interrupción de prueba")
+
+        monkeypatch.setattr(migrate, "_apply", cortar)
+        with pytest.raises(RuntimeError, match="interrupción"):
+            await migrate.prepare_for_import(conn)
+        assert not {REGIONAL, NUMERO} & await migrate.applied_versions(conn)
+        for previous in ("service_dates_regional_idx", "services_train_number_idx"):
+            assert await conn.fetchval("SELECT to_regclass($1) IS NOT NULL", previous)
+        for new in ("service_dates_regional_order_idx", "services_train_number_brin"):
+            assert await conn.fetchval("SELECT to_regclass($1) IS NULL", new)
+        assert await conn.fetchval("SELECT count(*) FROM services WHERE train_number='04475'") == 2
+
+
+@requires_db
+async def test_una_version_fuera_de_secuencia_no_se_adelanta() -> None:
+    async with anterior() as conn:
+        await conn.execute("INSERT INTO schema_migrations VALUES ($1)", NUMERO)
+        assert await migrate.prepare_for_import(conn) == []
+        assert REGIONAL not in await migrate.applied_versions(conn)
+        assert await conn.fetchval("SELECT to_regclass('services_train_number_idx') IS NOT NULL")
 
 
 def test_solo_el_arranque_prepara_el_indice(monkeypatch: pytest.MonkeyPatch) -> None:
