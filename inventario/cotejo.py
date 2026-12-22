@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 import altsasu
+import clot
 import eje_atlantico
 import extremadura
 import granada
@@ -1163,6 +1164,20 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                         }
                         if clave == ALACANT:
                             reference["tope"] = "osm-alacant-via-5"
+            elif part.section.key in clot.SECCIONES and clot.LINEA in lines:
+                model = manifest[f"lines/{clot.LINEA}.json"]
+                if (
+                    reference
+                    or model["line"]["gauge_mm"] != 1668
+                    or rule
+                    and rule["línea_oniel"] != clot.LINEA
+                ):
+                    raise ValueError(f"Revisar el paso ibérico de la 270 por {part.section.key}")
+                spans, ids, max_d, reference = clot.comparar(
+                    part,
+                    segment_lines(model).get(clot.TRAMO),
+                    rule["alternativa"] if rule else None,
+                )
             elif rule and rule["línea_oniel"] in lines:
                 if reference or sections is None:
                     raise ValueError(f"Se necesita una referencia única para {part.section.key}")

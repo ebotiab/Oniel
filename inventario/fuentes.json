@@ -11933,5 +11933,41 @@
     "consulta": "2026-12-20T19:32:13+01:00",
     "sha256": "9599180a4270574d8b0f9f9db8e792dbdae093e7abd547edec6417a537adaac6",
     "archivo": "originales/osm-pravia-507098345_2026-12-20.json.gz"
+  },
+  "osm-clot-6021916": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/6021916/history",
+    "sha256_descarga": "1218ead6e8794b520092c87dda1173460e45af0e4496b1231a6bde986e939ec2",
+    "uso": "Entre El Clot y Sant Andreu. Geometría de la R11 en sentido Portbou. Se omiten los identificadores de colaboradores.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/6021916/full.json",
+    "consulta": "2026-12-20T20:51:44+01:00",
+    "sha256": "c20979c3bb05a955c577b3bef23faae37be2412a975d34dd5ba5fba9aa6369ed",
+    "archivo": "originales/osm-clot-6021916_2026-12-20.json.gz"
+  },
+  "osm-clot-6021949": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/6021949/history",
+    "sha256_descarga": "e395a7173006399297ce8fd039076c3ee8f0fa460ec76930b031854bf9e1dffc",
+    "uso": "Entre El Clot y Sant Andreu. Geometría de la R11 en sentido Barcelona. Se omiten los identificadores de colaboradores.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/6021949/full.json",
+    "consulta": "2026-12-20T20:54:22+01:00",
+    "sha256": "0945b2d49c220a896fd5f22bee2ae0400ec82a6d5e6e1db0d65deda108b585aa",
+    "archivo": "originales/osm-clot-6021949_2026-12-20.json.gz"
+  },
+  "osm-clot-18371631": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/18371631/history",
+    "sha256_descarga": "663d6356112e9e6376bb84892ce5a09e672cd3caedfcb4ac4d9c7c8e71074c7d",
+    "uso": "Entre El Clot y Sant Andreu. Geometría de la línea 276. Solo como control de la alternativa de Mataró, sin importar servicios. Se omiten los identificadores de colaboradores.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/18371631/full.json",
+    "consulta": "2026-12-20T20:57:31+01:00",
+    "sha256": "427733f5fd65fe021d1e77b8b022a0e8fba4aae71771a77c2f85d6290cf847cd",
+    "archivo": "originales/osm-clot-18371631_2026-12-20.json.gz"
   }
 }
