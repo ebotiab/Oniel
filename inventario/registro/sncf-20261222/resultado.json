@@ -1,0 +1,385 @@
+{
+  "desde": "2026-12-22",
+  "hasta": "2027-05-31",
+  "antes": 2843,
+  "ahora": 2829,
+  "idénticos": 2822,
+  "bajas_en_Portbou": [
+    {
+      "fecha": "2026-12-22",
+      "tren": "86985",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tren": "86994",
+      "línea": "K8",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86960",
+      "línea": "P13",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86964",
+      "línea": "P13",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86967",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86969",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86981",
+      "línea": "P13",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86985",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86987",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86989",
+      "línea": "K8",
+      "sentido": "a Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86990",
+      "línea": "P13",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86992",
+      "línea": "K8",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86994",
+      "línea": "K8",
+      "sentido": "de Portbou"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tren": "86996",
+      "línea": "K8",
+      "sentido": "de Portbou"
+    }
+  ],
+  "cambios_en_Francia": [
+    {
+      "fecha": "2027-02-22",
+      "tren": "86981",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784264",
+          "parada_actual": "StopPoint:OCETrain TER-87784264",
+          "antes": [
+            40680,
+            40740
+          ],
+          "ahora": [
+            40620,
+            40680
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784298",
+          "parada_actual": "StopPoint:OCETrain TER-87784298",
+          "antes": [
+            40980,
+            41040
+          ],
+          "ahora": [
+            40920,
+            40980
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87785006",
+          "parada_actual": "StopPoint:OCETrain TER-87785006",
+          "antes": [
+            41400,
+            42000
+          ],
+          "ahora": [
+            41340,
+            41940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-02-23",
+      "tren": "86981",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784264",
+          "parada_actual": "StopPoint:OCETrain TER-87784264",
+          "antes": [
+            40680,
+            40740
+          ],
+          "ahora": [
+            40620,
+            40680
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784298",
+          "parada_actual": "StopPoint:OCETrain TER-87784298",
+          "antes": [
+            40980,
+            41040
+          ],
+          "ahora": [
+            40920,
+            40980
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87785006",
+          "parada_actual": "StopPoint:OCETrain TER-87785006",
+          "antes": [
+            41400,
+            42000
+          ],
+          "ahora": [
+            41340,
+            41940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-02-24",
+      "tren": "86981",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784264",
+          "parada_actual": "StopPoint:OCETrain TER-87784264",
+          "antes": [
+            40680,
+            40740
+          ],
+          "ahora": [
+            40620,
+            40680
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784298",
+          "parada_actual": "StopPoint:OCETrain TER-87784298",
+          "antes": [
+            40980,
+            41040
+          ],
+          "ahora": [
+            40920,
+            40980
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87785006",
+          "parada_actual": "StopPoint:OCETrain TER-87785006",
+          "antes": [
+            41400,
+            42000
+          ],
+          "ahora": [
+            41340,
+            41940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-02-25",
+      "tren": "86981",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784264",
+          "parada_actual": "StopPoint:OCETrain TER-87784264",
+          "antes": [
+            40680,
+            40740
+          ],
+          "ahora": [
+            40620,
+            40680
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784298",
+          "parada_actual": "StopPoint:OCETrain TER-87784298",
+          "antes": [
+            40980,
+            41040
+          ],
+          "ahora": [
+            40920,
+            40980
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87785006",
+          "parada_actual": "StopPoint:OCETrain TER-87785006",
+          "antes": [
+            41400,
+            42000
+          ],
+          "ahora": [
+            41340,
+            41940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-02-26",
+      "tren": "86981",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784264",
+          "parada_actual": "StopPoint:OCETrain TER-87784264",
+          "antes": [
+            40680,
+            40740
+          ],
+          "ahora": [
+            40620,
+            40680
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87784298",
+          "parada_actual": "StopPoint:OCETrain TER-87784298",
+          "antes": [
+            40980,
+            41040
+          ],
+          "ahora": [
+            40920,
+            40980
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETrain TER-87785006",
+          "parada_actual": "StopPoint:OCETrain TER-87785006",
+          "antes": [
+            41400,
+            42000
+          ],
+          "ahora": [
+            41340,
+            41940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-05-16",
+      "tren": "9715",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETGV INOUI-87781005",
+          "parada_actual": "StopPoint:OCETGV INOUI-87781005",
+          "antes": [
+            68820,
+            69000
+          ],
+          "ahora": [
+            68760,
+            68940
+          ]
+        }
+      ]
+    },
+    {
+      "fecha": "2027-05-29",
+      "tren": "9711",
+      "diferencias_en_segundos_desde_medianoche": [
+        {
+          "parada_anterior": "StopPoint:OCETGV INOUI-87763029",
+          "parada_actual": "StopPoint:OCETGV INOUI-87763029",
+          "antes": [
+            32940,
+            33120
+          ],
+          "ahora": [
+            33480,
+            33720
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETGV INOUI-87703975",
+          "parada_actual": "StopPoint:OCETGV INOUI-87775007",
+          "antes": [
+            35340,
+            35520
+          ],
+          "ahora": [
+            36240,
+            36420
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETGV INOUI-87688887",
+          "parada_actual": "StopPoint:OCETGV INOUI-87773002",
+          "antes": [
+            37560,
+            37920
+          ],
+          "ahora": [
+            37860,
+            38040
+          ]
+        },
+        {
+          "parada_anterior": "StopPoint:OCETGV INOUI-87784009",
+          "parada_actual": "StopPoint:OCETGV INOUI-87784009",
+          "antes": [
+            43680,
+            43920
+          ],
+          "ahora": [
+            43620,
+            43860
+          ]
+        }
+      ]
+    }
+  ],
+  "contraste_SIRI": {
+    "tren": "86985",
+    "origen": "Avignon Centre",
+    "destino": "Narbonne",
+    "hora_de_llegada_prevista": "2026-12-22T13:53:00+01:00",
+    "registro": "2026-12-22T11:47:15Z",
+    "respuesta": "2026-12-22T12:06:48.238Z"
+  }
+}

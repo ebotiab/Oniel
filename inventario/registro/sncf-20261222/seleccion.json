@@ -1,0 +1,52 @@
+{
+  "source_id": "sncf-horarios-abiertos",
+  "catalogue_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+  "license": "ODbL 1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1.0/",
+  "original": {
+    "sha256": "186b2308d5c72f2b484e465a5813648dd5b9c4bed964de81ca2012a813a58b71",
+    "fecha": "2026-12-22",
+    "uncompressed_bytes": 77204918,
+    "url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+    "consulta": "2026-12-22T12:30+01:00"
+  },
+  "criterion": {
+    "route_long_name": "Paris - Espagne TGV",
+    "route_ids": [
+      "FR:Line::21B4B826-2492-4170-AC04-0B4625ADCA63:",
+      "FR:Line::6667353C-75C7-4A33-8ADE-EBA7FFC003C6:",
+      "FR:Line::C51AD929-0AAF-4A21-8B81-C1C0102525F5:",
+      "FR:Line::E5FF5D61-7D3C-4DDA-9663-3C36510681CF:"
+    ],
+    "complete_trips": true,
+    "parent_stations": true,
+    "additional_terminal": "StopPoint:OCETrain TER-71793150",
+    "adjacent_stop": "StopPoint:OCETrain TER-87785006",
+    "trips_at_terminal": 34,
+    "excluded_coaches": [
+      "OCESN459994R1187_R:CTE:FR:Line::C51AD929-0AAF-4A21-8B81-C1C0102525F5::71793150:87785006:2:1635:20261222"
+    ]
+  },
+  "script": "src/oniel/gtfs/sncf_extract.py",
+  "extract": {
+    "file": "recorte.zip",
+    "sha256": "fe616a78ce899cd2ecde8ae5cae6b67efba7608913dcee45d546445e7059b340",
+    "size_bytes": 20862,
+    "rows": {
+      "agency.txt": 1,
+      "calendar_dates.txt": 1866,
+      "feed_info.txt": 1,
+      "routes.txt": 4,
+      "stop_times.txt": 1478,
+      "stops.txt": 98,
+      "transfers.txt": 0,
+      "trips.txt": 109
+    }
+  },
+  "estimaciones": {
+    "original": "0d2a1c3560fd71038be4c0909974ec199f67e903dc3a9816537a5d683d2bcad0",
+    "url": "https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-estimated-timetable",
+    "nombre": "previsiones.xml.gz",
+    "tamaño": 15842312
+  }
+}
