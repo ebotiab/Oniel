@@ -11173,7 +11173,7 @@
     "sha256": "45ff17dc8f478df1ec7fccc21f55054c91fa29a2241193fdb8320f9ec17ab009",
     "archivo": "originales/ign-e1-q7_2026-12-20.gml.gz"
   },
-  "euskotren": {
+  "euskotren-20261220": {
     "archivo": "originales/euskotren_2026-12-20_1703.zip",
     "autor": "Eusko Trenbideak. Copia transformada por Transitous a partir del fichero de Euskotren de Mobility Database.",
     "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
@@ -11185,6 +11185,19 @@
     "sha256": "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02",
     "edición": "20261219043158",
     "uso": "Extracto de los 15 patrones entre áreas de la E1. Se comprueban cabeceras, calendarios y permisos por estación. No se asigna parada a Arroa cuando el GTFS la omite."
+  },
+  "euskotren": {
+    "archivo": "originales/euskotren_2026-12-21_0003.zip",
+    "autor": "Eusko Trenbideak. Copia transformada por Transitous a partir del fichero de Euskotren de Mobility Database.",
+    "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
+    "consulta": "2026-12-21T00:03:04+01:00",
+    "original_sha256": "70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795",
+    "sha256": "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225",
+    "edición": "20261219043158",
+    "uso": "Extracto de los 18 patrones interurbanos, incluidos los tres cortos entre Durango, Eibar y Elgoibar. Se comprueban cabeceras, calendarios y permisos por estación. No se asigna parada a Arroa cuando el GTFS la omite."
   },
   "posiciones-2026-12-19_095044": {
     "archivo": "originales/posiciones_renfe_2026-12-19_095044.json.gz",

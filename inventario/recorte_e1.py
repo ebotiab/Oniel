@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 from contraste_euskotren import clase, epoca, paradas
 from contraste_fgv import calendario
+from cortos_e1 import SERVICIOS, identificar, revisar
 from recortar import rows, write
 
 LINEA = "ES:Euskotren:Line:62:"
@@ -59,6 +60,9 @@ def seleccionar(original, destino):
         calendario_viaje = dias[v["service_id"]]
         if not calendario_viaje or any(d < inicio or d > fin for d in calendario_viaje):
             raise ValueError(f"Fechas fuera de vigencia en {ident}")
+        if tipo == "revisar":
+            identificar([r[2] for r in p], [r[-1][:5] for r in p], calendario_viaje)
+            tipo = "regional"
         series[tipo] += 1
         if tipo != "regional":
             continue
@@ -110,19 +114,23 @@ def seleccionar(original, destino):
 
 
 def comprobar(trains, stops):
+    trains = list(trains)
     circulaciones = set()
     for tren in trains:
         nombres = [
             stops[stops[t.stop].get("parent_station") or t.stop]["stop_name"]
             for t in (tren.calls[0], tren.calls[-1])
         ]
-        if tren.label != "E1" or clase(tren.label, *nombres)[0] != "regional":
+        if tren.label != "E1" or (
+            clase(tren.label, *nombres)[0] != "regional" and tuple(nombres) not in SERVICIOS
+        ):
             raise ValueError(f"Tren ajeno al recorte de la E1 entre {nombres}")
         for dia in tren.dates:
             k = (dia, tren.calls[0].departure)
             if k in circulaciones:
                 raise ValueError(f"Revisar salidas simultáneas {k}")
             circulaciones.add(k)
+    revisar(trains, stops)
 
 
 def main():
