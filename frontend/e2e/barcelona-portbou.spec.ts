@@ -111,10 +111,11 @@ test('el cuadro de la R11 separa los cambios de hora y el día de Navidad', { ta
   for (const [date, primera, segunda] of [
     ['2026-12-21', '12:05', '14:05'],
     ['2026-12-22', '12:35', '14:35'],
-    ['2026-12-24', '12:05', '14:05'],
+    ['2026-12-24', '12:35', '14:35'],
     ['2026-12-25', '12:35', '14:35'],
     ['2027-01-06', '12:35', '14:35'],
-    ['2027-01-07', '12:05', '14:05'],
+    ['2027-01-07', '12:35', '14:05'],
+    ['2027-01-24', '12:35', '14:05'],
   ] as const) {
     const portbou = await paradas('portbou', date)
     for (const [numero, hora] of [['15862', primera], ['15866', segunda]]) {
@@ -123,13 +124,15 @@ test('el cuadro de la R11 separa los cambios de hora y el día de Navidad', { ta
       expect(tren[0]).toMatchObject({ departure: hora, boards: true, alights: false })
     }
   }
-  const figueres = await paradas('figueres', '2026-12-22')
-  expect(figueres.some(c => c.train_number === '15770')).toBe(false)
-  expect(figueres.find(c => c.train_number === '15868')?.departure).toBe('15:46')
-  const girona = await paradas('girona', '2026-12-22')
-  expect(girona.find(c => c.train_number === '15770')).toMatchObject({
-    departure: '06:14', boards: true, alights: false,
-  })
+  for (const fecha of ['2026-12-22', '2026-12-24']) {
+    const figueres = await paradas('figueres', fecha)
+    expect(figueres.some(c => c.train_number === '15770')).toBe(false)
+    expect(figueres.find(c => c.train_number === '15868')?.departure).toBe('15:46')
+    const girona = await paradas('girona', fecha)
+    expect(girona.find(c => c.train_number === '15770')).toMatchObject({
+      departure: '06:14', boards: true, alights: false,
+    })
+  }
   for (const date of ['2026-12-24', '2026-12-25', '2026-12-26']) {
     const oferta = await paradas('figueres', date)
     for (const numero of ['15738', '15850']) {

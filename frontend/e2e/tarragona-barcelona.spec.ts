@@ -232,16 +232,18 @@ test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario
     expect(datos.calls.some((c) => c.train_number === '18098')).toBe(false)
     return datos
   }
-  for (const [date, hora] of [
-    ['2026-12-21', null], ['2026-12-22', '23:02'], ['2027-01-01', '23:02'],
-    ['2027-01-14', '23:02'], ['2027-01-15', '23:02'], ['2027-01-16', '23:02'], ['2027-01-17', '23:01'], ['2027-01-24', '23:01'],
+  // El GTFS regional del 23 confirma el segundo paso por L'Aldea y la salida de Vilanova hasta el 21 de enero.
+  for (const [date, hora, visitas] of [
+    ['2026-12-21', null, 2], ['2026-12-22', '23:02', 2], ['2027-01-01', '23:02', 2],
+    ['2027-01-14', '23:02', 2], ['2027-01-15', '23:02', 2], ['2027-01-16', '23:02', 2],
+    ['2027-01-17', '23:02', 2], ['2027-01-21', '23:02', 2], ['2027-01-22', '23:01', 1], ['2027-01-24', '23:01', 1],
   ] as const) {
     const a = await ficha(origen, date)
     const b = await ficha(destino, date)
     const nudo = await ficha('l-aldea-amposta-tortosa', date)
     const paradas = a.calls.filter((c) => c.train_number === '18096')
     const directos = trenesDirectos(a.calls, b.calls).filter((c) => c.train_number === '18096')
-    expect(nudo.calls.filter((c) => c.train_number === '18096')).toHaveLength(hora === '23:01' ? 1 : 2)
+    expect(nudo.calls.filter((c) => c.train_number === '18096')).toHaveLength(visitas)
     expect(paradas.map((c) => [c.arrival, c.departure, c.boards, c.alights])).toEqual(hora ? [['23:01', hora, true, true]] : [])
     expect(directos.map((t) => [t.departure, t.arrival])).toEqual(hora ? [[hora, '23:37']] : [])
   }

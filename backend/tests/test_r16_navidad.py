@@ -18,19 +18,23 @@ CHRISTMAS = dt.date(2026, 12, 25)
 
 
 def test_dos_supresiones_del_cuadro_de_navidad_sin_extenderlas_a_fin_de_ano() -> None:
-    spec = [f for f in load_feeds(SOURCES) if f.source_id == "renfe-gtfs-av-ld-md"][-1]
-    feed = read_feed(
-        DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
-    )
+    ediciones = [f for f in load_feeds(SOURCES) if f.source_id == "renfe-gtfs-av-ld-md"][-2:]
+    assert [f.active_from for f in ediciones] == [START, dt.date(2026, 12, 23)]
     numbers = {str(n) for n in range(18120, 18136)} | {"18054", "18055"}
     seen: Counter[tuple[str, dt.date]] = Counter()
-    for t in feed.trips.values():
-        if t.train_number not in numbers:
-            continue
-        for day in feed.service_dates[t.service_id]:
-            if START <= day <= END:
-                seen[t.train_number, day] += 1
-                assert {"65400", "71600", "79400"} <= {c.stop_id for c in t.stop_times}
+    for spec in ediciones:
+        assert spec.active_from is not None
+        feed = read_feed(
+            DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
+        )
+        hasta = START if spec == ediciones[0] else END
+        for t in feed.trips.values():
+            if t.train_number not in numbers:
+                continue
+            for day in feed.service_dates[t.service_id]:
+                if spec.active_from <= day <= hasta:
+                    seen[t.train_number, day] += 1
+                    assert {"65400", "71600", "79400"} <= {c.stop_id for c in t.stop_times}
     omitted = {("18135", EVE), ("18120", CHRISTMAS)}
     assert seen == {
         (n, d): 1

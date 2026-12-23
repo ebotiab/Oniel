@@ -4042,11 +4042,13 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
             + 9  # Acceso desde B6405 a la vía 5 de Alacant
             + 3  # dependencias y dos anejos del estudio de Hortaleza
+            + 1  # los regionales de Catalunya del 23 de diciembre
         )
     )
     assert {
         "rodalies-r11-navidad-2026",
         "sncf-ter-portbou-2026-12-23",
+        "renfe-regionales-2026-12-23",
         "renfe-salamanca-zaragoza-2026-11",
         "renfe-plazas-avant-galicia-2026-11",
         "osm-way-1284411034",

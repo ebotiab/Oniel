@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 from conftest import DATA_DIR, SOURCES
 
+from oniel.domain.availability import availability
+from oniel.domain.schemas import DatasetOut
 from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.regional import RegionalFiles, supplement
 from oniel.gtfs.trips import select_trips_for_spec
@@ -39,14 +41,14 @@ def services() -> dict[dt.date, tuple[FeedSpec, GtfsFeed]]:
             ),
         )
         for s in load_feeds(SOURCES)
-        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 19)
+        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 23)
     }
 
 
 def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
     services: dict[dt.date, tuple[FeedSpec, GtfsFeed]],
 ) -> None:
-    for first in (16, 17, 18, 19):
+    for first in (16, 17, 18, 19, 22, 23):
         spec, feed = services[dt.date(2026, 12, first)]
         shuttles = [t for t in feed.trips.values() if t.train_number in SHUTTLE]
         assert len(shuttles) == 10
@@ -56,7 +58,32 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
             days.add(dt.date(2027, 1, 15))
         if first >= 18:
             days.add(dt.date(2027, 1, 16))
+        if first == 23:
+            days.add(dt.date(2026, 12, 24))
+            days.update(dt.date(2027, 1, i) for i in [1, 2, 3, 4, 5, 6, 17, 21])
         assert all(feed.service_dates[t.service_id] == days for t in shuttles)
+        dataset = DatasetOut(
+            id=f"renfe-gtfs-av-ld-md-{spec.retrieved_on}",
+            source_id=spec.source_id,
+            operator_id=spec.operator_id,
+            file=spec.file,
+            sha256="prueba",
+            retrieved_on=spec.retrieved_on,
+            valid_from=feed.feed_start,
+            valid_to=feed.feed_end,
+        )
+        # La oferta de cada ZIP determina la disponibilidad de las lanzaderas.
+        # Desde el 7 de enero faltan además los enlaces de Lleida por Monzón.
+        for offset in range((dt.date(2027, 1, 24) - spec.retrieved_on).days + 1):
+            day = spec.retrieved_on + dt.timedelta(days=offset)
+            borges = availability([dataset], day, location="les-borges-blanques")
+            lleida = availability([dataset], day, location="lleida-pirineus")
+            fuentes = availability([dataset], day, location="fuentes-de-ebro")
+            enero = day >= dt.date(2027, 1, 7)
+            assert bool(borges.missing) == (day not in days), (first, day)
+            assert not borges.partial and not lleida.missing
+            assert bool(lleida.partial) == (enero or day not in days), (first, day)
+            assert bool(fuentes.missing) == enero, (first, day)
         assert all(t.product == "Regional" for t in shuttles)
         assert Counter(tuple(s.stop_id for s in t.stop_times) for t in shuttles) == {
             ("78400", "73001", "73002", "73003"): 3,
@@ -74,12 +101,12 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
             for c in spec.trip_changes
             if c.regional_offer and c.regional_offer.route == "R13"
         )
-        # La edición nacional del 19 usa el mismo cuadro regional que el día 18.
-        fuente = 18 if first == 19 else first
+        # Las ediciones del 19 y 22 usan el cuadro regional del 18.
+        fuente = first if first == 23 else min(first, 18)
         assert offer.file == f"rodalies_2026-12-{fuente}.zip"
-        assert len(offer.trips) == 150
+        assert len(offer.trips) == {22: 110, 23: 190}.get(first, 150)
         assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == (
-            140 if first == 19 else 150
+            {19: 140, 22: 110, 23: 190}.get(first, 150)
         )
         files = RegionalFiles()
         for update, msg in (
@@ -107,6 +134,8 @@ def test_valls_y_reus_desde_el_inicio_del_historico(
         (12, 17): (462, 206, 1573),
         (12, 18): (454, 200, 1522),  # diez lanzaderas más el sábado 16 de enero
         (12, 19): (436, 194, 1471),
+        (12, 22): (382, 178, 1322),
+        (12, 23): (454, 172, 1279),
     }
     assert {(d.month, d.day) for d in services} == totals.keys()
     for day, (_, feed) in services.items():
@@ -153,7 +182,21 @@ def test_en_los_dos_transbordos_solo_se_da_la_hora_y_el_permiso_del_tren(
                 assert (stop.pickup_type != 1, stop.drop_off_type != 1) == (boarding, not boarding)
                 assert stop.arrival_s == stop.departure_s
         assert checked == (R13 | R14) - {"15050", "15055"}
-        if day.month == 12:
+        if day >= dt.date(2026, 12, 22):
+            # El plan de Castelldefels acabó el 21. El transbordo de La Plana continúa.
+            assert not departures
+            assert not any(t.train_number == "35569" for t in feed.trips.values())
+            assert {
+                (t.train_number, t.stop_times[0].stop_id, t.stop_times[-1].stop_id)
+                for t in feed.trips.values()
+                if t.train_number in {"15001", "15041", "15043", "15055"}
+            } == {
+                ("15001", "79400", "71400"),
+                ("15041", "79400", "73100"),
+                ("15043", "79400", "73100"),
+                ("15055", "79400", "73100"),
+            }
+        elif day.month == 12:
             assert departures == {("15001", 469), ("15041", 496), ("15043", 946), ("15055", 1279)}
             terminals = [
                 c.terminal for c in spec.trip_changes if c.terminal and "15041" in c.terminal.times

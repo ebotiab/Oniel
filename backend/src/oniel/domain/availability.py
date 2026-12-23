@@ -123,9 +123,10 @@ class Availability:
         )
 
 
-# El fichero nacional anuncia el viaje combinado de Lleida en las seis ediciones.
+# El fichero nacional anuncia el viaje combinado de Lleida.
 # Desde el 28/07/2026 se cambia al autobús en Les Borges y al tren en La Plana.
-# El horario del 17/12 recupera las lanzaderas el 15 de enero. Los del 18 y el 19 confirman también el 16.
+# El horario del 17/12 recupera las lanzaderas el 15 de enero. El del 18 confirma también el 16.
+# Las ediciones nacionales del 19 y 22 usan el mismo calendario regional del 18.
 # Las fechas se contrastan contra el ZIP en test_valls_reus. Una edición nueva
 # necesita su propio cotejo, igual que los recortes de los viajes combinados.
 _VALLS = "lleida-valls-sant-vicenc"
@@ -140,7 +141,7 @@ _LANZADERAS = {
 _ENLACES = {"lleida-pirineus", _VALLS}
 _EDICIONES = {
     f"renfe-gtfs-av-ld-md-2026-{day}"
-    for day in ("11-08", "11-12", "11-17", "12-16", "12-17", "12-18", "12-19")
+    for day in ("11-08", "11-12", "11-17", "12-16", "12-17", "12-18", "12-19", "12-22", "12-23")
 }
 
 
@@ -201,10 +202,12 @@ _PARADAS_ZARAGOZA = {
 
 def _sin_regionales_zaragoza(dataset_id: str, day: dt.date) -> bool:
     return day >= dt.date(2027, 1, 7) and dataset_id in {
+        "renfe-gtfs-av-ld-md-2026-12-23",
         "renfe-gtfs-av-ld-md-2026-12-16",
         "renfe-gtfs-av-ld-md-2026-12-17",
         "renfe-gtfs-av-ld-md-2026-12-18",
         "renfe-gtfs-av-ld-md-2026-12-19",
+        "renfe-gtfs-av-ld-md-2026-12-22",
     }
 
 
@@ -224,15 +227,25 @@ def _faltan_regionales_de_zaragoza(dataset: DatasetOut, day: dt.date, location: 
 
 
 def _sin_lanzaderas(dataset_id: str, retrieved: dt.date, day: dt.date) -> bool:
+    if dataset_id == "renfe-gtfs-av-ld-md-2026-12-23":
+        # El cuadro de Renfe del 23 ya incluye el 24 de diciembre y los seis
+        # primeros días de enero. El día 21 termina la ventana de Rodalies.
+        return not (
+            dt.date(2026, 12, 23) <= day <= dt.date(2027, 1, 6)
+            or dt.date(2027, 1, 15) <= day <= dt.date(2027, 1, 17)
+            or day == dt.date(2027, 1, 21)
+        )
     if day == dt.date(2027, 1, 16) and dataset_id in {
         "renfe-gtfs-av-ld-md-2026-12-18",
         "renfe-gtfs-av-ld-md-2026-12-19",
+        "renfe-gtfs-av-ld-md-2026-12-22",
     }:
         return False
     if day == dt.date(2027, 1, 15) and dataset_id in {
         "renfe-gtfs-av-ld-md-2026-12-17",
         "renfe-gtfs-av-ld-md-2026-12-18",
         "renfe-gtfs-av-ld-md-2026-12-19",
+        "renfe-gtfs-av-ld-md-2026-12-22",
     }:
         return False
     return dataset_id in _EDICIONES and not (

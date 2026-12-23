@@ -54,7 +54,7 @@ test.describe('Trenes por operador', () => {
     const operadores = page.getByTestId('cobertura-operadores')
     // el estado, en una frase; debajo, la ficha de la fuente: quién la publica, la licencia y el día de la descarga
     const renfe = operadores.getByTestId('operador-renfe')
-    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 19 de diciembre de 2026 al 29 de septiembre de 2027.')
+    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 23 de diciembre de 2026 al 29 de septiembre de 2027.')
     const lagunas = renfe.getByTestId('lagunas-calendario')
     await expect(lagunas.getByRole('listitem')).toHaveText([
       'Horario parcial del 25 de enero de 2027 al 30 de abril de 2027. El fichero solo recoge entre 1 y 2 números de tren por día.',

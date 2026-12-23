@@ -12,7 +12,7 @@ from oniel.gtfs.reader import GtfsStopTime, GtfsTrip, read_feed
 from oniel.network.spec import RailTerminal, SharedSection, TripChange, load_feeds
 
 
-def test_sin_autobuses_en_las_siete_ediciones_conservadas() -> None:
+def test_sin_autobuses_en_las_nueve_ediciones_conservadas() -> None:
     counts = []
     for conf in load_feeds(SOURCES):
         if "google_transit_av_ld_md" not in conf.file:
@@ -72,7 +72,9 @@ def test_sin_autobuses_en_las_siete_ediciones_conservadas() -> None:
             }:
                 continue
             days.update((n, day) for day in feed.service_dates[trip.service_id])
-            if conf.file.endswith(("12-17.zip", "12-18.zip", "12-19.zip")):
+            if conf.file.endswith(
+                ("12-17.zip", "12-18.zip", "12-19.zip", "12-22.zip", "12-23.zip")
+            ):
                 assert stops[0].pickup_type == 0 and stops[-1].drop_off_type == 0
                 if n == "18031":
                     assert stops[0].arrival_s == stops[0].departure_s == 456 * 60
@@ -87,23 +89,27 @@ def test_sin_autobuses_en_las_siete_ediciones_conservadas() -> None:
                 elif n == "13083":
                     assert stops[0].arrival_s == stops[0].departure_s == 996 * 60
         assert set(days.values()) == {1}
-        if conf.file.endswith(("12-17.zip", "12-18.zip", "12-19.zip")):
+        if conf.file.endswith(("12-17.zip", "12-18.zip", "12-19.zip", "12-22.zip", "12-23.zip")):
             tally = Counter(n for n, d in days)
             menos = (conf.retrieved_on - dt.date(2026, 12, 17)).days
+            # El 13202 y el 18031 descansaban el fin de semana del 19 y el 20, y el 18034, un día.
+            pasados = [dt.date(2026, 12, 17) + dt.timedelta(days=i) for i in range(menos)]
+            laborables = sum(d.weekday() < 5 for d in pasados)
+            sin_descanso = menos - (menos > 3)
             assert {
                 n: tally[n] for n in ("00694", "00697", "13202", "13203", "18031", "18034", "13083")
             } == {
                 "00694": 39 - menos,
                 "00697": 39 - menos,
-                "13202": 24 - menos,
+                "13202": 24 - laborables,
                 "13203": 39 - menos,
-                "18031": 24 - menos,
-                "18034": 33 - menos,
+                "18031": 24 - laborables,
+                "18034": 33 - sin_descanso,
                 "13083": 39 - menos,
             }
             assert ("13073", dt.date(2026, 12, 24)) in days
             assert ("13073", dt.date(2026, 12, 31)) in days
-    assert counts == [293, 285, 285, 250, 258, 256, 237]
+    assert counts == [293, 285, 285, 250, 258, 256, 237, 217, 217]
 
 
 def _train() -> GtfsTrip:
