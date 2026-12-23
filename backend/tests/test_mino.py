@@ -1,5 +1,9 @@
 """La línea del Miño, la vía de Tui y el enlace desde Vigo hacia el puente internacional."""
 
+import csv
+from io import TextIOWrapper
+from zipfile import ZipFile
+
 import pytest
 from conftest import DATA_DIR
 
@@ -72,3 +76,29 @@ def test_el_autobus_no_figura_como_tren_ni_entra_en_el_recuento_de_los_tramos(
         else:
             assert {"22308", "22300", "23004"} <= set(stops)
     assert sentidos == {True, False}
+
+
+def test_las_dependencias_intermedias_no_se_convierten_en_paradas_del_regional() -> None:
+    mino = network(MINO)
+    nodos = [n.spec for n in mino.nodes]
+    ids = [n.id for n in nodos]
+    pos = ids.index("as-gandaras")
+    assert ids[pos - 1 : pos + 4] == [
+        "aguja-guillarei-norte",
+        "as-gandaras",
+        "o-porrino",
+        "louredo-valos",
+        "aguja-redondela",
+    ]
+    assert [nodos[pos].adif_code, nodos[pos + 2].adif_code] == ["22203", "22202"]
+    for nodo in (nodos[pos], nodos[pos + 2]):
+        assert nodo.source_id == "adif-dependencias-mino"
+        assert nodo.description and "No figura como parada" in nodo.description
+
+    for dia in ("11-08", "11-12", "11-17", "12-16", "12-17", "12-18", "12-19"):
+        fichero = DATA_DIR / "raw/renfe" / f"google_transit_av_ld_md_2026-{dia}.zip"
+        with ZipFile(fichero) as oferta, oferta.open("stop_times.txt") as datos:
+            paradas = csv.DictReader(TextIOWrapper(datos, encoding="utf-8-sig"))
+            codigos = {fila["stop_id"] for fila in paradas}
+        assert "22200" in codigos, fichero.name
+        assert not codigos.intersection({"22202", "22203", "22401"}), fichero.name

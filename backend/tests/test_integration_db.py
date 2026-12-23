@@ -3809,6 +3809,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         # El 13 de noviembre queda fuera del calendario de la E1, que empieza el 19 de diciembre.
     )
     assert {s["id"] for s in cov["sources"]} >= {
+        "adif-obras-louredo-2026",
+        "adif-apartadero-as-gandaras-2021",
         "renfe-gtfs-av-ld-md",
         "renfe-regionales-2026-12-17",
         "renfe-regionales-2026-12-18",
@@ -3995,6 +3997,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Estaciones de la rampa de Pajares en la 130
             + 3  # La 132 en OSM y las dos circulaciones observadas por Olloniego
             + 9  # Pasos por el trazado exterior de Villallana
+            + 2  # el apartadero de As Gándaras y los andenes de Louredo-Valos
             + 3  # La 520 y los enlaces de La Isla y Montijo en OpenStreetMap
             + 1  # El mapa de Majarabique y Los Naranjos
             + 1  # Los trenes de Media Distancia que circulan por Sol según Adif
