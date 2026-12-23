@@ -234,8 +234,8 @@ test.describe('Comparador de recorridos: la vista', () => {
     // trenes directos del día de referencia, por recorrido
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)
     await expect(recorridos.nth(0).getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del .*; el más rápido tarda \d h/)
-    await expect(recorridos.nth(1).getByTestId('recorrido-trenes')).toContainText(`Sin tren directo en los horarios disponibles el ${referenciaBreve}.`)
-    await expect(page.getByTestId('comparador').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+    await expect(recorridos.nth(1).getByTestId('recorrido-trenes')).toContainText(`Ningún tren directo en el horario del ${referenciaBreve}.`)
+    await expect(page.getByTestId('comparador').getByTestId('horario-parcial')).toHaveCount(0)
     // los dos límites del cálculo, a la vista
     const limites = page.getByTestId('recorridos-limites')
     await expect(limites).toContainText('no es un horario')

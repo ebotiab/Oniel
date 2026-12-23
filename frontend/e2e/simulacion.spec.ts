@@ -160,13 +160,34 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     const resultado = page.getByTestId('sim-resultado')
     await expect(resultado).toContainText(/^0 trenes afectados de 130 considerados/)
     await expect(resultado.getByTestId('horario-parcial')).toHaveCount(0)
-    expect(cobertura.reference_date).toBe('2026-12-21')
-    for (const [fecha, trenes] of [['2026-12-18', 116], [cobertura.reference_date, 115], ['2027-01-15', 117]] as const) {
-      await page.goto('/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/' + fecha + '/02:00-04:00')
-      await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
-      await expect(resultado).toContainText('Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.')
-      await expect(resultado).toContainText(`De los ${trenes} trenes considerados, ninguno figura como afectado por el cierre`)
-      await expect(resultado).not.toContainText('0 trenes afectados')
-    }
   })
+
+  const cierre = '/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/'
+
+  for (const fecha of ['2026-12-13', '2026-12-14']) {
+    test(`el cierre del ${fecha} entre dos ediciones de Ouigo conserva el aviso de horario parcial`, async ({ page }) => {
+      await page.goto(cierre + fecha + '/02:00-04:00')
+      const resultado = page.getByTestId('sim-resultado')
+      const aviso = resultado.getByTestId('horario-parcial')
+      await expect(aviso).toContainText('Horario no disponible para Ouigo España')
+      await expect(aviso).toContainText('Horario parcial de Renfe Viajeros')
+      await expect(resultado).toContainText('Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.')
+      await expect(resultado).toContainText('De los 28 trenes considerados, ninguno figura como afectado por el cierre')
+      await expect(resultado).not.toContainText('0 trenes afectados')
+    })
+  }
+
+  for (const [fecha, trenes] of [
+    ['2026-12-18', 124],
+    [cobertura.reference_date, 123],
+    ['2027-01-15', 125],
+  ] as const) {
+    test(`el cierre del ${fecha} con los tres horarios completos distingue cero afectados de un dato ausente`, async ({ page }) => {
+      expect(cobertura.reference_date).toBe('2026-12-21')
+      await page.goto(cierre + fecha + '/02:00-04:00')
+      const resultado = page.getByTestId('sim-resultado')
+      await expect(resultado).toContainText(`0 trenes afectados de ${trenes} considerados`)
+      await expect(resultado.getByTestId('horario-parcial')).toHaveCount(0)
+    })
+  }
 })

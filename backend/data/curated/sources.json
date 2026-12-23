@@ -16734,6 +16734,17 @@
         "ES:Euskotren:StopPlace:2804:": "ETS-2804"
       },
       "train_number_field": "route_departure"
+    },
+    {
+      "file": "raw/ouigo/gtfs_ouigo_2026-12-22.zip",
+      "source_id": "ouigo-gtfs-nap",
+      "operator_id": "ouigo",
+      "retrieved_on": "2026-12-22",
+      "product": "Ouigo",
+      "stop_id_prefix": "0071",
+      "stop_id_aliases": {},
+      "names_stops": true,
+      "train_number_field": "trip_short_name"
     }
   ],
   "sources": [
@@ -17044,10 +17055,10 @@
       "url": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
       "license": "Licencia de datos abiertos del Ministerio de Transportes y Movilidad Sostenible",
       "license_url": "https://nap.transportes.gob.es/licencia-datos",
-      "retrieved_on": "2026-11-12",
-      "coverage": "Servicios regulares de alta velocidad de Ouigo España: 69 viajes en 11 rutas entre 16 estaciones (Madrid, Barcelona, Zaragoza, Valencia, Alicante, Murcia, Valladolid, Córdoba, Sevilla y Málaga, entre otras). Oniel importa los que recorren las líneas cargadas: los Madrid–Córdoba–Sevilla y los Madrid–Córdoba–Málaga, incluidos los que vienen de Barcelona, y los de Madrid a Valencia y a Albacete, Alicante y Murcia, que recorren la línea Madrid–Cuenca–Valencia y, los segundos, la de Albacete a Alicante. Validez del fichero del 26 de junio al 12 de diciembre de 2026.",
-      "notes": "Datos en bruto del Punto de Acceso Nacional. Powered by MITRAMS (https://www.transportes.gob.es/). Fichero 20260702_060101_Ouigo.zip, actualizado en el Punto de Acceso el 2 de julio de 2026 y descargado el 12 de noviembre de 2026 con una cuenta de usuario; es una conversión de los horarios que el operador comunica a la base europea MERITS de la UIC. Rotula todos los trenes como TGV: Oniel los muestra como Ouigo. Identifica las paradas con el código UIC (0071 seguido del código de estación de Adif). Son horarios planificados: no reflejan la interrupción de la alta velocidad Madrid–Andalucía registrada en interrupciones.json.",
-      "file": "raw/ouigo/gtfs_ouigo_2026-11-12.zip"
+      "retrieved_on": "2026-12-22",
+      "coverage": "Horario de alta velocidad de Ouigo España. El fichero del 21 de diciembre de 2026 contiene 65 viajes en 11 rutas entre 16 estaciones. La aplicación del calendario semanal y sus excepciones da 8.963 circulaciones entre el 15 de diciembre de 2026 y el 8 de agosto de 2027.",
+      "notes": "Powered by MITRAMS (https://www.transportes.gob.es/). El conjunto 1515 del Punto de Acceso Nacional indica metadatos de 21/12/2026 a las 10:15:20. Original obtenido el 22 de diciembre del archivo público de terceros https://github.com/elguardagujas/ouigo-gtfs-archive/blob/236c6c289da67c0a8b687d7c25aadcec90b606ef/data/ouigo_2026-12-21_09-20.zip. Se han contrastado los trenes, las fechas, las horas, las paradas y los permisos de subida y bajada con la copia de Transitous. Se conserva el fichero del PAN 20260702_060101_Ouigo.zip del 2 de julio, descargado el 12 de noviembre y válido del 26 de junio al 12 de diciembre de 2026. Para el 13 y el 14 de diciembre de 2026 no hay horario acreditado.",
+      "file": "raw/ouigo/gtfs_ouigo_2026-12-22.zip"
     },
     {
       "id": "iryo-web",

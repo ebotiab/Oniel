@@ -35,16 +35,15 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     sources = {op["id"]: op["source_id"] for op in report["operators"]}
     assert sources["iryo"] == "iryo-gtfs-no-oficial"
     assert sources["euskotren"] == "euskotren-e1-gtfs"
-    # Desde el cambio de temporada, solo la fuente del PAN está caducada.
-    assert report["expired_sources"] == ["ouigo-gtfs-nap"]
-    assert report["common_validity"] is None
+    assert report["expired_sources"] == []
+    assert report["common_validity"] == report["reference_validity"]
+    assert report["common_validity"] is not None
     start, end = report["reference_validity"]
-    assert start >= "2026-12-16"
+    assert start >= "2026-12-19"
+    ouigo = [feed["valid"] for feed in report["feeds"] if feed["operator_id"] == "ouigo"]
+    assert ouigo == [["2026-12-15", "2027-08-08"]]
     for feed in report["feeds"]:
-        if feed["operator_id"] == "ouigo":
-            assert feed["valid"] == ["2026-06-26", "2026-12-12"]
-        else:
-            assert feed["valid"][0] <= start <= end <= feed["valid"][1]
+        assert feed["valid"][0] <= start <= end <= feed["valid"][1]
 
 
 def test_antes_del_cambio_de_temporada_los_cuatro_horarios_coincidian(tmp_path: Path) -> None:
