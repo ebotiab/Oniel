@@ -1,0 +1,41 @@
+{
+  "modo": "solo instantánea sin conexión a la API",
+  "sha": "241d2a05c440415260ad55db0465615ac835811b",
+  "origen": "https://oniel.vercel.app",
+  "hora": "2026-12-23T05:35:19.816Z",
+  "name": "movil",
+  "resultados": [
+    {
+      "path": "/linea/logrono-miranda",
+      "ms": 5573
+    },
+    {
+      "path": "/tramo/logrono-miranda:logrono:haro",
+      "ms": 3339
+    },
+    {
+      "path": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+      "ms": 2944
+    },
+    {
+      "path": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "ms": 2637
+    }
+  ],
+  "assets": {
+    "coverage.json": "c64f2476be4e86bef19e35dc53cee6d59f8da83a14dbdf605768b93f9732d006",
+    "index.json": "745008b1adcfc19c3cd7298679cedf8ee42300dbf3d6658b67749d86ebdd119b",
+    "lines/logrono-miranda.json": "829be4bd033632a68dadb8cba8ecff3a49dcb6ce0616cbe3af882295e84f25d5",
+    "lines/burgos-miranda-vitoria.json": "c5857b5c5b14637216cb3fb1ad0ac324d17baae835ea04dbf35ba929cdce85cc",
+    "lines/zaragoza-castejon-logrono.json": "6d3861b082d40bd314da001c43f9a2e73629d9611da0b4b8dbb21bb35a69dc04",
+    "lines/miranda-bilbao.json": "53d9b5dd06f1f08414c75abc6f58835fd7941bec7b1135fa70efc952c8959595",
+    "lines/vitoria-irun.json": "92a6ecd6c6f3927b5f369a7f41d364d18980824bbed889af323a3d2d0ee98ad8",
+    "historico/segments/logrono-miranda--logrono--haro.json": "a3b07b11e16338ee6c03f1d6fc135acecb10fa60c0c73ee11f7cc2a1d09d8c5c",
+    "segments/logrono-miranda--logrono--haro.json": "9c2b11ce4629b2812f308eb2e5ed652cf30f529c5e53cd497c469d0a43405043",
+    "alternatives.json": "ba36f0f97fa66b1c442248e4c9fe254ae1c0b039f9c89f130bbc5dd095ddfd49",
+    "historico/segments/logrono-miranda--haro--aguja-haro-miranda.json": "6077372964c72e79da70e8408a90a85df8d6854d51c1ef5ced4beda0d700a898",
+    "segments/logrono-miranda--haro--aguja-haro-miranda.json": "d576da6361b676037d8ad217666323dfc13ec70f644860798482e6f79ee07c36",
+    "historico/segments/burgos-miranda-vitoria--aguja-haro-miranda--miranda-de-ebro.json": "971c952a6addba4237a0ba112ded5310fb825e16b56e0329c22565556cb59db0",
+    "segments/burgos-miranda-vitoria--aguja-haro-miranda--miranda-de-ebro.json": "e5acbde83584d18a4ddd3a982abd7dffd1585e7cfc90ddf513af396da3963ce2"
+  }
+}
