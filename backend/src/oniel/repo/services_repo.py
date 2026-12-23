@@ -290,7 +290,9 @@ async def fetch_services(
     # Sin fecha se conserva el detalle más reciente, incluso de un servicio retirado.
     rows = await conn.fetch(
         f"""
-        SELECT DISTINCT ON (s.id) s.*, d.itinerary_line_id, d.itinerary_source_id, d.train_service_id
+        SELECT DISTINCT ON (s.id) s.id, s.dataset_id, s.operator_id, s.train_number,
+               s.product, s.origin_name, s.destination_name, s.resolution, s.valid_from,
+               s.valid_to, d.itinerary_line_id, d.itinerary_source_id, d.train_service_id
         FROM services s JOIN datasets ds ON ds.id = s.dataset_id
         LEFT JOIN service_dates d ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
         WHERE s.id = ANY($1::text[]) AND ($2::date IS NULL OR (
@@ -305,20 +307,23 @@ async def fetch_services(
     }
     if not rows:
         return result
-    # Los dos arrays se recorren a la par para enlazar por (edición, viaje).
+    # La posición de cada pareja (edición, viaje) identifica todas sus paradas.
+    # Así PostgreSQL no tiene que devolver los dos identificadores en cada fila.
     stops = await conn.fetch(
         """
-        SELECT ss.*, m.node_id
-        FROM unnest($1::text[], $2::text[]) AS ids(dataset_id, service_id)
+        SELECT ids.pos, ss.seq, ss.stop_id, ss.stop_name, ss.arrival_s, ss.departure_s,
+               ss.pickup_type, ss.drop_off_type, m.node_id
+        FROM unnest($1::text[], $2::text[]) WITH ORDINALITY AS ids(dataset_id, service_id, pos)
         JOIN service_stops ss USING (dataset_id, service_id)
         LEFT JOIN stop_mappings m ON m.stop_id = ss.stop_id
-        ORDER BY ss.service_id, ss.seq
+        ORDER BY ids.pos, ss.seq
         """,
         [r["dataset_id"] for r in rows],
         [r["id"] for r in rows],
     )
     for s in stops:
-        result[s["service_id"]][1].append(
+        service_id = rows[s["pos"] - 1]["id"]
+        result[service_id][1].append(
             StopOut(
                 seq=s["seq"],
                 stop_id=s["stop_id"],

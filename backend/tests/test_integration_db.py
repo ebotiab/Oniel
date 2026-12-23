@@ -6431,6 +6431,67 @@ async def test_data_version_goes_up_once_per_writing_transaction(
         assert await _data_version(conn) == before + 2
 
 
+async def test_la_cobertura_y_las_fichas_solo_reciben_los_datos_que_necesitan(
+    imported: dict[str, Any], dsn: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from oniel.db.pool import connect
+    from oniel.repo import network_repo, services_repo
+
+    columnas: list[set[str]] = []
+    fetch = asyncpg.Connection.fetch
+
+    async def observar(conn: asyncpg.Connection, *args: Any, **kwargs: Any) -> Any:
+        filas = await fetch(conn, *args, **kwargs)
+        if filas:
+            columnas.append(set(filas[0].keys()))
+        return filas
+
+    async with connect(dsn) as conn:
+        # Dos viajes con distinto número de paradas y en orden inverso al de la consulta.
+        ids = await conn.fetch(
+            """WITH viajes AS (
+                   SELECT service_id, count(*) AS n FROM service_stops
+                   GROUP BY service_id HAVING count(DISTINCT dataset_id) = 1
+               )
+               (SELECT * FROM viajes ORDER BY n, service_id LIMIT 1)
+               UNION ALL
+               (SELECT * FROM viajes ORDER BY n DESC, service_id LIMIT 1)"""
+        )
+        assert ids[0]["n"] < ids[1]["n"]
+        viajes = sorted((r["service_id"] for r in ids), reverse=True)
+        esperados = [await services_repo.fetch_service(conn, viaje) for viaje in viajes]
+        assert all(esperados)
+        paradas_sql = await conn.fetch(
+            """SELECT service_id, array_agg(stop_id ORDER BY seq) AS paradas
+               FROM service_stops WHERE service_id = ANY($1::text[]) GROUP BY service_id""",
+            viajes,
+        )
+        lineas = await conn.fetch("SELECT length_km, shared_segment_ids FROM lines")
+        longitudes = {
+            r["id"]: float(r["length_km"])
+            for r in await conn.fetch("SELECT id, length_km FROM segments")
+        }
+        km = sum(float(r["length_km"]) for r in lineas) - sum(
+            longitudes[tramo] for r in lineas for tramo in set(r["shared_segment_ids"] or [])
+        )
+
+        monkeypatch.setattr(asyncpg.Connection, "fetch", observar)
+        cobertura = await network_repo.fetch_coverage(conn)
+        assert cobertura.lines and columnas
+        assert cobertura.total_length_km == round(km, 1)
+        assert all("geometry" not in campos for campos in columnas)
+        columnas.clear()
+        fichas = await services_repo.fetch_services(conn, [*viajes, "ausente", viajes[0]], None)
+        assert set(fichas) == set(viajes)
+        assert [fichas[viaje] for viaje in viajes] == esperados
+        for fila in paradas_sql:
+            assert [p.stop_id for p in fichas[fila["service_id"]][1]] == fila["paradas"]
+        paradas = [campos for campos in columnas if "stop_name" in campos]
+        assert paradas and all(
+            campos.isdisjoint({"service_id", "dataset_id"}) for campos in paradas
+        )
+
+
 async def test_a_request_with_everything_kept_does_not_query_the_network_again(
     imported: dict[str, Any], dsn: str
 ) -> None:
