@@ -1,0 +1,39 @@
+{
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-21",
+  "selección": "Filas completas de renfe_ld del 00530 y 00533 en el orden de cada original, con una sola cabecera.",
+  "sha256_csv": "23ba565c019ee9aefc725181faf60ea0c723651284db3f7de3aa55c9ee0e28e6",
+  "días": {
+    "2026-12-16": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-16.csv.gz",
+      "sha256_gz": "f2742408bc267ec2f61e66cef74062af39a9103e60ab154474bf9c451a9e7540",
+      "sha256_filas": "4246ce547ac1cf7bfa24e6f320818ae26531c0c1dd0766121f8507449e329c00",
+      "filas": 5116
+    },
+    "2026-12-17": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-17.csv.gz",
+      "sha256_gz": "67603f9f0eba1f6fa4da7ada492658732ce096e3f0414e66458d0168d04594e5",
+      "sha256_filas": "2fcc5fa99d92799dd09ce07fe7c7f252fa41c4c46a4f084f24ce2ee42b482a65",
+      "filas": 3934
+    },
+    "2026-12-18": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-18.csv.gz",
+      "sha256_gz": "b26f600c6c690e9a7bace96a3e8187f654185d855a01b5a98ec7bf45df464ad2",
+      "sha256_filas": "d234ea356130e5e98e9ef4818757f86a6d3c6545b8713d26331afb753ec660c5",
+      "filas": 5512
+    },
+    "2026-12-19": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "sha256_gz": "e2b5e5252a5df77e6da9e3910a60dbe757c1be82ba1fcae0667adddec7130147",
+      "sha256_filas": "f66cdc264aaecb0f965aa20c67dabc403a087a9b68a399f95daa6c7d32f0967e",
+      "filas": 5552
+    },
+    "2026-12-20": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-20.csv.gz",
+      "sha256_gz": "d74a6aebe86ddb5afa0849f0b7a817e30cec0edc5e79d74ffeb5a7aaf6a09cde",
+      "sha256_filas": "843f9c40eb6a319b8fb1c74185e4fe3d5a2ef39816c4856070ba8b884e8e3728",
+      "filas": 4043
+    }
+  }
+}

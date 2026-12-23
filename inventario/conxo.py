@@ -1,17 +1,14 @@
 """Pasos del 04515 y el 04384 por Conxo a partir de las posiciones de Renfe."""
 
-import csv
-import gzip
-import hashlib
-import io
 import json
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from shapely import Point, STRtree
 
+import historial_renfe
 from horarios import ROOT
 from red import TO_GRID, features, project
 
@@ -20,9 +17,6 @@ INICIO = date(2026, 11, 8)
 FIN = date(2026, 12, 19)
 DIRECTORIO = ROOT / "originales" / "posiciones-conxo"
 NOMBRE = "conxo-renfe_2026-12-20.csv.gz"
-URL = "https://trenes.valfiguer.com/api/v1/historial/{}.csv.gz"
-CITA = "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)"
-CABECERA = b"received_at,reported_at,train_id,source,trip_id,lat,lon,status,stop_id,delay_s,speed_kmh,flags"
 ENLACE = "068420010"
 OURENSE = {"068220111", "068220114", "160820120", "160820117"}
 VILAGARCIA = {"068240044"}
@@ -36,71 +30,12 @@ def dias():
 
 def extraer(ruta: Path, destino: Path):
     """Extrae las filas completas de los dos AVE de cada CSV sin modificar ningún campo."""
-    archivos = {}
-    datos = bytearray()
-    for dia in dias():
-        fichero = ruta / (dia.strftime("%Y%m%d") + ".csv.gz")
-        contenido = fichero.read_bytes()
-        filas = bytearray()
-        with gzip.open(fichero, "rb") as tabla:
-            cabecera = next(tabla)
-            if cabecera.rstrip() != CABECERA:
-                raise ValueError(f"{dia} lleva otra cabecera")
-            if not datos:
-                datos.extend(cabecera)
-            for fila in tabla:
-                if b",renfe_ld,04515" in fila or b",renfe_ld,04384" in fila:
-                    if fila.split(b",", 5)[3] != b"renfe_ld":
-                        raise ValueError("Revisar el tipo de tren")
-                    filas.extend(fila)
-        archivos[dia.isoformat()] = {
-            "url": URL.format(dia),
-            "sha256_gz": hashlib.sha256(contenido).hexdigest(),
-            "sha256_filas": hashlib.sha256(filas).hexdigest(),
-            "filas": filas.count(b"\n"),
-        }
-        datos.extend(filas)
-    registro = {
-        "licencia": "https://creativecommons.org/licenses/by/4.0/",
-        "fuente": CITA,
-        "consulta": "2026-12-20",
-        "selección": "Filas completas de renfe_ld del 04515 y 04384 en el orden de cada original, con una sola cabecera.",
-        "sha256_csv": hashlib.sha256(datos).hexdigest(),
-        "días": archivos,
-    }
-    destino.mkdir()
-    (destino / NOMBRE).write_bytes(gzip.compress(datos, mtime=0))
-    (destino / "fuentes.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n")
+    historial_renfe.extraer(ruta, destino, NOMBRE, NUMEROS, dias(), "2026-12-20")
 
 
 def leer(directorio=DIRECTORIO):
-    registro = json.loads((directorio / "fuentes.json").read_bytes())
-    datos = gzip.decompress((directorio / NOMBRE).read_bytes())
-    if registro["fuente"] != CITA or registro["sha256_csv"] != hashlib.sha256(datos).hexdigest():
-        raise ValueError("Revisar el origen y el extracto de Valfiguer")
-    with io.BytesIO(datos) as crudo:
-        if next(crudo).rstrip() != CABECERA:
-            raise ValueError("Revisar las columnas")
-        for dia in dias():
-            ref = registro["días"][dia.isoformat()]
-            bloque = b"".join(next(crudo) for _ in range(ref["filas"]))
-            if (
-                ref["url"] != URL.format(dia)
-                or hashlib.sha256(bloque).hexdigest() != ref["sha256_filas"]
-            ):
-                raise ValueError(f"Revisar las posiciones de {dia}")
-        if crudo.read():
-            raise ValueError("Hay posiciones sin referencia")
-    for fila in csv.DictReader(io.StringIO(datos.decode())):
-        numero = fila["trip_id"][:5]
-        if (
-            numero not in NUMEROS
-            or fila["source"] != "renfe_ld"
-            or fila["train_id"] != "renfe_ld:" + fila["trip_id"]
-        ):
-            raise ValueError("La posición no corresponde a uno de los dos trenes")
-        instante = datetime.fromtimestamp(int(fila["received_at"]), ZONA)
-        if INICIO <= instante.date() <= FIN and 11 <= instante.hour <= 22:
+    for instante, numero, fila in historial_renfe.leer(directorio, NOMBRE, NUMEROS, dias()):
+        if 11 <= instante.hour <= 22:
             yield instante, numero, fila
 
 

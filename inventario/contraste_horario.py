@@ -12,6 +12,7 @@ from pathlib import Path
 
 import networkx as nx
 
+import irun
 from control import FORBIDDEN, dump, table
 from horarios import FRANCE, ROOT
 from itinerarios import ordered
@@ -723,6 +724,58 @@ def checked_leon_train(pattern, days, segments):
     )
 
 
+def checked_irun_train(pattern, days, segments):
+    """El plan de septiembre y los horarios desde el 16 de diciembre son periodos distintos."""
+    ventana = "2026-12-16/2027-01-24"
+    if (
+        pattern["observaciones"] != ["contrastar el extremo de Irún con el aviso de septiembre"]
+        or pattern["operador"] != "renfe"
+        or pattern["ámbito"] != "AV"
+        or pattern["servicios"] != ["Intercity"]
+        or days != expand(ventana)
+        or not segments
+    ):
+        return False
+
+    seq = "71801 04104 78400 04040 81202 81200 80108 80100 11300 11400 11511 11600".split()
+    if pattern["calendario"] == {"00530": ventana}:
+        sentido = 1
+    elif pattern["calendario"] == {"00533": ventana}:
+        sentido = -1
+    else:
+        return False
+    if pattern["paradas"] != seq[::sentido]:
+        return False
+    # El calendario y los pasos se han comprobado por fecha antes de llegar aquí.
+    parte = [(s, d * sentido) for s, d in pattern["tramos"][::sentido]]
+    if parte[-4:] != [
+        ("011000425:0-6297", 1),
+        ("011000430:0-5446", 1),
+        ("011000430:5446-7092", 1),
+        ("011000440:0-9780", 1),
+    ]:
+        return False
+    if (
+        Counter(s.split(":")[0] for s in segments)
+        != {
+            "vitoria-irun": 15,
+            "lav-madrid-barcelona": 13,
+            "zaragoza-castejon-logrono": 11,
+            "castejon-pamplona": 5,
+            "pamplona-altsasu": 5,
+            "enlace-cambiador-zaragoza": 2,
+        }
+        or not {
+            "vitoria-irun:san-sebastian-donostia:pasaia",
+            "vitoria-irun:pasaia:lezo-renteria",
+            "vitoria-irun:lezo-renteria:irun",
+        }
+        <= segments
+    ):
+        return False
+    return irun.contraste_vigente()
+
+
 def checked_zafra_train(pattern, days, proof):
     """El plan de Madrid no corta el paso de los regionales de Cáceres y Plasencia.
 
@@ -918,6 +971,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
             or checked_leon_train(p, dates, segments)
             or checked_sol_train(p, dates, segments)
             or checked_zafra_train(p, dates, proof)
+            or checked_irun_train(p, dates, segments)
         ):
             status = "revisar incidencias"
         elif matches:
