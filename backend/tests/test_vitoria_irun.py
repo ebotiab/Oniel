@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from datetime import date, timedelta
 
 import pytest
 from conftest import BURGOS_VITORIA_SPEC, DATA_DIR, SOURCES, VITORIA_IRUN_SPEC
@@ -171,3 +172,41 @@ def test_cada_familia_recorre_solo_sus_tramos(line: BuiltNetwork, feed: GtfsFeed
     assert all(
         families[f] > 0 for f in ("vitoria-pamplona", "barcelona-san-sebastian", "madrid-irun")
     )
+
+
+def test_los_intercity_de_barcelona_terminan_en_irun_en_las_cuarenta_fechas() -> None:
+    fechas: Counter[tuple[str, date]] = Counter()
+    paradas = [
+        "71801",
+        "04104",
+        "78400",
+        "04040",
+        "81202",
+        "81200",
+        "80108",
+        "80100",
+        "11300",
+        "11400",
+        "11511",
+        "11600",
+    ]
+    dias = [date(2026, 12, 16) + timedelta(days=i) for i in range(40)]
+    for edicion in dias[:4]:
+        fichero = next(
+            s for s in load_feeds(SOURCES) if s.operator_id == "renfe" and s.retrieved_on == edicion
+        )
+        oferta = read_feed(
+            DATA_DIR / fichero.file,
+            trip_changes=fichero.trip_changes,
+            active_from=fichero.active_from,
+        )
+        for t in oferta.trips.values():
+            if t.train_number not in {"00530", "00533"}:
+                continue
+            assert t.product == "Intercity"
+            sentido = 1 if t.train_number == "00530" else -1
+            assert [s.stop_id for s in t.stop_times] == paradas[::sentido]
+            for dia in oferta.service_dates[t.service_id]:
+                if dia >= dias[0] and min(dia, dias[3]) == edicion:
+                    fechas[t.train_number, dia] += 1
+    assert fechas == Counter((n, d) for n in ["00530", "00533"] for d in dias)
