@@ -102,7 +102,8 @@ AWAY_RULES = {
 #: Reglas de la alta velocidad de Barcelona que encajan con el fichero de Renfe; la de los Ouigo
 #: que siguen a Andalucía parando en Madrid solo encaja con el de Ouigo (4 viajes).
 BCN_RULES = {
-    "delicias-cambiador-tudela": 33,
+    "delicias-cambiador-tudela": 35,
+    "plazas-regional-delicias-cambiador-transbordo-logrono": 5,
     "calatayud-tudela-por-plasencia-de-jalon": 24,
     "calatayud-pamplona-por-plasencia-de-jalon": 3,
     "madrid-tudela-por-plasencia-de-jalon": 53,
@@ -222,7 +223,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # De los 22 de Linares-Baeza a Granada, 12 Alvia ya estaban en la LAV.
     # De los 142 de la línea de Alcázar de San Juan a Albacete, 127 ya estaban en la convencional
     # y 15 solo paran en ella una vez (Regional Exprés entre Alcázar de San Juan y Valencia).
-    # La alta velocidad de Barcelona añade 571 viajes, de los que 16 ya estaban: los Alvia
+    # Antes de separar las variantes de Haro, la LAV de Barcelona añade 571 viajes.
+    # De ellos ya estaban en otra línea 16, los Alvia
     # Barcelona – València – Alcázar de San Juan – Almuradiel, que recorren también la convencional,
     # y los AVE de Barcelona a Andalucía de las líneas de Málaga y Granada.
     # y 8 más que solo recorren la alta velocidad Madrid – Sevilla sin parar en Madrid: 4 Avant de
@@ -318,7 +320,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     trips += 28  # viajes nuevos en la 810 y la 800 por Monforte
     trips += 22  # regionales de A Coruña por Betanzos
     trips += 1  # de Ourense a Guillarei, sin paso por el Sil
-    assert gtfs1["lines"]["logrono-miranda"]["trips"] == 40
+    # La edición de noviembre conserva los días sin obra. Las variantes con
+    # transbordo por Haro solo cuentan en los tramos que siguen en tren.
+    trips += 4
+    haro = gtfs1["lines"]["logrono-miranda"]
+    assert haro["trips"] == 30
+    assert haro["passes"] == {"publicado": 30, "estimado": 60}
     # Con las dos de Galicia entran 293: los Avant de Ourense a Santiago y A Coruña y los
     # regionales de A Coruña a Vigo. Los de Madrid ya estaban en la línea de Olmedo a Ourense
     trips += 293
@@ -421,8 +428,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     jalon = gtfs1["lines"]["guadalajara-casetas"]
     assert (jalon["trips"], jalon["train_numbers"], jalon["passes"]) == (0, 0, {})
     ebro = gtfs1["lines"]["zaragoza-castejon-logrono"]
-    assert (ebro["trips"], ebro["train_numbers"]) == (185, 60)
-    assert ebro["passes"] == {"publicado": 413, "estimado": 1585}
+    assert (ebro["trips"], ebro["train_numbers"]) == (189, 60)
+    assert ebro["passes"] == {"publicado": 417, "estimado": 1650}
     for linea, viajes, numeros, pasos in (
         ("valladolid-burgos", 224, 58, {"publicado": 467, "estimado": 1180}),
         ("venta-de-banos-palencia", 232, 58, {"estimado": 651}),
@@ -574,12 +581,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         "madrid-ourense-sin-parada": 6,
     }
     assert gtfs1["trips_imported"] == gtfs2["trips_imported"] == trips
-    assert gtfs1["lines"][BCN]["trips"] == 571
+    assert gtfs1["lines"][BCN]["trips"] == 578
     assert gtfs1["lines"][BCN]["route_overrides"] == BCN_RULES
     # ningún tramo de esa línea va de una estación a la siguiente (entre dos estaciones siempre
-    # hay un PAET o una bifurcación), así que todos sus pasos son estimados. Serían 7.984 si el
+    # hay un PAET o una bifurcación), así que todos sus pasos son estimados. Serían 8.015 si el
     # tren que no para en Zaragoza o en Lleida figuraba por la estación; ahora va por el baipás
-    assert gtfs1["lines"][BCN]["passes"] == {"estimado": 7148}
+    assert gtfs1["lines"][BCN]["passes"] == {"estimado": 7179}
     # los baipases no eligen viajes: llevan los de la línea que no paran entre sus bifurcaciones
     assert gtfs1["lines"][BYPASS_ZARAGOZA] == {
         "trips": 97,
@@ -937,7 +944,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
     renfe_passes = (4216 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
-    renfe_passes += (1226 + 68) + 561 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
+    renfe_passes += (1226 + 68) + 561 + 7179 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + 1999 + 344 + (26 + 26)
     renfe_passes += (391 + 50) + 78 + 41 + 57  # La Isla–San Nicolás y los tres enlaces con la 026
@@ -957,9 +964,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 25 * 9  # los regionales por Busdongo, todos los tramos de la rampa
     assert gtfs1["lines"][BURGOS_VITORIA]["passes"] == {"estimado": 920, "publicado": 177}
     renfe_passes += 920 + 177  # variantes seleccionadas entre Burgos y Vitoria
-    # De las 40 variantes por Haro, 18 ya cuentan en la línea de Burgos.
-    # Las otras 22 también pasan por el tramo compartido desde la aguja hasta Miranda.
-    renfe_passes += 40 - 18
+    # De las 30 variantes por Haro, las 14 del 04687 y el 04786 ya cuentan en la de Burgos.
+    # Las otras 16 también pasan por el tramo compartido desde la aguja hasta Miranda.
+    renfe_passes += 30 - 14
     renfe_passes += 396  # acceso al cambiador de Burgos
     renfe_passes += 216 + 78 + 159  # Vilecha, Clasificación y Quintana
     renfe_passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
@@ -972,7 +979,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 4 * 3 + 2 * 7  # regionales por O Carballiño, dos de ellos hasta Santiago
     renfe_passes += 4 * 4  # de Cáceres a Valencia de Alcántara
     renfe_passes += 33 * 7 + 24 * 17  # Zafra y Los Rosales
-    renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
+    renfe_passes += 30 + 30  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
     renfe_passes += 5  # cinco variantes del 04515 y el 04384 con 52 pasos fechados por la 842
     renfe_passes += (
@@ -993,11 +1000,11 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     )  # València a Alicante, con el acceso a la terminal y sin los enlaces de la C2
     renfe_passes += 2375 + 3164  # la de Madrid a Valladolid, con el acceso compartido en Ávila
     renfe_passes += 372 + 993  # la de Palencia a Santander
-    renfe_passes += 413 + 1585  # la de Zaragoza a Logroño
-    renfe_passes += 33 * 2  # el cambiador de Delicias entre la 054 y la 200
+    renfe_passes += 417 + 1650  # la de Zaragoza a Logroño
+    renfe_passes += 40 * 2  # el cambiador de Delicias entre la 054 y la 200
     renfe_passes += 80 * 3  # 052 y 282 entre la 050 y la 200
     renfe_passes += 192 + 448  # la de Castejón a Pamplona
-    renfe_passes += 18 + 66  # la de Miranda de Ebro a Bilbao
+    renfe_passes += 18 + 57  # la de Miranda de Ebro a Bilbao
     renfe_passes += 48 + 460  # la de Sevilla a Huelva
     renfe_passes += 6 + 100 + 35  # Zafra a Huelva con la salida por la 516
     renfe_passes += (

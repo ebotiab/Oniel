@@ -163,6 +163,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 4  # variantes de los dos trenes de Cáceres a Valencia de Alcántara
             + 16  # regionales cortos de Zafra
             + 15  # variantes de los regionales del Guadalquivir que no estaban en otras líneas
+            + 4  # variantes que separan los días de transbordo por Haro del resto del calendario
             + 1  # el 38015 desde el 13 de diciembre sin un 13015 equivalente en esta edición
         )
         assert first["gtfs"][0]["trips_imported"] == expected
@@ -251,7 +252,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 20
             + 4  # la segunda pasada en Trubia
             + 52  # segunda pasada por el acceso de Murcia de los trenes entre Elx y Cartagena
-            + 9 * 2  # segunda pasada en Miranda del Intercity de Irun y Barcelona
+            + 7 * 2  # en Miranda invierten siete variantes por sentido, sin las que acaban allí
             + 89  # entrada y salida de Alacant Terminal por el mismo acceso ibérico
         )
         alicante = await conn.fetch(

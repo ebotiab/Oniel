@@ -268,7 +268,10 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         + 2 * 10 * 28
         + 2 * 2 * 28
         + (4 + 4) * 28
-        + 20,
+        + 20
+        # Entre Logroño y Miranda cambian 16 viajes de Alvia y Media Distancia
+        # y cuatro de Intercity. Cuentan las versiones con y sin autobús.
+        + 2 * (16 + 4),
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)

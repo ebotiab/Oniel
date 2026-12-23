@@ -204,6 +204,7 @@ test('la vía de Haro conserva las dos reanudaciones sin extender los cortes a B
       await expect(corte.getByTestId('interrupcion-anterior-fechas')).toContainText('La circulación se reanudó el ' + fin + ' de 2026.')
       await expect(corte).toContainText('00437')
       await expect(corte).toContainText('00438')
+      await expect(corte).toContainText('autobús en Logroño y los de Madrid, en Miranda de Ebro')
       await expect(corte.locator('.senal.roja')).toHaveCount(0)
     }
   }

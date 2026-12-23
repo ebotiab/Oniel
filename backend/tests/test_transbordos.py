@@ -478,3 +478,54 @@ def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
             assert stops["15900"][0] == "71801"
             assert stops["15900"][-1] == "79316"
             assert len(stops["15900"]) == 28
+
+
+def test_autobuses_en_dias_discontinuos_sin_extenderlos_a_los_intermedios() -> None:
+    sabado = dt.date(2026, 11, 21)
+    domingo = sabado + dt.timedelta(days=1)
+    siguiente = sabado + dt.timedelta(days=7)
+    ultimo = dt.date(2026, 12, 12)
+    dates = {"servicio": {sabado, domingo, siguiente, ultimo}}
+    calls = [GtfsStopTime(i, stop, i * 120, i * 120 + 60, 0, 0) for i, stop in enumerate("abcd", 1)]
+    trips = {
+        t: GtfsTrip(t, "ruta", "servicio", n, "Regional", calls)
+        for t, n in [("uno", "10"), ("dos", "11")]
+    }
+    bus = TripChange(
+        source_id="aviso",
+        trip_ids=["uno"],
+        road=["d"],
+        transfer_stop="c",
+        road_dates=(sabado, domingo, ultimo),
+    )
+    keep_rail(trips, [bus], dates)
+    corto = trips["uno@2026-11-21"]
+    assert dates[corto.service_id] == {sabado, domingo, ultimo}
+    assert [s.stop_id for s in corto.stop_times] == list("abc")
+    assert corto.stop_times[-1].departure_s == corto.stop_times[-1].arrival_s == 360
+    assert dates[trips["uno"].service_id] == {siguiente}
+    assert dates[trips["dos"].service_id] == {sabado, domingo, siguiente, ultimo}
+    assert trips["uno"].stop_times == trips["dos"].stop_times == calls
+    assert calls[2].departure_s == 420
+
+
+def test_se_rechazan_fechas_ambiguas_o_ajenas_al_viaje_del_autobus() -> None:
+    a, b = dt.date(2026, 11, 21), dt.date(2026, 12, 12)
+    for dias in [(), (b, a), (a, a)]:
+        with pytest.raises(ValidationError):
+            TripChange(source_id="aviso", trip_ids=["tren"], road="todo", road_dates=dias)
+    with pytest.raises(ValidationError, match="excluyen el periodo"):
+        TripChange(
+            source_id="aviso", trip_ids=["tren"], road="todo", period=(a, b), road_dates=(a,)
+        )
+    with pytest.raises(ValidationError, match="requieren carretera"):
+        TripChange(source_id="aviso", trip_ids=["tren"], skipped_stop="c", road_dates=(a,))
+    bus = TripChange(source_id="aviso", trip_ids=["tren"], road="todo", road_dates=(a, b))
+    trips = {"tren": GtfsTrip("tren", "ruta", "servicio", "10", "Regional", [])}
+    dates = {"servicio": {a}}
+    with pytest.raises(ValueError, match="ajeno al calendario"):
+        keep_rail(trips, [bus], dates)
+    assert list(trips) == ["tren"]
+    assert dates == {"servicio": {a}}
+    with pytest.raises(ValueError, match="sin calendario"):
+        keep_rail(trips, [bus])

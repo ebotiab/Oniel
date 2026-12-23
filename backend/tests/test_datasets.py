@@ -279,6 +279,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 56  # trenes de Proximidad de Cartagena
@@ -327,6 +328,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 56  # trenes de Proximidad de Cartagena
@@ -348,10 +350,10 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += (1226 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
     passes += 63  # el puesto de Íllora divide el paso de cada viaje de Tocón a La Chana
     # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
-    # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
+    # baipases de Zaragoza y de Lleida. Serían 8.015 si el tren que no para figuraba por la
     # estación: el que rodea Zaragoza deja tres tramos y gana uno; el que rodea Lleida, dos y uno
-    passes += 7148 + 97 + 224
-    passes += 33 * 2  # el cambiador de Delicias
+    passes += 7179 + 97 + 224
+    passes += 40 * 2  # el cambiador de Delicias
     # la de Madrid a Valencia, todos estimados: eran 4.314 antes de cargar el trecho de
     # Madrid-Chamartín a Torrejón de Velasco, que añade dos tramos a los 367 viajes de Chamartín
     passes += 5302  # otros 254 entre la bifurcación Jesús y la terminal
@@ -368,7 +370,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 1950 + 50  # la de León a Gijón
     passes += 25 * 9  # los 25 regionales por la rampa de Pajares
     passes += 920 + 177  # variantes de la línea de Burgos a Vitoria
-    passes += 40 - 18  # las de Haro que faltan en la entrada común de Miranda
+    passes += 30 - 14  # las de Haro que faltan en la entrada común de Miranda
     passes += 396  # acceso al cambiador de Burgos
     passes += 216 + 78 + 159  # Vilecha, Clasificación y Quintana
     passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
@@ -381,7 +383,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 4 * 3 + 2 * 7  # regionales por O Carballiño, dos de ellos hasta Santiago
     passes += 4 * 4  # Cáceres a Valencia de Alcántara
     passes += 33 * 7 + 24 * 17  # los de Zafra y los que pasan por Los Rosales
-    passes += 40 + 40  # los dos tramos propios de Haro
+    passes += 30 + 30  # los dos tramos propios de Haro
     passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
     passes += 5  # las cinco variantes con paso observado por el enlace de Conxo
     passes += 3452 + 248  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
@@ -402,9 +404,9 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 550 + 3049  # de València a Alicante por la aguja común, sin la C2
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
-    passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
+    passes += 417 + 1650  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
-    passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
+    passes += 18 + 57  # la de Miranda de Ebro a Bilbao, publicados y estimados
     passes += 48 + 460  # Sevilla a Huelva, incluida la aguja donde entra la vía de Zafra
     passes += 6 + 100 + 35  # el tramo compartido de la 516 y los de la 512
     passes += (
@@ -465,7 +467,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 4  # la segunda pasada en Trubia
         + 52  # de Elx a Cartagena y viceversa se invierte la marcha en Murcia
         + 89  # la vuelta por el acceso ibérico de Alicante Terminal
-        + 9 * 2  # el Intercity de Irun y Barcelona repite la entrada de Miranda en ambos sentidos
+        + 7 * 2  # los 04687 y 04786 repiten la entrada de Miranda en los días de paso por Haro
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
@@ -997,6 +999,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 56  # trenes de Proximidad de Cartagena
@@ -1041,6 +1044,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 56  # trenes de Proximidad de Cartagena
@@ -1128,6 +1132,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián
         + 56  # trenes de Proximidad de Cartagena
@@ -1171,6 +1176,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián
         + 56  # trenes de Proximidad de Cartagena
@@ -1254,6 +1260,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 4  # variantes que siguen en tren a uno de los lados del corte de Haro
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 56  # trenes de Proximidad de Cartagena

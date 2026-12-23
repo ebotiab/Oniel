@@ -6,13 +6,13 @@ import datetime as dt
 from dataclasses import replace
 
 import pytest
-from conftest import BURGOS_VITORIA_SPEC, DATA_DIR, LOGRONO_MIRANDA_SPEC
+from conftest import BURGOS_VITORIA_SPEC, DATA_DIR, LOGRONO_MIRANDA_SPEC, SOURCES
 
 from oniel.gtfs.importer import _add_passes
-from oniel.gtfs.reader import parse_gtfs_time, read_feed
-from oniel.gtfs.trips import select_trips_for_spec
+from oniel.gtfs.reader import GtfsFeed, GtfsTrip, parse_gtfs_time, read_feed
+from oniel.gtfs.trips import route_for_trip, select_trips_for_spec
 from oniel.network.build import build_network
-from oniel.network.spec import load_network_spec
+from oniel.network.spec import load_feeds, load_network_spec
 from oniel.routing.turns import turn_sides
 from oniel.sim.passes import SegmentPass, StopCall
 
@@ -153,3 +153,76 @@ def test_solo_una_parada_entre_visitas_opuestas_justifica_la_vuelta() -> None:
     pasos = [doble]
     _add_passes(pasos, [replace(doble, enter_s=41458.7)], [stop])
     assert pasos == [doble]
+
+
+@pytest.mark.parametrize("edition", [8, 12, 17])
+def test_los_autobuses_por_haro_dejan_intacto_el_resto_del_calendario(edition: int) -> None:
+    day = dt.date(2026, 11, edition)
+    source = next(
+        f for f in load_feeds(SOURCES) if f.operator_id == "renfe" and f.retrieved_on == day
+    )
+    raw = read_feed(DATA_DIR / source.file)
+    rail = read_feed(DATA_DIR / source.file, trip_changes=source.trip_changes)
+    enlaces = [
+        load_network_spec(DATA_DIR / "curated" / f"{linea}.json")
+        for linea in (
+            "zaragoza-castejon-logrono",
+            "enlace-cambiador-zaragoza",
+            "lav-madrid-barcelona",
+        )
+    ]
+    affected = {"00437", "00438", "37437", "37438", "04687", "04786"}
+
+    def runs(feed: GtfsFeed) -> dict[tuple[dt.date, str], GtfsTrip]:
+        result = {}
+        for trip in feed.trips.values():
+            if trip.train_number not in affected:
+                continue
+            for d in feed.service_dates[trip.service_id]:
+                key = d, trip.train_number
+                assert key not in result
+                result[key] = trip
+        return result
+
+    before, after = runs(raw), runs(rail)
+    assert before.keys() == after.keys()
+    cuts = {dt.date(2026, m, d) for m, d in [(11, 21), (11, 22), (12, 12), (12, 13)]}
+    visits = 0
+    for (d, n), trip in after.items():
+        prev = before[d, n]
+        if d not in cuts:
+            assert trip.stop_times == prev.stop_times
+            continue
+        visits += 1
+        limit = "11200" if n in {"04687", "04786"} else "81100"
+        i = next(i for i, s in enumerate(prev.stop_times) if s.stop_id == limit)
+        road_first = n in {"00437", "37437", "04786"}
+        kept = prev.stop_times[i:] if road_first else prev.stop_times[: i + 1]
+        assert [s.stop_id for s in trip.stop_times] == [s.stop_id for s in kept]
+        assert "81002" not in {s.stop_id for s in trip.stop_times}
+        assert len(kept) >= 2
+        for seq, (call, old) in enumerate(zip(trip.stop_times, kept, strict=True), 1):
+            current = replace(old, seq=seq)
+            if old.stop_id == limit:
+                current = (
+                    replace(current, arrival_s=old.departure_s, drop_off_type=1)
+                    if road_first
+                    else replace(current, departure_s=old.arrival_s, pickup_type=1)
+                )
+            assert call == current
+        if n.startswith("37"):
+            assert rail.shared_runs[trip.trip_id, d] == after[d, "00" + n[2:]].trip_id
+            for spec in enlaces:
+                enlace = route_for_trip(spec, trip)
+                assert enlace is not None
+                assert enlace.override.id.endswith("-transbordo-logrono")
+                assert enlace.reversed == road_first
+                assert route_for_trip(spec, replace(trip, shared_ticket=False)) is None
+    assert visits == 20
+    for d in [dt.date(2026, 11, i) for i in [20, 23, 28, 29]] + [dt.date(2026, 12, 11)]:
+        assert all(
+            "81002" in {s.stop_id for s in after[d, n].stop_times}
+            for n in ["00437", "00438", "37437", "37438"]
+        )
+    trips = select_trips_for_spec(rail, load_network_spec(LOGRONO_MIRANDA_SPEC))
+    assert not any(cuts & rail.service_dates[t.service_id] for t in trips)

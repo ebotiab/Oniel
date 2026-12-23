@@ -1155,7 +1155,7 @@
       "start_date": "2026-11-21",
       "expected_end_date": "2026-11-23",
       "reason": "Obras de renovación de la electrificación entre Logroño y Miranda de Ebro.",
-      "note": "El 23 de noviembre de 2026 volvieron a circular trenes por Haro. El 00437 pasó hacia Logroño y el 00438 hacia Miranda de Ebro. El corte del fin de semana afectó a la vía de Haro. El acceso desde Burgos quedó fuera del aviso.",
+      "note": "El 23 de noviembre de 2026 volvieron a circular trenes por Haro. El 00437 pasó hacia Logroño y el 00438 hacia Miranda de Ebro. El corte del fin de semana afectó a la vía de Haro. El acceso desde Burgos quedó fuera del aviso. Durante el corte, los viajeros de Barcelona cambiaban de tren a autobús en Logroño y los de Madrid, en Miranda de Ebro.",
       "source_ids": [
         "adif-aviso-obras-logrono-miranda",
         "renfe-aviso-autobuses-logrono-miranda",
@@ -1174,7 +1174,7 @@
       "start_date": "2026-12-12",
       "expected_end_date": "2026-12-14",
       "reason": "Obras de renovación de la electrificación entre Logroño y Miranda de Ebro.",
-      "note": "El 14 de diciembre de 2026 volvieron a circular trenes por Haro. El 00437 pasó hacia Logroño y el 00438 hacia Miranda de Ebro. El corte del fin de semana afectó a la vía de Haro. El acceso desde Burgos quedó fuera del aviso.",
+      "note": "El 14 de diciembre de 2026 volvieron a circular trenes por Haro. El 00437 pasó hacia Logroño y el 00438 hacia Miranda de Ebro. El corte del fin de semana afectó a la vía de Haro. El acceso desde Burgos quedó fuera del aviso. Durante el corte, los viajeros de Barcelona cambiaban de tren a autobús en Logroño y los de Madrid, en Miranda de Ebro.",
       "source_ids": [
         "adif-aviso-obras-logrono-miranda",
         "renfe-aviso-autobuses-logrono-miranda",
