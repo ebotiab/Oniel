@@ -6,7 +6,7 @@ import hashlib
 import io
 import json
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -26,9 +26,9 @@ CLAVES = {
 }
 
 
-def filas(base):
+def filas(base, fichero="posiciones_2026-12-21.csv.gz"):
     datos = json.loads((base / "fuentes.json").read_bytes())
-    original = gzip.decompress((base / "posiciones_2026-12-21.csv.gz").read_bytes())
+    original = gzip.decompress((base / fichero).read_bytes())
     if hashlib.sha256(original).hexdigest() != datos["sha256_csv"]:
         raise ValueError("Ha cambiado el extracto de posiciones")
     f = io.BytesIO(original)
@@ -37,7 +37,7 @@ def filas(base):
     for dia, r in datos["días"].items():
         trozo = b"".join(next(f) for _ in range(r["filas"]))
         if (
-            r["url"] != ARCHIVO.format(dia)
+            r["url"] != ARCHIVO.format(date.fromisoformat(dia))
             or hashlib.sha256(trozo).hexdigest() != r["sha256_filas"]
         ):
             raise ValueError("El original de " + dia + " no coincide")
@@ -67,13 +67,13 @@ def cerca(pt, red, arbol):
     return clave, round(pk, 1), round(d, 2)
 
 
-def evaluar(base=BASE):
+def evaluar(base=BASE, fichero="posiciones_2026-12-21.csv.gz"):
     modelo = Network.read({k for v in read_table("ejes") for k in v["secuencia"].split()[::2]})
     red = [s for s in modelo.sections.values() if s.path is not None]
     arbol = STRtree([p.path for p in red])
     anteriores = {}
     total = Counter()
-    for sitio, fecha, n, x, y in filas(base):
+    for sitio, fecha, n, x, y in filas(base, fichero):
         total[sitio] += 1
         k = sitio, fecha.date().isoformat(), n, x, y
         anteriores[k] = min(fecha, anteriores.get(k, fecha))

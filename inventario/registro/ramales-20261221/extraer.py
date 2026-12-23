@@ -6,6 +6,7 @@ import argparse
 import gzip
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 
 from pyproj import Transformer
@@ -71,7 +72,7 @@ def capturar(carpeta):
                 if any(a <= x <= c and b <= y <= d for a, b, c, d in cajas.values()):
                     datos.extend(fila)
         registro["días"][dia] = {
-            "url": ARCHIVO.format(dia),
+            "url": ARCHIVO.format(date.fromisoformat(dia)),
             "sha256_gz": hashlib.sha256(origen.read_bytes()).hexdigest(),
             "sha256_filas": hashlib.sha256(datos).hexdigest(),
             "filas": datos.count(b"\n"),

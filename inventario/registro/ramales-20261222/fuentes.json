@@ -31,7 +31,7 @@
   "selección": "Filas completas de renfe_ld con posición dentro de las ventanas, en orden de fecha y de aparición. Una sola cabecera.",
   "días": {
     "20261221": {
-      "url": "https://trenes.valfiguer.com/api/v1/historial/20261221.csv.gz",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
       "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
       "sha256_filas": "d21864f30186d3ffaded7120a0c43cf7202c375cbca90763273f4fc9f081c72f",
       "filas": 784

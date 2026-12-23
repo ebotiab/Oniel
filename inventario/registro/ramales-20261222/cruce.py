@@ -1,4 +1,4 @@
-"""Cruza cada paso del 21 de diciembre con las dos ediciones del horario de Renfe."""
+"""Cruza cada paso observado con las dos ediciones del horario de Renfe."""
 
 import csv
 import gzip
@@ -17,7 +17,7 @@ from verificar import evaluar
 
 MADRID = ZoneInfo("Europe/Madrid")
 DIA = date(2026, 12, 21)
-NUMEROS = {"04080", "04110", "04140", "04170", "04190", "37190"}
+NUMEROS = {"04060", "04080", "04110", "04140", "04170", "04190", "37190"}
 FICHAS = {"132 hacia Ablaña": "variante-olloniego", "061300170": "villallana-ujo"}
 BASE = Path(__file__).parent
 
@@ -33,13 +33,13 @@ def tabla(z, nombre):
             yield {k.strip(): v.strip() for k, v in row.items()}
 
 
-def calendario(z):
-    # El 21 de diciembre de 2026 cae en lunes.
-    fecha = DIA.strftime("%Y%m%d")
+def calendario(z, dia=DIA):
+    fecha = dia.strftime("%Y%m%d")
+    semana = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
     activos = {
         r["service_id"]
         for r in tabla(z, "calendar")
-        if r["start_date"] <= fecha <= r["end_date"] and r["monday"] == "1"
+        if r["start_date"] <= fecha <= r["end_date"] and r[semana[dia.weekday()]] == "1"
     }
     for r in tabla(z, "calendar_dates"):
         if r["date"] != fecha:
@@ -49,9 +49,9 @@ def calendario(z):
     return activos
 
 
-def servicios(archivo):
+def servicios(archivo, dia=DIA):
     with zipfile.ZipFile(archivo) as z:
-        activos = calendario(z)
+        activos = calendario(z, dia)
         por_viaje = {
             r["trip_id"]: r["trip_short_name"]
             for r in tabla(z, "trips")
@@ -97,10 +97,10 @@ def consecutivas(tren):
     return [p[1] for p in tronco]
 
 
-def cargar(registro):
+def cargar(registro, dia=DIA, consulta="2026-12-22"):
     datos = json.loads((registro / "fuentes.json").read_bytes())
-    comprobar(datos["consulta"] == "2026-12-22", "consulta")
-    original = gzip.decompress((registro / "posiciones_2026-12-21.csv.gz").read_bytes())
+    comprobar(datos["consulta"] == consulta, "consulta")
+    original = gzip.decompress((registro / f"posiciones_{dia}.csv.gz").read_bytes())
     comprobar(hashlib.sha256(original).hexdigest() == datos["sha256_csv"], "extracto")
     posiciones = defaultdict(list)
     for r in csv.DictReader(io.StringIO(original.decode())):
@@ -108,8 +108,8 @@ def cargar(registro):
             continue
         t = datetime.fromtimestamp(int(r["reported_at"]), MADRID)
         comprobar(
-            t.date() == DIA
-            and datetime.fromtimestamp(int(r["received_at"]), MADRID).date() == DIA
+            t.date() == dia
+            and datetime.fromtimestamp(int(r["received_at"]), MADRID).date() == dia
             and r["source"] == "renfe_ld",
             t,
         )
@@ -133,21 +133,22 @@ def identificar(puntos, raw, tren, numero, destino):
 
 
 def calcular(inventario, registro=BASE):
+    return contrastar(inventario, registro, DIA, "2026-12-22", "20261221-0203", 8)
+
+
+def contrastar(inventario, registro, dia, consulta, edicion, cantidad):
     origen = inventario / "originales/google_transit_av_ld_md_2026-12-19.zip"
-    actual = (
-        inventario
-        / "registro/renfe-20261221-0203/originales/google_transit_av_ld_md_2026-12-21.zip"
-    )
-    a, b = servicios(origen), servicios(actual)
+    actual = inventario / f"registro/renfe-{edicion}/originales/google_transit_av_ld_md_{dia}.zip"
+    a, b = servicios(origen, dia), servicios(actual, dia)
     for n in NUMEROS:
         comprobar(paradas(a[n]) == paradas(b[n]), n)
-    # En la edición recibida el día 21 ha cambiado el identificador de cada rama.
+    # Se comprueba cada rama aunque cambien sus identificadores.
     comprobar(all(not set(a[n]) & set(b[n]) for n in NUMEROS), "identificadores")
-    raw = cargar(registro)
+    raw = cargar(registro, dia, consulta)
     previos = DIAS[:]
     try:
-        DIAS[:] = ["20261221"]
-        control = evaluar(registro)
+        DIAS[:] = [dia.strftime("%Y%m%d")]
+        control = evaluar(registro, f"posiciones_{dia}.csv.gz")
     finally:
         DIAS[:] = previos
     comprobar(
@@ -159,7 +160,7 @@ def calcular(inventario, registro=BASE):
         if c["resultado"] not in FICHAS:
             continue
         n = c["numero"]
-        comprobar(c["fecha"] == DIA.isoformat(), n)
+        comprobar(c["fecha"] == dia.isoformat(), n)
         sec = consecutivas(a[n])
         i = sec.index("15211")
         if c["resultado"] == "061300170" and sec[i + 1] == "15203":
@@ -178,7 +179,7 @@ def calcular(inventario, registro=BASE):
                 "+".join(sorted(a[n])),
             ]
         )
-    comprobar(len(salida) == len({(r[1], r[2]) for r in salida}) == 8, "circulaciones")
+    comprobar(len(salida) == len({(r[1], r[2]) for r in salida}) == cantidad, "circulaciones")
     return sorted(salida)
 
 

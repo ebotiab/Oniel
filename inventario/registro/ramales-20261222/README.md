@@ -18,7 +18,7 @@ Los identificadores emitidos por Renfe coinciden con la [segunda edición del d�
 
 ## Fuentes y reproducción
 
-[Renfe Data](https://data.renfe.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Archivo del día 21](https://trenes.valfiguer.com/api/v1/historial/20261221.csv.gz) normalizado por Valfiguer y consultado el 22 de diciembre de 2026. El [manifiesto](fuentes.json) contiene las ventanas espaciales, los recuentos y las huellas SHA-256. El [extracto](posiciones_2026-12-21.csv.gz) y el [contraste geográfico](contraste.json) emplean el método del [periodo anterior](../ramales-20261221/). También hay cuatro circulaciones por la curva de la 414 en Moreda. La muestra no permite excluir otras alternativas en el conjunto del periodo.
+[Renfe Data](https://data.renfe.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Archivo del día 21](https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz) normalizado por Valfiguer y consultado el 22 de diciembre de 2026. El [manifiesto](fuentes.json) contiene las ventanas espaciales, los recuentos y las huellas SHA-256. El [extracto](posiciones_2026-12-21.csv.gz) y el [contraste geográfico](contraste.json) emplean el método del [periodo anterior](../ramales-20261221/). También hay cuatro circulaciones por la curva de la 414 en Moreda. La muestra no permite excluir otras alternativas en el conjunto del periodo.
 
 Desde `inventario`, con las dependencias del proyecto instaladas, se puede comprobar el cruce sin descargar otra vez el archivo diario.
 
