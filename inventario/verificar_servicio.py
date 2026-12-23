@@ -21,7 +21,13 @@ from zoneinfo import ZoneInfo
 
 import alamedilla
 import pasillo
-from contraste_horario import FRENCH_STATIONS, declared, load_services, read_tsv
+from contraste_horario import (
+    FRENCH_STATIONS,
+    VIA_POR_CONFIRMAR,
+    declared,
+    load_services,
+    read_tsv,
+)
 from control import dump, table
 from cotejo import verify_release
 from plazas import AVLO_GALICIA, GALICIA
@@ -345,7 +351,11 @@ def inspect(args):
         raise ValueError("Revisar las alertas antes de verificar la API")
     candidates = json.loads((args.local / "candidatos.json").read_text())
     local = read_tsv(args.local / "cotejo-local.tsv", "patrón")
-    targets = {k for k, v in local.items() if v["estado"] == "pendiente de comprobar en producción"}
+    targets = {
+        k
+        for k, v in local.items()
+        if v["estado"] in {"pendiente de comprobar en producción", VIA_POR_CONFIRMAR}
+    }
     keys = {c[0] for c in candidates}
     if keys != targets:
         raise ValueError("Faltan patrones por comprobar")
@@ -450,6 +460,9 @@ def inspect(args):
         "día_de_recuentos": coverage["reference_date"],
         "trenes_día_locales": sum(counts.values()),
         "patrones_sin_diferencias": sorted(set(ok) - bad),
+        "patrones_con_la_vía_por_confirmar": sorted(
+            k for k in set(ok) - bad if local[k]["estado"] == VIA_POR_CONFIRMAR
+        ),
         "patrones_a_revisar": sorted(bad),
         "grupos": dict(Counter(local[k]["ámbito"] for k in sorted(set(ok) - bad))),
     }

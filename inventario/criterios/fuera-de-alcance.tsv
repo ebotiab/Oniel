@@ -1,0 +1,53 @@
+línea	metros	clase	motivo
+000	19979	instalación	Accesos a talleres, fábricas, museos y ramales sin horario de viajeros. Adif los sitúa fuera del cuadro de velocidades máximas.
+018	300	instalación	Acceso a los talleres de Cerro Negro.
+022	702	cambiador	Acceso al cambiador de Alcolea. Ningún patrón lo utiliza.
+026	1123	extremo	Final de la 026 en la bifurcación San Nicolás. La unión se mide por la 520.
+066	209	instalación	Acceso a los talleres de Can Tunis.
+072	158	instalación	Acceso a los talleres de Fuencarral.
+076	953	cambiador	Acceso al cambiador de Valdestillas. Ningún patrón lo utiliza.
+100	1779	extremo	Paso entre la estación de Irún y la frontera por ancho ibérico. El inventario de Renfe y el de SNCF terminan en Irún y en Hendaya.
+102	254425	sin servicio	Directo de Burgos al norte de Colmenar Viejo. Ningún tren de viajeros en los horarios. El trecho anterior es de Cercanías.
+114	7988	mercancías	Acceso de ancho mixto al complejo ferroviario de Valladolid. Sin estación de viajeros.
+118	1779	extremo	Vía de ancho estándar entre la frontera e Irún. En el horario de SNCF del 23 de diciembre ningún tren llega a Irún. Todos terminan en Hendaya.
+120	123335	sin servicio	De Salamanca a Fuentes de Oñoro y Portugal. Los regionales terminan en La Alamedilla. Ningún tren de viajeros en los horarios de Renfe ni de CP.
+176	800	cambiador	Salida del cambiador de Valdestillas. Ningún patrón lo utiliza.
+192	13600	mercancías	Variante este de Valladolid y complejo ferroviario. Los trenes de viajeros paran en Campo Grande o siguen por la alta velocidad.
+208	3455	sin servicio	Ramal militar de San Gregorio. Sin horario de viajeros.
+220	118035	cercanías	De Lleida a Manresa circulan la RL3 y la RL4. La Generalitat y el fichero de Cercanías de Renfe las clasifican como Rodalia. El fichero de Media Distancia de Renfe las repite con el producto Regional. Se sigue a la autoridad del servicio, con el mismo criterio que en Mallorca y Alicante.
+250	1651	sin servicio	Enlace de L’Hospitalet a Bellvitge. Los regionales de Vilanova siguen la vía general.
+260	6429	sin servicio	Enlace de Vilamalla a Figueres-Vilafant. Ningún patrón cambia entre las dos estaciones de Figueres.
+270	990	extranjero	Del límite de la frontera a la estación de Cerbère, en Francia.
+294	204	cambiador	Salida del cambiador de Roda de Berà. Ningún patrón lo utiliza.
+308	471	cambiador	Acceso al cambiador de Albacete. Ningún patrón lo utiliza.
+310	60449	sin servicio	De Aranjuez a Tarancón. Ningún tren de viajeros en los horarios. El trecho de València a Utiel es de Cercanías.
+312	11615	sin servicio	De Castillejo-Añover a Algodor. Los trenes de Toledo van por La Sagra.
+318	285	cambiador	Salida del cambiador de Albacete. Ningún patrón lo utiliza.
+408	370	cambiador	Salida del cambiador de Alcolea. Ningún patrón lo utiliza.
+430	8515	sin servicio	De Fuente de Piedra a la aguja de Antequera-Santa Ana. Los regionales de Sevilla a Málaga y Granada usan la 460.
+460	2125	sin servicio	Ramal entre las dos agujas de Antequera-Santa Ana. Los patrones toman la 418.
+464	32109	sin servicio	Trazado anterior entre Tocón y La Chana. Los trenes de Granada van por la 036.
+466	44003	sin servicio	Trazado anterior entre Riofrío y Antequera. Los trenes de Granada van por la 036.
+490	400	cambiador	Acceso al cambiador de Granada. Ningún patrón lo utiliza.
+492	600	cambiador	Salida del cambiador de Granada. Ningún patrón lo utiliza.
+502	8500	extremo	De Valencia de Alcántara a la frontera. Los regionales terminan en la estación.
+504	16303	sin servicio	De Algodor a Villaluenga-Yuncler. Ningún tren de viajeros en los horarios.
+514	46730	mercancías	De Zafra a Jerez de los Caballeros. Sin horario de viajeros.
+518	4190	sin servicio	Enlace de Cáceres a la bifurcación Los Romanos sin entrar en la estación. Todos los patrones paran en Cáceres.
+522	163	extremo	Topera de Ciudad Real, detrás del punto de parada. Se explica en el apartado de la 522.
+528	130100	sin servicio	De Almorchón a Mirabueno. Sin horario de viajeros.
+532	2740	sin servicio	Curva directa de Monfragüe. Los patrones entran en la estación.
+792	10867	sin servicio	De Matallana a La Robla. Los regionales de Bilbao siguen a León.
+800	5463	sin servicio	Vías entre las bifurcaciones del oeste de León y último metro de A Coruña. Los trenes de Ponferrada entran por la 836 y la 838.
+814	858	sin servicio	Primeros 858 m de la 814 en Guillarei. El Celta usa la 816.
+822	127323	sin servicio	Trazado convencional de Puebla de Sanabria a Taboadela y último trecho de A Coruña. Los regionales terminan en Puebla de Sanabria y los demás trenes van por la 982.
+828	8000	sin servicio	De Faxil a Portas. Los regionales de Portela pasan por San Amaro y Faxil.
+836	1677	sin servicio	Ramal de la bifurcación Río Bernesga a la dependencia vecina. Los patrones usan el resto de la 836.
+838	1467	sin servicio	Ramal hacia la bifurcación Torneros. Los patrones usan el resto de la 838.
+848	1040	sin servicio	Enlace de Redondela AV a la línea convencional. Ningún patrón lo utiliza.
+850	148	extremo	Topera de Vigo-Urzáiz, detrás del punto de parada.
+892	451	cambiador	Acceso al cambiador de Taboadela. Ningún patrón lo utiliza.
+894	538	cambiador	Salida del cambiador de Taboadela. Ningún patrón lo utiliza.
+906	1335	instalación	Acceso de Chamartín a los talleres de Fuencarral.
+912	3600	sin servicio	Enlace por Las Matas Clasificación. Los regionales siguen la vía general entre Pinar de las Rozas y Las Matas.
+932	5400	sin servicio	Vías de Atocha Cercanías a Santa Catalina. Los regionales entran por Villaverde Bajo.

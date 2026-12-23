@@ -1,5 +1,11 @@
 # Tiempo de las entregas y alcance de la previsión
 
+## Corte del 23 de diciembre de 2026 a las 18:45 en Madrid
+
+El [objetivo nacional](objetivo-20261223/README.md) queda fijado en 13.388,392 km únicos y 868 recorridos. Están verificados 13.380,514 km, el 99,94 %, y faltan 7,878 km. Los 24,978 km de la 930, la 420, la 204 y la 416 que figuran en la tabla siguiente salen del objetivo porque ningún tren del ámbito los usa.
+
+Las esperas no cambian. Lo que falta depende de posiciones de trenes de días concretos, de un horario que aún no se ha publicado o de un itinerario de Adif o de Renfe. No se da una fecha de cierre nacional.
+
 ## Corte del 23 de diciembre de 2026 a las 18:10 en Madrid
 
 El enlace de Grisén (#310) está publicado y verificado, 28 min 42 s después de abrir la PR. No queda ninguna entrega de datos con trabajo posible sin una fuente nueva. El [contraste nacional](vigencias-20261223/README.md) se ha repetido con esa versión.

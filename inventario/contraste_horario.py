@@ -651,6 +651,41 @@ def por_olloniego(segments, operator, number, day, calls):
     return (segments - {direct}) | {"variante-olloniego:padrun-sur:padrun-norte"}
 
 
+VIA_POR_CONFIRMAR = "horario por comprobar en producción, vía por confirmar"
+
+# Parejas de vías de la 130 que el visor dibuja por separado. El horario no dice cuál toma
+# cada tren. Sin una posición del día se muestra una estimación.
+VIAS_ASTURIAS = tuple(
+    map(
+        frozenset,
+        (
+            (
+                "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+                "villallana-ujo:desvio-villallana:ujo-sur",
+            ),
+            (
+                "leon-oviedo-gijon:padrun-sur:padrun-norte",
+                "variante-olloniego:padrun-sur:padrun-norte",
+            ),
+        ),
+    )
+)
+
+
+def solo_cambia_la_via(item, segments, errors):
+    """El tren, el día, las paradas y las horas coinciden. Difiere una de las dos vías."""
+    if errors != {"tramos"} or not segments:
+        return False
+    publicados = {x[0] for x in item["pasos"] or []}
+    cambio = publicados ^ segments
+    parejas = [v for v in VIAS_ASTURIAS if v & cambio]
+    return (
+        bool(parejas)
+        and cambio == frozenset().union(*parejas)
+        and all(len(v & publicados) == len(v & segments) == 1 for v in parejas)
+    )
+
+
 def check_run(item, seq, stops, signatures, segments):
     problems = set()
     if item["paradas_comerciales"] != seq:
@@ -1009,6 +1044,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
         proof = expected_reversal(keys, stops, p.get("tramos", []))
         segments = {segment for segment, _ in proof[1]} if proof else station_path(keys, stops)
         matches = 0
+        otra_via = 0
         count = 0
         dates = set()
         fingerprints = defaultdict(set)
@@ -1041,6 +1077,9 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                     errors = check_run(
                         item, p["paradas"], stops, fingerprints[number, day], actual_path
                     )
+                    if solo_cambia_la_via(item, actual_path, errors):
+                        errors = set()
+                        otra_via += 1
                 problems.update(errors)
                 if not errors:
                     runs[item["viaje"], number, item["edición"]].add(day)
@@ -1074,6 +1113,9 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
         ):
             status = "revisar incidencias"
         elif matches:
+            if otra_via:
+                status = VIA_POR_CONFIRMAR
+                problems["pasos con la vía estimada"] = otra_via
             for (service, number, _edition), days in runs.items():
                 variants.append((key, p["operador"], number, service, sorted(days)))
         results.append(

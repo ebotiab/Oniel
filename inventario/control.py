@@ -16,6 +16,7 @@ import oferta_bidasoa
 import pasillo
 import pasos_sin_parada
 import valladolid_100
+import vilecha
 from accesos import REFERENCES, verify_pair
 from agujas import sin_repetir
 from catalogo import compare_catalogue
@@ -556,6 +557,7 @@ def compare(path, asof, output, material, *, local=False):
     reviewed = pasillo.reviewed(asof, manifest, expected)
     reviewed |= alamedilla.reviewed(asof, manifest, expected)
     reviewed |= oferta_bidasoa.reviewed(asof, manifest, expected)
+    reviewed |= vilecha.reviewed(asof, expected)
     totals = measure(axes, results, seen, same_ends, held, reviewed)
     table(
         output,

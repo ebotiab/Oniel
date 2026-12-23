@@ -1,0 +1,16 @@
+{
+  "caminos_únicos": 93169,
+  "combinaciones_de_operador_número_y_día": 93319,
+  "extremos_coincidentes": 1241,
+  "extremos_distintos": 74,
+  "inversiones_sobre_el_mismo_tramo": 5312,
+  "nodos_con_extremos_distintos": 71,
+  "pendientes #311": 39,
+  "pendientes #365": 29,
+  "pendientes #607": 26,
+  "pendientes #660": 56,
+  "pendientes_de_ordenar": 150,
+  "tramos_titulares": 1442,
+  "transiciones_distintas": 1315,
+  "transiciones_en_ambos_sentidos": 1290
+}

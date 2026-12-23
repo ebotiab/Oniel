@@ -6,12 +6,13 @@ El [seguimiento en directo](https://github.com/ebotiab/Oniel/issues/344) se apoy
 
 ## Consulta rápida
 
+- [Objetivo nacional](registro/objetivo-20261223/README.md), con los kilómetros y recorridos que faltan y [el motivo de cada línea excluida](criterios/fuera-de-alcance.tsv). Se recalcula con `uv run --locked python alcance.py salida/<versión> --hoy AAAA-MM-DD`.
 - [Corredores y secuencia de dependencias](criterios/ejes.tsv), [itinerarios por patrón](criterios/itinerarios.tsv) y [servicios temporalmente afectados](criterios/suspensiones.tsv).
 - [Fuentes y condiciones de uso](fuentes.json), [recortes de horarios y actas de producción](registro) e [historial de entregas](registro/entregas.tsv).
 - [Patrones por operador, sentido y paradas](registro/inicial/servicios.tsv) y [cruce del catálogo del Ministerio con la red de los gestores](registro/inicial/catálogo.tsv). Un código común facilita la búsqueda. Los extremos de una línea pueden haber cambiado desde la orden ministerial.
 - [Correspondencia con el visor](criterios/correspondencias.tsv), [justificación de los ejes revisados](criterios/revisiones.tsv), [códigos de paso](registro/inicial/anclajes.tsv) y [metros por eje](registro/inicial/ejes.tsv).
 
-Las cifras de [partida](registro/inicial/resumen.json) son una medición parcial de lo que ya estaba en el visor. No hay un porcentaje nacional. Los ejes en estudio pueden incluir tramos de uso pendiente de confirmar y no representan todo el ámbito.
+Las cifras de [partida](registro/inicial/resumen.json) son una medición parcial de lo que ya estaba en el visor. En esa fecha no había un porcentaje nacional. Los ejes en estudio pueden incluir tramos de uso pendiente de confirmar y no representan todo el ámbito.
 
 ### Segunda medición del 16 de diciembre
 
@@ -524,6 +525,8 @@ Se enlazan los tramos troncales FFCC_TR460000004856 y FFCC_TR460000002861 de IGR
 El [plan de Renfe](https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/pat-zaragoza-teruel-sagunto-y-c5-valencia) se mantiene por carretera. El [documento de restricciones de Adif](https://www.adif.es/documents/20124/0/20262611_07_ADIF_2026_RTC_val.pdf/e2e7089e-1955-ff0f-17da-ca304b6362b6?download=true&version=1.1#page=53), actuación 2021-5-003, prevé el corte entre Cariñena y Caminreal hasta enero de 2027. Se han cotejado ambos avisos el 20/12/2026. La previsión de obra no fija la fecha de retorno de los trenes. Los 326,849 km del eje quedan contrastados y sus servicios siguen suspendidos.
 
 ## Pasillo Verde de Madrid y oferta en un solo sentido
+
+La misma excepción se aplica al regional 37071 en el [cambiador de Vilecha](vilecha.py). Allí la alta velocidad acredita la vía en los dos sentidos.
 
 La 910 continúa desde Madrid-Príncipe Pío hasta Atocha Cercanías. Los regionales 17106 y 17100 proceden de Ávila y llegan a Chamartín por las secciones 019100030, 019100016 y 019100006, seguidas de la línea 900. Se identifican por el paso de 10000 a 18000 y después por Recoletos y Nuevos Ministerios. La ficha de Atocha agrupa el código 18000 con el 60000. Los andenes pertenecen a grupos distintos según el ancho de vía.
 
