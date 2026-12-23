@@ -1,0 +1,37 @@
+{
+  "índice": {
+    "url": "https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json",
+    "consulta": "2026-12-23T08:07:27+01:00",
+    "sha256": "a851e7b242a4f22dbbfa2cc29586588554debe68ad14ceda20d04f935216121c",
+    "entrada": {
+      "format": "GTFS",
+      "url": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+      "name": "gtfs_euskotren.zip",
+      "last-update": "2026-12-23 07:01:32"
+    }
+  },
+  "euskotren": {
+    "consulta": "2026-12-23T07:30:09+01:00",
+    "url": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+    "sha256": "e425e6c0141a4bf6f83f28cc8906acc55b13d56c673abbf7435efc65c36b45ca",
+    "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
+    "actualización_del_índice": "2026-12-23 07:01:32",
+    "licencia": "CC BY 4.0",
+    "fichero": "originales/euskotren_2026-12-23_0730.zip"
+  },
+  "ida": {
+    "url": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Matiko-Pasaia.pdf",
+    "consulta": "2026-12-23",
+    "sha256": "ec9130008b90308603ed67d2c17d154416c61407d43d1cbe7d69633a97de4a99"
+  },
+  "vuelta": {
+    "url": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Pasaia-Matiko.pdf",
+    "consulta": "2026-12-23",
+    "sha256": "79f293c2e68bcdf7eede7ecbfdfdbd9157e6b9d25a3b8e42148d3572144f42bf"
+  },
+  "fiestas": {
+    "url": "https://www2.irekia.euskadi.eus/contenidos/informacion/5907/es_2296/Calendario-laboral-2027.pdf",
+    "consulta": "2026-12-23",
+    "sha256": "d3c555d868e6a953d7c9c49199111de92be715419ab47b76c0afbf61953b7b23"
+  }
+}
