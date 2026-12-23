@@ -19444,9 +19444,10 @@
       "publisher": "Renfe Viajeros",
       "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/11/renfe-programa-300-autobuses-por-obras-entre-logrono-miranda-de-ebro",
       "license": "© Renfe. Consulta pública.",
-      "retrieved_on": "2026-11-28",
+      "retrieved_on": "2026-12-21",
       "coverage": "Logroño – Haro – Miranda de Ebro",
-      "file": "raw/renfe/renfe-obras_logrono_miranda_2026-11-28.html"
+      "file": "raw/interrupciones/consultas_2026-12-21_haro.json",
+      "notes": "El programa inicial de sustituciones para 2026 incluye los días 21, 22, 28 y 29 de noviembre y 12 y 13 de diciembre."
     },
     {
       "id": "renfe-aviso-autobuses-logrono-miranda",
@@ -19454,9 +19455,10 @@
       "publisher": "Renfe Viajeros",
       "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro",
       "license": "© Renfe. Consulta pública.",
-      "retrieved_on": "2026-11-28",
+      "retrieved_on": "2026-12-21",
       "coverage": "Calendario actualizado de sustitución por carretera entre Logroño y Miranda de Ebro.",
-      "file": "raw/renfe/aviso_autobuses_logrono_miranda_2026-11-28.html"
+      "file": "raw/interrupciones/consultas_2026-12-21_haro.json",
+      "notes": "El aviso de autobuses conserva el 21 y 22 de noviembre y el 12 y 13 de diciembre. El 28 y 29 de noviembre quedan fuera."
     },
     {
       "id": "adif-aviso-obras-logrono-miranda",
@@ -19464,9 +19466,10 @@
       "publisher": "Adif",
       "url": "https://www.adif.es/w/obras-miranda-de-ebro-logrono?redirect=%2Fviajeros%2Favisos",
       "license": "© Adif. Consulta pública.",
-      "retrieved_on": "2026-11-28",
+      "retrieved_on": "2026-12-21",
       "coverage": "Aviso al viajero con los cortes del 24–25 de octubre, 21–22 de noviembre y 12–13 de diciembre de 2026.",
-      "notes": "Se consultó la copia indexada. La descarga directa devolvió HTTP 403."
+      "notes": "La copia indexada indica corte los días 21 y 22 de noviembre y 12 y 13 de diciembre. La consulta directa devolvió HTTP 403.",
+      "file": "raw/interrupciones/consultas_2026-12-21_haro.json"
     },
     {
       "id": "tramos-pamplona-altsasu",
@@ -24016,6 +24019,30 @@
       "coverage": "5 posiciones del 18096 del 22 de diciembre entre las 00:04:16 y las 00:05:16 en el tramo entre L’Hospitalet y Sants.",
       "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
       "file": "raw/renfe/hospitalet_18096_2026-12-21_2026-12-22.json"
+    },
+    {
+      "id": "renfe-haro-2026-11-23",
+      "name": "Renfe, paso por Haro el 23 de noviembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-23.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Posiciones del 00437 y del 00438 entre Logroño y la aguja de Haro el 23 de noviembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). El archivo de Valfiguer es de terceros. Se conservan las marcas de tiempo originales y las indicaciones del archivo sobre el reloj de la cabecera.",
+      "file": "raw/interrupciones/consultas_2026-12-21_haro.json"
+    },
+    {
+      "id": "renfe-haro-2026-12-14",
+      "name": "Renfe, paso por Haro el 14 de diciembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-14.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Posiciones del 00437 y del 00438 entre Logroño y la aguja de Haro el 14 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). El archivo de Valfiguer es de terceros. Se conservan las marcas de tiempo originales y las indicaciones del archivo sobre el reloj de la cabecera.",
+      "file": "raw/interrupciones/consultas_2026-12-21_haro.json"
     }
   ]
 }
