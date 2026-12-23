@@ -12,23 +12,23 @@ async function abrirHoja(page: Page) {
 }
 
 test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
-  test('en el extremo sin subida ni bajada aparece el tramo comercial del Regional', async ({ page }) => {
-    for (const [estacion, hora, aviso] of [
-      ['figueres', '05:41', 'Sin subida ni bajada'],
-      ['flaca', '06:00', 'Sin subida ni bajada'],
-      ['girona', '06:14', 'Solo subida'],
+  test('una parada sin subida ni bajada lo dice y muestra el tramo comercial del tren', async ({ page }) => {
+    for (const [estacion, nombre, hora, trayecto, aviso] of [
+      ['cuenca-fernando-zobel', 'AVE 05170', '18:32', 'León → València-Joaquín Sorolla', 'Sin subida ni bajada'],
+      ['requena-utiel', 'AVE 05170', '19:07', 'León → València-Joaquín Sorolla', 'Sin subida ni bajada'],
+      ['girona', 'TGV 9708', '10:04', 'Barcelona-Sants → Paris Gare de Lyon', 'Solo subida'],
     ] as const) {
       await page.goto('/nodo/' + estacion)
-      const tren = page.getByTestId('detalle-nodo').locator('.lista-servicios li').filter({ hasText: 'Regional 15770' })
+      const tren = page.getByTestId('detalle-nodo').locator('.lista-servicios li').filter({ hasText: nombre })
       await expect(tren).toHaveCount(1)
       await expect(tren.locator('.hora')).toHaveText(hora)
-      await expect(tren).toContainText('Girona → Barcelona-Sants')
+      await expect(tren).toContainText(trayecto)
       await expect(tren).toContainText(aviso)
     }
   })
 
   test('los extremos comerciales de un viaje respetan los permisos del horario @api', async ({ request }) => {
-    test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Las tres consultas usan fechas ajenas al día de referencia.')
+    test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Las consultas usan fechas ajenas al día de referencia.')
     for (const [date, numero, origen, destino, estaciones] of [
       ['2026-12-24', '01152', 'València-Estació del Nord', 'Barcelona-Sants', [
         ['valencia-estacio-del-nord', true, false], ['barcelona-sants', false, true],
@@ -39,6 +39,10 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
       ]],
       ['2026-07-03', '6425', 'Córdoba', 'Barcelona-Sants', [
         ['malaga-maria-zambrano', false, false], ['cordoba', true, false], ['barcelona-sants', false, true],
+      ]],
+      // en Navidad sale de Girona; en enero viene de Figueres sin admitir viajeros hasta allí
+      ['2027-01-15', '15770', 'Girona', 'Barcelona-Sants', [
+        ['figueres', false, false], ['flaca', false, false], ['girona', true, false],
       ]],
     ] as const) {
       for (const [id, boards, alights] of estaciones) {
