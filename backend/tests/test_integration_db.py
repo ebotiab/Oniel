@@ -806,6 +806,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # El enlace del cambiador de Majarabique
         + 1  # El túnel de Sol
         + 1  # Bilbao-Matiko a Pasaia
+        + 1  # Pasaia a la frontera del Bidasoa
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -939,6 +940,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
+        + 15  # De Pasaia al límite del Bidasoa
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -1321,6 +1323,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
+        + 15  # De Pasaia al límite del Bidasoa
     )
     assert data["connection_features"]["features"]
     # Desde Manzanares se llega ya por líneas cargadas a Ciudad Real y a Mérida.
@@ -1393,6 +1396,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
         "villalba-segovia",
@@ -1500,6 +1504,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     }
     assert sum(1 for s in single if s["line_id"] == "lleida-la-pobla") == 18
     assert sum(1 for s in single if s["line_id"] == "bilbao-pasaia") == 20
+    assert sum(1 for s in single if s["line_id"] == "pasaia-frontera-bidasoa") == 8
     assert sum(1 for s in single if s["line_id"] == "canfranc-huesca") == 16
     assert sum(1 for s in single if s["line_id"] == "zaragoza-teruel-sagunt") == 36
     assert sum(1 for s in single if s["line_id"] == "villalba-segovia") == 14
@@ -1755,6 +1760,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1977,6 +1983,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
+        + 15  # De Pasaia al límite del Bidasoa
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -2572,6 +2579,21 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "bilbao-pasaia:intxaurrondo-donostia:herrera-donostia": 90,
         "bilbao-pasaia:herrera-donostia:altza-donostia": 65,
         "bilbao-pasaia:altza-donostia:pasaia-euskotren": 65,
+        "pasaia-frontera-bidasoa:pasaia-euskotren:galtzaraborda": 90,
+        "pasaia-frontera-bidasoa:galtzaraborda:cambio-galtzaraborda": 90,
+        "pasaia-frontera-bidasoa:cambio-galtzaraborda:errenteria-euskotren": 90,
+        "pasaia-frontera-bidasoa:errenteria-euskotren:cambio-fanderia": 65,
+        "pasaia-frontera-bidasoa:cambio-fanderia:fanderia": 90,
+        "pasaia-frontera-bidasoa:fanderia:oiartzun-euskotren": 90,
+        "pasaia-frontera-bidasoa:oiartzun-euskotren:cambio-oiartzun": 90,
+        "pasaia-frontera-bidasoa:cambio-oiartzun:gaintxurizketa-euskotren": 90,
+        "pasaia-frontera-bidasoa:gaintxurizketa-euskotren:cambio-araso": 90,
+        "pasaia-frontera-bidasoa:cambio-araso:bentak-irun": 90,
+        "pasaia-frontera-bidasoa:bentak-irun:cambio-bentak": 30,
+        "pasaia-frontera-bidasoa:cambio-bentak:belaskoenea-irun": 90,
+        "pasaia-frontera-bidasoa:belaskoenea-irun:irun-colon": 90,
+        "pasaia-frontera-bidasoa:irun-colon:irun-ficoba": 90,
+        "pasaia-frontera-bidasoa:irun-ficoba:frontera-bidasoa-ets": 90,
         # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
         "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
         "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
@@ -2824,6 +2846,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert teruel_wire["zaragoza-teruel-sagunt:bif-teruel:cuarte-de-huerva"] == "Sin electrificar"
     e1 = {k for k in wire if k.startswith("bilbao-pasaia:")}
     assert len(e1) == 63
+    bidasoa = {k for k in wire if k.startswith("pasaia-frontera-bidasoa:")}
+    assert len(bidasoa) == 15
+    e1 |= bidasoa
     assert {wire[k] for k in e1} == {"1,5 kV CC"}
     assert {
         k: v
@@ -3029,7 +3054,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if k.startswith(("medina-del-campo-salamanca:", "enlace-medina-av-salamanca:"))
     }
     assert Counter(medina_gauge.values()) == {"iberico": 12, "estandar": 1}
-    assert {k for k in values if k.startswith("bilbao-pasaia:")} == e1
+    assert {k for k in values if k.startswith(("bilbao-pasaia:", "pasaia-frontera-bidasoa:"))} == e1
     assert {values[s] for s in e1} == {"metrico"}
     assert {
         s
@@ -3738,6 +3763,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
         + 1  # Alcalá de Henares
         + 50  # Euskotren, Bilbao-Matiko a Pasaia
+        + 9  # De Galtzaraborda a Ficoba sin repetir Pasaia
     )
     # La cifra anterior de referencia incluye veintidós servicios del plan alternativo
     # que eran autobuses o compartían el tramo en tren con otro número el viernes 13.
@@ -3939,6 +3965,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # cuadro de la R17, correspondencias en Tarragona y ficha de la RT2
             + 4  # OSM, IGN y dos recortes de los accesos de Portbou
             + 5  # E1 de Euskotren, cuadro, dos sentidos del trazado y red de ETS
+            + 3  # Los dos sentidos de Pasaia a Hendaia y la frontera del IGN
             + 5  # GTFS de FGC, cuadro, trazado, consigna y velocidades
             + 2  # cánones de Adif AV y atributos de la 024 en OpenStreetMap
             + 1  # comprobación de referencias de paso de Orduña y el acceso por Pozuelo
@@ -4196,7 +4223,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras, la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV, la línea convencional Moreda – Guadix – Almería, la línea convencional El Reguerón – Cartagena, la línea convencional Alicante – El Reguerón por Elx, la línea convencional Chinchilla – Murcia, la rampa de Pajares, la línea de La Isla a San Nicolás por Montijo y Guadiana y la línea de ancho métrico Bilbao-Matiko – Donostia – Pasaia"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras, la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV, la línea convencional Moreda – Guadix – Almería, la línea convencional El Reguerón – Cartagena, la línea convencional Alicante – El Reguerón por Elx, la línea convencional Chinchilla – Murcia, la rampa de Pajares, la línea de La Isla a San Nicolás por Montijo y Guadiana, la línea de ancho métrico Bilbao-Matiko – Donostia – Pasaia y la línea de ancho métrico Pasaia – Irun – Frontera del Bidasoa"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -4338,6 +4365,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4365,7 +4393,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "iryo": ("no_oficial", "iryo-gtfs-no-oficial"),
         "sncf": ("cargado", "sncf-horarios-abiertos"),
         "fgc": ("cargado", "fgc-rl2"),
-        "euskotren": ("no_oficial", "euskotren-e1-gtfs"),
+        "euskotren": ("cargado", "euskotren-e1-gtfs"),
         "cp": ("cargado", "cp-raiano"),
     }
     assert {line["id"]: line["operator_ids"] for line in cov["lines"]} == {
@@ -4434,6 +4462,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "portbou-estandar": ["sncf"],
         "lleida-la-pobla": ["fgc"],
         "bilbao-pasaia": ["euskotren"],
+        "pasaia-frontera-bidasoa": ["euskotren"],
         "badajoz-elvas": ["cp"],
         "enlace-blancales-yeles": ["renfe"],
         "barcelona-sants-franca": ["renfe"],
@@ -4524,7 +4553,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     )
     assert (
         "Los horarios de Euskotren salen de una compilación no oficial, que no publica el operador"
-        in cov["notice"]
+        not in cov["notice"]
     )
     assert "No están los trenes" not in cov["notice"]
     assert "interrupciones" in cov["notice"]
@@ -6008,6 +6037,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -6264,6 +6294,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

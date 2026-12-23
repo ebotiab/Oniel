@@ -28,22 +28,31 @@ for (const [extremo, tramo, n] of [['Matiko', matiko, 63], ['Pasaia', pasaia, 32
       const trenes = panel.getByTestId('lista-servicios').locator('li')
       await expect(trenes).toHaveCount(n)
       await expect(trenes.filter({ hasText: 'E1 de las 05:55' })).toHaveCount(1)
-      await expect(panel.getByTestId('tramo-operadores-no-oficiales')).toContainText('compilación no oficial')
+      const aviso = panel.getByTestId('tramo-operadores-no-oficiales')
+      if (cobertura.reference_date === '2026-12-21') await expect(aviso).toContainText('compilación no oficial')
+      else await expect(aviso).toHaveCount(0)
     }
   })
 }
 
-test('la ficha de Euskotren identifica la copia, las omisiones de Arroa y los días sin horario', async ({ page }) => {
+test('la ficha de Euskotren identifica ambas fuentes, las omisiones de Arroa y los días sin horario', async ({ page }) => {
   await page.goto('/cobertura')
   const ficha = page.getByTestId('operador-euskotren')
-  await expect(ficha).toContainText('compilación no oficial')
+  await expect(ficha).toContainText('Horarios cargados con lagunas.')
+  await expect(ficha).toContainText('Open Data Euskadi')
+  await expect(ficha).toContainText('2 de enero')
+  await expect(ficha.getByRole('link', { name: /Horarios regionales de Euskotren/ })).toHaveAttribute('href', 'https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip')
   await expect(ficha).toContainText('Arroa')
   await expect(ficha).toContainText('Transitous')
+  await expect(ficha).toContainText('24 de los 40 días')
+  await expect(ficha).toContainText('El 6 de enero es festivo')
+  await expect(ficha).toContainText('pendiente de confirmación')
   await expect(ficha.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/')
   await expect(ficha.getByTestId('lagunas-calendario').locator('li')).toHaveText([
-    'Horario no disponible del 4 de enero de 2027 al 8 de enero de 2027.',
+    'Horario no disponible el 8 de enero de 2027.',
     'Horario no disponible del 11 de enero de 2027 al 15 de enero de 2027.',
     'Horario no disponible del 18 de enero de 2027 al 22 de enero de 2027.',
+    'Horario no disponible del 25 de enero de 2027 al 29 de enero de 2027.',
   ])
 })
 
@@ -54,12 +63,20 @@ test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horar
     ['2026-12-19', 31, 30],
     ['2026-12-20', 39, 30],
     ['2026-12-21', 63, 32],
+    ['2026-12-22', 63, 32],
+    ['2026-12-23', 63, 32],
     ['2026-12-25', 13, 12],
-    ['2027-01-04', 0, 0],
+    ['2027-01-04', 63, 32],
+    ['2027-01-05', 63, 32],
+    ['2027-01-06', 63, 32],
+    ['2027-01-07', 63, 32],
+    ['2027-01-08', 0, 0],
     ['2027-01-15', 0, 0],
     ['2027-01-21', 0, 0],
     ['2027-01-24', 36, 30],
     ['2027-01-25', 0, 0],
+    ['2027-01-29', 0, 0],
+    ['2027-01-31', 36, 30],
   ] as const) {
     for (const [tramo, n] of [[matiko, bilbao], [pasaia, gipuzkoa]] as const) {
       const res = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
@@ -90,6 +107,7 @@ test('los trenes cortos de Durango terminan en su cabecera y conservan la oferta
     ['2026-12-25', '20:41', []],
     ['2026-12-31', '20:41', [1, 2]],
     ['2027-01-24', '07:19', [1, 2,3, 4]],
+    ['2027-01-31', '07:19', [1, 2,3, 4]],
   ] as const) {
     for (const [i, t] of tramos.entries()) {
       const res = await request.get('/api/segments/' + linea + ':' + t + '/services', { params: { date } })

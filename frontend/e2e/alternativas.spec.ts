@@ -150,9 +150,9 @@ test.describe('Tramos sin otro camino', () => {
     // los totales salen del análisis de la instantánea (e2e/instantanea.ts): cambian con cada línea que se carga
     const { sin, con, lineas: esperadas } = sinOtroCamino
     await expect(page.getByTestId('sin-camino-resumen')).toHaveText(`Son ${sin} de los ${sin + con} tramos con trenes analizados, en ${esperadas.length} líneas. En el mapa, lo demás va atenuado.`)
-    // Se identifica la procedencia no oficial de los datos de Euskotren e Iryo.
+    // Se identifica la procedencia no oficial de los datos de Iryo.
     await expect(page.getByTestId('sin-camino-faltan')).toHaveCount(0)
-    await expect(page.getByTestId('sin-camino-no-oficiales')).toHaveText('Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.')
+    await expect(page.getByTestId('sin-camino-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     // una línea por renglón, de la que deja a más trenes sin otro camino a la que menos; los tramos de un
     // baipás o de un enlace van en el renglón de su línea, que no cuenta como una línea más
     const lineas = page.getByTestId('lista-sin-alternativa').locator('> li')

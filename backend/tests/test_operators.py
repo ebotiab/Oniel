@@ -25,7 +25,7 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     assert report["problems"] == []
     timetables = {op["id"]: op["timetable"] for op in report["operators"]}
     assert timetables[FEED_OPERATOR_ID] == "cargado"
-    assert timetables["euskotren"] == "no_oficial"
+    assert timetables["euskotren"] == "cargado"
     assert timetables["fgc"] == "cargado"
     assert timetables["cp"] == "cargado"
     # Iryo no publica sus horarios: sus trenes se cargan de una compilación no oficial, con su
@@ -60,9 +60,10 @@ def test_antes_del_cambio_de_temporada_los_cuatro_horarios_coincidian(tmp_path: 
     november = [
         spec
         for spec in SPECS
-        if spec.stem not in {"lleida-la-pobla", "badajoz-elvas", "bilbao-pasaia"}
+        if spec.stem
+        not in {"lleida-la-pobla", "badajoz-elvas", "bilbao-pasaia", "pasaia-frontera-bidasoa"}
     ]
-    assert len(november) == len(SPECS) - 3
+    assert len(november) == len(SPECS) - 4
     assert {f.operator_id for f in load_feeds(files)} == {"renfe", "iryo", "sncf", "ouigo"}
     full = validate_operators(SPECS, files, DATA_DIR)
     assert "el operador cp no tiene ningún fichero de horarios declarado" in full["problems"]

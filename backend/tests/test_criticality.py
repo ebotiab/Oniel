@@ -551,6 +551,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]

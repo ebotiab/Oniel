@@ -1,4 +1,4 @@
-import type { CoverageOut, LineSummary, SegmentOut } from '../data/types.ts'
+import type { CoverageOut, LineSummary, Operator, SegmentOut } from '../data/types.ts'
 import { annotationLayer, layerByRoute } from './annotationLayers.ts'
 import { scenarioFromCode } from '../routing/scenario.ts'
 import type { Franja } from './meta.ts'
@@ -265,6 +265,12 @@ export function sinVigencia(coverage: CoverageOut | null) {
 /** «Iryo», «Iryo y Ouigo», «Renfe, Iryo y Ouigo». */
 export function listaEs(items: string[]): string {
   return new Intl.ListFormat('es', { style: 'long', type: 'conjunction' }).format(items)
+}
+
+/** En el relevo de Euskotren se conserva la procedencia de la primera edición. */
+export function horarioNoOficial(operador: Operator | undefined, dia?: string | null): boolean {
+  return operador?.timetable === 'no_oficial'
+    || (operador?.id === 'euskotren' && dia != null && dia >= '2026-12-19' && dia < '2026-12-22')
 }
 
 /** Frase que avisa de que los trenes de esos operadores no salen de una fuente oficial. */

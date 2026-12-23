@@ -1153,6 +1153,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected["salou-tarragona.json"] = {}
     expected["lleida-la-pobla.json"] = {}
     expected["bilbao-pasaia.json"] = {}
+    expected["pasaia-frontera-bidasoa.json"] = {}
     expected["la-isla-san-nicolas.json"] = {
         "por-guadiana": 34,
         "por-el-molino": 16,

@@ -1,0 +1,961 @@
+{
+  "line": {
+    "id": "pasaia-frontera-bidasoa",
+    "name": "Línea de ancho métrico Pasaia – Irun – Frontera del Bidasoa",
+    "short_name": "Pasaia – Bidasoa",
+    "sort_order": 144,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "ets",
+    "gauge_mm": 1000,
+    "electrification": "1,5 kV CC",
+    "max_speed_kmh": 90,
+    "tracks": 1,
+    "reference_length_km": 13.501,
+    "status": "disponible",
+    "verification_source_id": "euskotren-e1-gtfs",
+    "description": "Desde Pasaia, el Topo cruza Errenteria y llega a Oiartzun por Fanderia. La vía sube a Gaintxurizketa, baja a Bentak y atraviesa Irun hasta la estación de Ficoba. El límite con Francia está en el puente sobre el Bidasoa. Hendaia queda en la otra orilla.\n\nEl 2 de enero de 2027, el tren de las 17:52 de Bilbao-Matiko sigue desde Pasaia hasta Hendaia. Euskotren publica esta salida como FCC. Los trenes de proximidad que también usan la línea quedan fuera de los horarios de Oniel.",
+    "geometry_source": {
+      "source_id": "osm-relation-10025269",
+      "parts": [
+        {
+          "source_id": "osm-relation-10025269",
+          "file": "raw/osm/pasaia-frontera-bidasoa_2026-12-22.geojson",
+          "geojson_id": "pasaia-frontera-bidasoa",
+          "from": [
+            -1.91787,
+            43.3171642
+          ],
+          "to": [
+            -1.7855653,
+            43.3500313
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "ets",
+      "name": "Euskal Trenbide Sarea",
+      "role": "administrador_infraestructura",
+      "source_id": "ets-red"
+    },
+    {
+      "id": "euskotren",
+      "name": "Euskotren",
+      "role": "operador",
+      "source_id": "euskotren-e1-gtfs",
+      "timetable": "cargado"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pasaia-euskotren",
+      "name": "Pasaia (Euskotren)",
+      "kind": "estacion",
+      "position": {
+        "lon": -1.91787,
+        "lat": 43.3171642
+      },
+      "shared": true
+    },
+    {
+      "id": "galtzaraborda",
+      "name": "Galtzaraborda",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.9064183,
+        "lat": 43.312401
+      },
+      "description": "Galtzaraborda es la primera de las tres paradas del Topo en Errenteria al llegar desde Pasaia."
+    },
+    {
+      "id": "cambio-galtzaraborda",
+      "name": "Salida de Galtzaraborda",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025159",
+      "position": {
+        "lon": -1.9055949,
+        "lat": 43.3124161
+      },
+      "description": "En sentido a Irun, la línea pasa de vía doble a vía única."
+    },
+    {
+      "id": "errenteria-euskotren",
+      "name": "Errenteria",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.8986828,
+        "lat": 43.3110253
+      },
+      "description": "La estación del Topo queda entre Galtzaraborda y Fanderia. La de Lezo-Rentería pertenece a la línea de Adif."
+    },
+    {
+      "id": "cambio-fanderia",
+      "name": "Entrada de Fanderia",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025159",
+      "position": {
+        "lon": -1.8931628,
+        "lat": 43.3088607
+      },
+      "description": "En sentido a Irun, la línea pasa de vía única a vía doble."
+    },
+    {
+      "id": "fanderia",
+      "name": "Fanderia",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.8892362,
+        "lat": 43.3082791
+      },
+      "description": "Desde Fanderia, en Errenteria, la doble vía sigue hasta Oiartzun."
+    },
+    {
+      "id": "oiartzun-euskotren",
+      "name": "Oiartzun",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.8791837,
+        "lat": 43.3086608
+      }
+    },
+    {
+      "id": "cambio-oiartzun",
+      "name": "Salida de Oiartzun",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025159",
+      "position": {
+        "lon": -1.8757336,
+        "lat": 43.3095664
+      },
+      "description": "En sentido a Irun, la línea pasa de vía doble a vía única."
+    },
+    {
+      "id": "gaintxurizketa-euskotren",
+      "name": "Gaintxurizketa",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.8576155,
+        "lat": 43.3267654
+      },
+      "description": "Los trenes se cruzan en Gaintxurizketa, en el alto entre Oiartzun e Irun."
+    },
+    {
+      "id": "cambio-araso",
+      "name": "Inicio de la doble vía hacia Bentak",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025159",
+      "position": {
+        "lon": -1.8436526,
+        "lat": 43.33064
+      },
+      "description": "En sentido a Irun, la línea pasa de vía única a vía doble."
+    },
+    {
+      "id": "bentak-irun",
+      "name": "Bentak",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.817074,
+        "lat": 43.3303676
+      }
+    },
+    {
+      "id": "cambio-bentak",
+      "name": "Salida de Bentak",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025159",
+      "position": {
+        "lon": -1.8162853,
+        "lat": 43.3308009
+      },
+      "description": "En sentido a Irun, la línea pasa de vía doble a vía única."
+    },
+    {
+      "id": "belaskoenea-irun",
+      "name": "Belaskoenea",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.8033403,
+        "lat": 43.3365896
+      }
+    },
+    {
+      "id": "irun-colon",
+      "name": "Irun Colón",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.7959555,
+        "lat": 43.3414043
+      },
+      "description": "La parada que el horario de Euskotren llama Irun está en el paseo de Colón. La estación de Adif pertenece a otro trazado."
+    },
+    {
+      "id": "irun-ficoba",
+      "name": "Irun Ficoba",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-10025269",
+      "position": {
+        "lon": -1.7865003,
+        "lat": 43.3493003
+      },
+      "description": "Ficoba es la última parada antes del puente sobre el Bidasoa. El tren del 2 de enero sale a las 21:22 hacia Hendaia."
+    },
+    {
+      "id": "frontera-bidasoa-ets",
+      "name": "Frontera del Bidasoa",
+      "kind": "referencia",
+      "rank": "principal",
+      "source_id": "ign-limite-bidasoa",
+      "position": {
+        "lon": -1.7855653,
+        "lat": 43.3500313
+      },
+      "description": "La vía de Euskotren cruza la frontera en el puente sobre el Bidasoa. No hay parada. La estación de Hendaia está a unos 360 metros por la vía."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "pasaia-euskotren",
+      "to_node": "frontera-bidasoa-ets",
+      "value": "metrico",
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Todas las vías de las dos relaciones indican un ancho de 1.000 mm."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "pasaia-euskotren",
+      "to_node": "frontera-bidasoa-ets",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Las vías hasta la frontera tienen catenaria de 1.500 V en corriente continua."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "pasaia-euskotren",
+      "to_node": "frontera-bidasoa-ets",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-22",
+      "note": "ETS publica totales de la red. Falta confirmar el bloqueo en cada tramo entre Pasaia y la frontera."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "pasaia-euskotren",
+      "to_node": "frontera-bidasoa-ets",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-22",
+      "note": "ETS publica totales de la red. Falta confirmar la protección del tren en cada tramo entre Pasaia y la frontera."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "pasaia-euskotren",
+      "to_node": "frontera-bidasoa-ets",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-22",
+      "note": "ETS publica totales de la red. Falta confirmar el sistema de mando en cada tramo entre Pasaia y la frontera."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "pasaia-euskotren",
+      "to_node": "cambio-galtzaraborda",
+      "value": 2,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-galtzaraborda",
+      "to_node": "cambio-fanderia",
+      "value": 1,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos comparten la vía general. Las vías de cruce en las estaciones forman parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-fanderia",
+      "to_node": "cambio-oiartzun",
+      "value": 2,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-oiartzun",
+      "to_node": "cambio-araso",
+      "value": 1,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos comparten la vía general. Las vías de cruce en las estaciones forman parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-araso",
+      "to_node": "cambio-bentak",
+      "value": 2,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-bentak",
+      "to_node": "frontera-bidasoa-ets",
+      "value": 1,
+      "source_id": "osm-relation-10025159",
+      "checked_on": "2026-12-22",
+      "note": "Los dos sentidos comparten la vía general. Las vías de cruce en las estaciones forman parte de la vía única."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "pasaia-euskotren",
+      "to_node": "galtzaraborda",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap. Solo hay límites en parte de este tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "galtzaraborda",
+      "to_node": "cambio-galtzaraborda",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap. Solo hay límites en parte de este tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-galtzaraborda",
+      "to_node": "errenteria-euskotren",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "errenteria-euskotren",
+      "to_node": "cambio-fanderia",
+      "value": 65,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-fanderia",
+      "to_node": "fanderia",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "fanderia",
+      "to_node": "oiartzun-euskotren",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "oiartzun-euskotren",
+      "to_node": "cambio-oiartzun",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-oiartzun",
+      "to_node": "gaintxurizketa-euskotren",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "gaintxurizketa-euskotren",
+      "to_node": "cambio-araso",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-araso",
+      "to_node": "bentak-irun",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bentak-irun",
+      "to_node": "cambio-bentak",
+      "value": 30,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-bentak",
+      "to_node": "belaskoenea-irun",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "belaskoenea-irun",
+      "to_node": "irun-colon",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap. Solo hay límites en parte de este tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "irun-colon",
+      "to_node": "irun-ficoba",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "irun-ficoba",
+      "to_node": "frontera-bidasoa-ets",
+      "value": 90,
+      "source_id": "osm-relation-10025269",
+      "checked_on": "2026-12-22",
+      "note": "Máxima indicada en las vías de los dos sentidos en OpenStreetMap."
+    }
+  ],
+  "stop_mappings": {
+    "ETS-2667": {
+      "node": "pasaia-euskotren"
+    },
+    "ETS-2610": {
+      "node": "galtzaraborda"
+    },
+    "ETS-2665": {
+      "node": "errenteria-euskotren"
+    },
+    "ETS-2625": {
+      "node": "fanderia"
+    },
+    "ETS-2612": {
+      "node": "oiartzun-euskotren"
+    },
+    "ETS-2654": {
+      "node": "gaintxurizketa-euskotren"
+    },
+    "ETS-2632": {
+      "node": "bentak-irun"
+    },
+    "ETS-2636": {
+      "node": "belaskoenea-irun"
+    },
+    "ETS-2589": {
+      "node": "irun-colon"
+    },
+    "ETS-2649": {
+      "node": "irun-ficoba"
+    },
+    "ETS-2582": {
+      "exits": [
+        "frontera-bidasoa-ets"
+      ],
+      "track_km": 0.356
+    },
+    "ETS-2597": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2641": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2577": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2617": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2609": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2663": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2639": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2591": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2646": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2598": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2661": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2620": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2587": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2637": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2606": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2618": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2603": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2600": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2655": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2666": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2602": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2627": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2594": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2635": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2656": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2619": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2640": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2622": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2658": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2626": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2650": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2633": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2613": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2604": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2664": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2584": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2592": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2653": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2651": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2647": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2621": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2803": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2804": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2802": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2590": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2608": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2648": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2624": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2631": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "bilbao-pasaia",
+        "node": "pasaia-euskotren"
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "Solo el regional que continúa desde Pasaia hasta Hendaia. Las paradas de origen y destino distinguen este viaje de los servicios locales.",
+    "min_node_stops": 2
+  }
+}

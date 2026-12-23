@@ -221,7 +221,7 @@ async def upsert_dataset(
     observations = [item.model_dump(mode="json") for item in limits]
     existing: str | None = await conn.fetchval("SELECT id FROM datasets WHERE sha256 = $1", sha256)
     # Los dos recortes de la E1 pertenecen a la misma publicación. El segundo
-    # añade ocho viajes. Solo al sustituir el único recorte declarado en el lote
+    # añade ocho viajes. Solo al sustituir el único recorte de la edición inicial
     # se conserva su clave inicial, también si se parte de una base vacía.
     first_seen = retrieved_on
     if (
