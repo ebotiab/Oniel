@@ -1,0 +1,28 @@
+consulta	respuesta	fuente	tren	destino o estado	última sin anular	paradas sin anular	Portbou	hora indicada	llegada real comunicada
+0515	05:14:02	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0515	05:14:02	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0515	05:13:37	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0515	05:13:37	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0530	05:29:52	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0530	05:29:52	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0530	05:29:10	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0530	05:29:10	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0600	05:59:57	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0600	05:59:57	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0600	05:58:45	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0600	05:58:45	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0630	06:30:07	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0630	06:30:07	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0630	06:29:56	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0630	06:29:56	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0700	06:58:47	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0700	06:58:47	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0700	06:59:33	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0700	06:59:33	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0730	07:29:10	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0730	07:29:10	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0730	07:29:40	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
+0730	07:29:40	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
+0800	07:59:24	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
+0800	07:59:24	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0800	07:59:16	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—

@@ -36,3 +36,31 @@ Para regenerar la selección a partir de las descargas originales se necesitan l
 ```bash
 uv run --no-project --with gtfs-realtime-bindings==3.0.0 python "$d/extraer.py" "$ORIGINALES" 0515 0530 | diff -u "$d/observaciones.json" -
 ```
+
+## Seguimiento de las llegadas a Portbou
+
+SNCF [advierte de una huelga local](https://www.ter.sncf.com/occitanie/se-deplacer/info-trafic/mouvement-social) el 23 de diciembre en el eje Marseille / Avignon / Port Bou. Es un aviso de línea. No identifica qué trenes cruzan la frontera. El buscador [liO Trafic](https://lio-trafic-occitanie.fr/trafic-temps-reel/votre-trajet) mostraba a las 07:47 dos trenes directos de Perpignan a Portbou, de 07:55 a 08:44 y de 08:54 a 09:44. La consulta de Cerbère a Portbou de las 07:49 ofrecía también los tramos de 08:40 a 08:44 y de 09:40 a 09:44. La búsqueda desde Perpignan sugería además una combinación con el autocar 458867 a las 08:00. El tramo por carretera queda fuera del inventario ferroviario.
+
+Estas son las columnas de la página 2 de la [ficha 23 de liO](https://ter-fiches-horaires.sncf.fr/publish/WEB%20FH23%20PORT-BOU%20-%20NARBONNE%20SEMAINE%20%26%20WE.pdf#page=2) para días laborables, en la versión de diciembre de 2026 verificada el 23 a las 07:48. La ficha y el buscador ofrecen horarios orientativos. En el caso de la salida de las 08:54, la anulación explícita en SIRI pesa más que su presencia en el buscador.
+
+| TER | Perpignan | Cerbère | Portbou |
+| --- | ---: | ---: | ---: |
+| 86967 | 07:55 | 08:40 | 08:44 |
+| 86969 | 08:54 | 09:40 | 09:44 |
+| 86983 | 12:56 | 13:42 | 13:46 |
+
+La hora de Cerbère en la ficha corresponde al paso hacia Portbou. En GTFS-RT se distingue entre la llegada a Cerbère del 86967 a las 08:30 y la salida, que no figura en esa actualización. La desaparición de un tren en un mensaje posterior tampoco acredita su llegada.
+
+En la consulta de las 08:00, la última llamada marcada como registrada del 86967 era Perpignan. La del 86969 era Narbonne. Ninguna incluía una hora real de llegada. El 86969 figuraba en las dos fuentes a las 07:30 y solo en SIRI a las 08:00, con las doce últimas paradas anuladas. El 86967 seguía anunciado hasta Portbou en SIRI y hasta Cerbère en GTFS-RT.
+
+La [serie de consultas](dia.tsv) conserva la hora de respuesta de cada fuente, convertida a la hora de Madrid. Cuenta las paradas sin anular en cada mensaje, incluso si hay dos códigos distintos para una misma estación entre fuentes. Una marca `RecordedCall` sin `ActualArrivalTime` no permite confirmar una llegada. Se distinguen las paradas ausentes, anuladas y anunciadas. En una parada anulada puede seguir apareciendo una hora. En GTFS-RT, `ADDED` se refiere al viaje de ese mensaje, no a una nueva vía.
+
+Desde `inventario/`, con el PDF descargado en `$FICHA` y Poppler instalado, se puede comprobar la huella y cotejar las columnas por sus coordenadas. El PDF y el buscador se enlazan como referencia. Las búsquedas se refieren al día de la consulta. El planificador cambia con la hora. Las [selecciones de los mensajes posteriores](dia.json.gz) tienen la misma licencia y procedencia que las iniciales. Para volver a extraerlas hay que usar las copias originales de cada hora.
+
+```bash
+d=registro/sncf-20261223
+uv run --locked python "$d/ficha.py" "$FICHA"
+uv run --locked python "$d/evolucion.py" | diff -u "$d/dia.tsv" -
+horas=$(gzip -dc "$d/dia.json.gz" | python3 -c 'import json,sys; print(*sorted(json.load(sys.stdin)))')
+uv run --no-project --with gtfs-realtime-bindings==3.0.0 python "$d/extraer.py" "$ORIGINALES" $horas | gzip -9n | cmp "$d/dia.json.gz" -
+```
