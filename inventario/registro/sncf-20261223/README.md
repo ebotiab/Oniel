@@ -71,7 +71,11 @@ En la consulta de las 08:35 SIRI marcó las 26 paradas del 86983 como anuladas. 
 
 No se puede afirmar que ese día no hubiera TER a Portbou. En el 86967 el indicador de Cerbère cambia a `RecordedCall` en la respuesta de las 08:40:38. El de Portbou conserva `EstimatedCall` a las 08:43:49 y cambia a `RecordedCall` a las 08:45:24, sin hora real de llegada. La consulta de las 08:45 aún devuelve la respuesta de las 08:43:49. En GTFS-RT la relación añadida terminaba en Cerbère. La discrepancia queda abierta y no se añade una circulación por deducción.
 
-El [buscador de liO](https://lio-trafic-occitanie.fr/) ofrecía desde Cerbère las llegadas a Portbou de las 08:44 y 09:44. Seguía mostrando la segunda tras las 08:40. No indicaba el número de tren. A esa hora SIRI seguía dando por anuladas las doce últimas paradas del 86969. [La comparación](lio.tsv) distingue las propuestas ferroviarias directas de la combinación con el autocar 458867 desde Perpignan y de los resultados sin medio de transporte identificado. Se compara cada llegada con la hora prevista de la última consulta de tráfico iniciada en un minuto anterior. Una coincidencia de hora no identifica al tren.
+El [buscador de liO](https://lio-trafic-occitanie.fr/) ofrecía desde Cerbère las llegadas a Portbou de las 08:44 y 09:44. La consulta de las 09:40:46 aún ofrecía la de las 09:44 desde Cerbère. No indicaba el número de tren. A esa hora SIRI seguía dando por anuladas las doce últimas paradas del 86969. [La comparación](lio.tsv) distingue las propuestas ferroviarias directas de la combinación con el autocar 458867 desde Perpignan y de los resultados sin medio de transporte identificado. Se compara cada llegada con la hora prevista de la última consulta de tráfico iniciada en un minuto anterior. Una coincidencia de hora no identifica al tren.
+
+En la respuesta de las 09:43:44, SIRI mantenía para el 86969 la parada de Portbou a las 09:44 como `EstimatedCall`. A las 09:45:18 ya figuraba como `RecordedCall`. En ambas respuestas las últimas doce paradas seguían anuladas, incluida Portbou, y faltaba la hora real de llegada. El cambio de etiqueta por sí solo no prueba que el tren llegara. En GTFS-RT ya no aparecía el 86969. Se mantiene la discrepancia con el buscador y no se añade el trayecto.
+
+El buscador también ofrecía llegar a Portbou a las 11:44 desde Cerbère y Perpignan. En las dos consultas de tráfico anteriores a esos resultados no aparecía un TER a esa hora. Queda por contrastar ese recorrido.
 
 ### Cómo comprobarlo
 

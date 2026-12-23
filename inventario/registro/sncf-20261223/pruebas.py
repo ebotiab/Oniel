@@ -48,6 +48,21 @@ class Contraste(TestCase):
             self.assertNotIn("ActualArrivalTime", escala)
             self.assertIn(tipo + " sin hora real", estado("SIRI", tren))
 
+    def test_registrar_la_parada_no_revoca_su_anulacion(self):
+        for consulta, tipo in [("0945", "EstimatedCall"), ("0946", "RecordedCall")]:
+            (tren,) = [
+                v for v in self.datos[consulta]["SIRI"]["trenes"] if numero("SIRI", v) == "86969"
+            ]
+            self.assertEqual(len(tren["paradas"]), 22)
+            self.assertEqual(
+                [p["anulada"] == "true" for p in tren["paradas"]], [False] * 10 + [True] * 12
+            )
+            portbou = tren["paradas"][-1]
+            self.assertEqual(portbou["punto"], "87785956")
+            self.assertEqual(portbou["tipo"], tipo)
+            self.assertNotIn("ActualArrivalTime", portbou)
+            self.assertIn("parada anulada", estado("SIRI", tren))
+
     def test_solo_se_recoge_la_parte_ferroviaria_identificada(self):
         self.assertEqual(
             directo("Départ : 08:00 Autocar : 458867 Train liO : TER Arrivée : 11:44"), []

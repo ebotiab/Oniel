@@ -74,3 +74,30 @@ consulta	respuesta	fuente	tren	destino o estado	última sin anular	paradas sin a
 0850	08:48:34	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
 0850	08:48:34	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
 0850	08:49:06	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0902	09:01:14	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0902	09:01:14	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0902	09:01:34	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0930	09:29:33	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0930	09:29:33	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0930	09:29:33	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0930	09:29:36	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0939	09:39:01	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0939	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0939	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0939	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0940	09:39:01	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0940	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0940	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0940	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0945	09:43:44	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0945	09:43:44	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0945	09:43:44	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0945	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0946	09:45:18	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0946	09:45:18	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0946	09:45:18	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0946	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+0950	09:50:00	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
+0950	09:50:00	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
+0950	09:50:00	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
+0950	09:49:50	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
