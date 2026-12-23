@@ -355,6 +355,16 @@ Otra [extracción de Valfiguer](originales/posiciones-hospitalet-21/fuentes.json
 
 Para repetir la extracción del archivo UTC del 21 se usa `historial_renfe.extraer(carpeta, destino, hospitalet.FICHERO_21, hospitalet.NUMEROS_21, [hospitalet.DIA_21], "2026-12-22")`. El lector controla la fecha UTC del fichero antes de asignar el día de salida en Madrid. Se aplica la misma atribución y licencia de Renfe Data y Valfiguer.
 
+### Trenes por Haro después de los cortes de 2026
+
+El [aviso de Adif](https://www.adif.es/w/obras-miranda-de-ebro-logrono?redirect=%2Fviajeros%2Favisos) y el [calendario revisado de Renfe](https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro) coinciden en los fines de semana del 21 y 22 de noviembre y del 12 y 13 de diciembre. La [nota inicial](https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/11/renfe-programa-300-autobuses-por-obras-entre-logrono-miranda-de-ebro) también mencionaba el 28 y 29 de noviembre.
+
+El [extracto de ocho días](originales/posiciones-haro/fuentes.json) conserva las filas de los trenes 00437 y 00438. El 23 de noviembre y el 14 de diciembre las posiciones recorren en ambos sentidos las secciones 017000080, 017000090 y 017000100 de la línea 700. Las mismas tres secciones se comprueban hacia Miranda el día 28 y hacia Logroño el 29 de noviembre. En los cuatro días de corte no se han encontrado posiciones interiores que contradigan el aviso. La ausencia de posiciones por sí sola no acredita una interrupción.
+
+Desde este directorio, `uv run --locked python haro.py` comprueba el movimiento por los tres tramos y devuelve seis muestras por viaje. Se exige más de un kilómetro y medio hasta cada extremo del tramo y menos de dos metros al eje V68. Las marcas de recepción y de la cabecera se separan como máximo 20 segundos. Los tres identificadores de viaje que comparten posición no se cuentan por separado. Se toma el que lleva un 1 tras el número de tren y la fecha local. Se comparan la primera y la última posición de cada tramo, en orden y en un máximo de 90 minutos. Las muestras prueban el regreso del servicio en esos días, sin fijar una hora de reapertura ni el fin de las obras.
+
+Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer).
+
 ### Cambio de edición nacional del 17 de diciembre
 
 La [revisión 20](registro/revision-20/servicios.tsv) se prepara con las dos ediciones de Renfe y los calendarios completos de los demás operadores. El [cotejo de las dos descargas](registro/ediciones-renfe-2026-12-17.json) detecta 625 pares de número y fecha que cambian desde el 17. Para las fechas anteriores se usa la edición del 16. El fichero nuevo conserva solo parte de los días 13 al 16. Sustituir el anterior en esas fechas dejaría fuera 1.598 pares. La regla se aplica al construir la oferta esperada, antes de leer el visor.
