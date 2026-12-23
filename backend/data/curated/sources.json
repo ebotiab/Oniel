@@ -23776,6 +23776,114 @@
       "coverage": "Identidad de los once pares de billetes en Galicia. Los días, las paradas, los horarios y los permisos proceden del GTFS de cada edición.",
       "file": "raw/interrupciones/consultas_avant_galicia_2026-12-20.json",
       "notes": "Se cotejan las relaciones del 17 y del 10 y el 12 de noviembre. Se conservan las referencias de consulta sin redistribuir los cuadros."
+    },
+    {
+      "id": "osm-way-1174628807",
+      "name": "Vía 1174628807 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1174628807/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 2561669605 al 10914769156 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_1174628807_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-403284469",
+      "name": "Vía 403284469 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/403284469/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 10914769156 al 4046162753 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_403284469_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-403284468",
+      "name": "Vía 403284468 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/403284468/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 4046162753 al 2561669704 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_403284468_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-502918470",
+      "name": "Vía 502918470 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/502918470/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 2561669704 al 2561669712 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_502918470_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-403309135",
+      "name": "Vía 403309135 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/403309135/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 2561669712 al 4056663701 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_403309135_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-822573749",
+      "name": "Vía 822573749 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/822573749/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 4056663701 al 3992636717 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_822573749_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-396455661",
+      "name": "Vía 396455661 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/396455661/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 3992636717 al 3992636711 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_396455661_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-561208038",
+      "name": "Vía 561208038 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/561208038/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 3992636711 al 3992636706 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_561208038_alicante_2026-12-21.json"
+    },
+    {
+      "id": "osm-way-396455659",
+      "name": "Vía 396455659 del acceso ibérico a Alicante Terminal en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/396455659/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "Del nodo 3992636706 al 225545303 en el acceso de la vía 5 a la bifurcación Alacant.",
+      "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
+      "file": "raw/osm/via_396455659_alicante_2026-12-21.json"
     }
   ]
 }

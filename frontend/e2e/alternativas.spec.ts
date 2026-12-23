@@ -133,7 +133,7 @@ test.describe('Tramos sin otro camino', () => {
     const resumen = page.getByTestId('tramo-alternativa')
     await expect(resumen).toContainText(fraseOtroCamino('manzanares-ciudad-real:almagro:ciudad-real'))
     // Por la 024 el rodeo de alta velocidad es más largo y el cálculo sin paradas tarda menos.
-    await expect(resumen).toContainText('entre Ciudad Real y Alicante/Alacant-Terminal), 167 km más y 39 min menos')
+    await expect(resumen).toContainText('entre Ciudad Real y Alicante/Alacant-Terminal), 167 km más y 40 min menos')
     // Los Intercity desviados hacia Andalucía terminan el 22/11 en el GTFS vigente.
     await page.getByTestId('mas-detalle').locator('summary').click()
     await expect(page.getByTestId('tramo-alternativa-detalle')).not.toContainText('Madrid-Puerta de Atocha y Málaga-María Zambrano')

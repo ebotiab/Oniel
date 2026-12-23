@@ -20,7 +20,7 @@ from oniel.gtfs.trips import (
 )
 from oniel.network.build import BuiltNetwork, build_network
 from oniel.network.spec import NetworkSpec, load_network_spec, load_sources
-from oniel.sim.passes import LineSegment, SegmentPass, resolve_passes
+from oniel.sim.passes import SegmentPass, resolve_passes
 from oniel.validate import loaded_line
 
 LINE = "lav-monforte-murcia"
@@ -84,7 +84,7 @@ def _passes(
         calls_for_trip(trip, feed, net.spec, nodes=own.nodes, others=others, route=route), route
     )
     assert all(c.node_id or c.exit_node_ids for c in calls), trip.train_number
-    segments = [LineSegment(s.id, s.km_from, s.km_to) for s in net.segments]
+    segments = own.segments
     passes, resolution = resolve_passes(calls, own.nodes, segments)
     assert resolution == "completa", trip.train_number
     return passes
@@ -420,10 +420,19 @@ def test_la_linea_de_elx_conserva_los_dos_sentidos_y_el_ancho(
     spec = load_network_spec(LAV_MURCIA_SPEC.with_name("alicante-elx-murcia.json"))
     red = build_network(spec, DATA_DIR)
     segmentos = [s.id for s in red.segments]
-    assert len(segmentos) == 12
+    assert len(segmentos) == 13
+    assert segmentos[0] == "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+    assert segmentos[1] == "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant"
+    assert red.segments[0].attributes["electrification"].value == "3 kV CC"
+    assert "electrification" not in red.segments[1].attributes
+    assert all(
+        s.attributes["electrification"].value == "Sin electrificar" for s in red.segments[2:]
+    )
     assert all(s.attributes["gauge"].value == "iberico" for s in red.segments)
-    assert [s.max_speed_kmh for s in red.segments] == [160] * 4 + [80] + [160] * 6 + [120]
-    assert sum(s.length_km for s in red.segments) == pytest.approx(73.662, abs=0.001)
+    assert [s.max_speed_kmh for s in red.segments] == [40, 60] + [160] * 3 + [80] + [160] * 6 + [
+        120
+    ]
+    assert sum(s.length_km for s in red.segments) == pytest.approx(73.558, abs=0.001)
     viajes = select_trips_for_spec(trenes_noviembre, spec)
     assert Counter(t.train_number for t in viajes) == {
         "14123": 34,
@@ -440,7 +449,11 @@ def test_la_linea_de_elx_conserva_los_dos_sentidos_y_el_ancho(
         pasos = _passes(trip, trenes_noviembre, red, lines)
         assert {p.segment_id for p in pasos} == set(segmentos)
         assert len(pasos) == len(segmentos)
-        assert all(p.km_increasing == ida and not p.later_passes for p in pasos)
+        assert all(
+            p.km_increasing == (ida if p.segment_id != segmentos[0] else not ida)
+            and not p.later_passes
+            for p in pasos
+        )
 
 
 def test_el_tunel_de_callosa_y_las_dos_vias_hasta_beniel(line: BuiltNetwork) -> None:

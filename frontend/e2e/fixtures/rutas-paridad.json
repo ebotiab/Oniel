@@ -12,86 +12,6 @@
           "from_name": "Alicante/Alacant-Terminal",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 77.6,
-          "time_min": 30,
-          "single_track_km": 73.7,
-          "line_ids": [
-            "alicante-elx-murcia",
-            "lav-monforte-murcia"
-          ],
-          "legs": [
-            {
-              "line_id": "alicante-elx-murcia",
-              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
-              "from_node_id": "alicante-terminal",
-              "from_name": "Alicante/Alacant-Terminal",
-              "to_node_id": "aguja-el-regueron",
-              "to_name": "Aguja de El Reguerón",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
-            },
-            {
-              "line_id": "lav-monforte-murcia",
-              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
-              "from_node_id": "aguja-el-regueron",
-              "from_name": "Aguja de El Reguerón",
-              "to_node_id": "murcia-del-carmen",
-              "to_name": "Murcia del Carmen",
-              "length_km": 3.9,
-              "time_min": 2,
-              "single_track_km": 0.0
-            }
-          ],
-          "via": [
-            "Sant Gabriel",
-            "Torrellano",
-            "Elx-Parc",
-            "Elx-Carrús",
-            "Crevillent",
-            "San Isidro-Albatera-Catral",
-            "Callosa de Segura",
-            "Orihuela-Miguel Hernández",
-            "Beniel"
-          ],
-          "node_ids": [
-            "alicante-terminal",
-            "bif-alacant",
-            "sant-gabriel",
-            "torrellano",
-            "elx-parc",
-            "elx-carrus",
-            "crevillent",
-            "san-isidro-albatera-catral",
-            "callosa-de-segura",
-            "orihuela-miguel-hernandez",
-            "beniel",
-            "el-regueron",
-            "aguja-el-regueron",
-            "murcia-del-carmen"
-          ],
-          "segment_ids": [
-            "alicante-elx-murcia:alicante-terminal:bif-alacant",
-            "alicante-elx-murcia:bif-alacant:sant-gabriel",
-            "alicante-elx-murcia:sant-gabriel:torrellano",
-            "alicante-elx-murcia:torrellano:elx-parc",
-            "alicante-elx-murcia:elx-parc:elx-carrus",
-            "alicante-elx-murcia:elx-carrus:crevillent",
-            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
-            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
-            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
-            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
-            "alicante-elx-murcia:beniel:el-regueron",
-            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
-            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
-          ],
-          "reverse_node_ids": []
-        },
-        {
-          "from_node_id": "alicante-terminal",
-          "from_name": "Alicante/Alacant-Terminal",
-          "to_node_id": "murcia-del-carmen",
-          "to_name": "Murcia del Carmen",
           "length_km": 88.5,
           "time_min": 26,
           "single_track_km": 25.8,
@@ -165,86 +85,6 @@
       "max_changes": 1,
       "max_ratio": null,
       "expected": [
-        {
-          "from_node_id": "murcia-del-carmen",
-          "from_name": "Murcia del Carmen",
-          "to_node_id": "alicante-terminal",
-          "to_name": "Alicante/Alacant-Terminal",
-          "length_km": 77.6,
-          "time_min": 30,
-          "single_track_km": 73.7,
-          "line_ids": [
-            "lav-monforte-murcia",
-            "alicante-elx-murcia"
-          ],
-          "legs": [
-            {
-              "line_id": "lav-monforte-murcia",
-              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
-              "from_node_id": "murcia-del-carmen",
-              "from_name": "Murcia del Carmen",
-              "to_node_id": "aguja-el-regueron",
-              "to_name": "Aguja de El Reguerón",
-              "length_km": 3.9,
-              "time_min": 2,
-              "single_track_km": 0.0
-            },
-            {
-              "line_id": "alicante-elx-murcia",
-              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
-              "from_node_id": "aguja-el-regueron",
-              "from_name": "Aguja de El Reguerón",
-              "to_node_id": "alicante-terminal",
-              "to_name": "Alicante/Alacant-Terminal",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
-            }
-          ],
-          "via": [
-            "Beniel",
-            "Orihuela-Miguel Hernández",
-            "Callosa de Segura",
-            "San Isidro-Albatera-Catral",
-            "Crevillent",
-            "Elx-Carrús",
-            "Elx-Parc",
-            "Torrellano",
-            "Sant Gabriel"
-          ],
-          "node_ids": [
-            "murcia-del-carmen",
-            "aguja-el-regueron",
-            "el-regueron",
-            "beniel",
-            "orihuela-miguel-hernandez",
-            "callosa-de-segura",
-            "san-isidro-albatera-catral",
-            "crevillent",
-            "elx-carrus",
-            "elx-parc",
-            "torrellano",
-            "sant-gabriel",
-            "bif-alacant",
-            "alicante-terminal"
-          ],
-          "segment_ids": [
-            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen",
-            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
-            "alicante-elx-murcia:beniel:el-regueron",
-            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
-            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
-            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
-            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
-            "alicante-elx-murcia:elx-carrus:crevillent",
-            "alicante-elx-murcia:elx-parc:elx-carrus",
-            "alicante-elx-murcia:torrellano:elx-parc",
-            "alicante-elx-murcia:sant-gabriel:torrellano",
-            "alicante-elx-murcia:bif-alacant:sant-gabriel",
-            "alicante-elx-murcia:alicante-terminal:bif-alacant"
-          ],
-          "reverse_node_ids": []
-        },
         {
           "from_node_id": "murcia-del-carmen",
           "from_name": "Murcia del Carmen",
@@ -17362,24 +17202,36 @@
           "from_name": "Alicante/Alacant-Terminal",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 77.6,
-          "time_min": 30,
-          "single_track_km": 73.7,
+          "length_km": 77.5,
+          "time_min": 34,
+          "single_track_km": 73.6,
           "line_ids": [
+            "valencia-xativa-alicante",
             "alicante-elx-murcia",
             "lav-monforte-murcia"
           ],
           "legs": [
             {
-              "line_id": "alicante-elx-murcia",
-              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
+              "line_id": "valencia-xativa-alicante",
+              "line_name": "Línea convencional Valencia – Xàtiva – Alicante",
               "from_node_id": "alicante-terminal",
               "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-alicante-iberica",
+              "to_name": "Aguja de Alicante Terminal",
+              "length_km": 0.6,
+              "time_min": 1,
+              "single_track_km": 0.6
+            },
+            {
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
+              "from_node_id": "aguja-alicante-iberica",
+              "from_name": "Aguja de Alicante Terminal",
               "to_node_id": "aguja-el-regueron",
               "to_name": "Aguja de El Reguerón",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
+              "length_km": 73.0,
+              "time_min": 31,
+              "single_track_km": 73.0
             },
             {
               "line_id": "lav-monforte-murcia",
@@ -17406,6 +17258,7 @@
           ],
           "node_ids": [
             "alicante-terminal",
+            "aguja-alicante-iberica",
             "bif-alacant",
             "sant-gabriel",
             "torrellano",
@@ -17421,7 +17274,8 @@
             "murcia-del-carmen"
           ],
           "segment_ids": [
-            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
             "alicante-elx-murcia:bif-alacant:sant-gabriel",
             "alicante-elx-murcia:sant-gabriel:torrellano",
             "alicante-elx-murcia:torrellano:elx-parc",
@@ -18032,9 +17886,9 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 531.3,
-          "time_min": 209,
-          "single_track_km": 152.0,
+          "length_km": 531.2,
+          "time_min": 213,
+          "single_track_km": 151.9,
           "line_ids": [
             "convencional-madrid-alcazar-cordoba",
             "alcazar-albacete",
@@ -18073,19 +17927,30 @@
               "to_node_id": "alicante-terminal",
               "to_name": "Alicante/Alacant-Terminal",
               "length_km": 78.4,
-              "time_min": 35,
+              "time_min": 36,
               "single_track_km": 78.4
+            },
+            {
+              "line_id": "valencia-xativa-alicante",
+              "line_name": "Línea convencional Valencia – Xàtiva – Alicante",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-alicante-iberica",
+              "to_name": "Aguja de Alicante Terminal",
+              "length_km": 0.6,
+              "time_min": 1,
+              "single_track_km": 0.6
             },
             {
               "line_id": "alicante-elx-murcia",
               "line_name": "Línea convencional Alicante – El Reguerón por Elx",
-              "from_node_id": "alicante-terminal",
-              "from_name": "Alicante/Alacant-Terminal",
+              "from_node_id": "aguja-alicante-iberica",
+              "from_name": "Aguja de Alicante Terminal",
               "to_node_id": "aguja-el-regueron",
               "to_name": "Aguja de El Reguerón",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
+              "length_km": 73.0,
+              "time_min": 31,
+              "single_track_km": 73.0
             },
             {
               "line_id": "lav-monforte-murcia",
@@ -18150,7 +18015,9 @@
             "novelda-aspe",
             "sant-vicent-centre",
             "universidad-de-alicante",
+            "aguja-alicante-iberica",
             "alicante-terminal",
+            "aguja-alicante-iberica",
             "bif-alacant",
             "sant-gabriel",
             "torrellano",
@@ -18192,8 +18059,10 @@
             "valencia-xativa-alicante:elda-petrer:novelda-aspe",
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
-            "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "valencia-xativa-alicante:universidad-de-alicante:aguja-alicante-iberica",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
             "alicante-elx-murcia:bif-alacant:sant-gabriel",
             "alicante-elx-murcia:sant-gabriel:torrellano",
             "alicante-elx-murcia:torrellano:elx-parc",
@@ -18207,16 +18076,18 @@
             "alicante-elx-murcia:el-regueron:aguja-el-regueron",
             "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
-          "reverse_node_ids": []
+          "reverse_node_ids": [
+            "alicante-terminal"
+          ]
         },
         {
           "from_node_id": "madrid-puerta-de-atocha",
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 567.5,
-          "time_min": 168,
-          "single_track_km": 152.0,
+          "length_km": 567.4,
+          "time_min": 173,
+          "single_track_km": 151.9,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -18279,19 +18150,30 @@
               "to_node_id": "alicante-terminal",
               "to_name": "Alicante/Alacant-Terminal",
               "length_km": 78.4,
-              "time_min": 35,
+              "time_min": 36,
               "single_track_km": 78.4
+            },
+            {
+              "line_id": "valencia-xativa-alicante",
+              "line_name": "Línea convencional Valencia – Xàtiva – Alicante",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-alicante-iberica",
+              "to_name": "Aguja de Alicante Terminal",
+              "length_km": 0.6,
+              "time_min": 1,
+              "single_track_km": 0.6
             },
             {
               "line_id": "alicante-elx-murcia",
               "line_name": "Línea convencional Alicante – El Reguerón por Elx",
-              "from_node_id": "alicante-terminal",
-              "from_name": "Alicante/Alacant-Terminal",
+              "from_node_id": "aguja-alicante-iberica",
+              "from_name": "Aguja de Alicante Terminal",
               "to_node_id": "aguja-el-regueron",
               "to_name": "Aguja de El Reguerón",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
+              "length_km": 73.0,
+              "time_min": 31,
+              "single_track_km": 73.0
             },
             {
               "line_id": "lav-monforte-murcia",
@@ -18348,7 +18230,9 @@
             "novelda-aspe",
             "sant-vicent-centre",
             "universidad-de-alicante",
+            "aguja-alicante-iberica",
             "alicante-terminal",
+            "aguja-alicante-iberica",
             "bif-alacant",
             "sant-gabriel",
             "torrellano",
@@ -18386,8 +18270,10 @@
             "valencia-xativa-alicante:elda-petrer:novelda-aspe",
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
-            "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "valencia-xativa-alicante:universidad-de-alicante:aguja-alicante-iberica",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
             "alicante-elx-murcia:bif-alacant:sant-gabriel",
             "alicante-elx-murcia:sant-gabriel:torrellano",
             "alicante-elx-murcia:torrellano:elx-parc",
@@ -18401,16 +18287,18 @@
             "alicante-elx-murcia:el-regueron:aguja-el-regueron",
             "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
-          "reverse_node_ids": []
+          "reverse_node_ids": [
+            "alicante-terminal"
+          ]
         },
         {
           "from_node_id": "madrid-puerta-de-atocha",
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 657.0,
-          "time_min": 196,
-          "single_track_km": 201.0,
+          "length_km": 656.9,
+          "time_min": 200,
+          "single_track_km": 200.9,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -18483,19 +18371,30 @@
               "to_node_id": "alicante-terminal",
               "to_name": "Alicante/Alacant-Terminal",
               "length_km": 183.1,
-              "time_min": 76,
+              "time_min": 77,
               "single_track_km": 127.2
+            },
+            {
+              "line_id": "valencia-xativa-alicante",
+              "line_name": "Línea convencional Valencia – Xàtiva – Alicante",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-alicante-iberica",
+              "to_name": "Aguja de Alicante Terminal",
+              "length_km": 0.6,
+              "time_min": 1,
+              "single_track_km": 0.6
             },
             {
               "line_id": "alicante-elx-murcia",
               "line_name": "Línea convencional Alicante – El Reguerón por Elx",
-              "from_node_id": "alicante-terminal",
-              "from_name": "Alicante/Alacant-Terminal",
+              "from_node_id": "aguja-alicante-iberica",
+              "from_name": "Aguja de Alicante Terminal",
               "to_node_id": "aguja-el-regueron",
               "to_name": "Aguja de El Reguerón",
-              "length_km": 73.7,
-              "time_min": 28,
-              "single_track_km": 73.7
+              "length_km": 73.0,
+              "time_min": 31,
+              "single_track_km": 73.0
             },
             {
               "line_id": "lav-monforte-murcia",
@@ -18562,7 +18461,9 @@
             "novelda-aspe",
             "sant-vicent-centre",
             "universidad-de-alicante",
+            "aguja-alicante-iberica",
             "alicante-terminal",
+            "aguja-alicante-iberica",
             "bif-alacant",
             "sant-gabriel",
             "torrellano",
@@ -18609,8 +18510,10 @@
             "valencia-xativa-alicante:elda-petrer:novelda-aspe",
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
-            "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "valencia-xativa-alicante:universidad-de-alicante:aguja-alicante-iberica",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+            "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
             "alicante-elx-murcia:bif-alacant:sant-gabriel",
             "alicante-elx-murcia:sant-gabriel:torrellano",
             "alicante-elx-murcia:torrellano:elx-parc",
@@ -18626,7 +18529,8 @@
           ],
           "reverse_node_ids": [
             "valencia-joaquin-sorolla",
-            "valencia-la-font-de-sant-lluis"
+            "valencia-la-font-de-sant-lluis",
+            "alicante-terminal"
           ]
         }
       ]

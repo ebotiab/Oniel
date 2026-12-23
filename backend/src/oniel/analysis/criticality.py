@@ -68,6 +68,27 @@ class ServicePath:
     return_segments: frozenset[str] = frozenset()
 
 
+def _only_access(graph: Graph, terminal: str, access: Edge) -> bool:
+    """¿Es la única entrada a ese grupo de vías de la estación?
+
+    En Alicante Terminal las vías de alta velocidad no prolongan la de la 330.
+    Si hay otra entrada y falta su grupo, no se presupone que esté separada.
+    """
+    groups = graph.nodes[terminal].track_groups
+
+    def tracks(edge: Edge) -> set[str]:
+        return set(groups.get(edge.id, groups.get(edge.line_id or "", "")).split())
+
+    own = tracks(access)
+    for other in graph.edges_at(terminal):
+        if other.id == access.id:
+            continue
+        adjacent = tracks(other)
+        if not own or not adjacent or not own.isdisjoint(adjacent):
+            return False
+    return True
+
+
 def _station_visit(
     graph: Graph,
     joined: dict[str, Edge],
@@ -103,7 +124,9 @@ def _station_visit(
     if degree[at] != 2 or any(d > 2 for d in degree.values()):
         return None
     arms = {e.id for e in main if at in (e.a, e.b)}
-    common = len(back) == 1 and back[0].id in shared_returns and len(graph.edges_at(terminal)) == 1
+    common = (
+        len(back) == 1 and back[0].id in shared_returns and _only_access(graph, terminal, back[0])
+    )
     if not common and not any(arms == set(pair) for pair in graph.nodes[at].reversal_pairs):
         return None
     return terminal, at, [*reversed(back), *back]

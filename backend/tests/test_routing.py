@@ -479,10 +479,18 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 1  # El puesto de Íllora divide Tocón – La Chana en la 036
             + 4  # dos cortes en la 400 y otro en la 402, más la 404 de Espelúy
             + 63  # Bilbao-Matiko a Pasaia
+            + 1  # La aguja de Alacant divide el acceso a la vía 5, común a la 330 y la 336
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
     assert len(graph.nodes) == len({n.id for n in network.nodes})
+    aguja = graph.edges_at("aguja-alicante-iberica")
+    assert len(aguja) == 3
+    assert {e.id for e in aguja} == {
+        "valencia-xativa-alicante:universidad-de-alicante:aguja-alicante-iberica",
+        "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+        "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
+    }
     assert {e.line_id for e in graph.edges_at("bif-utrera")} == {
         "sevilla-cadiz",
         "utrera-osuna-bobadilla",
@@ -809,10 +817,10 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
         (442.5, 143),
         (453.8, 179),  # convencional por Almansa
         (478.7, 102),
-        (490.0, 138),
-        (521.2, 199),  # por Cieza y Elx
+        (490.0, 139),
+        (521.1, 203),  # por Cieza y Elx
         (532.2, 195),  # por Cieza y Monforte
-        (557.4, 159),  # por Cuenca, Cieza y Elx
+        (557.3, 163),  # por Cuenca, Cieza y Elx
         (568.4, 155),  # por Cuenca, Cieza y Monforte
         (579.4, 166),  # por València y Xàtiva, desde que esa línea está cargada
     ]
@@ -822,9 +830,9 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
     assert "almansa" in to_alicante[1].node_ids
     assert "caudete" in to_alicante[1].node_ids
     assert [r.length_km for r in to_alicante if "hellin" in r.node_ids] == [
-        521.2,
+        521.1,
         532.2,
-        557.4,
+        557.3,
         568.4,
     ]
     assert to_alicante[2].line_ids == [LAV, LAV_VALENCIA, LAV_ALICANTE]
@@ -844,9 +852,9 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
         (479.9, 129),
         (485.8, 159),
         (522.0, 119),
-        (531.3, 209),
-        (567.5, 168),
-        (657.0, 196),  # por València, Xàtiva y Alicante
+        (531.2, 213),
+        (567.4, 173),
+        (656.9, 200),  # por València, Xàtiva y Alicante
     ]
     # La 320 permite dos recorridos por Cieza antes de los que pasan por Monforte.
     assert to_murcia[0].line_ids == [CONV, ALBACETE, "chinchilla-murcia"]
@@ -884,8 +892,8 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
     assert (from_chamartin.length_km, from_chamartin.time_min) == (529.8, 124)
     # Por Elx hay menos kilómetros y por Monforte se tarda menos.
     convencional, from_alicante = find_routes(graph, "alicante-terminal", MURCIA)
-    assert (convencional.length_km, convencional.time_min) == (77.6, 30)
-    assert convencional.line_ids == ["alicante-elx-murcia", LAV_MURCIA]
+    assert (convencional.length_km, convencional.time_min) == (77.5, 34)
+    assert convencional.line_ids == ["valencia-xativa-alicante", "alicante-elx-murcia", LAV_MURCIA]
     assert set(convencional.segment_ids) & set(from_alicante.segment_ids) == {
         "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
     }
@@ -1622,7 +1630,7 @@ def test_en_el_regueron_no_se_cambia_de_ancho(graph: Graph) -> None:
     for ruta in find_routes(graph, "elche-av", "cartagena"):
         assert "bif-vinalopo" in ruta.node_ids
     callosa = find_routes(graph, "callosa-de-segura-cox", "elx-parc")
-    assert [r.length_km for r in callosa] == [377.7, 396.8, 397.2]
+    assert [r.length_km for r in callosa] == [377.6, 396.8, 397.1]
     for ruta in callosa:
         # Se llega al otro ancho pasando por Albacete, nunca en El Reguerón.
         assert "albacete-los-llanos" in ruta.node_ids
@@ -2878,6 +2886,12 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     previos = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", cerrado, max_ratio=None)
     assert previos.detours[:9] == todos.detours[:9]
     todos = previos
+    assert (
+        todos.detours[10].route.segment_ids.count(
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+        )
+        == 2
+    )
     assert [r.route.length_km for r in todos.detours] == [
         602.9,
         689.5,
@@ -2889,7 +2903,7 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
         891.5,
         891.7,
         1020.2,
-        1112.1,
+        1112.0,
         1133.7,
     ]
     assert "huelva" in todos.detours[9].route.reverse_node_ids
@@ -2911,13 +2925,19 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     assert todos.detours[8] == everything[4]
     assert todos.detours[10] == everything[5]
     assert todos.detours[11].route.length_km == 1133.7
+    assert (
+        everything[5].route.segment_ids.count(
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+        )
+        == 2
+    )
     assert [d.route.length_km for d in everything] == [
         602.9,
         689.5,
         764.6,
         841.8,
         891.7,
-        1112.1,
+        1112.0,
         1204.7,
         1206.8,
         1224.9,
@@ -3789,7 +3809,9 @@ def test_extended_line_closures_compare_routes_between_passenger_stations(graph:
                     ("almansa", "la-encina"),
                     ("la-encina", "caudete"),
                 }
-                assert route.reverse_node_ids == ["albacete-los-llanos"]
+                assert route.reverse_node_ids == ["albacete-los-llanos", "alicante-terminal"]
+                acceso = "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+                assert route.segment_ids.count(acceso) == 2
                 assert route.node_ids.count("bif-chinchilla") == 2
                 assert {"chinchilla-murcia", "alicante-elx-murcia"} <= set(route.line_ids)
     for end, side in [("alicante-terminal", link), ("valencia-estacio-del-nord", junction)]:

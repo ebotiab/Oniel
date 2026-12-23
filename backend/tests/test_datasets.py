@@ -399,7 +399,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # hasta Badajoz, el ramal de Mérida (todos estimados) y el trazado antiguo por Cañaveral
     passes += (2051 + 582) + 1999 + 344 + (26 + 26)
     passes += (391 + 50) + 78 + 41 + 57  # La Isla–San Nicolás y los tres enlaces con la 026
-    passes += 739 + 2480  # de València a Alicante, sin los enlaces de la C2
+    passes += 550 + 3049  # de València a Alicante por la aguja común, sin la C2
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
     passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
@@ -464,6 +464,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20
         + 4  # la segunda pasada en Trubia
         + 52  # de Elx a Cartagena y viceversa se invierte la marcha en Murcia
+        + 89  # la vuelta por el acceso ibérico de Alicante Terminal
         + 9 * 2  # el Intercity de Irun y Barcelona repite la entrada de Miranda en ambos sentidos
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
