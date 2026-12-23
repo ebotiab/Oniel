@@ -1,0 +1,32 @@
+{
+  "commit": "be4b84f81a218a44facb0d0c6288f3d7625bb612",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Verificar los dos sentidos del Intercity de Barcelona en Irún En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/vitoria-irun",
+      "comprobado": "2026-12-23T00:33:37.224Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        19294,
+        20131,
+        20869
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/vitoria-irun",
+      "comprobado": "2026-12-23T00:34:01.458Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        21325,
+        22483,
+        23423
+      ],
+      "errores": 0
+    }
+  ]
+}

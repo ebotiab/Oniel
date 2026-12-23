@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 01:03 en Madrid
+## Corte del 23 de diciembre de 2026 a las 01:39 en Madrid
 
 Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 11 a 58 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-135/ejes.tsv) y las [familias de recorridos](preparacion-116/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-136/ejes.tsv) y las [familias de recorridos](preparacion-117/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 131 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 132 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 718–3.423 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 703–3.423 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -916,3 +916,9 @@ Van 162 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 02:41:28 hasta el [último control en producción](144ffc7/) a las 01:03:46 transcurrieron 2782 min 18 s. Desde el último control de la entrega anterior a las 00:30:41 transcurrieron 33 min 05 s. La [PR #761](https://github.com/ebotiab/Oniel/pull/761) se abrió a las 00:35:16 y se fusionó a las 00:45:56. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51199102867) y la fusión llevaron 10 min 40 s. El despliegue y su verificación ocuparon 17 min 50 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
 
 Van 163 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 27 s en 148 ciclos de servidor. Entre entregas de datos hubo 131 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 15 entregas separadas. Sus turnos ocuparían entre 645 y 1785 minutos dentro de la estimación. El 17902 y el 17907 figuran hasta Zafra. Los viajeros a Sevilla tienen un enlace por carretera. El 18773, el 18775 y el 18779 pasan por la Sierra Norte en las fechas previstas. El regional de Madrid tiene su extremo ferroviario en Zafra. Se conserva el recorrido de los regionales de Plasencia y Cáceres hasta Sevilla.
+
+### el Intercity de Barcelona en Irún
+
+Desde las 02:54:40 hasta el [último control en producción](be4b84f/) a las 01:39:50 transcurrieron 2805 min 10 s. Desde el último control de la entrega anterior a las 01:03:46 transcurrieron 36 min 04 s. La [PR #762](https://github.com/ebotiab/Oniel/pull/762) se abrió a las 01:08:48 y se fusionó a las 01:21:07. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51205014858) y la fusión llevaron 12 min 19 s. El despliegue y su verificación ocuparon 18 min 43 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
+
+Van 164 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 26 s en 149 ciclos de servidor. Entre entregas de datos hubo 132 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 15 entregas separadas. Sus turnos ocuparían entre 630 y 1785 minutos dentro de la estimación. El 00530 y el 00533 circulan en ambos sentidos en las fechas publicadas. El contraste de posición se limita a las circulaciones observadas. El Intercity de Barcelona llega a Irún por Donostia, Pasaia y Lezo-Rentería. Los registros de circulación acreditan el recorrido ferroviario en ambos sentidos.

@@ -1,0 +1,135 @@
+{
+  "commit": "be4b84f81a218a44facb0d0c6288f3d7625bb612",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T01:32:37+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T00:33:04.453Z",
+    "fin": "2026-12-23T00:34:04.117Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1059,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/vitoria-irun",
+        "identificador": "esquema",
+        "t": 2707,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/irun",
+        "identificador": "detalle-nodo",
+        "t": 2808,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:hernani-erdia:san-sebastian-donostia",
+        "identificador": "detalle-tramo",
+        "t": 2521,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:lezo-renteria:irun",
+        "identificador": "detalle-tramo",
+        "t": 5119,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/castejon-de-ebro/irun",
+        "identificador": "recorrido",
+        "t": 2352,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/irun/castejon-de-ebro",
+        "identificador": "recorrido",
+        "t": 2740,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 103
+  },
+  "movil": {
+    "inicio": "2026-12-23T00:34:04.223Z",
+    "fin": "2026-12-23T00:34:53.694Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 499,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/vitoria-irun",
+        "identificador": "esquema",
+        "t": 3790,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/irun",
+        "identificador": "detalle-nodo",
+        "t": 4068,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:hernani-erdia:san-sebastian-donostia",
+        "identificador": "detalle-tramo",
+        "t": 1960,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:lezo-renteria:irun",
+        "identificador": "detalle-tramo",
+        "t": 1830,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/castejon-de-ebro/irun",
+        "identificador": "recorrido",
+        "t": 1503,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/irun/castejon-de-ebro",
+        "identificador": "recorrido",
+        "t": 1859,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 76
+  }
+}
