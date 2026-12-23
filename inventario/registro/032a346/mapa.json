@@ -1,0 +1,32 @@
+{
+  "commit": "032a3460d5ebef12a3dccacde9c31d3d0bdd3f55",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Distinguir las estaciones sin parada del Miño y los accesos de Guillarei En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/ourense-vigo-guixar",
+      "comprobado": "2026-12-23T04:21:16.533Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10399,
+        15319,
+        15881
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/ourense-vigo-guixar",
+      "comprobado": "2026-12-23T04:21:31.073Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        11476,
+        12761,
+        13920
+      ],
+      "errores": 0
+    }
+  ]
+}

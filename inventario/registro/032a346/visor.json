@@ -1,0 +1,152 @@
+{
+  "commit": "032a3460d5ebef12a3dccacde9c31d3d0bdd3f55",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T05:06:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T04:17:07.546Z",
+    "fin": "2026-12-23T04:18:56.012Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1004,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ourense-vigo-guixar",
+        "identificador": "esquema",
+        "t": 3531,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/as-gandaras",
+        "identificador": "detalle-nodo",
+        "t": 9228,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/louredo-valos",
+        "identificador": "detalle-nodo",
+        "t": 4428,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/tui",
+        "identificador": "detalle-nodo",
+        "t": 4667,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/guillarei-tui:tui:frontera-tui",
+        "identificador": "interrupcion",
+        "t": 4574,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ourense-vigo-guixar:ourense:barbantes",
+        "identificador": "detalle-tramo",
+        "t": 2566,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ourense-vigo-guixar:caldelas:guillarei",
+        "identificador": "detalle-tramo",
+        "t": 2302,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 116
+  },
+  "movil": {
+    "inicio": "2026-12-23T04:18:56.220Z",
+    "fin": "2026-12-23T04:20:49.689Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 915,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ourense-vigo-guixar",
+        "identificador": "esquema",
+        "t": 3114,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/as-gandaras",
+        "identificador": "detalle-nodo",
+        "t": 4670,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/louredo-valos",
+        "identificador": "detalle-nodo",
+        "t": 4897,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/tui",
+        "identificador": "detalle-nodo",
+        "t": 2883,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/guillarei-tui:tui:frontera-tui",
+        "identificador": "interrupcion",
+        "t": 6996,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ourense-vigo-guixar:ourense:barbantes",
+        "identificador": "detalle-tramo",
+        "t": 3854,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ourense-vigo-guixar:caldelas:guillarei",
+        "identificador": "detalle-tramo",
+        "t": 2076,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  }
+}

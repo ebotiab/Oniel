@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 04:22 en Madrid
+## Corte del 23 de diciembre de 2026 a las 05:21 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 11 a 56 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 10 a 46 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-139/ejes.tsv) y las [familias de recorridos](preparacion-120/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-140/ejes.tsv) y las [familias de recorridos](preparacion-121/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 135 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 136 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 661–3.304 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 619–2.756 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -950,3 +950,9 @@ Con la misma muestra de 134 intervalos y los cuartiles de los últimos 20, las 1
 Desde las 04:04:50 hasta el [último control en producción](43c0f72/) a las 04:22:50 transcurrieron 2898 min 00 s. Desde el último control de la entrega anterior a las 03:07:18 transcurrieron 75 min 32 s. La [PR #767](https://github.com/ebotiab/Oniel/pull/767) se abrió a las 03:22:20 y se fusionó a las 04:03:39. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51232195544) y la fusión llevaron 41 min 19 s. El despliegue y su verificación ocuparon 19 min 11 s.Se contrasta el estado de los horarios de frontera y de los desvíos.
 
 Van 167 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 35 s en 152 ciclos de servidor. Entre entregas de datos hubo 135 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 14 entregas separadas. Sus turnos ocuparían entre 588 y 1666 minutos dentro de la estimación. La aguja de Alacant separa las vías hacia La Encina y Sant Gabriel. El acceso a la terminal es común y conserva ambas visitas. No se asigna electrificación donde difieren las fuentes. Al cotejar el acceso, la longitud única disminuye 611 m. Se cuentan una sola vez los 563 m compartidos en la referencia y se ajustan 48 m de la rama. La 330 y la 336 comparten la entrada a la vía 5 de Alacant. Los seis trenes que invierten la marcha en la estación entran y salen por el mismo tramo. Las vías de alta velocidad quedan aparte.
+
+### el paso sin parada y los accesos de Guillarei
+
+Desde las 06:14:05 hasta el [último control en producción](032a346/) a las 05:21:31 transcurrieron 2827 min 26 s. Desde el último control de la entrega anterior a las 04:22:50 transcurrieron 58 min 41 s. La [PR #768](https://github.com/ebotiab/Oniel/pull/768) se abrió a las 04:30:56 y se fusionó a las 04:54:42. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51238325543) y la fusión llevaron 23 min 46 s. El despliegue y su verificación ocuparon 26 min 49 s.Se contrasta el estado de los horarios de frontera y de los desvíos.
+
+Van 168 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 42 s en 153 ciclos de servidor. Entre entregas de datos hubo 136 intervalos con una mediana de 43 min 20 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 13 entregas separadas. Sus turnos ocuparían entre 546 y 1118 minutos dentro de la estimación. La línea del Miño conserva las estaciones y los tramos afectados por las obras. La 816 conecta la salida de Vigo con la vía de Tui sin entrar en Guillarei. Las ocho referencias sin parada y los 858 m de acceso a la estación se revisan por separado. La ficha del Miño explica el uso del apartadero de As Gándaras y las obras en Louredo-Valos. En Guillarei se distingue la curva de la 816 del enlace a la estación.
