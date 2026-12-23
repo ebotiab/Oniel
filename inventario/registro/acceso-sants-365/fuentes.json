@@ -1,0 +1,63 @@
+{
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "contraste": "2026-12-23",
+  "archivos": [
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-15.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "cbf0865314ea1877e6e1ef4becd1b20ee4e04ab49d9f0b068439b8a2599c12fe",
+      "sha256_csv_seleccion": "5d62de2c4e31a5f3b0a6ca81b0b76619bce64032b7c2b6ca1080a0bfd751dfd2",
+      "filas": 2479
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-16.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "f2742408bc267ec2f61e66cef74062af39a9103e60ab154474bf9c451a9e7540",
+      "sha256_csv_seleccion": "b7f04998d36d369b5b54ca5f79f44880e0164d4f3b02e653181e314898941298",
+      "filas": 2669
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-17.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "67603f9f0eba1f6fa4da7ada492658732ce096e3f0414e66458d0168d04594e5",
+      "sha256_csv_seleccion": "cd9f9907b8589eba9378268fc0cb5b7c04b4651849cfd672e717c9b25abf11fa",
+      "filas": 2533
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-18.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "b26f600c6c690e9a7bace96a3e8187f654185d855a01b5a98ec7bf45df464ad2",
+      "sha256_csv_seleccion": "ab990a119360d5c613d393cd2e170533357d46c6b6022c1e7db58cc589fb42df",
+      "filas": 2854
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "e2b5e5252a5df77e6da9e3910a60dbe757c1be82ba1fcae0667adddec7130147",
+      "sha256_csv_seleccion": "fc8a4fdac577f91b0304db260bdf84d15c149f5f5d1670636bc8b7883c767f52",
+      "filas": 2788
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-20.csv.gz",
+      "consulta": "2026-12-21",
+      "sha256_gz": "d74a6aebe86ddb5afa0849f0b7a817e30cec0edc5e79d74ffeb5a7aaf6a09cde",
+      "sha256_csv_seleccion": "7ba8f177487da0c19d1c781ad4d369442ae2b5eb0c61e66b559e9bc950857e78",
+      "filas": 4030
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "consulta": "2026-12-22",
+      "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
+      "sha256_csv_seleccion": "51f25b92e026a4395eb7b742fc96ad9913417133de0137666dde3de06dd406b7",
+      "filas": 3940
+    },
+    {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-22.csv.gz",
+      "consulta": "2026-12-23",
+      "sha256_gz": "26213c46fd2034bd226263cf9e7d8f59f17dcf7d4a137261d833f170d13de5c7",
+      "sha256_csv_seleccion": "0228e1b28cd9fd45ab032ba005b06aaabffd37f00e270c1ec3b8d48db68c1706",
+      "filas": 0
+    }
+  ]
+}
