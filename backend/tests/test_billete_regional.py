@@ -8,7 +8,12 @@ import pytest
 from conftest import DATA_DIR, SOURCES
 
 from oniel.gtfs.changes import link_seats
-from oniel.gtfs.importer import _check_shared_runs, _TripPlan
+from oniel.gtfs.importer import (
+    _check_shared_runs,
+    _ParallelPass,
+    _separate_observed_days,
+    _TripPlan,
+)
 from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, GtfsTrip, read_feed
 from oniel.gtfs.trips import route_for_trip
 from oniel.network.spec import RegionalSeat, TripChange, load_feeds, load_network_spec
@@ -106,6 +111,56 @@ def test_se_contrasta_el_recorrido_fisico_del_billete_y_su_sentido() -> None:
         venta.passes = [p]
         with pytest.raises(ValueError, match="tramos distintos"):
             _check_shared_runs(planes, feed)
+
+
+@pytest.mark.parametrize("cruza", [False, True])
+@pytest.mark.parametrize("dias", [(DIA,), (DIA, OTRO)])
+def test_la_plaza_sigue_al_tren_en_las_fechas_observadas(
+    cruza: bool, dias: tuple[dt.date, ...]
+) -> None:
+    feed = _viajes()
+    feed.service_dates["especial"].add(OTRO)
+    link_seats(feed, [CAMBIO])
+    feed.seat_order["oferta", DIA] = 2
+    previo = SegmentPass("acceso", "estimado", 1200, 1550, 42, 45, False, "Paso intermedio")
+    paso = replace(previo, segment_id="recta")
+    planes = {
+        "oferta": _TripPlan(feed.trips["oferta"], [], [paso]),
+        "viaje": _TripPlan(feed.trips["viaje"], [], [previo, paso]),
+    }
+    cambio = _ParallelPass("recta" if cruza else "acceso", "arco:a:b", "posición")
+    variantes = {"viaje": {d: [cambio] for d in dias}}
+    nuevo = _separate_observed_days(planes, feed, variantes)
+    _check_shared_runs(planes, nuevo)
+    assert set(variantes) == {"viaje"}
+    assert feed.shared_runs == {("oferta", d): "viaje" for d in (DIA, OTRO)}
+    for d in (DIA, OTRO):
+        tren = f"viaje@{d}" if d in dias else "viaje"
+        aplica = cruza and d in dias
+        plaza = f"oferta@{d}" if aplica else "oferta"
+        assert nuevo.shared_runs[plaza, d] == tren
+        assert nuevo.seat_order.get((plaza, d), 1) == (2 if d == DIA else 1)
+        assert [p.segment_id for p in planes[plaza].passes] == ["arco:a:b" if aplica else "recta"]
+        assert planes[plaza].itinerary_sources == ({d: "posición"} if aplica else {})
+        assert d in (planes[tren].active_dates or set())
+    assert len(nuevo.shared_runs) == 2
+
+
+def test_se_rechaza_una_variante_distinta_para_la_plaza_y_el_tren() -> None:
+    feed = _viajes()
+    link_seats(feed, [CAMBIO])
+    paso = SegmentPass("recta", "estimado", 1200, 1550, 42, 45, False, "Paso intermedio")
+    planes = {k: _TripPlan(t, [], [paso]) for k, t in feed.trips.items()}
+    cambio = _ParallelPass("recta", "arco:a:b", "posición")
+    with pytest.raises(ValueError, match="incompatibles"):
+        _separate_observed_days(
+            planes,
+            feed,
+            {
+                "viaje": {DIA: [cambio]},
+                "oferta": {DIA: [replace(cambio, replacement="enlace:a:b")]},
+            },
+        )
 
 
 def _continuacion(feed: GtfsFeed, origen: int = 3) -> TripChange:

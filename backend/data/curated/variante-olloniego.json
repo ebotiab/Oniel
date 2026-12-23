@@ -240,7 +240,7 @@
     },
     {
       "id": "olloniego-20-04140",
-      "description": "Renfe sitúa el 04140 por Olloniego hacia León el 20 de diciembre.",
+      "description": "Renfe sitúa el 04140 por Olloniego hacia León los días 20 y 21 de diciembre de 2026.",
       "trip_ids": [
         "0414012026-12-19"
       ],
@@ -258,6 +258,204 @@
           "date": "2026-12-20",
           "from_stop_id": "15211",
           "source_id": "renfe-132-20-04140"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-21",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-15-04060",
+      "description": "Renfe sitúa el 04060 por Olloniego hacia León el 15 de diciembre de 2026.",
+      "trip_ids": [
+        "0406012026-12-15"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-15",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-17-04060",
+      "description": "Renfe sitúa el 04060 por Olloniego hacia León el 17 de diciembre de 2026.",
+      "trip_ids": [
+        "0406012026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-17",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-16-04110",
+      "description": "Renfe sitúa el 04110 por Olloniego hacia León el 16 de diciembre de 2026.",
+      "trip_ids": [
+        "0411012026-12-15"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-16",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-16-04140",
+      "description": "Renfe sitúa el 04140 por Olloniego hacia León el 16 de diciembre de 2026.",
+      "trip_ids": [
+        "0414012026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15203"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15203",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-16",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-20-04170",
+      "description": "Renfe sitúa el 04170 por Olloniego hacia León los días 20 y 21 de diciembre de 2026.",
+      "trip_ids": [
+        "0417012026-12-19"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15122"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04170",
+          "date": "2026-12-20",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-20"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04170",
+          "date": "2026-12-21",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-21-04080",
+      "description": "Renfe sitúa el 04080 por Olloniego hacia León el 21 de diciembre de 2026.",
+      "trip_ids": [
+        "0408012026-12-19"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15203"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15203",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04080",
+          "date": "2026-12-21",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-22-04060",
+      "description": "Renfe sitúa el 04060 por Olloniego hacia León el 22 de diciembre de 2026.",
+      "trip_ids": [
+        "0406012026-12-21"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-22",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-22-04110",
+      "description": "Renfe sitúa el 04110 por Olloniego hacia León el 22 de diciembre de 2026.",
+      "trip_ids": [
+        "0411012026-12-21"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-22",
+          "from_stop_id": "15211",
+          "source_id": "renfe-asturias-2026-12-22"
         }
       ]
     }
