@@ -365,6 +365,15 @@ Desde este directorio, `uv run --locked python haro.py` comprueba el movimiento 
 
 Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer).
 
+### Transbordos por Haro
+
+El programa `uv run python autobuses_haro.py` lee las ediciones oficiales de Renfe de los días 8, 12 y 17 de noviembre. Se cotejan sus huellas, calendarios, excepciones, paradas, horas y trenes de enlace con el [aviso de Renfe](https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro), consultado el 21 de diciembre de 2026. La [comprobación de las posiciones](registro/haro-729/README.md) permite distinguir el fin de semana del 28 y 29 de noviembre.
+
+En las tres ediciones coinciden las 20 ofertas de los días 21 y 22 de noviembre y 12 y 13 de diciembre. Las plazas 37437 y 37438 usan el mismo tren que el 00437 y el 00438 entre Logroño y Zaragoza. Son doce circulaciones de tren sobre los cuatro días una vez excluidos los autobuses. El día 13 se coteja en los ficheros antiguos pero queda fuera del recuento en producción porque la siguiente edición no acredita esos servicios. No se suplen sus horarios con los antiguos ni se añaden al periodo vigente.
+
+Fuente: Renfe Data (data.renfe.com), CC BY 4.0. El registro conserva las horas de los ficheros de cada fecha, incluso cuando difieren de las horas orientativas del anuncio.
+
+
 ### Cambio de edición nacional del 17 de diciembre
 
 La [revisión 20](registro/revision-20/servicios.tsv) se prepara con las dos ediciones de Renfe y los calendarios completos de los demás operadores. El [cotejo de las dos descargas](registro/ediciones-renfe-2026-12-17.json) detecta 625 pares de número y fecha que cambian desde el 17. Para las fechas anteriores se usa la edición del 16. El fichero nuevo conserva solo parte de los días 13 al 16. Sustituir el anterior en esas fechas dejaría fuera 1.598 pares. La regla se aplica al construir la oferta esperada, antes de leer el visor.
