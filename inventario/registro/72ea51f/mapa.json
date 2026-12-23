@@ -1,0 +1,32 @@
+{
+  "commit": "72ea51f2d4d73510692852b2157ac1237e6dda3b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Confirmar el regreso de los trenes por Haro tras los dos cortes En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/logrono-miranda",
+      "comprobado": "2026-12-23T10:05:54.168Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7215,
+        7703,
+        8177
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/logrono-miranda",
+      "comprobado": "2026-12-23T10:06:02.708Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6989,
+        7687,
+        8294
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "catálogo_en_estudio": {
+    "AV": {
+      "metros_contrastados": 7254045,
+      "metros_de_ejes_en_estudio": 9105623
+    },
+    "MD": {
+      "metros_contrastados": 12008830,
+      "metros_de_ejes_en_estudio": 12962410
+    },
+    "total": {
+      "metros_contrastados": 13361152,
+      "metros_de_ejes_en_estudio": 13399854
+    }
+  },
+  "cobertura_nacional": null,
+  "commit": "72ea51f2d4d73510692852b2157ac1237e6dda3b",
+  "comprobaciones_de_integridad_fallidas": 0,
+  "con_última_fecha_anterior": 40,
+  "control_100": {
+    "cota_ign_m": 1.142,
+    "valladolid": {
+      "continuo": true,
+      "cota_m": 0.285,
+      "salto_m": 0.0
+    }
+  },
+  "control_aldea": {
+    "continuo": true,
+    "distancia_eje_m": 0.332,
+    "salto_m": 0.0
+  },
+  "control_navarra": {
+    "coincide": true,
+    "distancia_parada_710_m": 0.027,
+    "salto_pamplona_m": 0.0,
+    "separación_andenes_m": 34.339
+  },
+  "corte": "2026-12-16",
+  "diferencias": {
+    "acceso conservado fuera del itinerario del Celta": 1,
+    "fuente caducada en la aplicación": 1,
+    "parada conservada durante el transbordo": 116,
+    "punto de paso sin parada comercial": 8
+  },
+  "día_del_visor": "2026-12-21",
+  "ejes_con_algún_intervalo": 125,
+  "estado_de_la_asignación": {
+    "asignado": 880,
+    "sin asignar": 9
+  },
+  "patrones": 889,
+  "ámbitos": {
+    "AV": 280,
+    "AV+MD": 42,
+    "MD": 553,
+    "otra LD en estudio": 12,
+    "por determinar": 2
+  }
+}

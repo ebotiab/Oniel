@@ -1,0 +1,140 @@
+{
+  "commit": "72ea51f2d4d73510692852b2157ac1237e6dda3b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T11:04:13+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T10:04:32.999Z",
+    "fin": "2026-12-23T10:05:10.635Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 3662,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 1070,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 1147,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:logrono:haro",
+        "identificador": "detalle-tramo",
+        "t": 1155,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 1427,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 1227,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 20,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 16
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 57
+  },
+  "movil": {
+    "inicio": "2026-12-23T10:05:10.791Z",
+    "fin": "2026-12-23T10:05:39.403Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 496,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 2254,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 993,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 1237,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:logrono:haro",
+        "identificador": "detalle-tramo",
+        "t": 1029,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 1502,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 1026,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11,
+      "oniel.vercel.app net::ERR_ABORTED": 16
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 56
+  }
+}
