@@ -263,7 +263,8 @@
         "lat": 42.1101465964625
       },
       "source_id": "adif-dependencias-mino",
-      "adif_code": "22203"
+      "adif_code": "22203",
+      "description": "As Gándaras es un apartadero entre Guillarei y O Porriño. No figura como parada de viajeros en los horarios de diciembre de 2026."
     },
     {
       "id": "o-porrino",
@@ -285,7 +286,8 @@
         "lat": 42.234370417792
       },
       "source_id": "adif-dependencias-mino",
-      "adif_code": "22202"
+      "adif_code": "22202",
+      "description": "La estación de Louredo-Valos está entre O Porriño y Redondela. Adif incluye la remodelación de sus andenes en las obras de la línea del Miño. No figura como parada en los horarios de diciembre de 2026."
     },
     {
       "id": "aguja-redondela",

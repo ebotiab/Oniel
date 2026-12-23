@@ -21539,6 +21539,30 @@
       "file": "raw/adif/consulta_mino_2026-12-18.json"
     },
     {
+      "id": "adif-apartadero-as-gandaras-2021",
+      "name": "Ampliación del apartadero de As Gándaras en O Porriño",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/w/adif-adjudica-la-construcci%C3%B3n-de-una-v%C3%ADa-de-apartado-de-750-metros-de-longitud-en-el-apartadero-de-as-g%C3%A1ndaras-o-porri%C3%B1o-",
+      "retrieved_on": "2026-12-21",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "coverage": "Apartadero de As Gándaras en la línea 810.",
+      "notes": "El 22 de diciembre de 2021 Adif identifica el apartadero existente. La adjudicación no acredita la entrada en servicio de la ampliación.",
+      "file": "raw/adif/consulta_estaciones_mino_2026-12-21.json"
+    },
+    {
+      "id": "adif-obras-louredo-2026",
+      "name": "Renovación de la línea del Miño entre Vigo, Redondela y Guillarei",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/w/adif-impulsa-renovacion-linea-mi%C3%B1o-trabajos-simultaneos-trazado-vigo-redondela-guillarei",
+      "retrieved_on": "2026-12-21",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "coverage": "Estación de Louredo-Valos en la línea 810.",
+      "notes": "El 10 de abril de 2026 Adif incluye la reforma de los andenes entre los trabajos previstos.",
+      "file": "raw/adif/consulta_estaciones_mino_2026-12-21.json"
+    },
+    {
       "id": "adif-rtc-noroeste-2027",
       "name": "Restricciones temporales de capacidad en la red de Adif de 2027",
       "publisher": "Adif",
