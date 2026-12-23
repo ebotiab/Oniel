@@ -15,7 +15,7 @@
     "reference_length_km": 5.322,
     "status": "disponible",
     "verification_source_id": "adif-declaracion-red-2026-mapas",
-    "description": "El Regional Raiano une Badajoz con Entroncamento por Elvas y Abrantes. Sale de Badajoz por una vía única sin electrificar. Desde la estación hasta la frontera recorre algo más de cinco kilómetros y no hay paradas intermedias.\n\nEn España solo para en Badajoz. Las horas de la ficha se indican en hora peninsular española, una hora más que en Portugal continental. Desde el 19 de diciembre de 2026, CP da la hora de paso por la frontera del 481 y del 482. Para el 485 y el 486 se estima entre las dos estaciones.\n\nEl 25 de diciembre de 2026 solo figuran el 485 y el 486 en el calendario de CP. Falta el horario del 481 y del 482 para ese día. El cuadro general de la línea no indica si circulan en Navidad.",
+    "description": "El Regional Raiano une Badajoz con Entroncamento por Elvas y Abrantes. Sale de Badajoz por una vía única sin electrificar. Desde la estación hasta la frontera recorre algo más de cinco kilómetros y no hay paradas intermedias.\n\nEn España solo para en Badajoz. Las horas de la ficha se indican en hora peninsular española, una hora más que en Portugal continental. Del 19 al 21 de diciembre de 2026, el horario de CP indica a qué hora cruzan la frontera el 481 y el 482. Desde el 22 de diciembre se estima el paso de los cuatro trenes a partir de las horas de Elvas y Badajoz.\n\nCP suprime el 481 y el 482 el 25 de diciembre de 2026. Ese día se mantienen el 485 y el 486 entre Entroncamento y Badajoz.",
     "geometry_source": {
       "source_id": "adif-tramos-v68",
       "parts": [

@@ -70,9 +70,9 @@ test.describe('Trenes por operador', () => {
     await expect(page.getByTestId('pagina-cobertura').getByTestId('horario-parcial')).toHaveCount(0)
     await expect(ouigo).toContainText('Punto de Acceso Nacional')
     const cp = operadores.getByTestId('operador-cp')
-    // La edición vigente entra el 19. Del 13 al 18 se consulta la anterior.
-    await expect(cp).toContainText('Horarios cargados, válidos del 19 de diciembre de 2026 al 11 de diciembre de 2027.')
-    await expect(cp).toContainText(/Descargado\s*el 19 de diciembre de 2026/)
+    // La edición del 22 mantiene disponibles las consultas de fechas anteriores.
+    await expect(cp).toContainText('Horarios cargados, válidos del 22 de diciembre de 2026 al 11 de diciembre de 2027.')
+    await expect(cp).toContainText(/Descargado\s*el 22 de diciembre de 2026/)
     await expect(cp).toContainText('Comboios de Portugal')
     const fgc = operadores.getByTestId('operador-fgc')
     await expect(fgc).toContainText('Horarios cargados, válidos del 10 de diciembre de 2026 al 31 de diciembre de 2027.')

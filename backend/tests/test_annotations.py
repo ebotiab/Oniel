@@ -150,8 +150,15 @@ def test_the_curated_file_keeps_an_ended_interruption_as_a_record() -> None:
         "lav-cordoba-malaga-desprendimiento-alora-2026-02-04",
         "obras-logrono-miranda-2026-11-21",
         "obras-logrono-miranda-2026-12-12",
+        "regionales-castelldefels-2026-12-15",
     ]
-    urda, adamuz, alora, noviembre, diciembre = ended
+    urda, adamuz, alora, noviembre, diciembre, costa = ended
+    assert (costa.status, costa.ended_on) == ("terminada", dt.date(2026, 12, 22))
+    assert "renfe-castelldefels-2026-12-22" in costa.source_ids
+    assert not costa.active_on(dt.date(2026, 12, 14))
+    for dia in range(15, 22):
+        assert costa.active_on(dt.date(2026, 12, dia))
+    assert not costa.active_on(dt.date(2026, 12, 22))
     assert (noviembre.status, noviembre.ended_on) == ("terminada", dt.date(2026, 11, 23))
     assert (diciembre.status, diciembre.ended_on) == ("terminada", dt.date(2026, 12, 14))
     assert (urda.status, urda.ended_on) == ("terminada", dt.date(2026, 12, 17))
@@ -555,3 +562,23 @@ def test_every_project_in_the_curated_file_has_dated_milestones_and_registered_s
         for source_id in p.source_ids:
             source = sources[source_id]
             assert source.url and source.license and source.retrieved_on, source_id
+
+
+def test_la_revision_de_diciembre_identifica_las_fuentes_de_cada_corte() -> None:
+    acta = json.loads((DATA_DIR / "raw/interrupciones/consultas_2026-12-23.json").read_text())
+    fecha = dt.date.fromisoformat(acta["consultado_el"])
+    avisos = {a.id: a for a in load_annotations(ANNOTATIONS) if a.kind == "interrupcion"}
+    fuentes = {s.id: s for s in load_sources(SOURCES)}
+    consultas = {c["source_id"] for c in acta["consultas"]}
+    assert len(consultas) == len(acta["consultas"]) == 34
+    consultas.add(acta["horario"]["source_id"])
+    assert consultas <= fuentes.keys()
+    assert consultas.isdisjoint(acta["limites"]["sin_comprobacion_directa"])
+    revisadas = {i["id"]: i["fuentes"] for i in acta["interrupciones"]}
+    assert len(revisadas) == len(acta["interrupciones"]) == 20
+    for identificador, contraste in revisadas.items():
+        aviso = avisos[identificador]
+        assert aviso.checked_on >= fecha
+        assert contraste and set(contraste) <= consultas
+    assert "adif-rtc-ortigueira-ribadeo" in revisadas["ortigueira-ribadeo-2027-01-11"]
+    assert "regionales-castelldefels-2026-12-15" not in revisadas

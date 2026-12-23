@@ -1,0 +1,580 @@
+{
+  "descripcion": "Revisión de los cortes de trenes regionales y de alta velocidad. La vuelta de los trenes por Castelldefels se acredita por separado con las posiciones del 22 de diciembre. Las restricciones del gestor se distinguen del horario del operador.",
+  "consultado_el": "2026-12-23",
+  "consultas": [
+    {
+      "source_id": "renfe-md-almuradiel-2026-12-17",
+      "titulo": "Transbordo en Almuradiel y servicio por carretera de Linares-Baeza a Almería",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid",
+      "fecha_de_la_pagina": null,
+      "resumen": "El plan anunciado para el 6 de septiembre lleva por carretera a los viajeros de Media Distancia entre Jaén y Almuradiel en ambos sentidos y suspende los Intercity entre Almería y Madrid.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-17_jaen.json",
+      "consulta": "2026-12-23T03:12:16+01:00",
+      "sha256": "5853430bb1f8d4d4521cf91aae4612ac6872a7931f50e06c1f02e14703b0700c"
+    },
+    {
+      "source_id": "renfe-proximidad-cordoba-2026-12-17",
+      "titulo": "Servicio por carretera entre Jaén y Córdoba",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/pat-md-jaen-cordoba",
+      "fecha_de_la_pagina": null,
+      "resumen": "Los trenes de Cádiz y Sevilla enlazan en Córdoba con los autobuses de Jaén. Los billetes de Proximidad de esos trenes incluyen el autobús a Villa del Río.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-17_jaen.json",
+      "consulta": "2026-12-23T03:12:17+01:00",
+      "sha256": "090722bdaf72208296cd9a5a2226a766494d81a56a9054e2d47783bee5598447"
+    },
+    {
+      "source_id": "renfe-pat-teruel-2025-02",
+      "titulo": "Obras de la línea Zaragoza–Teruel–Sagunt",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/pat-zaragoza-teruel-sagunto-y-c5-valencia",
+      "fecha_de_la_pagina": null,
+      "resumen": "El plan de Renfe indica transporte por carretera en todos los servicios regionales de Teruel. Incluye los autobuses interurbanos entre València y Zaragoza y los enlaces en microbús y taxi.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:19+01:00",
+      "sha256": "9563c4d882f2b1eb758f626a88ae594fc9f18edcb3638806ed1b7f489ad1d905"
+    },
+    {
+      "source_id": "renfe-teruel-2024-12",
+      "titulo": "Horario de Zaragoza a Teruel y València desde el 15 de diciembre de 2024",
+      "editor": "Renfe",
+      "url": "https://longares.es/wp-content/uploads/2024/12/HORARIOS-ZARAGOZA-TERUEL-VALENCIA-DESDE-15-12-2024.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "Paradas ferroviarias en ambos sentidos del corredor Zaragoza–Teruel–València antes del corte. Horario histórico, sin prolongar su vigencia.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-17_teruel.json",
+      "consulta": "2026-12-23T03:12:19+01:00",
+      "sha256": "fd594d521df2e04b491de9a4440a06443b0baea48e12839c21ed17fc96aaadc9"
+    },
+    {
+      "source_id": "renfe-pat-jalon-2025-04",
+      "titulo": "Obras entre Guadalajara y Plasencia de Jalón",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-zaragoza-guadalajara",
+      "fecha_de_la_pagina": null,
+      "resumen": "Desde el 1 de abril de 2025, el servicio de Media Distancia entre Zaragoza y Guadalajara se hace por carretera, con enlace a Madrid en Cercanías. Baides se comunica con Sigüenza mediante lanzadera.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:21+01:00",
+      "sha256": "99f9275807c6d854b5c22d7449e25b2014764e0f9de7a4616607e79521494a34"
+    },
+    {
+      "source_id": "transportes-revision-osp-2024",
+      "titulo": "Revisión de los servicios ferroviarios de viajeros con obligación de servicio público",
+      "editor": "Ministerio de Transportes y Movilidad Sostenible e Ineco",
+      "url": "https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "La revisión de las obligaciones de servicio público permite distinguir las paradas del servicio ferroviario anterior al plan por carretera. No da una fecha de reanudación.",
+      "que_aporta": "Referencia de contexto. No es un parte de circulación del día.",
+      "consulta": "2026-12-23T03:12:21+01:00",
+      "sha256": "3f59f235b3e0c0d134a4fd84b2210b6f914c9572ec4820a73966a62401b97af8"
+    },
+    {
+      "source_id": "renfe-pat-soria-2025-04",
+      "titulo": "Transporte por carretera entre Soria y Madrid",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-soria-madrid",
+      "fecha_de_la_pagina": null,
+      "resumen": "El plan en vigor desde el 1 de abril de 2025 sustituye por autobuses el servicio de Soria a Madrid mientras duren las obras entre Guadalajara y Torralba.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:27+01:00",
+      "sha256": "316d7e685c12f70f71a8951ee4f3ded49366c1e652ca1f490e44f668807ac2d8"
+    },
+    {
+      "source_id": "transportes-henares-traficos",
+      "titulo": "Análisis funcional del tramo Hortaleza – San Fernando de Henares",
+      "editor": "Ministerio de Transportes, Movilidad y Agenda Urbana e Ineco",
+      "url": "https://cdn.mitma.gob.es/portal-web-drupal/estudios_en_tramites/hortaleza_san_fernando_de_henares/anejo_2_analisis_funcional.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El estudio de los tráficos del Henares distingue los usos de los pares de vías. Sirve de contexto para separar los regionales de los trenes de Cercanías.",
+      "que_aporta": "Referencia de contexto. No es un parte de circulación del día.",
+      "consulta": "2026-12-23T03:12:28+01:00",
+      "sha256": "2545f7da6d2db6b25d20fa379431f79702a9372c871e79cfbd108ac3ce647ba0"
+    },
+    {
+      "source_id": "rodalies-pat-castelldefels-2026-12",
+      "titulo": "Obras de Castelldefels del 15 al 21 de diciembre de 2026",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/PAT_296-26-CASTELLDEFELS_CARTELL-REG.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "Los regionales R13, R14, R15, R16 y R17 hacen el transbordo en Sant Vicenç de Calders. El autobús llega a El Prat, con enlace a Barcelona en R2 o R2 Sud.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:35+01:00",
+      "sha256": "ccf549ca18de449c24d00917b346cd74a0e0f71b5f510b6b35bd18e1843d5e80"
+    },
+    {
+      "source_id": "rodalies-pat-r15-2026-12",
+      "titulo": "Horario de la R15 con los desvíos por Vilafranca del Penedès",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R15-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El cartel de la R15 del 15 al 21 de diciembre mantiene el desvío de regionales por Vilafranca del Penedès. El cartel por sí solo no prueba el regreso al recorrido de la costa.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:37+01:00",
+      "sha256": "918ddb37d982c7df4f3ffdf1c6d3f00909015771ef94224bb11ae06cf52c5fb7"
+    },
+    {
+      "source_id": "rodalies-pat-r16-2026-12",
+      "titulo": "Horario de la R16 durante las obras de Castelldefels",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R16-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "Los dos trenes entre València y Barcelona se desvían por Vilafranca. Los servicios 18054 y 18055 cubren el trayecto entre Vinaròs y Sant Vicenç de Calders con parada en Tortosa.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:38+01:00",
+      "sha256": "1c758045d54c3f5eaa45f23b6c141ef47e89eacb0fd6a81347a5aa21f43c4b39"
+    },
+    {
+      "source_id": "rodalies-pat-les-borges-2026-07",
+      "titulo": "Trenes y autobuses entre Lleida y La Plana-Picamoixons desde el 28 de julio",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El plan que empieza el 28 de julio enlaza Les Borges Blanques con La Plana-Picamoixons mediante autobuses directos y autobuses con paradas coordinados con los trenes.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:39+01:00",
+      "sha256": "88606f35ac7ad692d0eb2b69136e5776eaa8dbda58236d1bc95fa20f94335453"
+    },
+    {
+      "source_id": "rodalies-la-plana-lleida-2026",
+      "titulo": "Trenes entre Lleida y Les Borges Blanques",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/ca/detalls/article/07_21_PlanaLleida",
+      "fecha_de_la_pagina": null,
+      "resumen": "Rodalies anuncia la recuperación del tren de Lleida Pirineus a Les Borges Blanques el 28 de julio. Mantiene el enlace por carretera hacia La Plana-Picamoixons.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consulta_valls_reus_2026-12-17.json",
+      "consulta": "2026-12-23T03:12:40+01:00",
+      "sha256": "16abc47a16226308daa3b0915f31139d7fcf8d324fee725a40436be22f837dd5"
+    },
+    {
+      "source_id": "rodalies-r13-r14-2026-12",
+      "titulo": "Regionales de Lleida por Valls y por Reus durante las obras de Castelldefels",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R13_R14-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El plan del 15 al 21 de diciembre separa las lanzaderas del lado de Lleida de los trenes que salen de La Plana-Picamoixons y de los autobuses intermedios.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consulta_valls_reus_2026-12-17.json",
+      "consulta": "2026-12-23T03:12:40+01:00",
+      "sha256": "c369662e2a4caea97d664bb34d16a162c3fc84bc0581c492d3c688ce941717db"
+    },
+    {
+      "source_id": "renfe-pat-mino-2026-04",
+      "titulo": "Obras de la línea del Miño desde el 7 de abril",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/modificacion-servicio-vigo-guixar",
+      "fecha_de_la_pagina": null,
+      "resumen": "Transporte por carretera desde Vigo-Guixar hasta Guillarei en los regionales de Ourense y Ponferrada y hasta Valença do Minho en el Celta.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-12-16_horarios.json",
+      "consulta": "2026-12-23T03:12:41+01:00",
+      "sha256": "adbef073bf01feecb950276aa2eb1b9bc6bcc5afe242a7bd94ee95a33ca50a34"
+    },
+    {
+      "source_id": "renfe-plan-alcoi-2025-03",
+      "titulo": "Horarios de València Nord a Alcoi durante las obras",
+      "editor": "Renfe",
+      "url": "https://www.renfe.com/content/dam/renfe/es/comunicacion/sala-de-prensa/avisos/pdf/horarios-bus-xativa-alcoi.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El horario de València y Alcoi, válido desde el 24 de marzo de 2025, indica autobuses en ambos sentidos. El panel de Adif separa el recorrido por carretera del enlace de Cercanías.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/operadores/consulta_renfe_plan_alcoi_2025_03_2026-12-18.json",
+      "consulta": "2026-12-23T03:12:44+01:00",
+      "sha256": "ee07535f36f8732fd7cadcd3ebb769c2a7a014f36e35121fc601e4929ce277c3"
+    },
+    {
+      "source_id": "renfe-md-antequera-algeciras-2026-03",
+      "titulo": "Renfe ajusta los horarios del plan alternativo de transporte para los MD Algeciras-Antequera AV desde el 16 de marzo",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/03/renfe-ajusta-horarios-md-algeciras-antequera",
+      "fecha_de_la_pagina": null,
+      "resumen": "Renfe publica desde el 16 de marzo un plan alternativo de transporte para la Media Distancia entre Algeciras y Antequera AV con servicio en las estaciones intermedias.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consultas_algeciras_2026-12-18.json",
+      "consulta": "2026-12-23T03:12:45+01:00",
+      "sha256": "0f99dd80674fa3c0d400b3570df632cb8283108d892c7b2ef004a41d0420517a"
+    },
+    {
+      "source_id": "renfe-madrid-algeciras-2026-04",
+      "titulo": "Servicio alternativo de transporte para la relación Madrid-Algeciras desde el 30 de abril",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/servicio-alternativo-transporte-madrid-algeciras",
+      "fecha_de_la_pagina": null,
+      "resumen": "Renfe mantiene el viaje combinado en ambos sentidos hasta el fin de los trabajos. Para Algeciras y San Roque el cambio entre AVE y autobús se hace en Málaga. Para Ronda se hace en Antequera-Santa Ana.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_algeciras_2026-12-18.json",
+      "consulta": "2026-12-23T03:12:46+01:00",
+      "sha256": "d717811b810e61e8060dac79054b9140369d58a783e6d740476dd5fa16c95681"
+    },
+    {
+      "source_id": "renfe-huercal-viator-2026-02",
+      "titulo": "Renfe inicia la venta de billetes con origen o destino la estación de Huércal-Viator",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/inicio-venta-billetes-huercal-viator",
+      "fecha_de_la_pagina": null,
+      "resumen": "Renfe vende billetes de Media y Larga Distancia con origen o destino en Huércal-Viator durante el servicio alternativo por carretera entre esta estación y Almería.",
+      "que_aporta": "Se revisó el contenido publicado por el organismo.",
+      "consulta_anterior": "raw/interrupciones/consultas_huercal_2026-12-18.json",
+      "consulta": "2026-12-23T03:12:47+01:00",
+      "sha256": "bfb9e2fe7df7b595cc87620c26a6935046da0923273de4e20c75fb257417c53a"
+    },
+    {
+      "source_id": "gobierno-pat-albacete-cartagena",
+      "titulo": "Transporte por carretera en la relación de Albacete con Murcia y Cartagena",
+      "editor": "Gobierno de España",
+      "url": "https://www.congreso.es/entradap/l14p/e23/e_0239108_n_000.pdf",
+      "fecha_de_la_pagina": null,
+      "resumen": "El Gobierno confirma en la respuesta 184/93041 del 18 de octubre de 2022 que el autobús sustituye al tren entre Albacete y Cartagena desde el 1 de septiembre. Se enlaza con el AVE en Albacete.",
+      "que_aporta": "Se conserva la información anterior. El fichero tiene la misma huella.",
+      "consulta_anterior": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json",
+      "consulta": "2026-12-23T03:12:47+01:00",
+      "sha256": "e881fa849a7e086724b6237939e87a780990df7ad5e7311b4734653f7c1d71f9"
+    },
+    {
+      "source_id": "congreso-media-distancia-chinchilla",
+      "titulo": "Servicio de Media Distancia entre Albacete y Cartagena por Cieza y Hellín",
+      "editor": "Congreso de los Diputados",
+      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-94.PDF#page=17",
+      "fecha_de_la_pagina": null,
+      "resumen": "El texto parlamentario trata la recuperación del servicio de Media Distancia por Cieza y Hellín. La referencia a una recuperación prevista en 2024 no acredita una reapertura.",
+      "que_aporta": "Referencia de contexto. No es un parte de circulación del día.",
+      "consulta_anterior": "raw/interrupciones/consulta_congreso_media_distancia_chinchilla_2026-12-19.json",
+      "consulta": "2026-12-23T03:12:49+01:00",
+      "sha256": "0f25ae897eaf203f6769d4b753d6f74dd8a0b5e7db0cdd6a5f1593932161b7ae"
+    },
+    {
+      "source_id": "congreso-reapertura-chinchilla",
+      "titulo": "Transporte de viajeros por Cieza y Hellín",
+      "editor": "Congreso de los Diputados",
+      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-575.PDF#page=25",
+      "fecha_de_la_pagina": null,
+      "resumen": "La proposición para reabrir el ferrocarril entre Cartagena y Albacete por Cieza y Hellín describe una suspensión temporal. La petición no acredita que el tren haya vuelto.",
+      "que_aporta": "Referencia de contexto. No es un parte de circulación del día.",
+      "consulta_anterior": "raw/interrupciones/consulta_congreso_reapertura_chinchilla_2026-12-19.json",
+      "consulta": "2026-12-23T03:12:51+01:00",
+      "sha256": "160d5abf3d8875b966db21aaf817ec311a6ed7291228ac4d8035348351fda8ea"
+    },
+    {
+      "source_id": "adif-nota-obras-autopista-ferroviaria-2026-07",
+      "titulo": "Inicio de las obras de adaptación del tramo Madrid–Algeciras a la autopista ferroviaria",
+      "editor": "Adif",
+      "url": "https://www.adif.es/w/inicio-trabajos-madrid-algeciras-autopista-ferroviaria",
+      "fecha_de_la_pagina": null,
+      "resumen": "Adif prevé interrupciones por las obras de la autopista ferroviaria en el eje de Algeciras a Venta de Cárdenas hasta el otoño de 2027. Ese horizonte corresponde al conjunto de las obras.",
+      "que_aporta": "Se revisó el aviso recogido por el buscador. No se comprobó el panel en tiempo real.",
+      "consulta_anterior": "raw/interrupciones/consultas_2026-11-25.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-2026-11-autopista",
+      "titulo": "Restricciones temporales de capacidad de Adif de noviembre de 2026",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/d/adif-av/20261126_07_dr_av_2026_rtc#page=35",
+      "fecha_de_la_pagina": null,
+      "resumen": "Las restricciones de capacidad de Adif AV incluyen el corte de Venta de Cárdenas a Almuradiel del 1 de octubre de 2026 al 31 de enero de 2027 y el de Venta de Cárdenas a Santa Cruz de Mudela del 1 de marzo al 30 de abril de 2027.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-noroeste-2027",
+      "titulo": "Restricciones temporales de capacidad en la red de Adif de 2027",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc",
+      "fecha_de_la_pagina": null,
+      "resumen": "Adif mantiene la afección de Redondela a Guillarei hasta el 7 de abril de 2027. En Vigo-Guixar programa cortes en el acceso por Chapela del 12 al 13 de enero y del 19 al 23 de febrero. Entre ambos no queda vía con andén. Vuelve a cortar el acceso del 10 al 12 de abril.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta_anterior": "raw/adif/consulta_mino_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-ortigueira-ribadeo",
+      "titulo": "Restricciones temporales de capacidad entre Ortigueira y Ribadeo",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc#page=78",
+      "fecha_de_la_pagina": null,
+      "resumen": "El corte previsto entre Ortigueira y Ribadeo va del 11 de enero al 5 de abril de 2027. Las dos estaciones quedan fuera del corte salvo del 1 al 5 de febrero. El horario del 23 de diciembre de Renfe todavía ofrece trenes durante las dos primeras semanas del corte.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta_anterior": "raw/adif/consulta_ferrol_ribadeo_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-aviso-alcoi-2025-03",
+      "titulo": "Estación de Alcoi. Aviso de obras",
+      "editor": "Adif",
+      "url": "https://www.adif.es/w/69011-alcoi",
+      "fecha_de_la_pagina": null,
+      "resumen": "El aviso de la estación de Alcoi separa el autobús hasta Xàtiva del servicio de Cercanías de Xàtiva a València. Ninguno se cuenta como regional ferroviario.",
+      "que_aporta": "Se revisó el aviso recogido por el buscador. No se comprobó el panel en tiempo real.",
+      "consulta_anterior": "raw/adif/consulta_adif_aviso_alcoi_2025_03_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-xativa-alcoi",
+      "titulo": "Restricciones temporales de capacidad. Renovación de la línea 342",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/20124/63614752/20261126_07_ADIF_2026_RTC.pdf/5989c01b-42f4-5a0f-5f38-16103920d8e7?download=true&version=1.1#page=90",
+      "fecha_de_la_pagina": null,
+      "resumen": "Las restricciones de capacidad recogen cortes totales por la renovación de vía y las obras de drenaje de la línea de Xàtiva a Alcoi.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta_anterior": "raw/adif/consulta_adif_rtc_xativa_alcoi_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-bobadilla-san-roque",
+      "titulo": "Restricciones temporales de capacidad entre Bobadilla y San Roque",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/20124/0/20262611_07_ADIF_2026_RTC_val.pdf/e2e7089e-1955-ff0f-17da-ca304b6362b6?download=true&version=1.1#page=87",
+      "fecha_de_la_pagina": null,
+      "resumen": "La restricción TBA 339/26 indica el corte total entre Bobadilla y San Roque. No permite fijar por sí sola el día de vuelta de los trenes de viajeros.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta_anterior": "raw/adif/consulta_adif_rtc_bobadilla_san_roque_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-corte-huercal-almeria",
+      "titulo": "Obras entre Huércal-Viator y Almería",
+      "editor": "Adif",
+      "url": "https://www.adif.es/w/plan-alternativo-transporte-huercal-viator?redirect=%2Fviajeros%2Favisos",
+      "fecha_de_la_pagina": null,
+      "resumen": "Adif mantiene el aviso de interrupción por las obras de integración de la alta velocidad en Almería desde el 5 de marzo de 2024.",
+      "que_aporta": "Se revisó el aviso recogido por el buscador. No se comprobó el panel en tiempo real.",
+      "consulta_anterior": "raw/adif/consulta_adif_corte_huercal_almeria_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-obras-murcia-almeria",
+      "titulo": "Continuidad del plan de transporte por carretera en Murcia",
+      "editor": "Adif",
+      "url": "https://www.adif.es/w/modificacion-servicio-murcia-almeria?redirect=%2Fviajeros%2Favisos%3Ftrk%3Darticle-ssr-frontend-pulse_little-text-block",
+      "fecha_de_la_pagina": null,
+      "resumen": "Adif describe el transporte alternativo entre Murcia, Lorca y Águilas. Este aviso no basta para fechar la reanudación por Cieza y Hellín.",
+      "que_aporta": "Se revisó el aviso recogido por el buscador. No se comprobó el panel en tiempo real.",
+      "consulta_anterior": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "adif-rtc-huercal-almeria",
+      "titulo": "Integración del ferrocarril en Almería. Restricción de capacidad 2022-3-023",
+      "editor": "Adif",
+      "url": "https://www.adif.es/documents/20124/63614752/20261126_07_NS_ADIF_2026_RTC.pdf/34d7af92-dff6-6aed-1e2c-b1fa68a58f0f?download=true&version=1.1#page=88",
+      "fecha_de_la_pagina": null,
+      "resumen": "La restricción de capacidad de la línea 410 señala un corte total entre Huércal-Viator y el final de la línea en Almería. Los 36 meses de afección indicados para la obra no fijan por sí solos la fecha de reapertura.",
+      "que_aporta": "Se cotejó el texto de la restricción de capacidad. Las fechas previstas pueden cambiar.",
+      "consulta_anterior": "raw/adif/consulta_adif_rtc_huercal_almeria_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura del texto público de Adif a través del buscador. La descarga directa devolvió 403."
+    },
+    {
+      "source_id": "cp-celta-2026-04",
+      "titulo": "Transbordo por carretera del Celta en 2026 y 2027",
+      "editor": "CP – Comboios de Portugal",
+      "url": "https://www.cp.pt/info/w/transbordo-celta-2026-2027",
+      "fecha_de_la_pagina": null,
+      "resumen": "CP mantiene el servicio alternativo por carretera del Celta del 6 de abril de 2026 al 7 de abril de 2027.",
+      "que_aporta": "Se contrastaron las fechas del aviso en inglés. No se deduce el fin de las obras de la fecha de publicación de los horarios.",
+      "consulta_anterior": "raw/adif/consulta_mino_2026-12-18.json",
+      "consulta": "2026-12-23",
+      "url_consultada": "https://www.cp.pt/info/w/celta-bus-service-2026-2027",
+      "sha256": "168e585c824e4c621112d6fe084307e5e4a44340f0942ef329d2978c27a1e051"
+    },
+    {
+      "source_id": "orm-cierre-chinchilla-cartagena",
+      "titulo": "Interrupción del servicio de viajeros por Hellín y Cieza",
+      "editor": "Onda Regional de Murcia",
+      "url": "https://www.orm.es/informativos/cuatro-anos-sin-tren-entre-cartagena-y-chinchilla-los-municipios-afectados-exigen-su-reapertura/",
+      "fecha_de_la_pagina": "2026-08-31",
+      "resumen": "Onda Regional de Murcia recoge la petición de los municipios afectados para recuperar el ferrocarril entre Cartagena y Chinchilla.",
+      "que_aporta": "Fuente secundaria. Refleja la situación en agosto y no establece la fecha de la reapertura.",
+      "consulta_anterior": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json",
+      "consulta": "2026-12-23",
+      "metodo": "Lectura de la noticia a través del buscador."
+    }
+  ],
+  "interrupciones": [
+    {
+      "id": "convencional-obras-autopista-ferroviaria-2026-09-06",
+      "fuentes": [
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
+      ]
+    },
+    {
+      "id": "espeluy-jaen-sin-trenes-2026-09-06",
+      "fuentes": [
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
+      ]
+    },
+    {
+      "id": "enlace-espeluy-sin-trenes-2026-09-06",
+      "fuentes": [
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
+      ]
+    },
+    {
+      "id": "teruel-obras-2025-02-17",
+      "fuentes": [
+        "renfe-pat-teruel-2025-02",
+        "renfe-teruel-2024-12"
+      ]
+    },
+    {
+      "id": "jalon-servicio-2025-04-01",
+      "fuentes": [
+        "renfe-pat-jalon-2025-04",
+        "transportes-revision-osp-2024"
+      ]
+    },
+    {
+      "id": "henares-servicio-2025-04-01",
+      "fuentes": [
+        "renfe-pat-jalon-2025-04",
+        "renfe-pat-soria-2025-04",
+        "transportes-revision-osp-2024",
+        "transportes-henares-traficos"
+      ]
+    },
+    {
+      "id": "soria-servicio-2025-04-01",
+      "fuentes": [
+        "renfe-pat-soria-2025-04",
+        "transportes-revision-osp-2024"
+      ]
+    },
+    {
+      "id": "les-borges-la-plana-2026-07-28",
+      "fuentes": [
+        "rodalies-pat-les-borges-2026-07",
+        "rodalies-la-plana-lleida-2026",
+        "rodalies-r13-r14-2026-12"
+      ]
+    },
+    {
+      "id": "guillarei-redondela-2026-04-07",
+      "fuentes": [
+        "renfe-pat-mino-2026-04",
+        "adif-rtc-noroeste-2027"
+      ]
+    },
+    {
+      "id": "celta-guillarei-2026-04-06",
+      "fuentes": [
+        "cp-celta-2026-04",
+        "renfe-pat-mino-2026-04"
+      ]
+    },
+    {
+      "id": "celta-tui-2026-04-06",
+      "fuentes": [
+        "cp-celta-2026-04",
+        "renfe-pat-mino-2026-04"
+      ]
+    },
+    {
+      "id": "vigo-guixar-2027-01-12",
+      "fuentes": [
+        "adif-rtc-noroeste-2027",
+        "renfe-gtfs-av-ld-md"
+      ]
+    },
+    {
+      "id": "vigo-guixar-2027-04-10",
+      "fuentes": [
+        "adif-rtc-noroeste-2027"
+      ]
+    },
+    {
+      "id": "ortigueira-ribadeo-2027-01-11",
+      "fuentes": [
+        "adif-rtc-ortigueira-ribadeo"
+      ]
+    },
+    {
+      "id": "xativa-alcoi-2025-03-24",
+      "fuentes": [
+        "adif-aviso-alcoi-2025-03",
+        "renfe-plan-alcoi-2025-03",
+        "adif-rtc-xativa-alcoi"
+      ]
+    },
+    {
+      "id": "bobadilla-algeciras-2026-03-16",
+      "fuentes": [
+        "renfe-md-antequera-algeciras-2026-03",
+        "renfe-madrid-algeciras-2026-04",
+        "adif-rtc-bobadilla-san-roque"
+      ]
+    },
+    {
+      "id": "antequera-av-maravillas-2026-03-16",
+      "fuentes": [
+        "renfe-md-antequera-algeciras-2026-03",
+        "adif-rtc-bobadilla-san-roque"
+      ]
+    },
+    {
+      "id": "cambiador-antequera-2026-04-30",
+      "fuentes": [
+        "renfe-madrid-algeciras-2026-04",
+        "adif-rtc-bobadilla-san-roque"
+      ]
+    },
+    {
+      "id": "huercal-almeria-2024-03-05",
+      "fuentes": [
+        "adif-corte-huercal-almeria",
+        "renfe-huercal-viator-2026-02",
+        "adif-rtc-huercal-almeria"
+      ]
+    },
+    {
+      "id": "chinchilla-murcia-2022-09-01",
+      "fuentes": [
+        "gobierno-pat-albacete-cartagena",
+        "congreso-media-distancia-chinchilla",
+        "congreso-reapertura-chinchilla",
+        "orm-cierre-chinchilla-cartagena",
+        "adif-obras-murcia-almeria"
+      ]
+    }
+  ],
+  "horario": {
+    "source_id": "renfe-gtfs-av-ld-md",
+    "archivo": "raw/renfe/google_transit_av_ld_md_2026-12-23.zip",
+    "sha256": "85f292039b52c73ec7b92a1f655c80a9ea23ec89ed108a8a90899f319727a6b1",
+    "nota": "El calendario todavía incluye trenes de Ortigueira a Ribadeo entre el 11 y el 24 de enero de 2027. El corte figura como programado."
+  },
+  "limites": {
+    "sin_comprobacion_directa": [
+      "adif-aviso-obras-autopista-ferroviaria",
+      "adif-salidas-y-llegadas"
+    ],
+    "estaciones": "No se pudieron comprobar en tiempo real los paneles de Adif. Un aviso accesible mediante el buscador puede ser anterior a la fecha de consulta. La ausencia de horarios no prueba un corte ni una reapertura."
+  }
+}

@@ -43,7 +43,7 @@
         "adif-nota-obras-autopista-ferroviaria-2026-07",
         "adif-rtc-2026-11-autopista"
       ],
-      "checked_on": "2026-12-20"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "espeluy-jaen-sin-trenes-2026-09-06",
@@ -65,7 +65,7 @@
         "adif-nota-obras-autopista-ferroviaria-2026-07",
         "adif-rtc-2026-11-autopista"
       ],
-      "checked_on": "2026-12-20"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "enlace-espeluy-sin-trenes-2026-09-06",
@@ -87,7 +87,7 @@
         "adif-nota-obras-autopista-ferroviaria-2026-07",
         "adif-rtc-2026-11-autopista"
       ],
-      "checked_on": "2026-12-20"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "lav-madrid-andalucia-2026-01-19",
@@ -145,7 +145,7 @@
         "renfe-pat-teruel-2025-02",
         "renfe-teruel-2024-12"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "jalon-servicio-2025-04-01",
@@ -164,7 +164,7 @@
         "renfe-pat-jalon-2025-04",
         "transportes-revision-osp-2024"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "henares-servicio-2025-04-01",
@@ -185,7 +185,7 @@
         "transportes-revision-osp-2024",
         "transportes-henares-traficos"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "soria-servicio-2025-04-01",
@@ -204,7 +204,7 @@
         "renfe-pat-soria-2025-04",
         "transportes-revision-osp-2024"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "proyecto-lav-mora-alcazar",
@@ -1186,20 +1186,22 @@
     {
       "id": "regionales-castelldefels-2026-12-15",
       "kind": "interrupcion",
-      "status": "programada",
+      "status": "terminada",
       "line_id": "tarragona-barcelona",
       "from_node": "sant-vicenc-de-calders",
       "to_node": "barcelona-sants",
       "start_date": "2026-12-15",
       "expected_end_date": "2026-12-22",
-      "reason": "Las obras de Castelldefels interrumpen los regionales por la costa entre Sant Vicenç de Calders y Barcelona.",
-      "note": "Del 15 al 21 de diciembre los trenes directos se desvían por Vilafranca del Penedès. Para los demás, hay autobús entre Sant Vicenç y El Prat y enlace allí con Rodalies. El aviso se refiere al servicio regional.",
+      "reason": "Las obras de Castelldefels interrumpieron los regionales por la costa entre Sant Vicenç de Calders y Barcelona.",
+      "note": "Del 15 al 21 de diciembre, los directos se desviaron por Vilafranca del Penedès. Para los demás viajes hubo autobús de Sant Vicenç a El Prat y enlace con Rodalies. El día 22 Renfe situó trenes regionales a ambos lados de Castelldefels en los dos sentidos.",
       "source_ids": [
         "rodalies-pat-castelldefels-2026-12",
         "rodalies-pat-r15-2026-12",
-        "rodalies-pat-r16-2026-12"
+        "rodalies-pat-r16-2026-12",
+        "renfe-castelldefels-2026-12-22"
       ],
-      "checked_on": "2026-12-16"
+      "checked_on": "2026-12-23",
+      "ended_on": "2026-12-22"
     },
     {
       "id": "les-borges-la-plana-2026-07-28",
@@ -1219,7 +1221,7 @@
         "rodalies-la-plana-lleida-2026",
         "rodalies-r13-r14-2026-12"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "guillarei-redondela-2026-04-07",
@@ -1238,7 +1240,7 @@
         "renfe-pat-mino-2026-04",
         "adif-rtc-noroeste-2027"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "celta-guillarei-2026-04-06",
@@ -1257,7 +1259,7 @@
         "cp-celta-2026-04",
         "renfe-pat-mino-2026-04"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "celta-tui-2026-04-06",
@@ -1276,7 +1278,7 @@
         "cp-celta-2026-04",
         "renfe-pat-mino-2026-04"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "vigo-guixar-2027-01-12",
@@ -1293,7 +1295,7 @@
         "adif-rtc-noroeste-2027",
         "renfe-gtfs-av-ld-md"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "vigo-guixar-2027-04-10",
@@ -1309,7 +1311,7 @@
       "source_ids": [
         "adif-rtc-noroeste-2027"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "ortigueira-ribadeo-2027-01-11",
@@ -1325,7 +1327,7 @@
       "source_ids": [
         "adif-rtc-ortigueira-ribadeo"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "xativa-alcoi-2025-03-24",
@@ -1345,7 +1347,7 @@
         "renfe-plan-alcoi-2025-03",
         "adif-rtc-xativa-alcoi"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "bobadilla-algeciras-2026-03-16",
@@ -1365,7 +1367,7 @@
         "renfe-madrid-algeciras-2026-04",
         "adif-rtc-bobadilla-san-roque"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "antequera-av-maravillas-2026-03-16",
@@ -1384,7 +1386,7 @@
         "renfe-md-antequera-algeciras-2026-03",
         "adif-rtc-bobadilla-san-roque"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "cambiador-antequera-2026-04-30",
@@ -1403,7 +1405,7 @@
         "renfe-madrid-algeciras-2026-04",
         "adif-rtc-bobadilla-san-roque"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "huercal-almeria-2024-03-05",
@@ -1423,7 +1425,7 @@
         "renfe-huercal-viator-2026-02",
         "adif-rtc-huercal-almeria"
       ],
-      "checked_on": "2026-12-18"
+      "checked_on": "2026-12-23"
     },
     {
       "id": "chinchilla-murcia-2022-09-01",
@@ -1445,7 +1447,7 @@
         "orm-cierre-chinchilla-cartagena",
         "adif-obras-murcia-almeria"
       ],
-      "checked_on": "2026-12-19"
+      "checked_on": "2026-12-23"
     }
   ]
 }
