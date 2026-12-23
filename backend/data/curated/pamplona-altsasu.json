@@ -19,8 +19,8 @@
           "source_id": "osm-relation-9392199",
           "file": "raw/osm/relation_9392199_linea_710_castejon_alsasua_2026-11-20.json",
           "from": [
-            -1.6614867,
-            42.8250496
+            -1.6615534,
+            42.8250987
           ],
           "to": [
             -2.1812233,
@@ -41,8 +41,8 @@
       "name": "Pamplona/Iruña",
       "kind": "estacion",
       "position": {
-        "lon": -1.6614867,
-        "lat": 42.8250496
+        "lon": -1.6615534,
+        "lat": 42.8250987
       },
       "adif_code": "80100",
       "shared": true,
@@ -95,13 +95,12 @@
       "name": "Altsasu",
       "kind": "estacion",
       "position": {
-        "lon": -2.1813079,
-        "lat": 42.8954056
+        "lon": -2.1812233,
+        "lat": 42.8955541
       },
       "adif_code": "11300",
       "shared": true,
-      "reference_pk_km": 232.9,
-      "anchor_geometry": true
+      "reference_pk_km": 232.9
     }
   ],
   "attribute_sections": [
