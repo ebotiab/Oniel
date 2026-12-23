@@ -17,6 +17,25 @@ test('la vía del Miño y la frontera se mantienen visibles durante el transbord
   await expect(aviso).toContainText('autobús')
 })
 
+test('As Gándaras y Louredo-Valos se distinguen de las paradas del regional', async ({ page }) => {
+  for (const [id, funcion] of [
+    ['as-gandaras', 'apartadero entre Guillarei y O Porriño'],
+    ['louredo-valos', 'remodelación de sus andenes'],
+  ] as const) {
+    await page.goto('/nodo/' + id)
+    const ficha = page.getByText(funcion)
+    await expect(ficha).toBeVisible()
+    await expect(ficha).toContainText('No figura como parada')
+    const detalle = page.getByTestId('detalle-nodo')
+    await expect(detalle.getByTestId('nodo-pk')).toHaveCount(1)
+    await expect(detalle.getByTestId('nodo-lineas')).toHaveCount(0)
+    const tramos = id === 'as-gandaras'
+      ? ['Aguja norte de Guillarei – As Gándaras', 'As Gándaras – O Porriño']
+      : ['O Porriño – Louredo-Valos', 'Louredo-Valos – Aguja de entrada a Redondela']
+    for (const name of tramos) await expect(detalle.getByRole('button', { name, exact: true })).toBeVisible()
+  }
+})
+
 test('el Celta puede ir al puente sin entrar en Guillarei y existe otra ruta con inversión', async ({ page }) => {
   await page.goto('/recorridos/vigo-guixar/tui')
   const rutas = page.getByTestId('recorrido')
