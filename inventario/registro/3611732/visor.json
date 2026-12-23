@@ -1,0 +1,139 @@
+{
+  "commit": "361173227a4d82abbefd316ca32cf445d3858a5f",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T05:52:24+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T04:52:46.354Z",
+    "fin": "2026-12-23T04:53:40.120Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 980,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/hospitalet-sants",
+        "identificador": "esquema",
+        "t": 2570,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+        "identificador": "detalle-tramo",
+        "t": 2383,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+        "identificador": "detalle-tramo",
+        "t": 3462,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 3400,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 2309,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorrido",
+        "t": 1890,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 9,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 16
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 74
+  },
+  "movil": {
+    "inicio": "2026-12-23T04:53:40.350Z",
+    "fin": "2026-12-23T04:54:22.531Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 425,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/hospitalet-sants",
+        "identificador": "esquema",
+        "t": 2574,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+        "identificador": "detalle-tramo",
+        "t": 2586,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+        "identificador": "detalle-tramo",
+        "t": 2782,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 2627,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1729,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorrido",
+        "t": 3476,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  }
+}

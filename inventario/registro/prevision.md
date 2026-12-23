@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 05:21 en Madrid
+## Corte del 23 de diciembre de 2026 a las 05:59 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 10 a 46 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 9 a 41 horas naturales**, aproximadamente del **23 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-140/ejes.tsv) y las [familias de recorridos](preparacion-121/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-141/ejes.tsv) y las [familias de recorridos](preparacion-122/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 136 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 137 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 619–2.756 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 577–2.418 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -956,3 +956,9 @@ Van 167 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 06:14:05 hasta el [último control en producción](032a346/) a las 05:21:31 transcurrieron 2827 min 26 s. Desde el último control de la entrega anterior a las 04:22:50 transcurrieron 58 min 41 s. La [PR #768](https://github.com/ebotiab/Oniel/pull/768) se abrió a las 04:30:56 y se fusionó a las 04:54:42. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51238325543) y la fusión llevaron 23 min 46 s. El despliegue y su verificación ocuparon 26 min 49 s.Se contrasta el estado de los horarios de frontera y de los desvíos.
 
 Van 168 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 42 s en 153 ciclos de servidor. Entre entregas de datos hubo 136 intervalos con una mediana de 43 min 20 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 13 entregas separadas. Sus turnos ocuparían entre 546 y 1118 minutos dentro de la estimación. La línea del Miño conserva las estaciones y los tramos afectados por las obras. La 816 conecta la salida de Vigo con la vía de Tui sin entrar en Guillarei. Las ocho referencias sin parada y los 858 m de acceso a la estación se revisan por separado. La ficha del Miño explica el uso del apartadero de As Gándaras y las obras en Louredo-Valos. En Guillarei se distingue la curva de la 816 del enlace a la estación.
+
+### los nueve pasos por L’Hospitalet de los días 16, 19 y 21
+
+Desde las 07:17:43 hasta el [último control en producción](3611732/) a las 05:59:12 transcurrieron 2801 min 29 s. Desde el último control de la entrega anterior a las 05:21:31 transcurrieron 37 min 41 s. La [PR #769](https://github.com/ebotiab/Oniel/pull/769) se abrió a las 05:30:55 y se fusionó a las 05:40:30. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51247617302) y la fusión llevaron 9 min 35 s. El despliegue y su verificación ocuparon 18 min 42 s.Se contrasta el estado de los horarios de frontera y de los desvíos.
+
+Van 169 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 35 s en 154 ciclos de servidor. Entre entregas de datos hubo 137 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 12 entregas separadas. Sus turnos ocuparían entre 504 y 780 minutos dentro de la estimación. La evidencia de posición eleva de 18 a 27 los accesos por L’Hospitalet con identificación de vía. En los otros 29 casos se conserva la incertidumbre. Se distinguen el día de salida y el de llegada para el último tren del 19 y del 21. Hay nueve pasos más acreditados por la línea 276. El 21, el 18093 salió de Sants y cuatro trenes entraron por L’Hospitalet. Se ha distinguido el día de salida del paso del 18096, ya del 22.
