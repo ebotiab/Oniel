@@ -1,0 +1,25 @@
+tren	estación	visita	número_cuadro	cuadro	GTFS	visor	dictamen	primera	última	respuestas
+14016	65312	única	30716	22:20	22:20		sin contraste			0
+14016	65314	única	30716	22:32	22:32		sin contraste			0
+14016	65402	única	30716	22:47	22:47		sin contraste			0
+14018	65314	única	33718	07:01	06:56	06:56	coincide con el GTFS	2026-12-23T06:35:22+01:00	2026-12-23T09:16:52+01:00	33
+14018	65402	única	33718	06:49	06:40	06:44	hora distinta de ambos	2026-12-23T06:35:22+01:00	2026-12-23T09:16:52+01:00	33
+14020	65312	única	30720	10:17	10:17	10:17	tres horas iguales	2026-12-23T08:11:50+01:00	2026-12-23T09:16:52+01:00	14
+14020	65314	única	30720	10:28	10:28	10:28	tres horas iguales	2026-12-23T08:11:50+01:00	2026-12-23T09:16:52+01:00	14
+14020	65402	única	30720	10:42	10:42	10:52	hora distinta de ambos	2026-12-23T08:11:50+01:00	2026-12-23T09:16:52+01:00	14
+14022	65314	única	30722	14:03	14:03		sin contraste			0
+14022	65402	única	30722	13:50	13:46		sin contraste			0
+14302	65312	única	30702	16:23	16:23		sin contraste			0
+14302	65314	única	30702	16:34	16:34		sin contraste			0
+14302	65402	única	30702	16:53	16:53		sin contraste			0
+14304	65314	única	33704	18:51	19:13		sin contraste			0
+14304	65402	única	33704	18:38	18:51		sin contraste			0
+18093	65314	única	18093	12:54	12:54		sin contraste			0
+18093	65402	primera	18093	12:01	11:56		sin contraste			0
+18093	65402	segunda	18093	12:42	12:32		sin contraste			0
+18093	71700	única	18093	10:06	10:06		sin contraste			0
+18096	65312	única	18096	19:54	19:52		sin contraste			0
+18096	65314	única	18096	20:12	20:06		sin contraste			0
+18096	65402	primera	18096	20:43	20:26		sin contraste			0
+18096	65402	segunda	18096	21:14	21:14		sin contraste			0
+18096	71700	única	18096	23:02	23:01		sin contraste			0

@@ -36,3 +36,25 @@ PYTHONPATH=. uv run python registro/tortosa-691/visor.py /ruta/a/consultas /ruta
 diff -u registro/tortosa-691/consultas.tsv /tmp/r16-2212/consultas.tsv
 diff -u registro/tortosa-691/salidas.tsv /tmp/r16-2212/salidas.tsv
 ```
+
+## Ediciones del 22 y del 23 de diciembre
+
+El [fichero nacional del 22](../renfe-20261222/) y el regional del 18 sirven para el día 22. Desde el 23 se usan [el nacional](../renfe-20261223/) y [el regional](../regionales-20261223/) descargados ese día. El fichero mixto solo aporta paradas de los trenes regionales identificados. Aplicar las descargas del 23 al día anterior haría desaparecer cuatro paradas y añadiría un 14014 a esa fecha.
+
+El resultado coincide byte a byte con [el contraste inicial](fechas.tsv). Hay 362 coincidencias, 73 diferencias de hora, siete ausencias, dos supresiones expresas y cuatro exclusiones semanales. Las otras tres filas corresponden al 14014, sin fila propia en el cuadro.
+
+### Qué mostró el visor el 23 hasta las 09:20 de Madrid
+
+De [100 respuestas distintas](20261223/consultas.tsv) se obtienen [cinco comparaciones](20261223/salidas.tsv). Para el 14018 en L’Aldea, el cuadro del candidato 33718 da las 06:49, el fichero nacional las 06:40 y el visor las 06:44. Para el 14020 en L’Aldea el cuadro del 30720 y el fichero nacional dan las 10:42. El visor da las 10:52. El campo `hs` es el horario que mostraba Renfe. No permite conocer la salida efectiva ni demostrar una equivalencia de números.
+
+Las [nueve primeras respuestas](20261223/continuaciones.tsv) conservan íntegra la ficha del 18096 de la última consulta del día 22. La respuesta de las 00:45 ya no la trae. Se separan estas apariciones antes de comparar el día 23. Cuando un tren desaparece o su ficha cambia, una aparición posterior se evalúa por separado. Quedan 19 visitas sin contraste.
+
+Se necesita el último mensaje del día anterior con su huella publicada y las consultas públicas del día 23 en el formato descrito arriba. Desde `inventario` se puede reproducir la comparación de esta forma.
+
+```sh
+p=registro/tortosa-691
+PYTHONPATH=. uv run python "$p/pruebas.py"
+PYTHONPATH=. uv run python "$p/comparar.py" /ruta/al/cuadro.pdf --edicion 2026-12-23 | diff -u "$p/fechas.tsv" -
+PYTHONPATH=. uv run python "$p/visor.py" /ruta/a/consultas /ruta/al/cuadro.pdf /tmp/r16-2312 --hasta 2026-12-23T09:20:00+01:00
+diff -ru "$p/20261223" /tmp/r16-2312
+```

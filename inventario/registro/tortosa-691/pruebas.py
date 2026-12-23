@@ -1,12 +1,57 @@
 """Controles de la correspondencia por sentido y de las visitas a L'Aldea."""
 
 import unittest
+from datetime import date, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from visor import A, T, U, V, dictamen, salidas
+from comparar import EDICION_23, INICIO, edicion_23
+from visor import A, T, U, V, continuaciones, dia_consulta, dictamen, mensajes, salidas
 
 
 def estacion(codigo, hora):
     return {"p": codigo, "hs": hora}
+
+
+class Ediciones(unittest.TestCase):
+    def test_fecha_de_madrid_incluso_si_la_consulta_esta_en_utc(self):
+        for hora, fecha in (
+            ("2026-12-22T22:59:59+00:00", INICIO),
+            ("2026-12-22T23:00:00+00:00", EDICION_23),
+            ("2026-12-23T23:59:59+01:00", date(2026, 12, 23)),
+        ):
+            with self.subTest(hora=hora):
+                self.assertEqual(dia_consulta(datetime.fromisoformat(hora)), fecha)
+
+    def test_rechaza_fecha_sin_huso_y_edicion_desconocida(self):
+        for hora in ("2026-12-22T17:00:00", "2026-12-23T23:00:00+00:00"):
+            with self.subTest(hora=hora), self.assertRaises(ValueError):
+                dia_consulta(datetime.fromisoformat(hora))
+
+    def test_no_toma_datos_del_dia_anterior_ni_del_futuro(self):
+        with TemporaryDirectory() as d:
+            for nombre in ("20261222-195400", "20261223-080001"):
+                (Path(d) / f"pasos-ld-{nombre}.json").write_text("{}")
+            hasta = datetime.fromisoformat("2026-12-23T08:00:00+01:00")
+            self.assertEqual(list(mensajes(Path(d), hasta)), [])
+
+    def test_separa_la_continuacion_pero_acepta_el_tren_del_nuevo_dia(self):
+        dato = {"idTren": "18096", "estaciones": [estacion(A, "21:14")]}
+        anterior = {"18096": dato}
+        self.assertEqual(continuaciones(anterior, [dato.copy()]), anterior)
+        cambio = dict(dato, secuencia=[1])
+        self.assertEqual(continuaciones(anterior, [cambio]), {})
+        ausente = continuaciones(anterior, [])
+        self.assertEqual(continuaciones(ausente, [dato]), {})
+
+    def test_exige_los_dos_originales_por_huella(self):
+        nacional, regional = edicion_23()
+        self.assertEqual(nacional.name, "google_transit_av_ld_md_2026-12-23.zip")
+        self.assertEqual(regional.name, "rodalies_2026-12-23.zip")
+        with patch.object(Path, "read_bytes", return_value=b"otro"):
+            with self.assertRaisesRegex(ValueError, "Ha cambiado"):
+                edicion_23()
 
 
 class Cruce(unittest.TestCase):

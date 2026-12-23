@@ -1,5 +1,6 @@
 """Cotejo por día del cuadro de Navidad y la oferta de Renfe. No atribuye identidades por hora."""
 
+import argparse
 import csv
 import hashlib
 import re
@@ -89,14 +90,63 @@ def extraer(renfe, local, fecha, numero):
     return [(c.stop, hhmm(c.departure if c is not tren.calls[-1] else c.arrival)) for c in paradas]
 
 
-def main(path):
-    datos = filas(path)
+EDICION_23 = date(2026, 12, 23)
+ORIGINALES_23 = {
+    "renfe-20261223/originales/google_transit_av_ld_md_2026-12-23.zip": (
+        "85f292039b52c73ec7b92a1f655c80a9ea23ec89ed108a8a90899f319727a6b1"
+    ),
+    "regionales-20261223/originales/rodalies_2026-12-23.zip": (
+        "be8702dc23b554f0cccd5c92c5c65a0333e8cc560cf9e214c8f7e59040d07864"
+    ),
+}
+
+
+def edicion_23():
+    archivos = []
+    for nombre, sha in ORIGINALES_23.items():
+        archivo = Path(__file__).resolve().parents[1] / nombre
+        if hashlib.sha256(archivo.read_bytes()).hexdigest() != sha:
+            raise ValueError(f"Ha cambiado {nombre}")
+        archivos.append(archivo)
+    return tuple(archivos)
+
+
+def edicion_22():
+    nacional = (
+        Path(__file__).resolve().parents[1]
+        / "renfe-20261222/originales/google_transit_av_ld_md_2026-12-22.zip"
+    )
+    regional = FUENTES / "rodalies_2026-12-18.zip"
+    for archivo, sha in (
+        (nacional, "a83acae490ceb152d58da573d56558cc31be3d94bcd46dce9c99ab665e2c402e"),
+        (regional, "900f48a050bcb5bcbf40df970713af0d8274a442d5cc564ebbe16d44d0919711"),
+    ):
+        if hashlib.sha256(archivo.read_bytes()).hexdigest() != sha:
+            raise ValueError(f"Ha cambiado {archivo.name}")
+    return nacional, regional
+
+
+def calendario(nacional, regional):
     renfe = fuente(
         "renfe",
-        "google_transit_av_ld_md_2026-12-20.zip",
+        nacional,
         set(PAREJAS.values()) | {"18084", "18189", "14014"},
     )
-    local = fuente("rodalies", "rodalies_2026-12-18.zip", set(PARTES.values()))
+    local = fuente("rodalies", regional, set(PARTES.values()))
+    return renfe, local
+
+
+def main(path, edicion=None):
+    datos = filas(path)
+    if edicion == EDICION_23:
+        primera = calendario(*edicion_22())
+        resto = calendario(*edicion_23())
+    elif edicion is None:
+        primera = resto = calendario(
+            "google_transit_av_ld_md_2026-12-20.zip", "rodalies_2026-12-18.zip"
+        )
+    else:
+        raise ValueError(f"Edición no contrastada: {edicion}")
     tabla = csv.writer(sys.stdout, quoting=csv.QUOTE_ALL, delimiter="\t", lineterminator="\n")
     tabla.writerow(
         [
@@ -111,6 +161,7 @@ def main(path):
     )
     for d in range((FIN - INICIO).days + 1):
         fecha = INICIO + timedelta(days=d)
+        renfe, local = primera if fecha == INICIO else resto
         for impreso, numero in sorted(PAREJAS.items()):
             ref = datos[impreso]
             estaciones = extraer(renfe, local, fecha, numero)
@@ -150,4 +201,8 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cuadro", type=Path)
+    parser.add_argument("--edicion", type=date.fromisoformat, choices=[EDICION_23])
+    args = parser.parse_args()
+    main(args.cuadro, args.edicion)

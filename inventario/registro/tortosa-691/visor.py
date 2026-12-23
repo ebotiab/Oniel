@@ -9,9 +9,22 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from comparar import INICIO, PAREJAS, PARTES, A, T, U, V, extraer, filas, fuente
+from comparar import (
+    EDICION_23,
+    INICIO,
+    PAREJAS,
+    PARTES,
+    A,
+    T,
+    U,
+    V,
+    edicion_22,
+    edicion_23,
+    extraer,
+    filas,
+    fuente,
+)
 
-CARPETA = Path(__file__).resolve().parent
 ORIGEN = "https://tiempo-real.largorecorrido.renfe.com/renfe-visor/trenesConEstacionesLD.json"
 ZONA = ZoneInfo("Europe/Madrid")
 CANDIDATOS = {
@@ -21,9 +34,19 @@ CANDIDATOS = {
 }
 
 
+def dia_consulta(hasta):
+    if hasta.utcoffset() is None:
+        raise ValueError("Se necesita el huso horario de la última consulta")
+    dia = hasta.astimezone(ZONA).date()
+    if dia not in {INICIO, EDICION_23}:
+        raise ValueError(f"No se ha contrastado la edición del {dia}")
+    return dia
+
+
 def mensajes(origen, hasta):
+    dia = dia_consulta(hasta)
     vistos = set()
-    for path in sorted(origen.glob(f"pasos-ld-{INICIO:%Y%m%d}-*.json")):
+    for path in sorted(origen.glob(f"pasos-ld-{dia:%Y%m%d}-*.json")):
         fecha = datetime.strptime(path.stem[9:], "%Y%m%d-%H%M%S").replace(tzinfo=ZONA)
         if fecha > hasta:
             continue
@@ -43,9 +66,28 @@ def mensajes(origen, hasta):
             continue
         vistos.add(digest)
         data = json.loads(raw)
-        if datetime.fromisoformat(data["fechaActualizacion"]).date() != INICIO:
+        if datetime.fromisoformat(data["fechaActualizacion"]).date() != dia:
             raise ValueError("Fecha distinta en la fuente")
         yield (fecha.isoformat(), data["fechaActualizacion"], digest), data["trenes"]
+
+
+def anteriores(origen):
+    """Última observación del 22, con la huella ya publicada."""
+    with Path(__file__).with_name("consultas.tsv").open() as archivo:
+        ultima = list(csv.DictReader(archivo, delimiter="\t"))[-1]
+    fecha = datetime.fromisoformat(ultima["consulta_madrid"])
+    if dia_consulta(fecha) != INICIO:
+        raise ValueError("Se necesita el último mensaje del día anterior")
+    ruta = origen / f"pasos-ld-{fecha:%Y%m%d-%H%M%S}.json"
+    datos = ruta.read_bytes()
+    if hashlib.sha256(datos).hexdigest() != ultima["sha256"]:
+        raise ValueError(f"No se puede cotejar {ruta.name}")
+    return {t["idTren"]: t for t in json.loads(datos)["trenes"] if t["idTren"] in CANDIDATOS}
+
+
+def continuaciones(previos, trenes):
+    """Solo persisten los registros sin cambio y sin hueco entre observaciones válidas."""
+    return {t["idTren"]: t for t in trenes if previos.get(t["idTren"]) == t}
 
 
 def salidas(numero, estaciones):
@@ -65,15 +107,18 @@ def salidas(numero, estaciones):
         yield (numero, codigo, visita), entry["hs"]
 
 
-def horarios(pdf):
+def horarios(pdf, dia):
     calendario = filas(pdf)
-    original = (
-        CARPETA.parent / "renfe-20261222" / "originales" / "google_transit_av_ld_md_2026-12-22.zip"
-    )
+    if dia == EDICION_23:
+        original, regional = edicion_23()
+    elif dia == INICIO:
+        original, regional = edicion_22()
+    else:
+        raise ValueError(f"No se ha contrastado la edición del {dia}")
     renfe = fuente("renfe", original, set(CANDIDATOS))
-    local = fuente("rodalies", "rodalies_2026-12-18.zip", set(PARTES.values()))
+    local = fuente("rodalies", regional, set(PARTES.values()))
     for numero, papel in CANDIDATOS.items():
-        paradas = extraer(renfe, local, INICIO, numero)
+        paradas = extraer(renfe, local, dia, numero)
         if not paradas:
             continue
         ids = [s for s, _ in paradas]
@@ -121,13 +166,22 @@ def main():
     parser.add_argument("salida", type=Path)
     parser.add_argument("--hasta", type=datetime.fromisoformat, required=True)
     arg = parser.parse_args()
-    base = dict(horarios(arg.cuadro))
+    base = dict(horarios(arg.cuadro, dia_consulta(arg.hasta)))
     observadas = defaultdict(lambda: defaultdict(set))
     fuentes = []
+    arrastres = []
+    hoy = dia_consulta(arg.hasta)
+    previos = anteriores(arg.consultas) if hoy == EDICION_23 else {}
     for referencia, trenes in mensajes(arg.consultas, arg.hasta):
         fuentes.append(referencia)
+        if referencia[1].startswith("HTTP "):
+            continue
+        previos = continuaciones(previos, trenes)
         for t in trenes:
             n = t["idTren"]
+            if n in previos:
+                arrastres.append((referencia[0], n, referencia[2]))
+                continue
             if n not in CANDIDATOS:
                 continue
             for key, hs in salidas(n, t["estaciones"]):
@@ -144,6 +198,8 @@ def main():
             limites = (horas[0], horas[-1]) if horas else ("", "")
             salida.append((*clave, num, papel, gtfs, hora, estado, *limites, len(horas)))
     arg.salida.mkdir()
+    if hoy == EDICION_23:
+        escribir(arg.salida / "continuaciones.tsv", "consulta_madrid tren sha256", arrastres)
     escribir(arg.salida / "consultas.tsv", "consulta_madrid actualización_origen sha256", fuentes)
     escribir(
         arg.salida / "salidas.tsv",
