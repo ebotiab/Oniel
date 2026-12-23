@@ -932,3 +932,19 @@ El origen declarado es Ouigo España, [conjunto 1515 del PAN](https://nap.transp
 El horario de SNCF descargado el 22 de diciembre a las 22:31 cubre desde ese día hasta el 31 de mayo. La comparación de [ediciones por fecha y tren](ediciones_sncf.py) con el día 18 deja 2.821 circulaciones idénticas y siete con cambios en Francia. Faltan dos TER el 22 y trece el 23. La [selección de la mañana](registro/sncf-20261222/) conserva las 2.822 coincidencias que había antes de la [retirada del 86979](registro/sncf-20261222-noche/).
 
 El [contraste de las paradas](registro/sncf-20261222/paradas.json) confirma la anulación de las de Portbou y Cerbère del 86985 y el 86994 del 22. El único TER que el fichero mantiene para el 23 es el 86983 de las 13:46 y los [dos avisos de SNCF](registro/sncf-20261223/) lo anulan. La comparación de ediciones conserva el original. En el inventario operativo se descuenta una sola circulación. Por la discrepancia del 86967, los patrones de Portbou quedan pendientes de confirmar, sin afectar a los TGV del Pertús. El 459994 del 22 es un autocar y queda fuera de las circulaciones ferroviarias. El [histórico del día 18](test_ediciones_sncf.py) se comprueba por separado.
+
+## Horario de Renfe del 22 de diciembre de 2026
+
+El [contraste con la edición del 19](registro/renfe-20261222/) separa 96 altas, cinco bajas y 34 cambios. Las altas corresponden a cuatro números de autobús del plan de transporte entre Albacete y Cartagena. Se conserva su clasificación por carretera. Entre el 22 de diciembre y el 24 de enero el GTFS recoge 136 viajes en autobús por Archena. En Navidad y Año Nuevo el 11093 sale de Murcia en lugar de Cartagena. En los otros 134 viajes el plan cubre la relación completa entre Cartagena y Albacete. Las bajas afectan al 37121, al 37190 y al 37221. Los días en los que no figuran se mantienen separados de los trenes de larga distancia con los que comparten recorrido.
+
+En la [R11](navidad_r11.py) el 15862 ya parte a las 12:35. Las excepciones de Navidad del 15866 se contrastan con sus fechas de circulación hasta el 24 de enero. El inventario conserva las ediciones anteriores y aplica el relevo por fecha de servicio.
+
+## Horario de Renfe del 23 de diciembre
+
+El [cotejo con el 22](registro/renfe-20261223/) separa las 210 altas de planes alternativos de las seis diferencias ferroviarias. Se añaden los regionales de Segovia del día de Navidad y se corrige la hora del 14461 en Chilches/Xilxes del 25 al 27. El AVE 02151 del 1 de enero deja de figurar. Se mantienen los pasos de la R13 que aporta el horario regional y las excepciones de Navidad.
+
+### Relevo del GTFS regional del 23 de diciembre
+
+El [contraste de los regionales de Catalunya](registro/regionales-20261223/) abarca del 23 de diciembre al 21 de enero. El inventario conserva hasta el 22 la edición anterior. Se comprueban 50 salidas de la R11 en el periodo de Navidad, incluidas las cuatro de Nochebuena ya confirmadas en el horario regional. Queda abierta la diferencia del 15738 entre el cuadro y el fichero del 23. Se aplican las exclusiones del 25 del cuadro de la Generalitat.
+
+La R13 añade 90 circulaciones entre Lleida y Les Borges Blanques en nueve días. Se mantiene la incertidumbre de las fechas que carecen de oferta y los transbordos por carretera se excluyen del recuento ferroviario. Los siete fragmentos del 30505 de la R15 se cotejan con el 17505. La R16 incorpora 20 segundas visitas a L’Aldea entre el 17 y el 21 de enero. La edición regional ya excluye las dos salidas suprimidas por el cuadro de la R16.

@@ -4,9 +4,10 @@ from dataclasses import replace
 from datetime import date, timedelta
 
 from castelldefels import HORAS, PLAN
+from navidad_r16 import AVISO
 from r16 import por_fecha
 
-FECHAS = frozenset(date(2026, 12, 22) + timedelta(days=i) for i in range(26))
+FECHAS = frozenset(date(2026, 12, 22) + timedelta(days=i) for i in range(31))
 COMPLETOS = set(HORAS) - {"18054", "18055"}
 VILANOVA = "71700"
 FRAGMENTO = "18098"
@@ -93,7 +94,7 @@ def unir_18098(tren, anterior, segundo):
 
 def cotejar(trenes, regionales, issues):
     ofertas = por_fecha(t for t in regionales if t.number in COMPLETOS | {TREN, FRAGMENTO})
-    esperados = {(dia, n) for n in COMPLETOS | {TREN, FRAGMENTO} for dia in FECHAS}
+    esperados = {(dia, n) for n in COMPLETOS | {TREN, FRAGMENTO} for dia in FECHAS} - AVISO.keys()
     if {k for k in ofertas if k[0] not in PLAN} != esperados or any(
         (d, FRAGMENTO) in ofertas for d in PLAN
     ):

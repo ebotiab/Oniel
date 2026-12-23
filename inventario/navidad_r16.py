@@ -12,20 +12,17 @@ AVISO = {
 
 
 def navidad(trenes, locales, issues):
-    """Los dos GTFS venden la salida. El horario específico señala que no circula."""
+    """El regional del 23 confirma las dos supresiones del cuadro. El nacional sigue ofertándolas."""
     numeros = {n for _, n in AVISO}
     oferta = por_fecha(t for t in locales if t.label == "R16" and t.number in numeros)
     nacional = por_fecha(t for t in trenes if t.number in numeros)
     for k, referencia in AVISO.items():
-        for tabla in (oferta, nacional):
-            if k not in tabla:
-                raise ValueError(f"Ha cambiado el calendario de Navidad de la R16 para {k}")
-            tren = tabla[k]
-            a, b = tren.calls[0], tren.calls[-1]
-            if (a.stop, a.departure, b.stop, b.arrival) != referencia:
-                raise ValueError(f"Ha cambiado el recorrido de Navidad de la R16 para {k}")
-        if oferta[k].sequence != nacional[k].sequence:
-            raise ValueError(f"Paradas discordantes en Navidad para {k}")
+        if k not in nacional or k in oferta:
+            raise ValueError(f"Ha cambiado el calendario de Navidad de la R16 para {k}")
+        tren = nacional[k]
+        a, b = tren.calls[0], tren.calls[-1]
+        if (a.stop, a.departure, b.stop, b.arrival) != referencia:
+            raise ValueError(f"Ha cambiado el recorrido de Navidad de la R16 para {k}")
         issues["R16, trenes excluidos expresamente en Nochebuena o Navidad"] += 1
     resultado = []
     for tren in trenes:

@@ -39,13 +39,21 @@ def navidad_r11(trenes, locales, issues):
     numeros = set(AVISO) | set(BAJAS)
     regional = por_fecha(t for t in locales if t.label == "R11" and t.number in numeros)
     nacional = por_fecha(t for t in trenes if t.number in numeros)
+    # El cuadro especial de las páginas 2 y 4 manda sobre el GTFS general.
+    # El regional del 23 desplaza la supresión del 15738 al 24. Mantener el
+    # desacuerdo hasta poder contrastar su circulación con otra fuente.
+    ausentes = {(VIGILIA, "15738"), (NAVIDAD, "15850")}
     for n, esperado in BAJAS.items():
-        for oferta in (nacional, regional):
-            t = oferta[NAVIDAD, n]
-            a, b = t.calls[0], t.calls[-1]
-            if (a.stop, hora(a.departure), b.stop, hora(b.arrival)) != esperado:
-                raise ValueError(f"Revisar el día 25 el tren {n}")
+        for d in (VIGILIA, NAVIDAD):
+            k = (d, n)
+            if (k not in regional) != (k in ausentes) or k not in nacional:
+                raise ValueError(f"Revisar el día {d} el tren {n}")
+            for t in (nacional[k], regional[k]) if k in regional else (nacional[k],):
+                a, b = t.calls[0], t.calls[-1]
+                if (a.stop, hora(a.departure), b.stop, hora(b.arrival)) != esperado:
+                    raise ValueError(f"Revisar el día {d} el tren {n}")
         issues["R11, retirado expresamente en Navidad"] += 1
+    issues["R11, el 15738 falta el 24 en el regional y el 25 en el cuadro de Navidad"] += 1
     cambios = {}
     for i in range((FIN - INICIO).days + 1):
         dia = INICIO + timedelta(days=i)
@@ -59,18 +67,6 @@ def navidad_r11(trenes, locales, issues):
                 hora(b.calls[-1].arrival),
                 len(b.calls),
             )
-            if dia == VIGILIA:
-                # Dos ficheros contra el horario impreso. No se resuelve por mayoría.
-                if (
-                    propuesta == esperado
-                    or a.sequence != b.sequence
-                    or any(
-                        x.departure != y.departure for x, y in zip(a.calls, b.calls, strict=True)
-                    )
-                ):
-                    raise ValueError(f"Revisar la Nochebuena de la R11 en {n}")
-                issues["R11, Nochebuena con distinto horario impreso"] += 1
-                continue
             if (
                 propuesta != esperado
                 or b.calls[-1].stop != "71801"

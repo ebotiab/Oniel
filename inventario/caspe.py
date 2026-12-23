@@ -60,7 +60,7 @@ def versiones_de_enero(t, f, d):
     """Compara también los trenes con el mismo número y distinto horario."""
     estaciones = "71400 71307 71303 71302 71300 71211 71210 71209 71208 71207 71206 71204".split()
     if t.number == "17505":
-        fin = date(2027, 1, 16)
+        fin = date(2027, 1, 21)
         nacional = "17:35 17:45 18:11 18:19 18:34 18:48 19:01 19:11 19:23 19:33 19:42 19:58"
         regional = "17:35 17:44 18:07 18:14 18:27 18:37 18:45 18:57 19:09 19:19 19:28 19:44"
     else:

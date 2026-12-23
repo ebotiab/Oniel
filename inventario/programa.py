@@ -280,11 +280,14 @@ def rail_portion(train: Train, stops):
             else:
                 seq = without_end(seq, "71600", "79400")
                 notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
-        if (
-            train.number in {"15770", "15862", "15866", "15868"}
-            and date(2026, 12, 24) in train.dates
-        ):
-            notes.append("R11 de Nochebuena, diferencia entre el cuadro y las dos ofertas GTFS")
+        if train.number in {"15770", "15866", "15868"} and date(2026, 12, 24) in train.dates:
+            notes.append(
+                "R11 de Nochebuena, oferta regional del 23 confirmada en el cuadro de Navidad"
+            )
+        if train.number == "15738" and date(2026, 12, 24) in train.dates:
+            notes.append("R11, el 15738 falta el 24 en el regional. El cuadro lo excluye el 25")
+        if train.number == "15862" and date(2026, 12, 24) in train.dates:
+            notes.append("R11, el 24 coinciden el cuadro y los dos horarios a las 12:35")
         if train.number in {"15904", "15916", "15918"} and "79316" in train.sequence:
             notes.append("R11 a Cerbère con diferencias en las horas o el último tramo")
         if train.label == "Regional":
@@ -423,8 +426,8 @@ def patterns(downloads: Path | None = None):
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
-            grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             grouped = navidad(grouped, ficheros["rodalies"][0], issues)
+            grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             grouped = list(navidad_r11(grouped, ficheros["rodalies"][0], issues))
             reference = grouped
         elif source == "rodalies":

@@ -33,6 +33,7 @@ ALIAS = {
     "30531": "15031",
     "30542": "15042",
     "30501": "17501",
+    "30505": "17505",
     "30550": "17050",
     "30556": "17056",
     "33537": "15035",
@@ -233,7 +234,7 @@ def separar(trenes, nacionales, incidencias, comprobados):
             f = na.get((d, n))
             if (
                 f is None
-                and date(2027, 1, 7) <= d <= date(2027, 1, 16)
+                and date(2027, 1, 7) <= d <= date(2027, 1, 21)
                 and t.number in {"17501", "30501", "30550"}
             ):
                 vistos["R15 de Zaragoza sin oferta nacional desde el 7 de enero"] += 1

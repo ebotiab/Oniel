@@ -22,17 +22,18 @@ class Ordinario(TestCase):
             corregir(combine(principal, issues), regionales, issues), regionales, issues
         )
         cls.issues = Counter()
-        cls.cotejados = cotejar(cls.nacionales, regionales, cls.issues)
+        cls.calendario = navidad(cls.nacionales, regionales, cls.issues)
+        cls.cotejados = cotejar(cls.calendario, regionales, cls.issues)
         cls.casos = por_fecha(t for t in cls.cotejados if t.number in COMPLETOS | {"18096"})
         cls.regional = por_fecha(
             t for t in regionales if t.number in COMPLETOS | {"18096", "18098"}
         )
 
     def test_mismo_servicio_sin_extender_las_fechas(self):
-        self.assertEqual(len(FECHAS), 26)
-        self.assertEqual(sum(1 for d, n in self.casos if d in FECHAS and n in COMPLETOS), 572)
+        self.assertEqual(len(FECHAS), 31)
+        self.assertEqual(sum(1 for d, n in self.casos if d in FECHAS and n in COMPLETOS), 680)
         self.assertEqual(
-            self.issues["18098, continuación del 18096 con salida de Vilanova a las 23:02"], 26
+            self.issues["18098, continuación del 18096 con salida de Vilanova a las 23:02"], 31
         )
         self.assertFalse(
             any(
@@ -40,8 +41,8 @@ class Ordinario(TestCase):
                 for t in resto(self.regionales)
             )
         )
-        self.assertEqual(max(FECHAS), date(2027, 1, 16))
-        for dia in FECHAS | {date(2027, 1, 17), date(2027, 1, 24)}:
+        self.assertEqual(max(FECHAS), date(2027, 1, 21))
+        for dia in FECHAS | {date(2027, 1, 22), date(2027, 1, 24)}:
             t = self.casos[dia, "18096"]
             self.assertEqual(t.sequence.count("65402"), 2 if dia in FECHAS else 1)
             c = t.calls[t.sequence.index("71700")]
@@ -63,7 +64,7 @@ class Ordinario(TestCase):
             with self.assertRaises(ValueError):
                 unir_18098(t, a, r)
         with self.assertRaises(ValueError):
-            cotejar(self.nacionales, [x for x in self.regionales if x is not b], Counter())
+            cotejar(self.calendario, [x for x in self.regionales if x is not b], Counter())
 
     def test_segundos_y_permisos_urbanos(self):
         d = min(FECHAS)
@@ -78,8 +79,8 @@ class Ordinario(TestCase):
             with self.assertRaises(ValueError):
                 verificar_oferta(replace(t, calls=(*t.calls[:i], c, *t.calls[i + 1 :])), local)
 
-    def test_navidad_excluye_dos_fechas_sin_afectar_a_las_otras_50_salidas(self):
-        salidas = navidad(self.cotejados, self.regionales, Counter())
+    def test_navidad_excluye_dos_fechas_sin_afectar_a_las_otras_60_salidas(self):
+        salidas = navidad(self.nacionales, self.regionales, Counter())
         dias = por_fecha(t for t in salidas if t.number in {"18120", "18135"})
         self.assertEqual(
             {k for k in dias if k[0] in FECHAS},
@@ -90,15 +91,21 @@ class Ordinario(TestCase):
             {k for k in dias if k[0] not in FECHAS},
             {
                 k
-                for k in por_fecha(t for t in self.cotejados if t.number in {"18120", "18135"})
+                for k in por_fecha(t for t in self.nacionales if t.number in {"18120", "18135"})
                 if k[0] not in FECHAS
             },
         )
 
     def test_si_el_gtfs_se_corrige_o_cambia_de_hora_hace_falta_revisar_el_aviso(self):
         dia = date(2026, 12, 25)
-        tren = next(t for t in self.cotejados if t.number == "18120" and dia in t.dates)
+        tren = next(t for t in self.nacionales if t.number == "18120" and dia in t.dates)
+        with self.assertRaisesRegex(ValueError, "Navidad"):
+            navidad(
+                self.nacionales,
+                [*self.regionales, replace(tren, dates={dia}, label="R16")],
+                Counter(),
+            )
         for otro in (replace(tren, dates=tren.dates - {dia}), replace(tren, calls=tren.calls[1:])):
-            modificados = [otro if t is tren else t for t in self.cotejados]
+            modificados = [otro if t is tren else t for t in self.nacionales]
             with self.assertRaisesRegex(ValueError, "Navidad"):
                 navidad(modificados, self.regionales, Counter())

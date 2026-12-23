@@ -39,7 +39,9 @@ class RegionalPortbou(unittest.TestCase):
         )
 
     def test_la_vuelta_no_se_duplica(self):
-        self.comprobar(self.regional, self.national, (16,), 99, 20, 29, 169, (13, 14, 16))
+        self.comprobar(
+            self.regional, self.national, (16,), 114, 24, 29, 192, (13, 14, 16, 17, 18, 19, 20, 21)
+        )
 
     def comprobar(
         self,

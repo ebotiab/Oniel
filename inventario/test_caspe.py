@@ -72,8 +72,9 @@ class CuadroDeCaspe(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cuadro"):
             versiones_de_enero(largo, largo, dia)
         versiones_de_enero(regional, largo, date(2027, 1, 15))
-        versiones_de_enero(regional, largo, date(2027, 1, 16))
+        for d in range(16, 22):
+            versiones_de_enero(regional, largo, date(2027, 1, d))
         with self.assertRaisesRegex(ValueError, "Nueva versión"):
-            versiones_de_enero(regional, largo, date(2027, 1, 17))
+            versiones_de_enero(regional, largo, date(2027, 1, 22))
         with self.assertRaisesRegex(ValueError, "paradas"):
             versiones_de_enero(replace(regional, calls=regional.calls[1:]), largo, dia)
