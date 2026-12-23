@@ -1,0 +1,153 @@
+{
+  "commit": "751bb0f5f9df3c00b6c2649e149e51a2de2a5e05",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T02:11:35+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T01:20:45.927Z",
+    "fin": "2026-12-23T01:21:43.310Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 929,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/pamplona-altsasu",
+        "identificador": "esquema",
+        "t": 2505,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/pamplona",
+        "identificador": "detalle-nodo",
+        "t": 2165,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:pamplona:uharte-arakil",
+        "identificador": "detalle-tramo",
+        "t": 2668,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:bif-km-231-5:altsasu",
+        "identificador": "detalle-tramo",
+        "t": 3080,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu",
+        "identificador": "detalle-tramo",
+        "t": 2696,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/pamplona/altsasu",
+        "identificador": "recorrido",
+        "t": 2761,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/altsasu/pamplona",
+        "identificador": "recorrido",
+        "t": 3680,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 3,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 72
+  },
+  "movil": {
+    "inicio": "2026-12-23T01:21:43.475Z",
+    "fin": "2026-12-23T01:22:48.275Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 566,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/pamplona-altsasu",
+        "identificador": "esquema",
+        "t": 4276,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/pamplona",
+        "identificador": "detalle-nodo",
+        "t": 4923,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:pamplona:uharte-arakil",
+        "identificador": "detalle-tramo",
+        "t": 2920,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:bif-km-231-5:altsasu",
+        "identificador": "detalle-tramo",
+        "t": 2256,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu",
+        "identificador": "detalle-tramo",
+        "t": 2781,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/pamplona/altsasu",
+        "identificador": "recorrido",
+        "t": 2292,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/altsasu/pamplona",
+        "identificador": "recorrido",
+        "t": 2844,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 64
+  }
+}

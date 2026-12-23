@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 01:52 en Madrid
+## Corte del 23 de diciembre de 2026 a las 02:22 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 12 a 60 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 11 a 58 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-136/ejes.tsv) y las [familias de recorridos](preparacion-117/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-137/ejes.tsv) y las [familias de recorridos](preparacion-118/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,12 +42,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 132 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 133 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 745–3.542 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 703–3.423 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -926,3 +926,9 @@ Van 164 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 ### Edición de Renfe del día 23
 
 El [nuevo horario](renfe-20261223) exige comprobar por separado el relevo de la edición del 22. Con [#765](https://github.com/ebotiab/Oniel/issues/765) quedan 16 entregas identificadas. Los intervalos entre las últimas 20 entregas sitúan la cola entre 672 y 1.904 minutos. La muestra aún no cambia. El intervalo total incluye las comprobaciones del inventario y los demás trabajos pendientes.
+
+### el enlace de la 710 en Pamplona
+
+Desde las 03:16:00 hasta el [último control en producción](751bb0f/) a las 02:22:48 transcurrieron 2826 min 48 s. Desde el último control de la entrega anterior a las 01:39:50 transcurrieron 42 min 58 s. La [PR #764](https://github.com/ebotiab/Oniel/pull/764) se abrió a las 01:49:47 y se fusionó a las 01:59:42. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51212195875) y la fusión llevaron 9 min 55 s. El despliegue y su verificación ocuparon 23 min 06 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
+
+Van 165 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 27 s en 150 ciclos de servidor. Entre entregas de datos hubo 133 intervalos con una mediana de 42 min 58 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 15 entregas separadas. Sus turnos ocuparían entre 630 y 1785 minutos dentro de la estimación. La llegada desde Castejón y la salida hacia Altsasu comparten la misma posición en Pamplona. En Altsasu los andenes de la 710 y la 100 tienen posiciones distintas dentro de la misma estación. La parada de la 710 en Pamplona es común a la llegada desde Castejón y la salida hacia Altsasu. En Altsasu el Intercity de Barcelona llega a su andén por la 710.

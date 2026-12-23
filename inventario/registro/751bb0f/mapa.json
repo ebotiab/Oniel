@@ -1,0 +1,32 @@
+{
+  "commit": "751bb0f5f9df3c00b6c2649e149e51a2de2a5e05",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Verificar los enlaces de la 710 en Navarra En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/pamplona-altsasu",
+      "comprobado": "2026-12-23T01:16:09.329Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        24882,
+        25752,
+        26471
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/pamplona-altsasu",
+      "comprobado": "2026-12-23T01:16:31.033Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9678,
+        19873,
+        20900
+      ],
+      "errores": 0
+    }
+  ]
+}
