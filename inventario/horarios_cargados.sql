@@ -22,7 +22,11 @@ WITH pasos AS NOT MATERIALIZED (
 ), dias AS (
     SELECT sd.*
     FROM service_dates sd JOIN ediciones d ON sd.dataset_id = d.id
-    WHERE (d.prioridad = 1 OR (d.source_id IN ('renfe-gtfs-av-ld-md', 'sncf-horarios-abiertos', 'cp-raiano') AND d.retrieved_on >= DATE '2026-12-16'))
+    WHERE (d.prioridad = 1
+        OR (d.source_id IN ('renfe-gtfs-av-ld-md', 'sncf-horarios-abiertos', 'cp-raiano')
+            AND d.retrieved_on >= DATE '2026-12-16')
+        -- Ouigo terminó su primera oferta el 12. La siguiente empieza el 15.
+        OR d.id = 'ouigo-gtfs-nap-2026-11-12')
       AND sd.service_date BETWEEN d.valid_from AND d.valid_to
       AND NOT EXISTS (
           SELECT FROM ediciones e WHERE e.source_id = d.source_id AND e.prioridad < d.prioridad

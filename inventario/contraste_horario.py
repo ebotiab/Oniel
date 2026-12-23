@@ -399,6 +399,18 @@ def declared(coverage):
                 if edition_date >= renfe["retrieved_on"]:
                     raise ValueError(f"Fecha de relevo incorrecta en {label}")
                 result[f"renfe-gtfs-av-ld-md-{edition_date}"] = record["sha256"]
+    ouigo = editions.get("ouigo-gtfs-nap")
+    if ouigo and ouigo["retrieved_on"] > "2026-11-12":
+        # La edición histórica no llega al comienzo de la nueva.
+        refs = json.loads((ROOT / "fuentes.json").read_text())
+        if (
+            ouigo["id"] != "ouigo-gtfs-nap-2026-12-22"
+            or ouigo["retrieved_on"] != refs["ouigo"]["consulta"]
+            or ouigo["valid_from"] != refs["ouigo"]["desde"]
+            or ouigo["sha256"] != refs["ouigo"]["sha256"]
+        ):
+            raise ValueError("Revisar el relevo de Ouigo")
+        result["ouigo-gtfs-nap-2026-11-12"] = refs["ouigo-20261112"]["sha256"]
     cp = editions.get("cp-raiano")
     if cp and cp["retrieved_on"] > "2026-12-16":
         # El GTFS portugués no trae Badajoz. Las huellas identifican los extractos
@@ -463,6 +475,11 @@ def load_services(path, latest):
                 day if i else None,
                 days[i + 1] if i + 1 < len(days) else None,
             )
+    if "ouigo-gtfs-nap-2026-12-22" in latest:
+        # Intervalos disjuntos. El histórico no se extiende hasta el relevo.
+        shared["ouigo-gtfs-nap"] = "ouigo"
+        windows["ouigo-gtfs-nap-2026-11-12"] = ("ouigo-gtfs-nap", None, "2026-12-13")
+        windows["ouigo-gtfs-nap-2026-12-22"] = ("ouigo-gtfs-nap", "2026-12-15", None)
     for line in path.read_text().splitlines():
         obj = json.loads(line)
         operator = obj["operador"]

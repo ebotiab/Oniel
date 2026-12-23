@@ -230,6 +230,49 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             read([row, row])
 
+    def test_ouigo_conserva_el_historico_y_deja_sin_cubrir_el_13_y_el_14(self):
+        old = "ouigo-gtfs-nap-2026-11-12"
+        current = {
+            "id": "ouigo-gtfs-nap-2026-12-22",
+            "source_id": "ouigo-gtfs-nap",
+            "retrieved_on": "2026-12-22",
+            "valid_from": "2026-12-15",
+            "sha256": "5e24e4bfbc1c4b40c8ef7e6f7e71b772481e7966bb526a7ca4e8b124e443de4a",
+        }
+        editions = declared({"datasets": [current]})
+        self.assertEqual(len(editions), 2)
+        self.assertEqual(
+            editions[old], "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638"
+        )
+        for diff in [
+            {"valid_from": "2026-12-13"},
+            {"retrieved_on": "2026-12-21"},
+            {"id": old},
+            {"sha256": editions[old]},
+        ]:
+            with self.assertRaisesRegex(ValueError, "Revisar el relevo de Ouigo"):
+                declared({"datasets": [current | diff]})
+        common = source() | {"operador": "ouigo", "fuente": current["source_id"]}
+        before = common | {
+            "edición": old,
+            "sha256": editions[old],
+            "días": ["2026-12-12"],
+            "días_originales": ["2026-12-12"],
+        }
+        after = common | {
+            "edición": current["id"],
+            "sha256": current["sha256"],
+            "días": ["2026-12-15"],
+        }
+        offers, errors = read([before, after], editions)
+        self.assertFalse(errors)
+        self.assertEqual({day for _, _, day in offers}, {"2026-12-12", "2026-12-15"})
+        for day in ("2026-12-13", "2026-12-14"):
+            with self.assertRaisesRegex(ValueError, "mal asignadas"):
+                read([before | {"días": [day], "días_originales": [day]}, after], editions)
+            with self.assertRaisesRegex(ValueError, "anticipada"):
+                read([before, after | {"días": [day]}], editions)
+
     def test_un_viaje_puede_repetirse_si_las_ediciones_se_relevan(self):
         for key, operator in [
             ("renfe-gtfs-av-ld-md", "renfe"),

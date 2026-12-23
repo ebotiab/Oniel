@@ -230,7 +230,7 @@ def inputs(base=ROOT, downloads=None):
                 if name.startswith(source + "-")
                 and len(name) == len(source) + 9
                 and name[-8:].isdigit()
-                and source in {"renfe", "rodalies", "sncf"}
+                and source in {"renfe", "rodalies", "sncf", "ouigo"}
             ),
             reverse=True,
         )

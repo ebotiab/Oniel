@@ -66,15 +66,17 @@
     "desde": "2026-12-17"
   },
   "ouigo": {
-    "archivo": "../backend/data/raw/ouigo/gtfs_ouigo_2026-11-12.zip",
+    "archivo": "registro/horarios-20261222/ouigo_2026-12-21_0920.zip",
     "autor": "Ouigo España (PAN 1515)",
     "ficha": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
     "licencia": "Licencia de datos abiertos del Ministerio de Transportes y Movilidad Sostenible",
     "condiciones": "https://nap.transportes.gob.es/licencia-datos",
-    "origen": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
-    "descarga": "2026-11-12",
-    "consulta": "2026-12-16",
-    "sha256": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638"
+    "origen": "https://raw.githubusercontent.com/elguardagujas/ouigo-gtfs-archive/236c6c289da67c0a8b687d7c25aadcec90b606ef/data/ouigo_2026-12-21_09-20.zip",
+    "descarga": "2026-12-22",
+    "consulta": "2026-12-22",
+    "sha256": "5e24e4bfbc1c4b40c8ef7e6f7e71b772481e7966bb526a7ca4e8b124e443de4a",
+    "desde": "2026-12-15",
+    "uso": "Copia del archivo de elguardagujas del 21 de diciembre. Desde el 22 coincide con las copias del mismo día en las 8.728 circulaciones. El 13 y el 14 quedan fuera de ambas ediciones."
   },
   "iryo": {
     "archivo": "../backend/data/raw/iryo/gtfs_iryo_no_oficial_2026-11-18.zip",
@@ -13022,5 +13024,16 @@
     "consulta": "2026-12-21T03:58:32+01:00",
     "sha256": "1391fadfc7d046fd5191cafe4ad8fc5b67037e4410a7955705eca16f633f09fb",
     "archivo": "originales/osm-acceso-alacant-16801769_2026-12-21.json.gz"
+  },
+  "ouigo-20261112": {
+    "archivo": "../backend/data/raw/ouigo/gtfs_ouigo_2026-11-12.zip",
+    "autor": "Ouigo España (PAN 1515)",
+    "ficha": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
+    "licencia": "Licencia de datos abiertos del Ministerio de Transportes y Movilidad Sostenible",
+    "condiciones": "https://nap.transportes.gob.es/licencia-datos",
+    "origen": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
+    "descarga": "2026-11-12",
+    "consulta": "2026-12-16",
+    "sha256": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638"
   }
 }
