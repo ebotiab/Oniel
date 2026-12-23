@@ -1,0 +1,202 @@
+[
+  {
+    "hora": "2026-12-23T07:46:17+01:00",
+    "actualización": "07:46",
+    "origen": "Perpignan",
+    "directos": [
+      [
+        "07:55",
+        "08:44"
+      ],
+      [
+        "08:54",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": true,
+    "sha256_texto": "3a356d857629df2d30bcbd70ec92d92b01c5539db056aa058fc0547918acaf03"
+  },
+  {
+    "hora": "2026-12-23T07:47:04+01:00",
+    "actualización": "07:47",
+    "origen": "Perpignan",
+    "directos": [
+      [
+        "07:55",
+        "08:44"
+      ],
+      [
+        "08:54",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": true,
+    "sha256_texto": "ee7e2db848abd498aab9deb3984cd61be28e0798020ed715a863286c59fff366"
+  },
+  {
+    "hora": "2026-12-23T07:47:53+01:00",
+    "actualización": "07:47",
+    "origen": "Perpignan",
+    "directos": [
+      [
+        "07:55",
+        "08:44"
+      ],
+      [
+        "08:54",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": true,
+    "sha256_texto": "ee7e2db848abd498aab9deb3984cd61be28e0798020ed715a863286c59fff366"
+  },
+  {
+    "hora": "2026-12-23T07:48:31+01:00",
+    "actualización": "07:48",
+    "origen": "Perpignan",
+    "directos": [
+      [
+        "07:55",
+        "08:44"
+      ],
+      [
+        "08:54",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": true,
+    "sha256_texto": "4b06a49aeeb3804c5001f8d28eb7301022f8e77acb88c697132dcb0b4b04e1a8"
+  },
+  {
+    "hora": "2026-12-23T07:49:30+01:00",
+    "actualización": "07:49",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "1143f34416e688494f6aae85562a2d7e2b115b5e2481457d196168e5df577aeb"
+  },
+  {
+    "hora": "2026-12-23T08:17:37+01:00",
+    "actualización": "08:17",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "f8fce6bb4ae3f6744a8b15aed6887ae24fc4d23f6b27c55ba44d30683e819d3e"
+  },
+  {
+    "hora": "2026-12-23T08:27:24+01:00",
+    "actualización": "08:27",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "b3fb31f7f1ec6ec3b0fe057cd9dfe5ecd2ce25b798b22777a7ff70c7c188ffbb"
+  },
+  {
+    "hora": "2026-12-23T08:35:53+01:00",
+    "actualización": "08:35",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "888cc9fa33ec9a35f987da0407deb095f7c5d4dca3cfbc5d8b17e0887b86cb4d"
+  },
+  {
+    "hora": "2026-12-23T08:36:45+01:00",
+    "actualización": "08:36",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "7c73f91ed89d762910b6f8995082de63aa8efb05fc94b5236c3650cadcb6300b"
+  },
+  {
+    "hora": "2026-12-23T08:38:59+01:00",
+    "actualización": "08:38",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "eb156c44d7ff52f0956dd293ce90bcc58edf190211414a826affc58fad277f87"
+  },
+  {
+    "hora": "2026-12-23T08:40:39+01:00",
+    "actualización": "08:40",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "08:40",
+        "08:44"
+      ],
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "441c0471ae4b8b8e24a7db75854b8b615590a1da08ab15ff864c02a7fc664998"
+  },
+  {
+    "hora": "2026-12-23T08:41:26+01:00",
+    "actualización": "08:41",
+    "origen": "Cerbère",
+    "directos": [
+      [
+        "09:40",
+        "09:44"
+      ]
+    ],
+    "autocar_458867": false,
+    "sha256_texto": "c9c88bc7eea5364cb8ae19dfbf28f8c2b28ff540b52ccf08c32ac13c75cd2365"
+  }
+]

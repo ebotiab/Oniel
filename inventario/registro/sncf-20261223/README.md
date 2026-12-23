@@ -64,3 +64,24 @@ uv run --locked python "$d/evolucion.py" | diff -u "$d/dia.tsv" -
 horas=$(gzip -dc "$d/dia.json.gz" | python3 -c 'import json,sys; print(*sorted(json.load(sys.stdin)))')
 uv run --no-project --with gtfs-realtime-bindings==3.0.0 python "$d/extraer.py" "$ORIGINALES" $horas | gzip -9n | cmp "$d/dia.json.gz" -
 ```
+
+## Qué cambió a las 08:37
+
+En la consulta de las 08:35 SIRI marcó las 26 paradas del 86983 como anuladas. A las 08:37 también lo hizo GTFS-RT. Coinciden la fecha de servicio, el número, el destino y la llegada prevista a Portbou a las 13:46. El identificador completo del viaje en GTFS-RT y sus 26 paradas coinciden con la edición estática del día 22. [El cruce](supresion.py) descarta únicamente esa circulación del 23. Se conservan las otras 109 fechas de ese tren y los 644 TGV del fichero. El [resultado](supresion.json) enumera las consultas en las que coinciden ambas fuentes. Varias consultas pueden corresponder a la misma respuesta del proveedor.
+
+No se puede afirmar que ese día no hubiera TER a Portbou. En el 86967 el indicador de Cerbère cambia a `RecordedCall` en la respuesta de las 08:40:38. El de Portbou conserva `EstimatedCall` a las 08:43:49 y cambia a `RecordedCall` a las 08:45:24, sin hora real de llegada. La consulta de las 08:45 aún devuelve la respuesta de las 08:43:49. En GTFS-RT la relación añadida terminaba en Cerbère. La discrepancia queda abierta y no se añade una circulación por deducción.
+
+El [buscador de liO](https://lio-trafic-occitanie.fr/) ofrecía desde Cerbère las llegadas a Portbou de las 08:44 y 09:44. Seguía mostrando la segunda tras las 08:40. No indicaba el número de tren. A esa hora SIRI seguía dando por anuladas las doce últimas paradas del 86969. [La comparación](lio.tsv) distingue las propuestas ferroviarias directas de la combinación con el autocar 458867 desde Perpignan y de los resultados sin medio de transporte identificado. Se compara cada llegada con la hora prevista de la última consulta de tráfico iniciada en un minuto anterior. Una coincidencia de hora no identifica al tren.
+
+### Cómo comprobarlo
+
+Los datos de [la búsqueda](lio.json) son las horas, los hechos necesarios para el contraste y la huella del texto visible en la primera pantalla de resultados. La web cambia con el tiempo. Para repetir la extracción de consultas guardadas, `lio.py --capturas DIRECTORIO` lee ficheros `lio*-fichas.json` con una lista y una entrada de estado `panel`, la hora ISO con zona en `hora` y el texto en `txt`. El resumen se puede comprobar sin acceder a la web.
+
+Desde `inventario` se ejecutan estos controles con el entorno del proyecto.
+
+```bash
+d=registro/sncf-20261223
+uv run python "$d/lio.py" | diff -u "$d/lio.tsv" -
+PYTHONPATH=. uv run python "$d/supresion.py" | diff -u "$d/supresion.json" -
+PYTHONPATH=. uv run python "$d/pruebas.py"
+```
