@@ -160,8 +160,8 @@ test.describe('«Cómo citar Oniel»', () => {
     const datos = page.getByTestId('citar-datos')
     for (const o of cobertura.operators.filter((o) => o.timetable === 'cargado')) await expect(datos).toContainText(o.name)
     await expect(datos).toContainText('Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.')
-    await expect(datos).toContainText('Los horarios de Ouigo España se conservan en el histórico y no cubren la fecha de referencia.')
-    await expect(page.getByTestId('citar-ejemplo')).not.toContainText('Ouigo España')
+    // Ouigo España vuelve a tener horario en la fecha de referencia: se cita como los demás
+    await expect(datos).not.toContainText('se conservan en el histórico')
     await expect(datos).toContainText('CC BY 4.0')
     await expect(datos).toContainText('OpenStreetMap (ODbL 1.0)')
     // qué fecha poner, y un ejemplo con la dirección de una línea
@@ -170,7 +170,7 @@ test.describe('«Cómo citar Oniel»', () => {
     // los límites: quién no publica horarios y que los tiempos del comparador son estimaciones
     const limites = page.getByTestId('citar-limites')
     for (const o of cobertura.operators.filter((o) => o.timetable === 'no_publicado')) await expect(limites).toContainText(`Faltan los trenes de ${o.name}`)
-    await expect(limites).toContainText('Los recuentos del día de referencia no incluyen los trenes de Ouigo España.')
+    await expect(limites).not.toContainText('Los recuentos del día de referencia no incluyen')
     await expect(limites).toContainText('son estimaciones sin paradas ni esperas')
     await expect(limites).toContainText('no anuncia ningún corte')
   })

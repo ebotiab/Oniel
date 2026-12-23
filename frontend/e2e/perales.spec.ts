@@ -6,6 +6,7 @@ import { composeNetwork } from '../src/data/network.ts'
 import type { NetworkIndexOut, NodeServicesOut, Route, SegmentServicesOut } from '../src/data/types.ts'
 import { buildGraph, findRoutes } from '../src/routing/graph.ts'
 import { scenarioFromCode } from '../src/routing/scenario.ts'
+import { referenciaBreve } from './instantanea.ts'
 
 const perales = 'enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes'
 const atocha = 'madrid-puerta-de-atocha'
@@ -13,16 +14,19 @@ const brazos = ['lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av', 
 const este = 'lav-madrid-barcelona:bif-vallecas-av:guadalajara-yebes'
 const sur = 'lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco'
 const sentidos = [
-  { origen: 'barcelona-sants', destino: 'sevilla-santa-justa', ave: ['03940', '03942'], iryo: ['06010', '06016'], antes: ['06012', '06014', '6410'] },
-  { origen: 'sevilla-santa-justa', destino: 'barcelona-sants', ave: ['03941', '03943'], iryo: ['06013', '06017'], antes: ['06011', '06015', '6415'] },
+  { origen: 'barcelona-sants', destino: 'sevilla-santa-justa', ave: ['03940', '03942'], iryo: ['06010', '06016'], ouigo: '6412', antes: ['06012', '06014', '6410'] },
+  { origen: 'sevilla-santa-justa', destino: 'barcelona-sants', ave: ['03941', '03943'], iryo: ['06013', '06017'], ouigo: '6415', antes: ['06011', '06015', '6415'] },
 ]
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
 const referencia = '2026-12-21'
+// El Ouigo de Sevilla a Barcelona no circula el lunes de referencia; el de vuelta sí.
+const circulaOuigo = (n: string, dia: string) => dia !== '2026-12-13' && !(n === '6415' && dia === referencia)
 
-for (const { origen, destino, ave, iryo } of sentidos) {
-  test(`De ${origen} a ${destino} dos AVE evitan Atocha y dos Iryo invierten la marcha en ella`, async ({ page }) => {
+for (const { origen, destino, ave, iryo, ouigo } of sentidos) {
+  const porAtocha = circulaOuigo(ouigo, referencia) ? [...iryo, ouigo] : iryo
+  test(`De ${origen} a ${destino} dos AVE evitan Atocha y los de Iryo y Ouigo invierten la marcha en ella`, async ({ page }) => {
     await page.goto(`/recorridos/${origen}/${destino}`)
-    await expect(page.getByTestId('recorridos-resumen')).toContainText('4 trenes directos')
+    await expect(page.getByTestId('recorridos-resumen')).toContainText(`${ave.length + porAtocha.length} trenes directos`)
     const rutas = page.getByTestId('recorrido')
     const curva = rutas.first()
     const porMadrid = rutas.filter({ has: page.getByTestId('recorrido-inversion').filter({ hasText: 'Atocha' }) })
@@ -32,14 +36,14 @@ for (const { origen, destino, ave, iryo } of sentidos) {
     const porJalon = rutas.nth(1)
     await expect(porJalon).toContainText(/1\.?077,3 km/)
     await expect(porJalon).toContainText('Sin circulación')
-    await expect(porJalon.getByTestId('recorrido-trenes')).toContainText('Sin tren directo en los horarios disponibles')
+    await expect(porJalon.getByTestId('recorrido-trenes')).toContainText(`Ningún tren con paso acreditado el ${referenciaBreve}.`)
     await expect(curva).toContainText('Por el enlace de Perales del Río')
     await expect(curva).toContainText(/1\.?070,2 km/)
     await expect(porMadrid).toContainText(/1\.?090,5 km/)
     await expect(porMadrid.getByTestId('recorrido-inversion')).toContainText('Atocha')
     await expect(curva.getByTestId('recorrido-inversion')).toHaveCount(0)
-    for (const [tarjeta, numeros] of [[curva, ave], [porMadrid, iryo]] as const) {
-      await expect(tarjeta.getByTestId('recorrido-trenes')).toContainText('2 trenes directos')
+    for (const [tarjeta, numeros] of [[curva, ave], [porMadrid, porAtocha]] as const) {
+      await expect(tarjeta.getByTestId('recorrido-trenes')).toContainText(`${numeros.length} trenes directos`)
       for (const n of numeros) {
         await expect(tarjeta.locator('li').filter({ hasText: n })).toHaveCount(1)
         await expect(rutas.locator('li').filter({ hasText: n })).toHaveCount(1)
@@ -111,10 +115,10 @@ test('El paso estimado enlaza las dos líneas sin paradas en las agujas ni dupli
     }
     for (const id of ['bif-vallecas-av', 'bif-los-gavilanes']) expect(await parada(id)).toEqual([])
     const madrid = new Set((await parada(atocha)).map((p) => p.service_id))
-    for (const { origen, destino, ave, iryo, antes } of sentidos) {
+    for (const { origen, destino, ave, iryo, ouigo, antes } of sentidos) {
       const llegadas = new Map((await parada(destino)).filter((p) => p.alights).map((p) => [p.service_id, p.arrival]))
       const trenes = (await parada(origen)).filter((p) => p.boards && p.departure && p.departure < (llegadas.get(p.service_id) ?? ''))
-      const otros = date === '2026-12-11' ? antes : iryo
+      const otros = date === '2026-12-11' ? antes : circulaOuigo(ouigo, date) ? [...iryo, ouigo] : iryo
       expect(trenes.map((p) => p.train_number).sort()).toEqual([...(horarioParcial ? [] : ave), ...otros].sort())
       for (const t of trenes) {
         const sinParada = ave.includes(t.train_number)

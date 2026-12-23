@@ -27,7 +27,9 @@ function fechaCompleta(dia: string | null) {
 }
 export const fechaReferencia = fechaCompleta(cobertura.reference_date)
 export const referenciaBreve = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${cobertura.reference_date}T12:00:00Z`)).replace('.', '')
-export const validez = `${cobertura.unavailable_datasets?.length ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del ${fechaCompleta(cobertura.feed_start)} al ${fechaCompleta(cobertura.feed_end)}.`
+/** Una edición retirada o con días sin horario deja la cobertura en parcial. */
+const coberturaParcial = Boolean(cobertura.unavailable_datasets?.length || cobertura.datasets?.some((d) => d.calendar_limits?.length))
+export const validez = `${coberturaParcial ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del ${fechaCompleta(cobertura.feed_start)} al ${fechaCompleta(cobertura.feed_end)}.`
 /** El análisis de los tramos sin otro camino. */
 export const alternativas = leer<AlternativesOut>('../public/data/alternatives.json')
 
