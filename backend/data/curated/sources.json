@@ -30748,6 +30748,42 @@
       "coverage": "Regionales entre Sitges y El Prat de Llobregat. El 15021 pasa hacia Reus. El 15012, el 15022, el 17050, el 17056 y el 18096 van hacia Barcelona.",
       "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Se extraen 38 posiciones de siete regionales. Se apartan 13 muestras por la proximidad de otros tramos. En seis trenes se comprueba el paso a ambos lados de Castelldefels. Del 15011 solo consta un lado. Se conservan las horas de cabecera y consulta, separadas por algo más de una hora. Se usan el día del viaje y el orden de las posiciones.",
       "file": "raw/interrupciones/posiciones_castelldefels_2026-12-22.json"
+    },
+    {
+      "id": "renfe-asturias-valfiguer-20261223",
+      "name": "Vía de los trenes de larga distancia entre Villallana y Oviedo",
+      "publisher": "Renfe Viajeros, archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/datos",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conserva la primera fila de cada posición distinta por tren y día, con la cabecera original.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-23",
+      "coverage": "Trenes de alta velocidad y larga distancia entre Pola de Lena y Oviedo, del 1 de noviembre al 22 de diciembre de 2026.",
+      "notes": "Hacia León, 277 de los 282 pasos que se pueden situar en Villallana van junto al río y 112 de los 118 de El Padrún, por Olloniego. Hacia Oviedo, 227 de 231 desaparecen al llegar al túnel de Villallana y reaparecen al otro lado, y solo seis dejan posiciones por Olloniego. Un tren puede tomar la otra vía un día concreto. Las posiciones pueden estar ajustadas a la línea. La huella de los 53 ficheros diarios está en raw/renfe/posiciones-originales_2026-12-23.json.",
+      "file": "raw/renfe/asturias-renfe_2026-12-23.csv.gz"
+    },
+    {
+      "id": "renfe-montijo-valfiguer-20261223",
+      "name": "El Regional 17031 entre San Nicolás y La Isla",
+      "publisher": "Renfe Viajeros, archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/datos",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conserva la primera fila de cada posición distinta por tren y día, con la cabecera original.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-23",
+      "coverage": "Treinta días de circulación del 17031 de Badajoz a Cáceres, del 3 de noviembre al 22 de diciembre de 2026.",
+      "notes": "En dieciocho días las posiciones cambian de un día a otro y siguen la línea nueva (026) de extremo a extremo. En los otros doce se repiten las mismas coordenadas. Son puntos calculados que saltan a la línea antigua sin que haya enlace en ese lugar, y no se tienen en cuenta. La huella de los 53 ficheros diarios está en raw/renfe/posiciones-originales_2026-12-23.json.",
+      "file": "raw/renfe/montijo-renfe_2026-12-23.csv.gz"
+    },
+    {
+      "id": "renfe-conxo-valfiguer-20261223",
+      "name": "Los AVE 04515 y 04384 por Conxo en noviembre y diciembre",
+      "publisher": "Renfe Viajeros, archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/datos",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conserva la primera fila de cada posición distinta por tren y día, con la cabecera original.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-23",
+      "coverage": "Trenes 04515 y 04384 entre Ourense y Vilagarcía de Arousa, del 1 de noviembre al 22 de diciembre de 2026.",
+      "notes": "Los 69 viajes que se pueden situar pasan por la línea 842. En los otros 24 faltan posiciones al sur de Santiago. En ninguno entra el tren en la estación. La huella de los 53 ficheros diarios está en raw/renfe/posiciones-originales_2026-12-23.json.",
+      "file": "raw/renfe/conxo-renfe_2026-12-23.csv.gz"
     }
   ]
 }

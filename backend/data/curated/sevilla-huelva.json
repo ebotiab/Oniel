@@ -18,7 +18,7 @@
       }
     ],
     "status": "disponible",
-    "description": "Une Sevilla con Huelva: sale de Sevilla-Santa Justa hacia el norte, cruza el Guadalquivir y sigue hacia el oeste por el Aljarafe y el Condado, por Benacazón, La Palma del Condado y Niebla, hasta la estación de Huelva.\n\nEs la línea 440 de Adif, que empieza en la bifurcación Los Naranjos, al norte de Sevilla. Los primeros 6 km, de Santa Justa a esa bifurcación, son de la línea de Córdoba a Sevilla, y por ellos pasan también los regionales de Córdoba, Jaén y Extremadura. Pasada la bifurcación de Cartuja es de vía única hasta Huelva. Se abrió en 1880, y desde 2018 acaba en la estación nueva de Huelva, que sustituyó a la antigua de Huelva-Término.\n\nEn los horarios de Renfe la recorren los regionales de Sevilla a Huelva, que paran en casi todas sus estaciones, y los Intercity de Madrid a Huelva, que llegan por la alta velocidad y paran en La Palma del Condado. Los que paran en Santa Justa llegan por el cambiador de Majarabique y vuelven por Los Naranjos para seguir hacia Huelva. Para los que no paran en Sevilla queda por confirmar el acceso hasta la bifurcación de San Jerónimo. Los regionales de Zafra a Huelva solo recorren los últimos kilómetros, desde la aguja de Huelva-Mercancías. Los trenes de Cercanías de Sevilla que usan sus vías hasta Benacazón no están en los horarios cargados.",
+    "description": "Une Sevilla con Huelva: sale de Sevilla-Santa Justa hacia el norte, cruza el Guadalquivir y sigue hacia el oeste por el Aljarafe y el Condado, por Benacazón, La Palma del Condado y Niebla, hasta la estación de Huelva.\n\nEs la línea 440 de Adif, que empieza en la bifurcación Los Naranjos, al norte de Sevilla. Los primeros 6 km, de Santa Justa a esa bifurcación, son de la línea de Córdoba a Sevilla, y por ellos pasan también los regionales de Córdoba, Jaén y Extremadura. Pasada la bifurcación de Cartuja es de vía única hasta Huelva. Se abrió en 1880, y desde 2018 acaba en la estación nueva de Huelva, que sustituyó a la antigua de Huelva-Término.\n\nEn los horarios de Renfe la recorren los regionales de Sevilla a Huelva, que paran en casi todas sus estaciones, y los Intercity de Madrid a Huelva, que llegan por la alta velocidad y paran en La Palma del Condado. Los que paran en Santa Justa llegan por el cambiador de Majarabique y vuelven por Los Naranjos para seguir hacia Huelva. Los que no paran en Sevilla entran en la línea por el enlace de San Jerónimo. Los regionales de Zafra a Huelva solo recorren los últimos kilómetros, desde la aguja de Huelva-Mercancías. Los trenes de Cercanías de Sevilla que usan sus vías hasta Benacazón no están en los horarios cargados.",
     "geometry_source": {
       "source_id": "osm-relation-2424191",
       "parts": [
@@ -84,7 +84,7 @@
         "lon": -5.9684027,
         "lat": 37.4431863
       },
-      "description": "Aquí se une a la línea de Huelva un ramal que llega del cambiador de Majarabique. Está pendiente confirmar el itinerario de los trenes que no paran en Sevilla."
+      "description": "Aquí se une a la línea de Huelva el ramal que llega del cambiador de Majarabique. Lo toman los trenes de Madrid que no paran en Sevilla."
     },
     {
       "id": "bif-cartuja",
@@ -606,27 +606,31 @@
     },
     {
       "id": "huelva-sin-parada-en-sevilla",
-      "description": "Entre Córdoba y La Palma del Condado no figura Santa Justa. Desde San Jerónimo hacia Huelva el recorrido es común a los dos accesos. No se asigna el ramal sin confirmar.",
+      "description": "Entre Córdoba y La Palma del Condado no figura Santa Justa. El tren va del cambiador de Majarabique a la línea de Huelva por San Jerónimo.",
       "consecutive_stop_ids": [
         "50500",
         "43011"
       ],
       "from_stop_id": "50500",
-      "train_numbers": [
-        "02285",
-        "02384",
-        "02365"
-      ],
       "stop_mappings": {
         "50500": {
           "exits": [
             "bif-san-jeronimo"
           ],
-          "via": {
-            "line": "lav-madrid-sevilla",
-            "node": "majarabique"
-          },
-          "unconfirmed_access": true
+          "via": [
+            {
+              "line": "enlace-san-jeronimo",
+              "node": "bif-san-jeronimo"
+            },
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "bif-san-jeronimo-cambiador"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
         }
       }
     }

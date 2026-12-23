@@ -1,0 +1,226 @@
+{
+  "line": {
+    "id": "enlace-san-jeronimo",
+    "name": "Enlace de San Jerónimo",
+    "short_name": "454",
+    "sort_order": 146,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "sevilla-huelva",
+    "link_reversal_at": "sevilla-santa-justa",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 1,
+    "status": "disponible",
+    "reference_length_km": 1.375,
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Lleva del cambiador de Majarabique a la línea de Huelva sin entrar en Sevilla. Por aquí pasan los trenes entre Madrid y Huelva que no paran en Santa Justa.\n\nRenfe no publica por dónde pasan. El recorrido se deduce del tiempo de viaje. De Córdoba a La Palma del Condado el tren directo tarda 114 minutos. El que entra en Santa Justa necesita 134 sin contar la parada, en la que además cambia de sentido. De vuelta son 106 y 122.",
+    "geometry_source": {
+      "source_id": "osm-cambiador-majarabique",
+      "parts": [
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 22747879,
+          "from": [
+            -5.9609238,
+            37.4520522
+          ],
+          "to": [
+            -5.9622584,
+            37.4490108
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 1050053778,
+          "from": [
+            -5.9622584,
+            37.4490108
+          ],
+          "to": [
+            -5.9623871,
+            37.4488078
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 1050053777,
+          "from": [
+            -5.9623871,
+            37.4488078
+          ],
+          "to": [
+            -5.9625724,
+            37.4485438
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 582021175,
+          "from": [
+            -5.9625724,
+            37.4485438
+          ],
+          "to": [
+            -5.9628483,
+            37.4481715
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 582021176,
+          "from": [
+            -5.9628483,
+            37.4481715
+          ],
+          "to": [
+            -5.9679357,
+            37.4439434
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 118926819,
+          "from": [
+            -5.9679357,
+            37.4439434
+          ],
+          "to": [
+            -5.9684027,
+            37.4431863
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-san-jeronimo-cambiador",
+      "name": "Desvío a San Jerónimo",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9609238,
+        "lat": 37.4520522
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-san-jeronimo",
+      "name": "Bifurcación San Jerónimo",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9684027,
+        "lat": 37.4431863
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-san-jeronimo-cambiador",
+      "to_node": "bif-san-jeronimo",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-23",
+      "note": "La sección 044540010 de Adif es de vía única. Llega a la línea de Huelva por la misma aguja que la 458."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-san-jeronimo-cambiador",
+      "to_node": "bif-san-jeronimo",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "El mapa 4 no permite distinguir los sistemas de este ramal de los de las líneas que une."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-san-jeronimo-cambiador",
+      "to_node": "bif-san-jeronimo",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "El mapa 4 no permite distinguir los sistemas de este ramal de los de las líneas que une."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-san-jeronimo-cambiador",
+      "to_node": "bif-san-jeronimo",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "El mapa 4 no permite distinguir los sistemas de este ramal de los de las líneas que une."
+    }
+  ],
+  "stop_mappings": {
+    "50500": {
+      "exits": [
+        "bif-san-jeronimo-cambiador"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-majarabique",
+          "node": "bif-san-jeronimo-cambiador"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
+    },
+    "43011": {
+      "exits": [
+        "bif-san-jeronimo"
+      ],
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "bif-san-jeronimo"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "description": "Trenes entre Madrid y Huelva sin parada en Sevilla. Ninguna parada comercial está en el ramal.",
+    "min_node_stops": 1
+  },
+  "route_overrides": [
+    {
+      "id": "huelva-sin-parada-en-sevilla",
+      "description": "Trenes con Córdoba y La Palma del Condado seguidas en el horario.",
+      "consecutive_stop_ids": [
+        "50500",
+        "43011"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "43011"
+    }
+  ]
+}

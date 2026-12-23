@@ -1081,6 +1081,27 @@ def _via_branch_station(graph: Graph, own: list[_Step], direct: list[_Step]) -> 
     return False
 
 
+def _via_link_station(graph: Graph, own: list[_Step], direct: list[_Step]) -> bool:
+    """El enlace frente a una ida y vuelta a la estación que declara, aunque no forme triángulo.
+
+    El de San Jerónimo sale de otro enlace y se incorpora a la línea de Huelva. Sus dos brazos se
+    juntan antes de Santa Justa, así que el tren entra y sale de la estación por la misma vía.
+    """
+    if not direct or len({edge.line_id for edge, _ in direct}) != 1:
+        return False
+    station = graph.link_reversal_at.get(direct[0][0].line_id or "")
+    nodes = [n for _, n in own]
+    if station is None or nodes.count(station) != 1:
+        return False
+    at = nodes.index(station)
+    reach = 0
+    while at - reach > 0 and at + reach + 1 < len(nodes):
+        if nodes[at - reach - 1] != nodes[at + reach + 1]:
+            break
+        reach += 1
+    return reach > 0 and len(set(nodes)) == len(nodes) - reach
+
+
 def _strays(
     steps: list[_Step],
     shorter: list[_Step],
@@ -1109,6 +1130,7 @@ def _strays(
     if comparison_graph is not None and (
         _station_arms(comparison_graph, own_steps, other_steps)
         or _via_branch_station(comparison_graph, own_steps, other_steps)
+        or _via_link_station(comparison_graph, own_steps, other_steps)
     ):
         # Al comparar el enlace con su estación, se conserva el tope sobre el viaje completo.
         return _raw_length(steps) > _raw_length(shorter) * max_ratio

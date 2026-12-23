@@ -120,7 +120,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(desvio).toContainText(/encadena 2 líneas: línea convencional Madrid – Alcázar de San Juan – Córdoba hasta Manzanares y línea convencional Manzanares – Ciudad Real hasta Ciudad Real/)
     await expect(desvio).toContainText(/260,5 km frente a 170,9 km por la línea cerrada, con 64,4 km de vía única/)
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(8)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(11)
     await expect(alternativa).toContainText('688,3 km')
     await expect(alternativa).toContainText('817,0 km')
     await expect(alternativa).toContainText('440,7 km')
@@ -129,7 +129,8 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(alternativa).not.toContainText('607,0 km')
     await expect(alternativa).toContainText('638,1 km')
     await expect(alternativa).toContainText('638,8 km')
-    // Entran también dos rodeos por Extremadura con inversión en Huelva.
+    // Entran también los rodeos por Extremadura con inversión en Huelva. Tres vuelven por San Jerónimo.
+    await expect(alternativa).toContainText('761,5 km')
     await expect(alternativa).toContainText('766,9 km')
     await expect(alternativa).toContainText('767,6 km')
     await expect(alternativa).toContainText('Huelva')

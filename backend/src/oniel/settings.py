@@ -171,6 +171,7 @@ class Settings(BaseSettings):
         "pasaia-frontera-bidasoa",
         "bobadilla-el-chorro-malaga",
         "enlace-grisen",
+        "enlace-san-jeronimo",
     ]
 
 

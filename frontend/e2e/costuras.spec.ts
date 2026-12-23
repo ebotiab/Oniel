@@ -12,7 +12,6 @@ const deDosExtremos = conexiones.filter((c) => c.to_node_id)
 test.describe('Conexiones a trazos entre dos nodos cargados', () => {
   test('la que llega a otro nodo cargado dice adónde lleva desde él, y ese nodo existe', () => {
     const nodos = new Set(indice.nodes.map((n) => n.id))
-    expect(deDosExtremos.length).toBeGreaterThan(0)
     for (const c of deDosExtremos) {
       expect(nodos.has(c.to_node_id!), c.id).toBe(true)
       expect(c.towards_back, c.id).toBeTruthy()

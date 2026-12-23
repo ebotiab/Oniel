@@ -167,7 +167,12 @@ async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
                z.name AS zone_name, z.sort_order AS zone_order, z.cities AS zone_cities,
                (SELECT count(*) FROM line_nodes ln WHERE ln.line_id = l.id) AS node_count,
                l.id IN (SELECT d.itinerary_line_id FROM service_dates d
-                        WHERE d.itinerary_line_id IS NOT NULL) AS observed_passes_only,
+                        WHERE d.itinerary_line_id IS NOT NULL)
+               AND NOT EXISTS (SELECT 1 FROM segments s
+                               JOIN service_segment_passes p ON p.segment_id = s.id
+                               JOIN service_dates d USING (dataset_id, service_id)
+                               WHERE s.line_id = l.id AND d.itinerary_line_id IS NULL)
+                 AS observed_passes_only,
                (SELECT count(*) FROM segments s WHERE s.line_id = l.id) + cardinality(l.shared_segment_ids) AS segment_count,
                ARRAY(SELECT lo.operator_id FROM line_operators lo
                      WHERE lo.line_id = l.id ORDER BY lo.operator_id) AS operator_ids

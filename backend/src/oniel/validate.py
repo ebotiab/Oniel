@@ -370,6 +370,10 @@ def validate_attributes(
             problems.append(f"{line.path.name}: {error}")
             continue
         for rule in spec.route_overrides:
+            if rule.usual_source_id and rule.usual_source_id not in sources:
+                problems.append(
+                    f"{rule.id}: fuente de la vía habitual desconocida ({rule.usual_source_id})"
+                )
             for observation in rule.observations or ():
                 if observation.source_id not in sources:
                     problems.append(
@@ -817,6 +821,24 @@ def _validate_line(
                     and not o.spec.line.bypass_of
                 ]
                 common = [(o, n) for o in arms for n in o.spec.nodes if n.id in parent.nodes]
+                if not arms:
+                    # El de San Jerónimo sale de otro enlace. Su segundo brazo sigue por ese
+                    # enlace y por la línea a la que lleva.
+                    ends_beyond = {
+                        n.id
+                        for o in others
+                        if o.spec.line.link_of and o is not parent and far_node in o.nodes
+                        for n in (o.spec.nodes[0], o.spec.nodes[-1])
+                    }
+                    common = [
+                        (o, n)
+                        for o in others
+                        if o is not parent
+                        and not o.spec.line.link_of
+                        and ends_beyond & set(o.nodes)
+                        for n in o.spec.nodes
+                        if n.id == station and n.id in parent.nodes
+                    ][:1]
                 if (
                     len(common) != 1
                     or common[0][1].id != station

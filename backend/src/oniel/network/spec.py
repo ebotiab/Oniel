@@ -499,12 +499,22 @@ class RouteOverride(BaseModel):
     #: Entre estas dos bifurcaciones las fuentes no distinguen el itinerario.
     #: Se conservan las paradas del viaje y los pasos fuera de la zona dudosa.
     unresolved_between_nodes: tuple[str, str] | None = None
-    #: Sustituye el paso por un tramo con los mismos extremos, solo el día acreditado.
+    #: Sustituye el paso por un tramo con los mismos extremos, solo el día acreditado o, con
+    #: ``usual_source_id``, todos los días.
     replaces_segment: str | None = Field(default=None, min_length=1)
+    #: Vía habitual de estos números en el sentido de la secuencia, según esta fuente. En el
+    #: sentido contrario la regla no se aplica: cada sentido suele llevar su propia vía.
+    usual_source_id: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _consistent(self) -> RouteOverride:
-        if self.replaces_segment and (not self.observations or not self.trip_ids):
+        if self.usual_source_id:
+            if not self.replaces_segment or not self.train_numbers or self.observations is not None:
+                raise ValueError(
+                    f"la vía habitual {self.id} necesita el tramo que sustituye y los números de"
+                    " tren, sin observaciones por fecha"
+                )
+        elif self.replaces_segment and (not self.observations or not self.trip_ids):
             raise ValueError(f"la variante {self.id} necesita viajes y observaciones")
         for observation in self.observations or ():
             if (

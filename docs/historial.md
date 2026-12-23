@@ -158,3 +158,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #385.** Entran los ramales de Tortosa y Salou-Port Aventura, con sus empalmes en L'Aldea y Tarragona. Los regionales que invierten la marcha en Tortosa recorren dos veces cada tramo y cuentan una sola vez al simular un corte. En Salou el visor incluye la R17 y excluye la RT2 de Cercanías.
 
 - **23 de diciembre de 2026 · #310.** Entra el enlace de Grisén a Cabañas de Ebro, la línea 702 de Adif. Los Intercity de Madrid a Navarra y La Rioja tienen ya todo su recorrido en el mapa. La incidencia sigue abierta para precisar la aguja de Grisén. El detalle está en `docs/datos.md`, «Cómo se cargó el enlace de Grisén a Cabañas de Ebro».
+
+- **23 de diciembre de 2026 · #311, #365 y #607.** Entra el enlace de San Jerónimo, la línea 454 de Adif, por el que los trenes de Madrid a Huelva evitan Sevilla. Con el archivo de posiciones de Renfe se asignan además la vía de cada sentido en Olloniego y Villallana, los dos AVE de Conxo, el 17031 frente a Montijo y los regionales desviados a Sants. El detalle está en `docs/datos.md`, en los apartados de cada línea.

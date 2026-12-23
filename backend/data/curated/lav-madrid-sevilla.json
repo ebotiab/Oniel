@@ -712,26 +712,30 @@
     },
     {
       "id": "huelva-sin-parada-en-sevilla",
-      "description": "Entre Córdoba y La Palma del Condado no figura Santa Justa. Desde San Jerónimo hacia Huelva el recorrido es común a los dos accesos. No se asigna el ramal sin confirmar.",
+      "description": "Entre Córdoba y La Palma del Condado no figura Santa Justa. El tren va del cambiador de Majarabique a la línea de Huelva por San Jerónimo.",
       "consecutive_stop_ids": [
         "50500",
         "43011"
-      ],
-      "train_numbers": [
-        "02285",
-        "02384",
-        "02365"
       ],
       "stop_mappings": {
         "43011": {
           "exits": [
             "majarabique"
           ],
-          "via": {
-            "line": "sevilla-huelva",
-            "node": "bif-san-jeronimo"
-          },
-          "unconfirmed_access": true
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "majarabique"
+            },
+            {
+              "line": "enlace-san-jeronimo",
+              "node": "bif-san-jeronimo-cambiador"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-san-jeronimo"
+            }
+          ]
         }
       },
       "to_stop_id": "43011"

@@ -217,6 +217,7 @@ SPECS = [
     DATA_DIR / "curated" / "pasaia-frontera-bidasoa.json",
     DATA_DIR / "curated" / "bobadilla-el-chorro-malaga.json",
     DATA_DIR / "curated" / "enlace-grisen.json",
+    DATA_DIR / "curated" / "enlace-san-jeronimo.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

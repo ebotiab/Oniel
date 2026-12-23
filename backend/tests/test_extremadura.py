@@ -176,7 +176,6 @@ RULES = {
         "desde-plasencia-tras-navalmoral": 37,
         # con los 13 Regional Exprés que siguen a Cáceres por Cañaveral
         "desde-plasencia-tras-monfrague": 59,
-        "caceres-sin-itinerario-confirmado": 6,
         "por-guadiana": 34,
         "desde-el-molino": 16,
     },
@@ -225,14 +224,14 @@ BY_SEGMENT = {
     MADRID: [267] * 4 + [203] * 3 + [172] * 5 + [96],
     # los 13 del trazado antiguo se saltan los tres tramos de San Esteban a Casa de la Torre; por
     # el de Granja-Las Encinas a Garrovilla-Las Vegas solo pasan los 61 que no entran en Mérida
-    LAV: [113, 100, 176, 176, 189] + [207] * 3 + [55, 133, 92, 155, 189],
+    LAV: [113, 100, 176, 176, 189] + [207] * 3 + [61, 139, 98, 155, 189],
     MERIDA: [146, 198],
     OLD: [13] * 4,
 }
 #: Pasos de cada clase.
 KINDS = {
     MADRID: {"estimado": 2051, "publicado": 582},
-    LAV: {"estimado": 1999},
+    LAV: {"estimado": 2017},
     MERIDA: {"estimado": 344},
     OLD: {"estimado": 26, "publicado": 26},
 }
@@ -305,11 +304,7 @@ def resolved(
             passes, resolution = resolve_passes(
                 calls, own.nodes, segments, unresolved_between_nodes=unknown
             )
-            if line_id == LAV and trip.train_number == "17031":
-                assert resolution == "parcial"
-                assert all("no está confirmado" in p.basis for p in passes)
-            else:
-                assert resolution == "completa", trip.train_number
+            assert resolution == "completa", trip.train_number
             out[line_id].append(Resolved(trip, route.override.id if route else None, passes))
     return out
 
@@ -904,12 +899,11 @@ def test_merida_badajoz_sigue_cada_enlace_y_respeta_la_parada_en_merida(
         assert before.exit_s is not None and before.exit_s < merida.arrival_s
         assert after.enter_s is not None and after.enter_s > merida.departure_s
         assert (between in r.crossed) == ("37603" not in r.stops)
-    # 61 directos, de los que seis son variantes del 17031, sin atribución en
-    # las vías paralelas entre Granja-Las Encinas y el enlace oeste de Montijo.
+    # 61 directos, de los que seis son variantes del 17031. El archivo de posiciones lo sitúa en
+    # la línea nueva de extremo a extremo.
     direct = [r for r in lav if {"35400", "37606"} <= set(r.stops) and "37500" not in r.stops]
     assert len(direct) == 61
-    assert sum(CURVE in r.crossed for r in lav) == 55
+    assert sum(CURVE in r.crossed for r in lav) == 61
     for r in direct:
         assert {west, tail, "bif-penas-blancas:bif-granja-las-encinas"} <= set(r.crossed)
-        for seg in (CURVE, east, between):
-            assert (seg in r.crossed) == (r.trip.train_number != "17031")
+        assert {CURVE, east, between} <= set(r.crossed)

@@ -538,24 +538,6 @@
       "stop_mappings": {}
     },
     {
-      "id": "caceres-sin-itinerario-confirmado",
-      "description": "Entre Granja-Las Encinas y el enlace oeste de Montijo no está comprobado por dónde circula el regional 17031. Solo se atribuyen los dos extremos comunes al viaje sin paradas entre Badajoz y Cáceres.",
-      "consecutive_stop_ids": [
-        "37606",
-        "35400"
-      ],
-      "from_stop_id": "37606",
-      "to_stop_id": "35400",
-      "stop_mappings": {},
-      "train_numbers": [
-        "17031"
-      ],
-      "unresolved_between_nodes": [
-        "bif-granja-las-encinas",
-        "bif-montijo-oeste-026"
-      ]
-    },
-    {
       "id": "desde-plasencia-tras-navalmoral",
       "description": "Trenes de Madrid que entran en Plasencia desde Navalmoral. Recorren la vía de San Esteban a Plasencia y, si continúan a Cáceres, regresan por ella tras la parada.",
       "consecutive_stop_ids": [

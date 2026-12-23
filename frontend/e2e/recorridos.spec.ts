@@ -389,16 +389,21 @@ test.describe('Comparador de recorridos: la vista', () => {
     }
   })
 
-  test('el tren de Mérida ya encaja en el recorrido por Los Rosales y el aviso sigue en Madrid – Huelva', async ({ page }) => {
+  test('los trenes de Mérida y de Huelva encajan en alguno de los recorridos', async ({ page }) => {
     await page.goto('/recorridos/merida/sevilla-santa-justa')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(`Hay 1 tren directo en este sentido en el horario del ${referenciaBreve}.`)
     await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)
     await expect(page.getByTestId('recorrido').first()).toContainText('239,0 km')
     await page.goto('/recorridos/madrid-puerta-de-atocha/huelva')
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 2 trenes directos en este sentido')
-    // El 02494 para en Santa Justa. Del 02384 solo se conoce el acceso a la 440.
-    await expect(page.getByTestId('recorrido').first()).toContainText('1 tren directo')
-    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('De ellos, 1 no va por ninguno de estos recorridos.')
+    // El 02384 va directo por San Jerónimo. El 02494 entra en Santa Justa y cambia de sentido.
+    const recorridos = page.getByTestId('recorrido')
+    await expect(recorridos.nth(0)).toContainText('573,6 km')
+    await expect(recorridos.nth(0)).toContainText('02384')
+    await expect(recorridos.nth(1)).toContainText('587,3 km')
+    await expect(recorridos.nth(1)).toContainText('02494')
+    await expect(recorridos.nth(1).getByTestId('recorrido-inversion')).toContainText('Sevilla-Santa Justa')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)
     // donde todos los trenes directos siguen algún recorrido, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)

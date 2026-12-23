@@ -95,6 +95,39 @@ class _ParallelPass:
     source: str
 
 
+def _swap_parallel_pass(
+    passes: list[SegmentPass], path: _ParallelPass, code: str, basis: str
+) -> list[SegmentPass]:
+    """Cambia el paso por una vía al de la otra, entre los mismos extremos y a la misma hora."""
+    previous = [p for p in passes if p.segment_id == path.original]
+    if (
+        len(previous) != 1
+        or previous[0].later_passes
+        or any(p.segment_id == path.replacement for p in passes)
+    ):
+        raise ValueError(f"No hay un único paso por {path.original} en {code}")
+    # El intervalo de paso se conserva entre los mismos extremos, sin parada comercial.
+    alt = replace(previous[0], segment_id=path.replacement, basis=basis)
+    return [alt if p is previous[0] else p for p in passes]
+
+
+def _apply_usual_tracks(plans: dict[str, _TripPlan], usual: dict[str, list[_ParallelPass]]) -> None:
+    """Lleva por su vía habitual los trenes que la tienen, todos los días de su calendario."""
+    for code, paths in usual.items():
+        plan = plans.get(code)
+        if plan is None:
+            raise ValueError(f"Falta el recorrido de referencia de {code}")
+        for path in paths:
+            plan.passes = _swap_parallel_pass(
+                plan.passes,
+                path,
+                code,
+                "Vía habitual de los trenes en este sentido según las posiciones publicadas por"
+                " Renfe. Los tiempos entre paradas son estimados.",
+            )
+            plan.lines.append(path.replacement.split(":")[0])
+
+
 def _separate_observed_days(
     plans: dict[str, _TripPlan],
     feed: GtfsFeed,
@@ -132,22 +165,14 @@ def _separate_observed_days(
             sources: dict[str, str] = {}
             links = []
             for path in paths:
-                previous = [p for p in passes if p.segment_id == path.original]
-                if (
-                    len(previous) != 1
-                    or previous[0].later_passes
-                    or any(p.segment_id == path.replacement for p in plan.passes)
-                    or path.replacement in sources
-                    or path.original in sources
-                ):
+                if path.replacement in sources or path.original in sources:
                     raise ValueError(f"No hay un único paso por {path.original} en {code}")
-                # El intervalo de paso se conserva entre los mismos extremos, sin parada comercial.
-                alt = replace(
-                    previous[0],
-                    segment_id=path.replacement,
-                    basis="Itinerario por la variante según la posición publicada del tren ese día. Los tiempos entre paradas son estimados.",
+                passes = _swap_parallel_pass(
+                    passes,
+                    path,
+                    code,
+                    "Itinerario por la variante según la posición publicada del tren ese día. Los tiempos entre paradas son estimados.",
                 )
-                passes = [alt if p is previous[0] else p for p in passes]
                 sources[path.replacement] = path.source
                 links.append(path.replacement.split(":")[0])
             key = code if len(dates) == 1 else f"{code}@{day}"
@@ -387,6 +412,7 @@ async def import_gtfs(
         rename_stops(feed, {r["stop_id"]: r["name"] for r in node_names})
         plans: dict[str, _TripPlan] = {}
         variants: dict[str, dict[dt.date, list[_ParallelPass]]] = {}
+        usual: dict[str, list[_ParallelPass]] = {}
         per_line: dict[str, dict[str, Any]] = {}
         unmapped: Counter[str] = Counter()
         index = TripsByStop(feed)
@@ -417,6 +443,12 @@ async def import_gtfs(
                         section.id == original for other in others for section in other.segments
                     ):
                         raise ValueError(f"Falta el tramo {original} con los extremos de {new}")
+                    if habitual := route.override.usual_source_id:
+                        usual.setdefault(trip.trip_id, []).append(
+                            _ParallelPass(original, new, habitual)
+                        )
+                        rules[route.override.id] += 1
+                        continue
                     for day, source in route.observed_sources(
                         trip, feed.service_dates.get(trip.service_id, set()), operator_id
                     ).items():
@@ -467,6 +499,7 @@ async def import_gtfs(
                 "resolution": dict(resolutions),
                 "route_overrides": dict(rules),
             }
+        _apply_usual_tracks(plans, usual)
         feed = _separate_observed_days(plans, feed, variants)
         _check_shared_runs(plans, feed)
         # Un baipás lleva los trenes que la línea de la que sale ha mandado por él.

@@ -344,7 +344,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
           <p className="suave" data-testid="recorrido-trenes">
             {suyos.length === 0 && (trenes?.faltan.length || trenes?.parciales.length)
               ? `Sin tren directo en los horarios disponibles el ${dia}.`
-              : suyos.length === 0 && enlaces.some((l) => porAcreditar.has(l.id))
+              : suyos.length === 0 && enlaces.some((l) => l.observed_passes_only)
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
           </p>
         )}

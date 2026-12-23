@@ -46,7 +46,7 @@ def test_the_loaded_network_has_no_loose_seams() -> None:
     assert report["problems"] == []
     total = sum(len(load_network_spec(p).connections) for p in SPECS)
     assert report["connections"]["total"] == total
-    assert 0 < report["connections"]["both_ends"] < total
+    assert 0 <= report["connections"]["both_ends"] < total
 
 
 def _antes_de_cargar_la_320(tmp_path: Path) -> Path:

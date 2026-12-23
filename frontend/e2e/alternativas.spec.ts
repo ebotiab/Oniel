@@ -89,10 +89,12 @@ test.describe('Tramos sin otro camino', () => {
     const grupos = detalle.locator('li')
     // Los dos billetes de enlace a Algeciras comparten plaza con los AVE a Málaga.
     // Atraviesan Adamuz una sola vez y ya no forman un grupo propio a Santa Ana.
-    // Los tres de Huelva del lunes 21 dejan la alta velocidad en Majarabique.
-    await expect(grupos).toHaveCount(12)
+    // De los tres de Huelva, dos paran en Santa Justa. El 02384 sigue por San Jerónimo
+    // y se compara el viaje entero.
+    await expect(grupos).toHaveCount(13)
     await expect(grupos.filter({ hasText: '31 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
-    await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: '2 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: 'entre Madrid-Puerta de Atocha y Huelva' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
       '35 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 5 min más (569,9 km en vez de 470,4).',
     )
@@ -119,11 +121,12 @@ test.describe('Tramos sin otro camino', () => {
     await page.getByTestId('mas-detalle').locator('summary').click()
     const grupos = page.getByTestId('tramo-alternativa-detalle').locator('li')
     // Los tres pasan por la bifurcación. Solo se asigna el acceso a Santa Justa
-    // a los dos Intercity que paran allí.
-    await expect(grupos).toHaveCount(8)
-    await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
+    // a los dos Intercity que paran allí. El otro sigue por San Jerónimo.
+    await expect(grupos).toHaveCount(9)
+    await expect(grupos.filter({ hasText: '2 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: 'entre Madrid-Puerta de Atocha y Huelva' })).toHaveCount(1)
     await expect(grupos.filter({ hasText: 'sin otro camino en las líneas cargadas.' })).toHaveCount(1)
-    await expect(grupos.filter({ hasText: 'otro camino por' })).toHaveCount(7)
+    await expect(grupos.filter({ hasText: 'otro camino por' })).toHaveCount(8)
     await expect(grupos.first()).toContainText('Córdoba – Sevilla por Palma del Río')
   })
 

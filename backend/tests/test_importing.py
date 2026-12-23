@@ -164,6 +164,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 16  # regionales cortos de Zafra
             + 15  # variantes de los regionales del Guadalquivir que no estaban en otras líneas
             + 4  # variantes que separan los días de transbordo por Haro del resto del calendario
+            + 6  # días sueltos de seis trenes de Asturias que fueron por la otra vía
             + 1  # el 38015 desde el 13 de diciembre sin un 13015 equivalente en esta edición
         )
         assert first["gtfs"][0]["trips_imported"] == expected

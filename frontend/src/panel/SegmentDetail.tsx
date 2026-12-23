@@ -40,7 +40,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
   const [alternativas, setAlternativas] = useState<AlternativesOut | null>(null)
   const apiAvailable = useApiStatus() === 'disponible'
   const line = network.lines.find((l) => l.id === segment.line_id)
-  const soloAcreditados = line?.observed_passes_only || line?.link_reversal_at
+  const soloAcreditados = line?.observed_passes_only
 
   const analysisDay = referenceDate ?? services?.date
   // Si el tramo se cortara: va aparte de la lista de trenes y, si no llega, la ficha sigue entera.
