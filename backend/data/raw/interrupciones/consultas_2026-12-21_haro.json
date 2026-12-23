@@ -1,0 +1,808 @@
+{
+  "descripcion": "Cortes de dos fines de semana entre Logroño y Miranda de Ebro. Todas las horas se expresan en la zona de Madrid.",
+  "consultado_el": "2026-12-21",
+  "consultas": [
+    {
+      "source_id": "renfe-obras-logrono-miranda",
+      "titulo": "Renfe, calendario de obras entre Logroño y Miranda de Ebro",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/11/renfe-programa-300-autobuses-por-obras-entre-logrono-miranda-de-ebro",
+      "fecha_de_la_pagina": null,
+      "hora_de_consulta": "07:50",
+      "resumen": "El programa inicial de sustituciones para 2026 incluye los días 21, 22, 28 y 29 de noviembre y 12 y 13 de diciembre.",
+      "que_aporta": "Identifica los números de tren y las plazas de Regional. El calendario se revisó posteriormente.",
+      "sha256_html": "09086b8faf3c89bf9bb33329f7429b98ec75e1469daf700a8b65cf3c3b63dfb4",
+      "original_anterior": "raw/renfe/renfe-obras_logrono_miranda_2026-11-28.html"
+    },
+    {
+      "source_id": "renfe-aviso-autobuses-logrono-miranda",
+      "titulo": "Renfe, aviso de autobuses entre Logroño y Miranda de Ebro",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro",
+      "fecha_de_la_pagina": null,
+      "hora_de_consulta": "07:44",
+      "resumen": "El aviso de autobuses conserva el 21 y 22 de noviembre y el 12 y 13 de diciembre. El 28 y 29 de noviembre quedan fuera.",
+      "que_aporta": "Fija los dos últimos fines de semana de sustitución por carretera en la vía de Haro.",
+      "sha256_html": "4e009338730afd3201cc52a34fe91f82df35a7298ed30b0dee62c3d4a0837754",
+      "original_anterior": "raw/renfe/aviso_autobuses_logrono_miranda_2026-11-28.html"
+    },
+    {
+      "source_id": "adif-aviso-obras-logrono-miranda",
+      "titulo": "Adif, aviso de obras entre Miranda de Ebro y Logroño",
+      "editor": "Adif",
+      "url": "https://www.adif.es/w/obras-miranda-de-ebro-logrono?redirect=%2Fviajeros%2Favisos",
+      "fecha_de_la_pagina": null,
+      "hora_de_consulta": "07:45",
+      "resumen": "La copia indexada indica corte los días 21 y 22 de noviembre y 12 y 13 de diciembre. La consulta directa devolvió HTTP 403.",
+      "que_aporta": "Confirma las fechas del aviso actualizado de Renfe. No se pudo comprobar el panel de circulación de esos días."
+    },
+    {
+      "source_id": "renfe-haro-2026-11-23",
+      "titulo": "Renfe, paso por Haro el 23 de noviembre de 2026",
+      "editor": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-23.csv.gz",
+      "fecha_de_la_pagina": "2026-11-23",
+      "hora_de_consulta": "07:45",
+      "resumen": "El 23 de noviembre se observan posiciones en los tres tramos entre Logroño y la aguja de Haro en los dos sentidos.",
+      "que_aporta": "Confirma la vuelta del servicio ferroviario ese día. No fija la hora exacta de apertura ni la conclusión de las obras."
+    },
+    {
+      "source_id": "renfe-haro-2026-12-14",
+      "titulo": "Renfe, paso por Haro el 14 de diciembre de 2026",
+      "editor": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-14.csv.gz",
+      "fecha_de_la_pagina": "2026-12-14",
+      "hora_de_consulta": "07:46",
+      "resumen": "El 14 de diciembre se observan posiciones en los tres tramos entre Logroño y la aguja de Haro en los dos sentidos.",
+      "que_aporta": "Confirma la vuelta del servicio ferroviario ese día. No fija la hora exacta de apertura ni la conclusión de las obras."
+    }
+  ],
+  "posiciones": {
+    "origen": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "archivos": {
+      "2026-11-21": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-21.csv.gz",
+        "sha256_gz": "36d0caa05a973f2029c5e6e2d75c061729ce82b314733591b310d45c89f90c4e",
+        "sha256_filas": "f2fc5aaf8ecab8e99a283d2c1e885000b96b1faaa1ccdc76e350a6f9462d3900",
+        "filas": 4953
+      },
+      "2026-11-22": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-22.csv.gz",
+        "sha256_gz": "ce52f94ec77d469a1a12d6cd60af948c0daaf850df270e442e0d67f01c10fd33",
+        "sha256_filas": "fd6ee02fbf76f1693b22a03b78f20a7adc468eff3d08c3cdb689471d8c54eb63",
+        "filas": 5199
+      },
+      "2026-11-23": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-23.csv.gz",
+        "sha256_gz": "c4675c14c9d071e134893f5c7b6a54437a1d72a92edddc9971058eff16696200",
+        "sha256_filas": "0f3f6f4ed9a169190aadb5a92bcce43ebf733526edb6357b6b5a540ac74c2afc",
+        "filas": 9259
+      },
+      "2026-11-28": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-28.csv.gz",
+        "sha256_gz": "f71ea660de080a2fc04c5e99e27275ec7a745e65337192ca1a9e59bde124fa27",
+        "sha256_filas": "2a8478ba15b5d5b08e085a1ae9e225d2d29448403d61e55ecfbb8d353f50215e",
+        "filas": 7458
+      },
+      "2026-11-29": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-29.csv.gz",
+        "sha256_gz": "00b5fe2192223e3fe39714eb79555c62d70369bac129209199996a8dbdb876b9",
+        "sha256_filas": "0c27406f15197bbc2044b0e78bf33a165e741bba828f4e7859a1f6b9f76267d2",
+        "filas": 7140
+      },
+      "2026-12-12": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-12.csv.gz",
+        "sha256_gz": "91da342c0fdab7ca8f8cbb080d363d5562435bc02bcdcaea536832854d109bb0",
+        "sha256_filas": "d3a91009e2838868bba4a35b0348f921be43d440c327fa086c2dd7613d1b407a",
+        "filas": 5046
+      },
+      "2026-12-13": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-13.csv.gz",
+        "sha256_gz": "591bf513f63f7e093bb52d191846a3edeaf79e44c682155522b6588a1c25383a",
+        "sha256_filas": "8c6d8de919c93819c1f8feda113556aa4d046fdb07d49fc3b5fe021fd5d6a50c",
+        "filas": 5154
+      },
+      "2026-12-14": {
+        "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-14.csv.gz",
+        "sha256_gz": "5bd5a5310610e6d6c179f4ba59698d3724cb39afab2d548beba706bb7c75e592",
+        "sha256_filas": "0020cbf3ac594f05f8dfa11b94e58374e2d5025fdec8e1960ba67d78a5e5b446",
+        "filas": 9507
+      }
+    },
+    "consulta": "21/12/2026, entre las 07:45 y las 07:47",
+    "criterio": "Dos posiciones por sección y sentido, a menos de dos metros del eje V68 y a más de 1.500 metros de los extremos. Se conserva un solo identificador por número y fecha. No se interpreta la ausencia de posiciones como prueba de interrupción.",
+    "pasos": [
+      {
+        "fecha": "2026-11-23",
+        "número": "00437",
+        "sentido": "Logroño",
+        "muestras": [
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 10415.2,
+            "posición": {
+              "received_at": "1795450156",
+              "reported_at": "1795450144",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.672787",
+              "lon": "-2.939875",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "300",
+              "speed_kmh": "85",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 1694.5,
+            "posición": {
+              "received_at": "1795450696",
+              "reported_at": "1795450692",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.63404",
+              "lon": "-2.852009",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "600",
+              "speed_kmh": "60",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3728.5,
+            "posición": {
+              "received_at": "1795451011",
+              "reported_at": "1795450999",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.60883",
+              "lon": "-2.844051",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "900",
+              "speed_kmh": "42",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 1543.0,
+            "posición": {
+              "received_at": "1795451161",
+              "reported_at": "1795451150",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.593906",
+              "lon": "-2.859408",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "900",
+              "speed_kmh": "72",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47773.8,
+            "posición": {
+              "received_at": "1795451581",
+              "reported_at": "1795451569",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.57146",
+              "lon": "-2.839216",
+              "status": "STOPPED_AT",
+              "stop_id": "81100",
+              "delay_s": "900",
+              "speed_kmh": "47",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 1586.7,
+            "posición": {
+              "received_at": "1795453891",
+              "reported_at": "1795453879",
+              "train_id": "renfe_ld:0043712026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-23",
+              "lat": "42.45911",
+              "lon": "-2.459833",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81100",
+              "delay_s": "840",
+              "speed_kmh": "87",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      },
+      {
+        "fecha": "2026-11-23",
+        "número": "00438",
+        "sentido": "Miranda de Ebro",
+        "muestras": [
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 1817.3,
+            "posición": {
+              "received_at": "1795435080",
+              "reported_at": "1795435069",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.460293",
+              "lon": "-2.462106",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "0",
+              "speed_kmh": "108",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47862.5,
+            "posición": {
+              "received_at": "1795437480",
+              "reported_at": "1795437469",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.572197",
+              "lon": "-2.839632",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "240",
+              "speed_kmh": "46",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 1951.3,
+            "posición": {
+              "received_at": "1795437915",
+              "reported_at": "1795437905",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.59598",
+              "lon": "-2.855435",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "300",
+              "speed_kmh": "245",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3565.2,
+            "posición": {
+              "received_at": "1795437975",
+              "reported_at": "1795437965",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.60737",
+              "lon": "-2.843903",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "300",
+              "speed_kmh": "88",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 4491.3,
+            "posición": {
+              "received_at": "1795438215",
+              "reported_at": "1795438205",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.643356",
+              "lon": "-2.881831",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "180",
+              "speed_kmh": "53",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 10789.5,
+            "posición": {
+              "received_at": "1795438860",
+              "reported_at": "1795438849",
+              "train_id": "renfe_ld:0043812026-11-23",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-23",
+              "lat": "42.674053",
+              "lon": "-2.944109",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "180",
+              "speed_kmh": "41",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      },
+      {
+        "fecha": "2026-11-28",
+        "número": "00438",
+        "sentido": "Miranda de Ebro",
+        "muestras": [
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 1765.6,
+            "posición": {
+              "received_at": "1795867125",
+              "reported_at": "1795867118",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.45996",
+              "lon": "-2.461668",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "0",
+              "speed_kmh": "80",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47870.1,
+            "posición": {
+              "received_at": "1795869555",
+              "reported_at": "1795869548",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.57226",
+              "lon": "-2.839669",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "300",
+              "speed_kmh": "54",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 1614.8,
+            "posición": {
+              "received_at": "1795869990",
+              "reported_at": "1795869983",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.594437",
+              "lon": "-2.858912",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "420",
+              "speed_kmh": "94",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3624.1,
+            "posición": {
+              "received_at": "1795870065",
+              "reported_at": "1795870058",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.6079",
+              "lon": "-2.843883",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "420",
+              "speed_kmh": "87",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 1721.7,
+            "posición": {
+              "received_at": "1795870320",
+              "reported_at": "1795870313",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.634193",
+              "lon": "-2.852269",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "300",
+              "speed_kmh": "89",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 10338.0,
+            "posición": {
+              "received_at": "1795870830",
+              "reported_at": "1795870824",
+              "train_id": "renfe_ld:0043812026-11-28",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-11-28",
+              "lat": "42.672523",
+              "lon": "-2.939003",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "300",
+              "speed_kmh": "53",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      },
+      {
+        "fecha": "2026-11-29",
+        "número": "00437",
+        "sentido": "Logroño",
+        "muestras": [
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 9489.8,
+            "posición": {
+              "received_at": "1795969584",
+              "reported_at": "1795969583",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.669537",
+              "lon": "-2.929481",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "1320",
+              "speed_kmh": "50",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 2209.1,
+            "posición": {
+              "received_at": "1795970004",
+              "reported_at": "1795970003",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.63689",
+              "lon": "-2.856959",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "1320",
+              "speed_kmh": "98",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3716.7,
+            "posición": {
+              "received_at": "1795970319",
+              "reported_at": "1795970318",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.608727",
+              "lon": "-2.84402",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "1860",
+              "speed_kmh": "45",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 2154.5,
+            "posición": {
+              "received_at": "1795970469",
+              "reported_at": "1795970454",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.596893",
+              "lon": "-2.853302",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "1860",
+              "speed_kmh": "189",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47826.7,
+            "posición": {
+              "received_at": "1795970814",
+              "reported_at": "1795970813",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.5719",
+              "lon": "-2.839464",
+              "status": "STOPPED_AT",
+              "stop_id": "81100",
+              "delay_s": "1800",
+              "speed_kmh": "45",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 1545.2,
+            "posición": {
+              "received_at": "1795972997",
+              "reported_at": "1795972988",
+              "train_id": "renfe_ld:0043712026-11-29",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-11-29",
+              "lat": "42.458984",
+              "lon": "-2.459357",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81100",
+              "delay_s": "1740",
+              "speed_kmh": "101",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      },
+      {
+        "fecha": "2026-12-14",
+        "número": "00437",
+        "sentido": "Logroño",
+        "muestras": [
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 10572.6,
+            "posición": {
+              "received_at": "1797264571",
+              "reported_at": "1797264566",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.67332",
+              "lon": "-2.941655",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "420",
+              "speed_kmh": "59",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 2101.6,
+            "posición": {
+              "received_at": "1797265111",
+              "reported_at": "1797265106",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.636295",
+              "lon": "-2.855924",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "420",
+              "speed_kmh": "102",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3645.2,
+            "posición": {
+              "received_at": "1797265381",
+              "reported_at": "1797265377",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.60809",
+              "lon": "-2.843896",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "960",
+              "speed_kmh": "148",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 1589.4,
+            "posición": {
+              "received_at": "1797265606",
+              "reported_at": "1797265601",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.594257",
+              "lon": "-2.859102",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "960",
+              "speed_kmh": "273",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47808.3,
+            "posición": {
+              "received_at": "1797266086",
+              "reported_at": "1797266082",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.571747",
+              "lon": "-2.839377",
+              "status": "STOPPED_AT",
+              "stop_id": "81100",
+              "delay_s": "1020",
+              "speed_kmh": "35",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 1618.5,
+            "posición": {
+              "received_at": "1797268606",
+              "reported_at": "1797268602",
+              "train_id": "renfe_ld:0043712026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043712026-12-14",
+              "lat": "42.459225",
+              "lon": "-2.460187",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81100",
+              "delay_s": "1200",
+              "speed_kmh": "51",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      },
+      {
+        "fecha": "2026-12-14",
+        "número": "00438",
+        "sentido": "Miranda de Ebro",
+        "muestras": [
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 3459.6,
+            "posición": {
+              "received_at": "1797251963",
+              "reported_at": "1797251951",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.47429",
+              "lon": "-2.466782",
+              "status": "STOPPED_AT",
+              "stop_id": "81002",
+              "delay_s": "2340",
+              "speed_kmh": "208",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000080",
+            "metros_desde_origen": 47823.0,
+            "posición": {
+              "received_at": "1797254528",
+              "reported_at": "1797254516",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.57187",
+              "lon": "-2.839445",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "81002",
+              "delay_s": "2820",
+              "speed_kmh": "37",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 1617.6,
+            "posición": {
+              "received_at": "1797255211",
+              "reported_at": "1797255206",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.594456",
+              "lon": "-2.858889",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "3120",
+              "speed_kmh": "35",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000090",
+            "metros_desde_origen": 3704.6,
+            "posición": {
+              "received_at": "1797255376",
+              "reported_at": "1797255371",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.60862",
+              "lon": "-2.843991",
+              "status": "STOPPED_AT",
+              "stop_id": "11200",
+              "delay_s": "3120",
+              "speed_kmh": "86",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 4300.0,
+            "posición": {
+              "received_at": "1797255601",
+              "reported_at": "1797255597",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.642548",
+              "lon": "-2.879769",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "3180",
+              "speed_kmh": "34",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          },
+          {
+            "tramo": "017000100",
+            "metros_desde_origen": 10771.9,
+            "posición": {
+              "received_at": "1797256291",
+              "reported_at": "1797256286",
+              "train_id": "renfe_ld:0043812026-12-14",
+              "source": "renfe_ld",
+              "trip_id": "0043812026-12-14",
+              "lat": "42.673996",
+              "lon": "-2.943909",
+              "status": "IN_TRANSIT_TO",
+              "stop_id": "11200",
+              "delay_s": "3240",
+              "speed_kmh": "44",
+              "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

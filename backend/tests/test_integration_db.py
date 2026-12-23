@@ -4028,6 +4028,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # pasos de la 276 del 19 y 20 de diciembre
             + 4  # archivo de Valfiguer en la entrada a Sants del 16 y el 19
             + 5  # cuatro llegadas y una salida de Sants con fecha comercial del 21
+            + 2  # supresión y vuelta de la parada de Haro
             + 1  # Billetes de Salamanca a Valladolid y Miranda de Ebro
             + 1  # Plazas Avant de Galicia
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
