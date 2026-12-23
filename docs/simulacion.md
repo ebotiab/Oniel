@@ -289,7 +289,7 @@ Las plazas de Regional entre Zaragoza y Miranda se venden también en los Interc
 
 Las tres agujas de Espelúy y el enlace directo aumentan el recuento en cuatro tramos. No cambia el número de pasos. Los autobuses que sustituyen al tren en el ramal de Jaén siguen fuera de la simulación.
 
-El enlace de Plasencia de Jalón suma 33 pasos ese día. Son once trenes que recorren dos tramos de ancho estándar y uno de ancho ibérico. Entre Calatayud y Tudela el comparador puede seguir por Grisén y Casetas. Se trata de un camino posible en el mapa. A los Intercity se les asigna el enlace de Plasencia, pero no se les atribuye el paso por Casetas. Queda por precisar la separación de las vías hacia Cabañas de Ebro en Grisén ([#310](https://github.com/ebotiab/Oniel/issues/310)).
+El enlace de Plasencia de Jalón suma 33 pasos ese día. Son once trenes que recorren dos tramos de ancho estándar y uno de ancho ibérico. Los mismos once trenes añaden 22 pasos por la línea de Calatayud hasta Grisén y por el enlace de Grisén a Cabañas de Ebro. Si se cierra ese enlace, el comparador puede seguir por Casetas, donde hay que invertir la marcha. Con el recorrido completo, el viaje se compara desde Madrid y no desde Cabañas. El 28 de diciembre, de los 25 trenes entre Castejón y Pamplona 21 tienen otro camino, por Burgos y Altsasu para los de Madrid; antes eran doce. En toda la red quedan 200 pasos menos sin alternativa: 12.087 de 26.023.
 
 El puesto de Íllora divide el tramo de Tocón a La Chana. Ese día pasan los mismos 25 trenes por las dos partes, 14 de ellos sin otra ruta. Al dividir el tramo se cuentan 25 pasos adicionales y se mantienen los mismos trenes.
 
@@ -352,7 +352,7 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Rampa de Pajares por Busdongo (nueve tramos, 13/11/2026) | 2 | Los dos regionales tienen otro camino por la variante. Se perdería el paso por las ocho estaciones del puerto. |
 | Palencia – Santander (línea de Palencia a Santander, la línea entera, veintiún tramos) | 13 | Ninguno. A Santander solo llega esta línea (trenes del 20 de noviembre de 2026) |
 | Zaragoza-Delicias – Logroño (diecinueve tramos) | 14 a 43 | Hay seis trenes con alternativa desde Delicias hasta la aguja de la CIM, ocho desde allí hasta Castejón y cuatro al oeste de Castejón. |
-| Castejón de Ebro – Pamplona (línea de Castejón a Pamplona, la línea entera, cinco tramos) | 28 | Trece ofertas tienen otro camino tras cargar Pamplona–Altsasu el 11/12. Quedan quince sin alternativa. |
+| Castejón de Ebro – Pamplona (línea de Castejón a Pamplona, la línea entera, cinco tramos) | 28 | Trece ofertas tienen otro camino tras cargar Pamplona–Altsasu el 11/12. Quedan quince sin alternativa. Con el enlace de Grisén son 23 y cinco. |
 | Burgos-Rosa Manzano – aguja del cambiador por la 100 | 13 | Todos tienen otro camino físico el 18/12. |
 | Enlace del cambiador de Burgos | 16 | Catorce cuentan con otro camino el 18/12. |
 | Aguja del cambiador de Burgos – aguja de Haro (tres tramos) | 29 | Veintiuno tienen otro camino el 18/12. |

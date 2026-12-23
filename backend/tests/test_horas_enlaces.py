@@ -15,7 +15,7 @@ from oniel.gtfs.trips import (
     via_legs,
 )
 from oniel.network.build import build_network
-from oniel.network.spec import StopMapping, load_feeds, load_network_spec
+from oniel.network.spec import ConnectionSpec, StopMapping, load_feeds, load_network_spec
 from oniel.sim.passes import LineNode, LineSegment, SegmentPass, StopCall, resolve_passes
 from oniel.validate import loaded_line
 
@@ -35,6 +35,24 @@ ENLACES = [
         "00757",
         "00752",
     ),
+    (
+        "aguja-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon",
+        "guadalajara-casetas",
+        "00605",
+        "00602",
+    ),
+    ("grisen", "guadalajara-casetas", "enlace-grisen", "00605", "00602"),
+    ("cabanas-de-ebro", "enlace-grisen", "zaragoza-castejon-logrono", "00605", "00602"),
+    (
+        "aguja-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon",
+        "guadalajara-casetas",
+        "00757",
+        "00752",
+    ),
+    ("grisen", "guadalajara-casetas", "enlace-grisen", "00757", "00752"),
+    ("cabanas-de-ebro", "enlace-grisen", "zaragoza-castejon-logrono", "00757", "00752"),
     ("bif-coto-da-torre", "lav-ourense-santiago", "conv-ourense-santiago", "12960", "12967"),
     ("bif-a-grandeira", "conv-ourense-santiago", "lav-ourense-santiago", "12960", "12967"),
     ("bif-angueira", "eje-atlantico", "angueira-vilagarcia", "12461", "12488"),
@@ -157,8 +175,8 @@ def test_un_solo_paso_por_la_aguja(
             assert p.exit_s is not None and q.enter_s is not None
             assert p.exit_s == pytest.approx(q.enter_s, abs=1e-6)
             if numero == "00602":
-                assert "en línea recta" in p.basis and "sin trazar" in p.basis
-                assert "en línea recta" in q.basis
+                assert "en línea recta" not in p.basis and "sin trazar" not in p.basis
+                assert "en línea recta" not in q.basis and "sin trazar" not in q.basis
             if nodo == "bif-km-231-5":
                 tramo = q if numero == ida else p
                 assert tramo.enter_s is not None and tramo.exit_s is not None
@@ -258,21 +276,43 @@ def test_las_dos_ramas_deben_estar_declaradas_y_partir_de_cada_salida() -> None:
 def test_la_referencia_exige_los_dos_extremos_de_una_conexion(
     lineas: dict[str, LoadedLine],
 ) -> None:
+    """Una conexión a trazos de prueba sustituye al enlace de Grisén entre sus dos extremos."""
     stop = "70600"
-    m = lineas["castejon-pamplona"].spec.stop_mappings[stop]
-    via = [h.model_dump() for h in m.via]
-    assert [h["node"] for h in via] == [
-        "castejon-de-ebro",
-        "aguja-plasencia-de-jalon",
-        "bif-plasencia-de-jalon",
+    trazos = ConnectionSpec.model_validate(
+        {
+            "id": "trazos",
+            "node_id": "aguja-plasencia-de-jalon",
+            "name": "Vía de prueba",
+            "towards": "Cabañas de Ebro",
+            "to_node_id": "cabanas-de-ebro",
+            "towards_back": "la aguja de Plasencia de Jalón",
+            "status": "no_cargada",
+            "sketch": [[-1.2208949, 41.7020179], [-1.1684037, 41.7883119]],
+        }
+    )
+    ramal = lineas["enlace-cambiador-plasencia-de-jalon"]
+    otras = [
+        replace(x, spec=x.spec.model_copy(update={"connections": [trazos]})) if x is ramal else x
+        for x in lineas.values()
     ]
-    assert not isinstance(via_legs(stop, m, list(lineas.values())), str)
-    assert via[0]["connection_after"] == "convencional-plasencia-de-jalon-tudela"
+    exits = ["castejon-de-ebro"]
+    via: list[dict[str, str]] = [
+        {
+            "line": "zaragoza-castejon-logrono",
+            "node": "castejon-de-ebro",
+            "connection_after": "trazos",
+        },
+        {"line": "enlace-cambiador-plasencia-de-jalon", "node": "aguja-plasencia-de-jalon"},
+        {"line": "lav-madrid-barcelona", "node": "bif-plasencia-de-jalon"},
+    ]
+    legs = via_legs(stop, StopMapping.model_validate({"exits": exits, "via": via}), otras)
+    assert not isinstance(legs, str)
+    assert legs[0].end.id == "cabanas-de-ebro"
     with pytest.raises(ValidationError):
-        StopMapping.model_validate({"exits": m.exits, "via": via[:1]})
+        StopMapping.model_validate({"exits": exits, "via": via[:1]})
     for pasos in (
         [via[0] | {"connection_after": "otra"}, *via[1:]],
         [via[0], via[1] | {"node": "zaragoza-delicias"}, via[2]],
     ):
-        fallo = StopMapping.model_validate({"exits": m.exits, "via": pasos})
-        assert isinstance(via_legs(stop, fallo, list(lineas.values())), str)
+        fallo = StopMapping.model_validate({"exits": exits, "via": pasos})
+        assert isinstance(via_legs(stop, fallo, otras), str)

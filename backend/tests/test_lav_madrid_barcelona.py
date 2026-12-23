@@ -265,13 +265,11 @@ def test_las_continuaciones_incluyen_el_ramal_de_plasencia(
     bcn_spec: NetworkSpec,
 ) -> None:
     by_node = {c.id: c.node_id for c in bcn_spec.connections}
-    # Se han trazado los accesos por Zaragoza y por Plasencia. La conexión
-    # a trazos hacia Cabañas comienza en la aguja de la vía convencional.
+    # Se han trazado los accesos por Zaragoza y por Plasencia, con el enlace
+    # de Grisén hasta Cabañas de Ebro.
     assert by_node == {}
     ramal = load_network_spec(DATA_DIR / "curated/enlace-cambiador-plasencia-de-jalon.json")
-    assert {c.id: c.node_id for c in ramal.connections} == {
-        "convencional-plasencia-de-jalon-tudela": "aguja-plasencia-de-jalon",
-    }
+    assert not ramal.connections
     # de Barcelona-Sants ya no sale una conexión a trazos: la continuación es la línea de
     # Barcelona a Figueres, y Girona y Figueres-Vilafant llevan el camino por ella
     for stop_id in ("79300", "04307"):

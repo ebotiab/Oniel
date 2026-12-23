@@ -426,7 +426,14 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         {"estimado": 240},
     )
     jalon = gtfs1["lines"]["guadalajara-casetas"]
-    assert (jalon["trips"], jalon["train_numbers"], jalon["passes"]) == (0, 0, {})
+    # Solo los Intercity y Alvia que siguen del cambiador a Cabañas de Ebro.
+    assert (jalon["trips"], jalon["train_numbers"], jalon["passes"]) == (80, 20, {"estimado": 80})
+    grisen = gtfs1["lines"]["enlace-grisen"]
+    assert (grisen["trips"], grisen["train_numbers"], grisen["passes"]) == (
+        80,
+        20,
+        {"estimado": 80},
+    )
     ebro = gtfs1["lines"]["zaragoza-castejon-logrono"]
     assert (ebro["trips"], ebro["train_numbers"]) == (189, 60)
     assert ebro["passes"] == {"publicado": 417, "estimado": 1650}
@@ -807,6 +814,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # El túnel de Sol
         + 1  # Bilbao-Matiko a Pasaia
         + 1  # Pasaia a la frontera del Bidasoa
+        + 1  # el enlace de Grisén
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -941,6 +949,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
         + 15  # De Pasaia al límite del Bidasoa
+        + 1  # De Grisén a Cabañas de Ebro
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -1045,6 +1054,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 12 * 3  # Pasillo Verde, los mismos regionales que pasan por Pinar y Recoletos
     renfe_passes += 1207 + 185  # de Villalba a Segovia
     renfe_passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
+    renfe_passes += 80 * 2  # por Grisén y la 702, los trenes del cambiador de Plasencia
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"]
@@ -1324,6 +1334,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
         + 15  # De Pasaia al límite del Bidasoa
+        + 1  # De Grisén a Cabañas de Ebro
     )
     assert data["connection_features"]["features"]
     # Desde Manzanares se llega ya por líneas cargadas a Ciudad Real y a Mérida.
@@ -1761,6 +1772,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-espeluy",
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
+        "enlace-grisen",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1984,6 +1996,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
         + 63  # La E1 entre Matiko y Pasaia
         + 15  # De Pasaia al límite del Bidasoa
+        + 1  # De Grisén a Cabañas de Ebro
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -2517,6 +2530,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "badajoz-elvas:badajoz:frontera-badajoz-elvas": 120,
         "enlace-blancales-yeles:bif-blancales:bif-yeles": 160,
         "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes": 160,
+        "enlace-grisen:grisen:cabanas-de-ebro": 160,
         "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 60,
         "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 60,
         # Límites de la E1. Sin velocidad comprobada en Zarautz y Kontxa-Zentroa.
@@ -3376,6 +3390,7 @@ async def test_projects_are_served_with_their_status_milestones_and_sketch(
         "celta-tui-2026-04-06",
         "teruel-obras-2025-02-17",
         "jalon-servicio-2025-04-01",
+        "grisen-casetas-servicio-2025-04-01",
         "henares-servicio-2025-04-01",
         "soria-servicio-2025-04-01",
         "les-borges-la-plana-2026-07-28",
@@ -4366,6 +4381,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-espeluy",
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
+        "enlace-grisen",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4537,6 +4553,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-tunel-sol": ["renfe"],
         "enlace-cambiador-plasencia-de-jalon": ["renfe"],
         "enlace-espeluy": ["renfe"],
+        "enlace-grisen": ["renfe"],
         "variante-olloniego": ["renfe"],
         "villallana-ujo": ["renfe"],
         "guadalajara-casetas": ["renfe"],
@@ -4717,11 +4734,13 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     assert bcn["bif-vallecas-av:guadalajara-yebes"]["renfe"] == 71
     assert bcn["calatayud:bif-plasencia-de-jalon"]["renfe"] == 79
     assert bcn["bif-plasencia-de-jalon:bif-moncasi"]["renfe"] == 67
-    # Los doce trenes que dejan la 050 recorren los tres tramos del enlace.
+    # Los doce trenes que dejan la 050 recorren los tres tramos del enlace y llegan a Cabañas.
     for k in (
         "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon",
         "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon",
         "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon",
+        "guadalajara-casetas:aguja-plasencia-de-jalon:grisen",
+        "enlace-grisen:grisen:cabanas-de-ebro",
     ):
         assert split[k] == {"renfe": 12}
     # los tramos de las dos estaciones solo llevan los trenes que paran en ellas o salen de la
@@ -5205,7 +5224,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
         1134.4,
     ]
     assert all(a["line_ids"] != [CONV, LAV] for a in res["alternatives"])
-    assert res["omitted_alternatives"] == 8019359
+    assert res["omitted_alternatives"] == 8126369
     for option in res["alternatives"]:
         assert (option["from_node_id"], option["to_node_id"]) == ("manzanares", "ciudad-real")
         assert option["closed_line_length_km"] == 64.4
@@ -6038,6 +6057,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-espeluy",
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
+        "enlace-grisen",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -6295,6 +6315,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-espeluy",
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
+        "enlace-grisen",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
@@ -6416,7 +6437,8 @@ async def test_a_connection_dropped_from_a_spec_goes_away_even_on_a_shared_node(
     # las de la otra línea que comparte el nodo y las del resto siguen en su sitio
     assert "enlace-blancales-lav-sevilla" not in ids
     assert "enlace-vallecas-perales-del-rio" not in ids
-    assert {"convencional-plasencia-de-jalon-tudela", "majarabique-san-jeronimo"} <= ids
+    assert "convencional-plasencia-de-jalon-tudela" not in ids
+    assert "majarabique-san-jeronimo" in ids
 
 
 # --- Lo leído de la base, guardado en memoria mientras los datos no cambien (`oniel.repo.cache`) ---

@@ -1055,7 +1055,16 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,
         },
-        "guadalajara-casetas.json": {},
+        "guadalajara-casetas.json": {
+            "calatayud-tudela-por-grisen": 24,
+            "calatayud-pamplona-por-grisen": 3,
+            "madrid-tudela-por-grisen": 53,
+        },
+        "enlace-grisen.json": {
+            "calatayud-tudela-por-la-702": 24,
+            "calatayud-pamplona-por-la-702": 3,
+            "madrid-tudela-por-la-702": 53,
+        },
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {
             "regional-zaragoza-miranda": 0,

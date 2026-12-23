@@ -461,8 +461,15 @@
       "via": [
         {
           "line": "zaragoza-castejon-logrono",
-          "node": "castejon-de-ebro",
-          "connection_after": "convencional-plasencia-de-jalon-tudela"
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "enlace-grisen",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
         },
         {
           "line": "enlace-cambiador-plasencia-de-jalon",

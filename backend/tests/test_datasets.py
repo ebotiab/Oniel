@@ -441,6 +441,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
     passes += 60 + 454 + 28  # la 200 y los regionales de la 070
     passes += 80 * 3  # entre la 050 y la 200 por el cambiador de Plasencia de Jalón
+    passes += 80 * 2  # los mismos trenes, por la 200 hasta Grisén y por la 702 hasta Cabañas
     passes += 12 * 3  # Los dos regionales de Príncipe Pío a Atocha, por el Pasillo Verde
     passes += 1207 + 185  # de Villalba a Segovia
     passes += (

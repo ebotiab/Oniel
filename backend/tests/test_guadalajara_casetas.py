@@ -6,7 +6,7 @@ from conftest import DATA_DIR, SOURCES
 
 from oniel.gtfs.reader import read_feed
 from oniel.gtfs.regional import RegionalFiles
-from oniel.gtfs.trips import select_trips_for_spec
+from oniel.gtfs.trips import route_for_trip, select_trips_for_spec
 from oniel.network.build import build_network
 from oniel.network.spec import load_feeds, load_network_spec
 
@@ -28,7 +28,7 @@ def test_la_linea_del_jalon_se_une_a_la_del_ebro_en_casetas() -> None:
     assert (-1.220097, 41.7026498) in red.segments[33].coords
     assert (-1.2192849, 41.7032562) in red.segments[33].coords
     assert len(red.segments) == 35
-    assert len(linea.stop_mappings) == 34
+    assert len(linea.stop_mappings) == 37
     assert {"70200", "70302", "70600", "70706", "70800"} <= linea.stop_mappings.keys()
     # Guadalajara-Yebes está en la línea de alta velocidad. La parada de Torralba,
     # en la línea 202. La 200 comparte con ella la aguja de entrada.
@@ -71,5 +71,8 @@ def test_los_planes_del_jalon_y_soria_se_acotan_a_cada_edicion() -> None:
             active_from=spec.active_from,
             regional_files=regionales,
         )
-        assert not list(select_trips_for_spec(viajes, linea)), fecha
+        # Quedan solo los Intercity de Madrid que van de la aguja de Plasencia de Jalón a Grisén.
+        for viaje in select_trips_for_spec(viajes, linea):
+            ruta = route_for_trip(linea, viaje)
+            assert ruta is not None and ruta.override.id.endswith("-por-grisen"), viaje.trip_id
     assert not ediciones

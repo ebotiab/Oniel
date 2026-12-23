@@ -426,6 +426,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "badajoz-elvas": 1,
             "enlace-blancales-yeles": 1,
             "enlace-perales-del-rio": 1,
+            "enlace-grisen": 1,
             "enlace-jesus-joaquin-sorolla": 2,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
@@ -1142,6 +1143,10 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         "osm-044-jesus" if attribute == "proteccion_tren" else DR
                     )
                     assert value.checked_on == dt.date(2026, 12, 17)
+                    continue
+                if net.spec.line.id == "enlace-grisen":
+                    assert value.source_id == DR
+                    assert value.checked_on == dt.date(2026, 12, 23)
                     continue
                 if net.spec.line.id == "enlace-perales-del-rio":
                     assert value.source_id == DR

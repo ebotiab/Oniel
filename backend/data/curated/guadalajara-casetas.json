@@ -15,7 +15,7 @@
     "reference_length_km": 268.975,
     "status": "disponible",
     "verification_source_id": "adif-declaracion-red-2026-mapas",
-    "description": "Desde Guadalajara la línea remonta el valle del Henares hasta Sigüenza. En Torralba se separa la vía de Soria. Hacia Zaragoza los trenes bajan por el valle del Jalón y pasan por Arcos de Jalón y Calatayud. En Casetas la línea se une a la que viene de Castejón para entrar en Zaragoza.\n\nEntre Calatayud y Ricla-La Almunia hay unos 36 kilómetros de vía única. En Calatayud la línea de alta velocidad tiene sus propias vías de ancho estándar.\n\nEl servicio regional entre Guadalajara y Zaragoza está interrumpido desde el 1 de abril de 2025 por obras entre Guadalajara y Plasencia de Jalón. Renfe cubre el trayecto por carretera.",
+    "description": "Desde Guadalajara la línea remonta el valle del Henares hasta Sigüenza. En Torralba se separa la vía de Soria. Hacia Zaragoza los trenes bajan por el valle del Jalón y pasan por Arcos de Jalón y Calatayud. En Casetas la línea se une a la que viene de Castejón para entrar en Zaragoza.\n\nEntre Calatayud y Ricla-La Almunia hay unos 36 kilómetros de vía única. En Calatayud la línea de alta velocidad tiene sus propias vías de ancho estándar.\n\nEl servicio regional entre Guadalajara y Zaragoza está interrumpido desde el 1 de abril de 2025 por obras entre Guadalajara y Plasencia de Jalón. Renfe cubre el trayecto por carretera.\n\nLos trenes de Madrid a Pamplona y Logroño usan un trecho de la línea, desde el cambiador de Plasencia de Jalón hasta Grisén. No paran en él.",
     "geometry_source": {
       "source_id": "osm-relation-9188086",
       "parts": [
@@ -596,7 +596,7 @@
         "lat": 41.74519878
       },
       "source_id": "adif-dependencias-jalon",
-      "description": "En Grisén la línea deja el valle del Jalón y continúa hacia Casetas, en la entrada a Zaragoza.",
+      "description": "En Grisén la línea deja el valle del Jalón y continúa hacia Casetas, en la entrada a Zaragoza. De aquí sale también la vía hacia Cabañas de Ebro que toman los trenes de Madrid a Pamplona y Logroño, sin parar en la estación.",
       "reference_pk_km": 314.6,
       "rank": "secundario"
     },
@@ -752,8 +752,22 @@
     }
   ],
   "corridor_filter": {
-    "description": "El servicio ferroviario entre Guadalajara y Zaragoza por Sigüenza, Arcos de Jalón y Calatayud está suspendido por obras. Se excluyen los desplazamientos por carretera.",
-    "min_node_stops": 2
+    "description": "El servicio ferroviario entre Guadalajara y Zaragoza por Sigüenza, Arcos de Jalón y Calatayud está suspendido por obras. Se excluyen los desplazamientos por carretera. Entran además los Intercity de Madrid a Pamplona y Logroño. No paran en la línea y solo recorren el tramo entre la aguja del cambiador de Plasencia de Jalón y Grisén.",
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "60000",
+        "81202"
+      ],
+      [
+        "70600",
+        "81202"
+      ],
+      [
+        "70600",
+        "80100"
+      ]
+    ]
   },
   "stop_mappings": {
     "70200": {
@@ -857,6 +871,121 @@
     },
     "70800": {
       "node": "casetas"
+    },
+    "60000": {
+      "exits": [
+        "aguja-plasencia-de-jalon"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
+    },
+    "81202": {
+      "exits": [
+        "grisen"
+      ],
+      "via": [
+        {
+          "line": "enlace-grisen",
+          "node": "grisen"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "cabanas-de-ebro"
+        }
+      ]
+    },
+    "80100": {
+      "exits": [
+        "grisen"
+      ],
+      "via": [
+        {
+          "line": "enlace-grisen",
+          "node": "grisen"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
     }
-  }
+  },
+  "route_overrides": [
+    {
+      "id": "calatayud-tudela-por-grisen",
+      "description": "Los trenes que paran en Calatayud y Tudela salen de Calatayud por la alta velocidad. Llegan a esta línea en la aguja del cambiador de Plasencia de Jalón y la dejan en Grisén.",
+      "consecutive_stop_ids": [
+        "70600",
+        "81202"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "81202",
+      "stop_mappings": {
+        "70600": {
+          "exits": [
+            "aguja-plasencia-de-jalon"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-plasencia-de-jalon",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-plasencia-de-jalon"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "calatayud-pamplona-por-grisen",
+      "description": "Los trenes que van de Calatayud a Pamplona sin parar en Tudela recorren el mismo tramo, de la aguja del cambiador a Grisén.",
+      "consecutive_stop_ids": [
+        "70600",
+        "80100"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "80100",
+      "stop_mappings": {
+        "70600": {
+          "exits": [
+            "aguja-plasencia-de-jalon"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-plasencia-de-jalon",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-plasencia-de-jalon"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "madrid-tudela-por-grisen",
+      "description": "Los trenes de Madrid que no paran hasta Tudela recorren el mismo tramo, de la aguja del cambiador a Grisén.",
+      "consecutive_stop_ids": [
+        "60000",
+        "81202"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "81202"
+    }
+  ]
 }

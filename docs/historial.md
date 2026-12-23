@@ -156,3 +156,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #391.** La exportación lee juntos los históricos de las estaciones y los de los tramos. Las paradas y los destinos se consultan en grupos de hasta 32 estaciones, con el mismo orden y los mismos días de referencia de las fichas individuales.
 
 - **16 de diciembre de 2026 · #385.** Entran los ramales de Tortosa y Salou-Port Aventura, con sus empalmes en L'Aldea y Tarragona. Los regionales que invierten la marcha en Tortosa recorren dos veces cada tramo y cuentan una sola vez al simular un corte. En Salou el visor incluye la R17 y excluye la RT2 de Cercanías.
+
+- **23 de diciembre de 2026 · #310.** Entra el enlace de Grisén a Cabañas de Ebro, la línea 702 de Adif. Los Intercity de Madrid a Navarra y La Rioja tienen ya todo su recorrido en el mapa. La incidencia sigue abierta para precisar la aguja de Grisén. El detalle está en `docs/datos.md`, «Cómo se cargó el enlace de Grisén a Cabañas de Ebro».

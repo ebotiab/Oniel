@@ -1330,8 +1330,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1350,8 +1357,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1370,8 +1384,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1386,8 +1407,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1402,8 +1430,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1418,8 +1453,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1434,8 +1476,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1450,8 +1499,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1476,8 +1532,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1496,8 +1559,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1516,8 +1586,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1532,8 +1609,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1548,8 +1632,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1564,8 +1655,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1580,8 +1678,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1596,8 +1701,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1622,8 +1734,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1642,8 +1761,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1662,8 +1788,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1678,8 +1811,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1694,8 +1834,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1710,8 +1857,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1726,8 +1880,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",
@@ -1742,8 +1903,15 @@
           "via": [
             {
               "line": "enlace-cambiador-plasencia-de-jalon",
-              "node": "bif-plasencia-de-jalon",
-              "connection_after": "convencional-plasencia-de-jalon-tudela"
+              "node": "bif-plasencia-de-jalon"
+            },
+            {
+              "line": "guadalajara-casetas",
+              "node": "aguja-plasencia-de-jalon"
+            },
+            {
+              "line": "enlace-grisen",
+              "node": "grisen"
             },
             {
               "line": "zaragoza-castejon-logrono",

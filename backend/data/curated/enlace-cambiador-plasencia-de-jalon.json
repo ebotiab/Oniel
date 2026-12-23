@@ -137,27 +137,7 @@
       "anchor_geometry": true
     }
   ],
-  "connections": [
-    {
-      "id": "convencional-plasencia-de-jalon-tudela",
-      "node_id": "aguja-plasencia-de-jalon",
-      "name": "Vía de ancho ibérico por Grisén",
-      "towards": "Cabañas de Ebro, donde se une a la línea de Zaragoza a Castejón y Logroño",
-      "to_node_id": "cabanas-de-ebro",
-      "towards_back": "la aguja de Plasencia de Jalón, donde se toma el ramal del cambiador hacia Madrid",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -1.16596979,
-          41.74526743
-        ],
-        [
-          -1.1684037,
-          41.7883119
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "attribute_sections": [
     {
       "attribute": "tracks",
@@ -273,16 +253,34 @@
       "exits": [
         "aguja-plasencia-de-jalon"
       ],
-      "via": {
-        "line": "zaragoza-castejon-logrono",
-        "node": "cabanas-de-ebro"
-      }
+      "via": [
+        {
+          "line": "guadalajara-casetas",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "enlace-grisen",
+          "node": "grisen"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "cabanas-de-ebro"
+        }
+      ]
     },
     "80100": {
       "exits": [
         "aguja-plasencia-de-jalon"
       ],
       "via": [
+        {
+          "line": "guadalajara-casetas",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "enlace-grisen",
+          "node": "grisen"
+        },
         {
           "line": "zaragoza-castejon-logrono",
           "node": "cabanas-de-ebro"
