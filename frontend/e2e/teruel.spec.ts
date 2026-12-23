@@ -26,16 +26,16 @@ test('los regionales de Teruel van por carretera y la salida común de Delicias 
   await expect(page.getByTestId('nota-horario')).toContainText('17 de febrero de 2025')
   await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(0)
 
-  // La instantánea es del lunes 21. La consulta en vivo pide el viernes 18.
+  // La ficha muestra el día de referencia, tanto en el visor estático como con la API.
   await page.goto('/tramo/' + comun)
   await expect(page.getByTestId('interrupcion')).toHaveCount(0)
   // Desde el día 19 los billetes 37437 y 37438 se cuentan en su Intercity, por el cambiador.
   const convencionales = page.getByTestId('lista-servicios')
-  await expect(convencionales.locator('li')).toHaveCount(estatico ? 20 : 24)
-  if (estatico) await expect(convencionales).not.toContainText(/37437|37438/)
+  await expect(convencionales.locator('li')).toHaveCount(20)
+  await expect(convencionales).not.toContainText(/37437|37438/)
   await page.goto('/tramo/' + salida)
   const servicios = page.getByTestId('lista-servicios')
-  await expect(servicios.locator('li')).toHaveCount(estatico ? 46 : 47)
+  await expect(servicios.locator('li')).toHaveCount(46)
   for (const numero of numeros) await expect(servicios).not.toContainText(numero)
 })
 
@@ -63,6 +63,21 @@ test('el cierre de un tramo de la 610 conserva la interrupción y no cuenta los 
   const s = await r.json() as SegmentServicesOut
   expect(s.interruptions?.map((i) => i.id)).toEqual(['teruel-obras-2025-02-17'])
   expect(s.passes).toEqual([])
+
+  // El día 18, los dos números de billete aún figuran por separado en el horario.
+  for (const [tramo, total] of [[comun, 24], [salida, 47]] as const) {
+    const respuesta = await request.get('/api/segments/' + tramo + '/services', { params: { date: fecha } })
+    expect(respuesta.ok()).toBe(true)
+    const datos = await respuesta.json() as SegmentServicesOut
+    expect(datos.date).toBe(fecha)
+    expect(datos.passes).toHaveLength(total)
+    const trenes = datos.passes.map((p) => p.service.train_number)
+    if (tramo === comun) {
+      expect(trenes.filter((n) => n === '37437' || n === '37438').sort()).toEqual(['37437', '37438'])
+    } else {
+      for (const numero of numeros) expect(trenes).not.toContain(numero)
+    }
+  }
   const c = await request.post('/api/simulations/closure', {
     data: { segment_id: paso, date: fecha, start: '00:00', end: '23:59' },
   })

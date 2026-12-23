@@ -4036,6 +4036,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # archivo de Valfiguer en la entrada a Sants del 16 y el 19
             + 5  # cuatro llegadas y una salida de Sants con fecha comercial del 21
             + 2  # supresión y vuelta de la parada de Haro
+            + 1  # supresión del TER de Portbou el 23 de diciembre
             + 1  # Billetes de Salamanca a Valladolid y Miranda de Ebro
             + 1  # Plazas Avant de Galicia
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
@@ -4045,6 +4046,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     )
     assert {
         "rodalies-r11-navidad-2026",
+        "sncf-ter-portbou-2026-12-23",
         "renfe-salamanca-zaragoza-2026-11",
         "renfe-plazas-avant-galicia-2026-11",
         "osm-way-1284411034",

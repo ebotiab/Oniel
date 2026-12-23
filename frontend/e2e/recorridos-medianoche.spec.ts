@@ -43,8 +43,9 @@ test('el comparador de Sant Vicenç y Sants coincide en ambos sentidos con la fi
       if (from === calders) expect(ultimo).toMatchObject({ departure: '22:51', arrival: '00:01 (+1)', minutes: 70 })
       else expect(ultimo).toBeUndefined()
     }
-    if (cobertura.reference_date === '2027-01-15') {
-      expect(n).toBe(from === calders ? 37 : 36)
+    if (cobertura.reference_date === '2026-12-28' || cobertura.reference_date === '2027-01-15') {
+      const diciembre = cobertura.reference_date === '2026-12-28'
+      expect(n).toBe((from === calders ? 37 : 36) + Number(diciembre))
       const ultimo = directos.find((t) => t.train_number === '18096')
       if (from === calders) expect(ultimo).toMatchObject({ departure: '22:50', arrival: '23:37', minutes: 47 })
       else expect(ultimo).toBeUndefined()

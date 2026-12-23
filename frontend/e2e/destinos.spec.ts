@@ -12,7 +12,7 @@ test.describe('Destinos directos de una estación', () => {
     await page.goto('/nodo/ciudad-real')
     await abrirHoja(page)
     const destinos = page.getByTestId('destinos-directos')
-    await expect(destinos.getByRole(`heading`)).toHaveText(`Destinos directos · 52 el ${fechaReferencia}`)
+    await expect(destinos.getByRole(`heading`)).toHaveText(`Destinos directos · 53 el ${fechaReferencia}`)
     // a la vista, los seis más frecuentes: nombre, tipos de servicio, entre qué horas salen y cuántos trenes
     const filas = page.getByTestId('lista-destinos').getByRole('listitem')
     await expect(filas).toHaveCount(6)
@@ -25,7 +25,7 @@ test.describe('Destinos directos de una estación', () => {
     await expect(page.getByTestId('destinos-sin-horarios')).toHaveCount(0)
     // el resto, a un toque
     await page.getByTestId('destinos-ver-todos').click()
-    await expect(filas).toHaveCount(52)
+    await expect(filas).toHaveCount(53)
     // Córdoba figura entre los seis primeros destinos y lleva a su ficha.
     const cordoba = filas.filter({ hasText: 'Córdoba' })
     await expect(cordoba).toContainText('7 trenes')
@@ -54,8 +54,8 @@ test.describe('Destinos directos de una estación', () => {
     await expect(filas.nth(0)).toContainText('de 06:50 a 20:55 · Renfe Viajeros 23, Iryo 14, Ouigo España 4')
     await expect(filas.nth(0)).toContainText('41 trenes')
     await expect(filas.nth(1)).toContainText('Barcelona-Sants')
-    await expect(filas.nth(1)).toContainText('de 06:09 a 20:30 · Renfe Viajeros 20, Iryo 14, Ouigo España 6')
-    await expect(filas.nth(1)).toContainText('40 trenes')
+    await expect(filas.nth(1)).toContainText('de 06:09 a 20:30 · Renfe Viajeros 18, Iryo 14, Ouigo España 6')
+    await expect(filas.nth(1)).toContainText('38 trenes')
     // un destino con trenes de un solo operador también lo nombra
     await page.getByTestId('destinos-ver-todos').click()
     await expect(filas.filter({ hasText: 'Badajoz' })).toContainText('· Renfe Viajeros')

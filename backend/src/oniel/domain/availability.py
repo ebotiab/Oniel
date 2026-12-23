@@ -15,6 +15,25 @@ E1_498 = "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02"
 E1_506 = "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225"
 
 
+_TER_PORTBOU = {
+    "portbou-estandar",
+    "portbou",
+    "frontera-portbou-estandar",
+    "portbou-estandar:portbou:frontera-portbou-estandar",
+}
+
+
+def _sin_ter_confirmados(current: DatasetOut, day: dt.date, location: str | None) -> bool:
+    # Se anuló el único TER del calendario. Las fuentes discrepan sobre el 86967.
+    # El aviso se limita al paso de Portbou y conserva la oferta de TGV del Pertús.
+    return (
+        location in _TER_PORTBOU
+        and day == dt.date(2026, 12, 23)
+        and current.source_id == "sncf-horarios-abiertos"
+        and current.sha256 == "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636"
+    )
+
+
 def calendar_limits(
     source: str, start: dt.date, end: dt.date, daily: Mapping[dt.date, int]
 ) -> tuple[CalendarLimit, ...]:
@@ -268,8 +287,10 @@ def availability(
             continue
         current = active[key]
         regionales = _faltan_regionales_de_zaragoza(current, day, location)
-        if (location in _LANZADERAS and _sin_lanzaderas(current.id, current.retrieved_on, day)) or (
-            regionales and location in _SOLO_MORA
+        if (
+            (location in _LANZADERAS and _sin_lanzaderas(current.id, current.retrieved_on, day))
+            or (regionales and location in _SOLO_MORA)
+            or _sin_ter_confirmados(current, day, location)
         ):
             missing.append(current)
             continue

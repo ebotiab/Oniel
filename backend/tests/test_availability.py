@@ -155,3 +155,38 @@ def test_la_edicion_activa_decide_la_advertencia_aunque_se_solapen_los_calendari
         fresh = older.model_copy(update={"id": "c", "retrieved_on": END})
         assert not availability([fresh, *data], AFTER).partial
         assert not unavailable([fresh, *data], END)
+
+
+def test_la_supresion_en_portbou_no_deja_sin_horario_a_los_tgv() -> None:
+    publicacion = dt.date(2026, 12, 22)
+    dia = dt.date(2026, 12, 23)
+    fuente = DatasetOut(
+        id="sncf-horarios-abiertos-2026-12-22",
+        source_id="sncf-horarios-abiertos",
+        operator_id="sncf",
+        file="raw/sncf/gtfs_sncf_espagne_2026-12-22.zip",
+        sha256="6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636",
+        retrieved_on=publicacion,
+        valid_from=publicacion,
+        valid_to=dt.date(2027, 5, 31),
+    )
+    for lugar in (
+        "portbou",
+        "frontera-portbou-estandar",
+        "portbou-estandar",
+        "portbou-estandar:portbou:frontera-portbou-estandar",
+    ):
+        estado = availability([fuente], dia, location=lugar)
+        assert estado.missing == [fuente] and not estado.partial
+        for fecha in (publicacion, dt.date(2026, 12, 24)):
+            assert not availability([fuente], fecha, location=lugar).missing
+        otra = fuente.model_copy(update={"sha256": "a" * 64})
+        assert not availability([otra], dia, location=lugar).missing
+    for eje in (
+        "portbou-iberico",
+        "llers-frontera-pertus",
+        "barcelona-girona-portbou",
+        "girona",
+        None,
+    ):
+        assert not availability([fuente], dia, location=eje).missing

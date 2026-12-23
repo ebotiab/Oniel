@@ -25,7 +25,7 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(bloqueo)
     await expect(page.getByTestId('tramo-atributo-electrification')).toHaveText(ancho === 'estándar' ? '1,5 kV CC' : '3 kV CC')
-    if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
+    if (['2026-12-18', '2026-12-21', '2026-12-28', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
       const lista = page.getByTestId('lista-servicios').locator('li')
       const cambio = cobertura.reference_date === '2026-12-18' && operador === 'sncf'
       await expect(lista).toHaveCount(cambio ? 13 : cuenta)
@@ -76,6 +76,23 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
       }
       expect(datos.passes.every((p) => p.service.product === (operador === 'renfe' ? 'Regional' : 'TER'))).toBe(true)
     }
+    if (operador === 'sncf') {
+      for (const [date, ter] of [
+        ['2026-12-22', [
+          '86960', '86964', '86967', '86969', '86979', '86981',
+          '86983', '86987', '86989', '86990', '86992', '86996',
+        ]],
+        ['2026-12-23', []],
+      ] as const) {
+        const res = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
+        expect(res.ok()).toBe(true)
+        const datos = await res.json() as SegmentServicesOut
+        expect(datos.passes.map((p) => p.service.train_number).sort()).toEqual(ter)
+        expect(datos.passes.every((p) => p.service.operator_id === 'sncf' && p.service.product === 'TER')).toBe(true)
+        expect(datos.missing_operator_ids ?? []).toEqual(date === '2026-12-23' ? ['sncf'] : [])
+        expect(datos.partial_operator_ids ?? []).not.toContain('sncf')
+      }
+    }
   })
 }
 
@@ -88,7 +105,7 @@ test('Cerbère aparece una sola vez entre los destinos de Portbou', async ({ pag
   const abrir = page.getByTestId('destinos-ver-todos')
   if (await abrir.isVisible()) await abrir.click()
   const destino = lista.locator('li').filter({ hasText: 'Cerbère' })
-  if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
+  if (['2026-12-18', '2026-12-21', '2026-12-28', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
     await expect(destino).toHaveCount(1)
     await expect(destino).toContainText('12 trenes')
     await expect(destino).toContainText('Regional')
@@ -107,4 +124,14 @@ test('las dos vías de Portbou son convencionales y la del Pertús es de alta ve
   for (const linea of ['llers-frontera-pertus', 'lav-plasencia-badajoz', 'eje-atlantico']) {
     await expect(alta.getByTestId('cobertura-linea-' + linea)).toBeVisible()
   }
+})
+
+test('el 23 de diciembre falta el horario del TER de Portbou tras la anulación', { tag: '@api' }, async ({ page }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el cierre por fecha necesita la API')
+  await page.goto('/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-23/13:30-14:00')
+  const resultado = page.getByTestId('sim-resultado')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para SNCF Voyageurs')
+  await expect(resultado).toContainText('no permiten determinar cuántos trenes')
+  await expect(resultado).not.toContainText('0 trenes afectados')
+  await expect(resultado).not.toContainText('86983')
 })

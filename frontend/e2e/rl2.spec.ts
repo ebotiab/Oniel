@@ -23,7 +23,7 @@ test('la RL2 sale de Lleida-Pirineus y llega por Balaguer a La Pobla de Segur', 
   const asa = page.getByRole('button', { name: 'Ampliar el panel' })
   if (await asa.isVisible()) await asa.click()
   await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('Telefónico')
-  if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
+  if (['2026-12-18', '2026-12-21', '2026-12-28', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
     const trenes = page.getByTestId('lista-servicios').locator('li')
     await expect(trenes).toHaveCount(10)
     await expect(trenes.filter({ hasText: 'RL2 de las 04:59' })).toHaveCount(1)

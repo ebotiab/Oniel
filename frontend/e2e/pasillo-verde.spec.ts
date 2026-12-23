@@ -9,7 +9,7 @@ const linea = 'enlace-pasillo-verde'
 const primero = linea + ':' + pio + ':paso-piramides'
 const central = linea + ':paso-piramides:bif-santa-catalina-pasillo-verde'
 const ultimo = linea + ':bif-santa-catalina-pasillo-verde:' + atocha
-const fecha = '2026-12-21'
+const fecha = '2026-12-28'
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
 
 test('el Pasillo Verde une Príncipe Pío y Atocha y solo lleva dos regionales hacia Chamartín', async ({ page, isMobile }) => {
@@ -60,6 +60,8 @@ test('la instantánea y la API mantienen cada viaje desde Ávila hasta Recoletos
     const tramo = await servicio(id)
     const viernes = await servicio(id, '2026-12-18')
     expect(viernes.passes.map(p => p.service.train_number)).toEqual(numeros)
+    const lunesAnterior = await servicio(id, '2026-12-21')
+    expect(lunesAnterior.passes.map(p => p.service.train_number)).toEqual(numeros)
     expect(previo.date).toBe(fecha)
     expect(tramo.passes).toEqual(previo.passes)
     expect(tramo.passes.map(p => p.service.train_number)).toEqual(numeros)

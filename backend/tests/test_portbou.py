@@ -198,6 +198,65 @@ def test_la_edicion_del_18_restituye_un_ter_y_retira_cinco_del_domingo() -> None
     ) == {True: 1026, False: 1224}
 
 
+def test_ter_suprimidos_en_portbou_el_22_y_el_23_de_diciembre() -> None:
+    start = dt.date(2026, 12, 22)
+    first, second = dt.date(2026, 12, 22), dt.date(2026, 12, 23)
+    definitions = {f.retrieved_on: f for f in load_feeds(SOURCES) if f.operator_id == "sncf"}
+    path = DATA_DIR / definitions[first].file
+    manifest = json.loads(path.with_suffix(".json").read_text())
+    assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["criterion"]["trips_at_terminal"] == 34
+    assert len(manifest["criterion"]["excluded_coaches"]) == 1
+    # El extracto de las 22:31 se verifica por separado del aviso del día siguiente.
+    current = _read(definitions[first].model_copy(update={"trip_changes": []}))
+    assert (current.feed_start, current.feed_end) == (start, dt.date(2027, 5, 31))
+    before = _services(_read(definitions[dt.date(2026, 12, 18)]), start)
+    after = _services(current, start)
+    assert len(after) == 2828
+    assert after.keys() <= before.keys()
+    assert manifest["original"]["sha256"] == (
+        "19a0f258f723c003396c102a19f12d3fd414697904569df75a3b6a6edd63674e"
+    )
+    assert sum(n.startswith("97") for _, n in after) == 644
+    assert sum(n.startswith("86") for _, n in after) == 2184
+    assert before.keys() - after.keys() == {
+        (first, "86985"),
+        (first, "86994"),
+        *(
+            (second, n)
+            for n in (
+                "86960",
+                "86964",
+                "86967",
+                "86969",
+                "86979",
+                "86981",
+                "86985",
+                "86987",
+                "86989",
+                "86990",
+                "86992",
+                "86994",
+                "86996",
+            )
+        ),
+    }
+    assert not any(n == "459994" for _, n in after)
+    # La revisión de la noche retira el 86979. El 23 solo queda una llegada.
+    assert {
+        n: (s[-2].stop_id, s[-1].stop_id)
+        for (d, n), s in after.items()
+        if d == second and n.startswith("86")
+    } == {
+        "86983": ("87785006", "79315"),
+    }
+    assert {k for k in after if before[k] != after[k]} == {
+        *((dt.date(2027, 2, d), "86981") for d in range(22, 27)),
+        (dt.date(2027, 5, 16), "9715"),
+        (dt.date(2027, 5, 29), "9711"),
+    }
+
+
 def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:
     original = tmp_path / "nacional.zip"
     out = tmp_path / "frontera.zip"
@@ -267,3 +326,36 @@ def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:
         extract(original, out, prepare(connection=CERBERE), include_portbou=True)
     with pytest.raises(ValueError, match="tipo de transporte"):
         extract(original, out, prepare("StopPoint:Otro-71793150"), include_portbou=True)
+
+
+def test_los_dos_avisos_retiraron_solo_una_llegada_el_23_de_diciembre() -> None:
+    dia = dt.date(2026, 12, 23)
+    inicio = dt.date(2026, 12, 22)
+    (fuente,) = [
+        f for f in load_feeds(SOURCES) if f.operator_id == "sncf" and f.retrieved_on == inicio
+    ]
+    original = _services(_read(fuente.model_copy(update={"trip_changes": []})), inicio)
+    efectivo = _services(_read(fuente), inicio)
+    assert len(original) == 2828 and len(efectivo) == 2827
+    assert original.keys() - efectivo.keys() == {(dia, "86983")}
+    assert {k: original[k] for k in efectivo} == efectivo
+    assert sum(n == "86983" for _, n in efectivo) == 109
+    assert sum(n.startswith("97") for _, n in efectivo) == 644
+    assert {n for d, n in efectivo if d == dia} == {"9704", "9708", "9711", "9715"}
+    avisos = json.loads((DATA_DIR / "raw/sncf/ter_portbou_2026-12-23.json").read_bytes())
+    siri, rt = avisos["SIRI"]["tren"], avisos["GTFS-RT"]["tren"]
+    (cambio,) = fuente.trip_changes
+    assert cambio.source_id == "sncf-ter-portbou-2026-12-23"
+    assert list(cambio.trip_ids) == [rt["referencia"]]
+    assert rt["fecha"] == "20261223" and rt["estado"] == "CANCELED" and siri["anulada"] == "true"
+    assert len(rt["paradas"]) == len(siri["paradas"]) == 26
+    for parada, aviso in zip(original[dia, "86983"], rt["paradas"], strict=True):
+        assert aviso["estado"] == "SKIPPED"
+        if parada.stop_id == "79315":
+            assert aviso["punto"].endswith("71793150")
+    assert all(p["anulada"] == "true" for p in siri["paradas"])
+    assert (
+        siri["paradas"][-1]["AimedArrivalTime"]
+        == rt["paradas"][-1]["llegada"]
+        == "2026-12-23T13:46:00+01:00"
+    )
