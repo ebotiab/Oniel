@@ -133,7 +133,26 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
             file = sources[source].file
             assert file
             data = json.loads((DATA_DIR / file).read_text())
-            if "tr" in data:
+            if "filas" in data:
+                assert data["salida"] == day.isoformat()
+                assert {r["trip_id"][:5] for r in data["filas"]} == {t.train_number}
+                if day.day == 21:
+                    cifras = {"15032": 9, "17050": 12, "17056": 10, "18093": 5, "18096": 5}
+                    assert data["consulta"] == "2026-12-22"
+                    sufijo = "2026-12-22" if t.train_number == "18096" else "2026-12-20"
+                    assert {r["trip_id"] for r in data["filas"]} == {t.train_number + "1" + sufijo}
+                else:
+                    cifras = {"15032": 2, "17050": 9, "17056": 10, "18096": 7}
+                    assert data["consulta"] == "2026-12-21"
+                assert len(data["filas"]) == cifras[t.train_number]
+                assert "Valfiguer" in data["fuente"]
+                assert all(r["source"] == "renfe_ld" for r in data["filas"])
+                for fila in data["filas"]:
+                    recibida = dt.datetime.fromtimestamp(
+                        int(fila["received_at"]), dt.timezone(dt.timedelta(hours=1))
+                    )
+                    assert recibida.date() == day + dt.timedelta(days=t.train_number == "18096")
+            elif "tr" in data:
                 assert data["tr"][0][0] == t.train_number and data["tr"][0][4:6] == [
                     "71600",
                     "71801",
@@ -150,11 +169,12 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
         (number, day)
         for day, numbers in {
             15: ("17050", "18096"),
-            16: ("17050", "17056", "18096"),
+            16: ("15032", "17050", "17056", "18096"),
             17: ("17050", "17056", "18096"),
             18: ("15032", "17050", "17056", "18096"),
-            19: ("15032",),
+            19: ("15032", "17050", "17056", "18096"),
             20: ("15032", "17050", "17056", "18093", "18096"),
+            21: ("15032", "17050", "17056", "18093", "18096"),
         }.items()
         for number in numbers
     }
@@ -183,8 +203,9 @@ def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> Non
         for day, numbers in {
             17: ("17050", "17056", "18096"),
             18: ("15032", "17050", "17056", "18096"),
-            19: ("15032",),
+            19: ("15032", "17050", "17056", "18096"),
             20: ("15032", "17050", "17056", "18093", "18096"),
+            21: ("15032", "17050", "17056", "18093", "18096"),
         }.items()
         if day >= first
         for number in numbers

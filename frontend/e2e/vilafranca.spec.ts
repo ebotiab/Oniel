@@ -61,6 +61,13 @@ test('el esquema del interior ya no es una conexión a trazos y el acceso explic
     await expect(esquema.getByTestId('esquema-nodo-' + id)).toBeAttached()
   }
   await expect(esquema.getByTestId('esquema-nodo-vilanova-i-la-geltru')).toHaveCount(0)
+  await page.goto('/linea/' + entrada)
+  const detalle = page.getByTestId('mas-detalle')
+  await detalle.locator('summary').click()
+  await expect(detalle).toContainText('El 19 también llegaron por esta vía el 15032, el 17050, el 17056 y el 18096')
+  await expect(detalle.getByText('Este último pasó después de medianoche', { exact: false })).toBeVisible()
+  await expect(detalle).toContainText('El 21, el 18093 salió de Sants hacia L’Hospitalet')
+  await expect(detalle).toContainText('el 18096, que pasó a las 00:04 del día 22')
   await page.goto('/tramo/' + acceso)
   const ficha = page.getByTestId('detalle-tramo')
   await expect(ficha.getByRole('heading', { name: /Trenes que lo recorren/ })).toContainText('con paso acreditado')
@@ -76,9 +83,12 @@ test('el comparador mantiene los horarios sin atribuir el acceso de los trenes p
     await expect(porDentro).toHaveCount(1)
     if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2026-12-21') {
       await expect(page.getByTestId('recorridos-resumen')).toContainText('4 trenes directos')
-      if (cobertura.reference_date === '2026-12-18' && a === sant) {
+      if (a === sant) {
         await expect(page.getByTestId('itinerario-pendiente')).toHaveCount(0)
         for (const n of ['15032', '17050', '17056', '18096']) await expect(porDentro).toContainText(n)
+      } else if (cobertura.reference_date === '2026-12-21') {
+        await expect(page.getByTestId('itinerario-pendiente')).toHaveCount(3)
+        await expect(porDentro).toContainText('18093')
       } else {
         await expect(page.getByTestId('itinerario-pendiente')).toHaveCount(4)
         await expect(porDentro).toContainText('Ningún tren con paso acreditado')
@@ -91,15 +101,16 @@ test('el comparador mantiene los horarios sin atribuir el acceso de los trenes p
   }
 })
 
-test('la API separa los 56 viajes del plan y los dieciocho pasos comprobados por la 276 @api', async ({ request }) => {
+test('la API separa los 56 viajes del plan y los veintisiete pasos comprobados por la 276 @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Requiere las consultas por fecha de la API.')
   const confirmados: Record<string, string[]> = {
     '15': ['17050', '18096'],
-    '16': ['17050', '17056', '18096'],
+    '16': ['15032', '17050', '17056', '18096'],
     '17': ['17050', '17056', '18096'],
     '18': ['15032', '17050', '17056', '18096'],
-    '19': ['15032'],
+    '19': ['15032', '17050', '17056', '18096'],
     '20': ['15032', '17050', '17056', '18093', '18096'],
+    '21': ['15032', '17050', '17056', '18093', '18096'],
   }
   for (const dia of ['11', '15', '16', '17', '18', '19', '20', '21', '22']) {
     const date = '2026-12-' + dia
@@ -127,7 +138,7 @@ test('la API separa los 56 viajes del plan y los dieciocho pasos comprobados por
     }
     expect(porVilanova.interruptions?.some((i) => i.id === 'regionales-castelldefels-2026-12-15')).toBe(enObras)
     expect(porVilanova.passes.length === 0).toBe(enObras)
-    if (enObras) {
+    if (enObras || dia === '22') {
       // El 18096 entra a las 23:57 del día de salida y sale a las 00:01 del siguiente.
       const respuesta = await request.post('/api/simulations/closure', {
         data: { segment_id: acceso, date, start: '00:00', end: '23:59' },
@@ -136,7 +147,7 @@ test('la API separa los 56 viajes del plan y los dieciocho pasos comprobados por
       const { items } = await respuesta.json() as ClosureResult
       const ayer = items.filter((p) => p.from_previous_day)
       const hoy = items.filter((p) => !p.from_previous_day)
-      expect(ayer.map((p) => p.service.train_number)).toEqual((dia >= '16' && dia <= '19') || dia === '21' ? ['18096'] : [])
+      expect(ayer.map((p) => p.service.train_number)).toEqual(dia >= '16' && dia <= '22' ? ['18096'] : [])
       expect(hoy.map((p) => p.service.id).sort()).toEqual(final.passes.map((p) => p.service.id).sort())
       expect(items.every((p) => !p.from_next_day)).toBe(true)
       if (ayer.length) {

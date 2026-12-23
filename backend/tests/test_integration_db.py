@@ -4026,6 +4026,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Cuadro de Navidad de la R16 entre Barcelona y Tortosa
             + 1  # Horarios de Navidad de la R11 y dos supresiones expresas
             + 6  # pasos de la 276 del 19 y 20 de diciembre
+            + 4  # archivo de Valfiguer en la entrada a Sants del 16 y el 19
+            + 5  # cuatro llegadas y una salida de Sants con fecha comercial del 21
             + 1  # Billetes de Salamanca a Valladolid y Miranda de Ebro
             + 1  # Plazas Avant de Galicia
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
@@ -4048,12 +4050,21 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "osm-way-396455661",
         "osm-way-561208038",
         "osm-way-396455659",
+        "renfe-276-16-15032",
+        "renfe-276-19-17050",
+        "renfe-276-19-17056",
+        "renfe-276-19-18096",
         "renfe-276-19-15032",
         "renfe-276-20-15032",
         "renfe-276-20-17050",
         "renfe-276-20-17056",
         "renfe-276-20-18096",
         "renfe-276-20-18093",
+        "renfe-276-21-15032",
+        "renfe-276-21-17050",
+        "renfe-276-21-17056",
+        "renfe-276-21-18093",
+        "renfe-276-21-18096",
         "renfe-130-19-04280",
         "renfe-130-19-04110",
         "renfe-130-19-04140",

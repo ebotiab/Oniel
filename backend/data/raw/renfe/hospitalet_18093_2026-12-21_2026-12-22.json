@@ -1,0 +1,81 @@
+{
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "consulta": "2026-12-22",
+  "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+  "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
+  "salida": "2026-12-21",
+  "selección": "Posiciones del viaje en el tramo 022760200 de Adif a menos de un metro del eje y sin alternativa a diez metros. Las horas y las marcas de corrección del archivo se conservan sin cambios.",
+  "filas": [
+    {
+      "received_at": "1797842513",
+      "reported_at": "1797842501",
+      "train_id": "renfe_ld:1809312026-12-20",
+      "source": "renfe_ld",
+      "trip_id": "1809312026-12-20",
+      "lat": "41.36816",
+      "lon": "2.11869",
+      "status": "STOPPED_AT",
+      "stop_id": "71700",
+      "delay_s": "300",
+      "speed_kmh": "60",
+      "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+    },
+    {
+      "received_at": "1797842528",
+      "reported_at": "1797842516",
+      "train_id": "renfe_ld:1809312026-12-20",
+      "source": "renfe_ld",
+      "trip_id": "1809312026-12-20",
+      "lat": "41.36785",
+      "lon": "2.115911",
+      "status": "STOPPED_AT",
+      "stop_id": "71700",
+      "delay_s": "300",
+      "speed_kmh": "56",
+      "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+    },
+    {
+      "received_at": "1797842543",
+      "reported_at": "1797842531",
+      "train_id": "renfe_ld:1809312026-12-20",
+      "source": "renfe_ld",
+      "trip_id": "1809312026-12-20",
+      "lat": "41.36697",
+      "lon": "2.113192",
+      "status": "STOPPED_AT",
+      "stop_id": "71700",
+      "delay_s": "300",
+      "speed_kmh": "59",
+      "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+    },
+    {
+      "received_at": "1797842558",
+      "reported_at": "1797842546",
+      "train_id": "renfe_ld:1809312026-12-20",
+      "source": "renfe_ld",
+      "trip_id": "1809312026-12-20",
+      "lat": "41.36605",
+      "lon": "2.11054",
+      "status": "STOPPED_AT",
+      "stop_id": "71700",
+      "delay_s": "300",
+      "speed_kmh": "59",
+      "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+    },
+    {
+      "received_at": "1797842573",
+      "reported_at": "1797842561",
+      "train_id": "renfe_ld:1809312026-12-20",
+      "source": "renfe_ld",
+      "trip_id": "1809312026-12-20",
+      "lat": "41.365814",
+      "lon": "2.109695",
+      "status": "STOPPED_AT",
+      "stop_id": "71700",
+      "delay_s": "300",
+      "speed_kmh": "18",
+      "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+    }
+  ]
+}

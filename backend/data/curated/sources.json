@@ -23908,6 +23908,114 @@
       "coverage": "Del nodo 3992636706 al 225545303 en el acceso de la vía 5 a la bifurcación Alacant.",
       "notes": "Las relaciones 16947106 y 16801769 comparten la vía 5 con las 1624140 y 16748028 hasta la aguja 4046162753. Para la salida hacia Sant Gabriel se utiliza únicamente la geometría de las vías compartidas con los regionales. Se contrasta el trazado con los enlaces del IGN.",
       "file": "raw/osm/via_396455659_alicante_2026-12-21.json"
+    },
+    {
+      "id": "renfe-276-16-15032",
+      "name": "Paso del 15032 hacia Sants por la línea 276, salida del 16/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-16.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "2 posiciones del 15032 del 16 de diciembre entre las 13:44:52 y las 13:45:07 en el acceso a Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_15032_2026-12-16_2026-12-21.json"
+    },
+    {
+      "id": "renfe-276-19-17050",
+      "name": "Paso del 17050 hacia Sants por la línea 276, salida del 19/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "9 posiciones del 17050 del 19 de diciembre entre las 17:36:37 y las 17:38:37 en el acceso a Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_17050_2026-12-19_2026-12-21.json"
+    },
+    {
+      "id": "renfe-276-19-17056",
+      "name": "Paso del 17056 hacia Sants por la línea 276, salida del 19/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "10 posiciones del 17056 del 19 de diciembre entre las 22:06:14 y las 22:08:29 en el acceso a Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_17056_2026-12-19_2026-12-21.json"
+    },
+    {
+      "id": "renfe-276-19-18096",
+      "name": "Paso del 18096 hacia Sants por la línea 276, salida del 19/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-20.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "7 posiciones del 18096 del 20 de diciembre entre las 00:08:44 y las 00:10:29 en el acceso a Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_18096_2026-12-19_2026-12-21.json"
+    },
+    {
+      "id": "renfe-276-21-15032",
+      "name": "Paso del 15032 hacia Sants por la línea 276, salida del 21/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "9 posiciones del 15032 del 21 de diciembre entre las 13:00:08 y las 13:02:08 en el tramo entre L’Hospitalet y Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_15032_2026-12-21_2026-12-22.json"
+    },
+    {
+      "id": "renfe-276-21-17050",
+      "name": "Paso del 17050 hacia Sants por la línea 276, salida del 21/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "12 posiciones del 17050 del 21 de diciembre entre las 17:48:54 y las 17:51:39 en el tramo entre L’Hospitalet y Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_17050_2026-12-21_2026-12-22.json"
+    },
+    {
+      "id": "renfe-276-21-17056",
+      "name": "Paso del 17056 hacia Sants por la línea 276, salida del 21/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "10 posiciones del 17056 del 21 de diciembre entre las 22:14:16 y las 22:16:31 en el tramo entre L’Hospitalet y Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_17056_2026-12-21_2026-12-22.json"
+    },
+    {
+      "id": "renfe-276-21-18093",
+      "name": "Paso del 18093 desde Sants hacia L’Hospitalet por la línea 276, salida del 21/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "5 posiciones del 18093 del 21 de diciembre entre las 09:41:53 y las 09:42:53 en el tramo entre L’Hospitalet y Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_18093_2026-12-21_2026-12-22.json"
+    },
+    {
+      "id": "renfe-276-21-18096",
+      "name": "Paso del 18096 hacia Sants por la línea 276, salida del 21/12/2026",
+      "publisher": "Renfe Viajeros. Archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "5 posiciones del 18096 del 22 de diciembre entre las 00:04:16 y las 00:05:16 en el tramo entre L’Hospitalet y Sants.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Hora de recepción en Madrid. El archivo indica que corrigió el reloj de la cabecera. La fecha comercial se toma del horario. La secuencia de posiciones acredita el itinerario en esta salida.",
+      "file": "raw/renfe/hospitalet_18096_2026-12-21_2026-12-22.json"
     }
   ]
 }
