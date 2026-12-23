@@ -1,5 +1,9 @@
 # Tiempo de las entregas y alcance de la previsión
 
+## Corte del 23 de diciembre de 2026 a las 13:05 en Madrid
+
+Para el trabajo identificado la estimación provisional es **de 9 a 39 horas naturales**, aproximadamente del **23 al 25 de diciembre** con actividad seguida y las fuentes disponibles. La confianza es baja. Quedan diez entregas en la cola tras verificar Haro (#730), que llevó 46 minutos desde la reanudación, con el borrador ya preparado. Es la única entrega medida en el entorno nuevo y no basta para corregir el intervalo, que sigue usando los tiempos anteriores. No hay fecha de cierre nacional.
+
 ## Corte del 23 de diciembre de 2026 a las 11:10 en Madrid
 
 Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 9 a 40 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.

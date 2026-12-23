@@ -1,0 +1,669 @@
+{
+ "commit": "43d906ef2e18635c4f549c6b5ba3f66a7f7cdcfb",
+ "consultado": "2026-12-23T12:04:53+00:00",
+ "consultas": [
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-20",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-21",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-22",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-23",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-28",
+   "recuento": 5,
+   "pasos": 5,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-11-29",
+   "recuento": 5,
+   "pasos": 5,
+   "afectados": [
+    "00437",
+    "00438",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-12-11",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-12-12",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-12-13",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:logrono:haro",
+   "fecha": "2026-12-21",
+   "recuento": 4,
+   "pasos": 4,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-20",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-21",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-22",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-23",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-28",
+   "recuento": 5,
+   "pasos": 5,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-11-29",
+   "recuento": 5,
+   "pasos": 5,
+   "afectados": [
+    "00437",
+    "00438",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-12-11",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-12-12",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-12-13",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+   "fecha": "2026-12-21",
+   "recuento": 4,
+   "pasos": 4,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-20",
+   "recuento": 16,
+   "pasos": 16,
+   "afectados": [
+    "00437",
+    "00438",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-21",
+   "recuento": 12,
+   "pasos": 12,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-22",
+   "recuento": 12,
+   "pasos": 12,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-23",
+   "recuento": 14,
+   "pasos": 14,
+   "afectados": [
+    "00437",
+    "00438",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-28",
+   "recuento": 14,
+   "pasos": 14,
+   "afectados": [
+    "00437",
+    "00438",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-11-29",
+   "recuento": 14,
+   "pasos": 14,
+   "afectados": [
+    "00437",
+    "00438",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-12-11",
+   "recuento": 16,
+   "pasos": 16,
+   "afectados": [
+    "00437",
+    "00438",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-12-12",
+   "recuento": 12,
+   "pasos": 12,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-12-13",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "zaragoza-castejon-logrono:agoncillo:logrono",
+   "fecha": "2026-12-21",
+   "recuento": 12,
+   "pasos": 12,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-20",
+   "recuento": 8,
+   "pasos": 8,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-21",
+   "recuento": 4,
+   "pasos": 4,
+   "afectados": []
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-22",
+   "recuento": 4,
+   "pasos": 4,
+   "afectados": []
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-23",
+   "recuento": 8,
+   "pasos": 8,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-28",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-11-29",
+   "recuento": 6,
+   "pasos": 6,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-12-11",
+   "recuento": 8,
+   "pasos": 8,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-12-12",
+   "recuento": 4,
+   "pasos": 4,
+   "afectados": []
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-12-13",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+   "fecha": "2026-12-21",
+   "recuento": 8,
+   "pasos": 8,
+   "afectados": [
+    "00437",
+    "00438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-20",
+   "recuento": 33,
+   "pasos": 33,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-21",
+   "recuento": 22,
+   "pasos": 22,
+   "afectados": [
+    "04687"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-22",
+   "recuento": 23,
+   "pasos": 23,
+   "afectados": [
+    "04786"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-23",
+   "recuento": 32,
+   "pasos": 32,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-28",
+   "recuento": 26,
+   "pasos": 26,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-11-29",
+   "recuento": 27,
+   "pasos": 27,
+   "afectados": [
+    "00437",
+    "00438",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-12-11",
+   "recuento": 33,
+   "pasos": 33,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786",
+    "37437",
+    "37438"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-12-12",
+   "recuento": 22,
+   "pasos": 22,
+   "afectados": [
+    "04687"
+   ]
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-12-13",
+   "recuento": 0,
+   "pasos": 0,
+   "afectados": []
+  },
+  {
+   "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+   "fecha": "2026-12-21",
+   "recuento": 28,
+   "pasos": 28,
+   "afectados": [
+    "00437",
+    "00438",
+    "04687",
+    "04786"
+   ]
+  }
+ ],
+ "fichas": [
+  {
+   "fecha": "2026-11-21",
+   "numero": "00438",
+   "origen": "Barcelona-Sants",
+   "destino": "Logroño",
+   "paradas": [
+    "Barcelona-Sants",
+    "Camp de Tarragona",
+    "Lleida-Pirineus",
+    "Zaragoza-Delicias",
+    "Tudela de Navarra",
+    "Castejón de Ebro",
+    "Calahorra",
+    "Logroño"
+   ]
+  },
+  {
+   "fecha": "2026-11-21",
+   "numero": "00437",
+   "origen": "Logroño",
+   "destino": "Barcelona-Sants",
+   "paradas": [
+    "Logroño",
+    "Calahorra",
+    "Castejón de Ebro",
+    "Tudela de Navarra",
+    "Zaragoza-Delicias",
+    "Lleida-Pirineus",
+    "Camp de Tarragona",
+    "Barcelona-Sants"
+   ]
+  },
+  {
+   "fecha": "2026-11-21",
+   "numero": "04687",
+   "origen": "Madrid-Chamartín",
+   "destino": "Miranda de Ebro",
+   "paradas": [
+    "Madrid-Chamartín",
+    "Segovia-Guiomar",
+    "Valladolid-Campo Grande",
+    "Burgos-Rosa Manzano",
+    "Miranda de Ebro"
+   ]
+  },
+  {
+   "fecha": "2026-11-22",
+   "numero": "00438",
+   "origen": "Barcelona-Sants",
+   "destino": "Logroño",
+   "paradas": [
+    "Barcelona-Sants",
+    "Camp de Tarragona",
+    "Lleida-Pirineus",
+    "Zaragoza-Delicias",
+    "Tudela de Navarra",
+    "Castejón de Ebro",
+    "Calahorra",
+    "Logroño"
+   ]
+  },
+  {
+   "fecha": "2026-11-22",
+   "numero": "00437",
+   "origen": "Logroño",
+   "destino": "Barcelona-Sants",
+   "paradas": [
+    "Logroño",
+    "Calahorra",
+    "Castejón de Ebro",
+    "Tudela de Navarra",
+    "Zaragoza-Delicias",
+    "Lleida-Pirineus",
+    "Camp de Tarragona",
+    "Barcelona-Sants"
+   ]
+  },
+  {
+   "fecha": "2026-11-22",
+   "numero": "04786",
+   "origen": "Miranda de Ebro",
+   "destino": "Madrid-Chamartín",
+   "paradas": [
+    "Miranda de Ebro",
+    "Burgos-Rosa Manzano",
+    "Valladolid-Campo Grande",
+    "Segovia-Guiomar",
+    "Madrid-Chamartín"
+   ]
+  },
+  {
+   "fecha": "2026-12-12",
+   "numero": "00438",
+   "origen": "Barcelona-Sants",
+   "destino": "Logroño",
+   "paradas": [
+    "Barcelona-Sants",
+    "Camp de Tarragona",
+    "Lleida-Pirineus",
+    "Zaragoza-Delicias",
+    "Tudela de Navarra",
+    "Castejón de Ebro",
+    "Calahorra",
+    "Logroño"
+   ]
+  },
+  {
+   "fecha": "2026-12-12",
+   "numero": "00437",
+   "origen": "Logroño",
+   "destino": "Barcelona-Sants",
+   "paradas": [
+    "Logroño",
+    "Calahorra",
+    "Castejón de Ebro",
+    "Tudela de Navarra",
+    "Zaragoza-Delicias",
+    "Lleida-Pirineus",
+    "Camp de Tarragona",
+    "Barcelona-Sants"
+   ]
+  },
+  {
+   "fecha": "2026-12-12",
+   "numero": "04687",
+   "origen": "Madrid-Chamartín",
+   "destino": "Miranda de Ebro",
+   "paradas": [
+    "Madrid-Chamartín",
+    "Segovia-Guiomar",
+    "Valladolid-Campo Grande",
+    "Burgos-Rosa Manzano",
+    "Miranda de Ebro"
+   ]
+  }
+ ],
+ "discrepancias": []
+}
