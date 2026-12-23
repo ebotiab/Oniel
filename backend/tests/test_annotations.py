@@ -148,8 +148,12 @@ def test_the_curated_file_keeps_an_ended_interruption_as_a_record() -> None:
         "lav-madrid-andalucia-2026-10-28",
         "lav-madrid-andalucia-2026-01-19",
         "lav-cordoba-malaga-desprendimiento-alora-2026-02-04",
+        "obras-logrono-miranda-2026-11-21",
+        "obras-logrono-miranda-2026-12-12",
     ]
-    urda, adamuz, alora = ended
+    urda, adamuz, alora, noviembre, diciembre = ended
+    assert (noviembre.status, noviembre.ended_on) == ("terminada", dt.date(2026, 11, 23))
+    assert (diciembre.status, diciembre.ended_on) == ("terminada", dt.date(2026, 12, 14))
     assert (urda.status, urda.ended_on) == ("terminada", dt.date(2026, 12, 17))
     assert urda.active_on(dt.date(2026, 12, 16))
     assert not urda.active_on(dt.date(2026, 12, 17))
@@ -170,7 +174,48 @@ def test_the_curated_file_keeps_an_ended_interruption_as_a_record() -> None:
     assert not adamuz.active_on(dt.date(2026, 2, 17))
 
 
-def test_los_cortes_programados_se_limitan_a_los_dias_del_aviso() -> None:
+def test_los_cortes_de_haro_terminan_cuando_renfe_vuelve_a_mostrar_trenes() -> None:
+    cortes = [a for a in load_annotations(ANNOTATIONS) if a.line_id == "logrono-miranda"]
+    assert [a.ended_on for a in cortes] == [dt.date(2026, 11, 23), dt.date(2026, 12, 14)]
+    registro = json.loads(
+        (DATA_DIR / "raw/interrupciones/consultas_2026-12-21_haro.json").read_text()
+    )
+    muestras = registro["posiciones"]["pasos"]
+    assert len(muestras) == 6
+    ejes = ["017000080", "017000090", "017000100"]
+    for corte in cortes:
+        assert corte.ended_on is not None and corte.status == "terminada"
+        assert corte.ended_on == corte.expected_end_date
+        assert corte.checked_on == dt.date(2026, 12, 21)
+        assert (corte.from_node, corte.to_node) == ("logrono", "aguja-haro-miranda")
+        dia = corte.ended_on.isoformat()
+        assert "renfe-haro-" + dia in corte.source_ids
+        assert not corte.active_on(dt.date(2026, 11, 28)) and not corte.active_on(
+            dt.date(2026, 11, 29)
+        )
+        trenes = [v for v in muestras if v["fecha"] == dia]
+        assert [v["número"] for v in trenes] == ["00437", "00438"]
+        for tren in trenes:
+            ida = tren["número"] == "00438"
+            puntos = tren["muestras"]
+            assert [v["tramo"] for v in puntos] == [
+                k for k in (ejes if ida else ejes[::-1]) for _ in range(2)
+            ]
+            for k in range(0, 6, 2):
+                metros = puntos[k + 1]["metros_desde_origen"] - puntos[k]["metros_desde_origen"]
+                assert (metros if ida else -metros) > 1000
+            for marca in ("reported_at", "received_at"):
+                tiempos = [int(v["posición"][marca]) for v in puntos]
+                assert tiempos == sorted(set(tiempos))
+            for punto in puntos:
+                pos = punto["posición"]
+                assert pos["source"] == "renfe_ld" and pos["trip_id"] == tren["número"] + "1" + dia
+    assert {
+        (t["fecha"], t["número"]) for t in muestras if t["fecha"] in ("2026-11-28", "2026-11-29")
+    } == {("2026-11-28", "00438"), ("2026-11-29", "00437")}
+
+
+def test_los_cortes_de_haro_se_limitan_a_los_dias_del_aviso() -> None:
     cortes = [a for a in load_annotations(ANNOTATIONS) if a.line_id == "logrono-miranda"]
     assert [a.start_date for a in cortes] == [dt.date(2026, 11, 21), dt.date(2026, 12, 12)]
     for corte in cortes:

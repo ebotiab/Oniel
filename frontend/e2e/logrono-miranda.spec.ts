@@ -185,3 +185,26 @@ test('la API conserva las seis ofertas y coincide con los recorridos del visor @
     await expect(page.getByTestId('recorrido').first()).toContainText('68,8 km')
   }
 })
+
+test('la vía de Haro conserva las dos reanudaciones sin extender los cortes a Burgos', async ({ page }) => {
+  for (const id of [linea + ':logrono:haro', haro, acceso]) {
+    await page.goto('/tramo/' + id)
+    await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+    await page.getByTestId('mas-detalle').locator('summary').click()
+    const anteriores = page.getByTestId('interrupcion-anterior')
+    const cortes = anteriores.filter({ hasText: 'vía de Haro' })
+    if (id === acceso) {
+      await expect(cortes).toHaveCount(0)
+      continue
+    }
+    await expect(cortes).toHaveCount(2)
+    for (const [inicio, fin] of [['21 de noviembre', '23 de noviembre'], ['12 de diciembre', '14 de diciembre']]) {
+      const corte = cortes.filter({ hasText: 'Desde el ' + inicio })
+      await expect(corte).toHaveCount(1)
+      await expect(corte.getByTestId('interrupcion-anterior-fechas')).toContainText('La circulación se reanudó el ' + fin + ' de 2026.')
+      await expect(corte).toContainText('00437')
+      await expect(corte).toContainText('00438')
+      await expect(corte.locator('.senal.roja')).toHaveCount(0)
+    }
+  }
+})
