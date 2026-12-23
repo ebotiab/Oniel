@@ -1130,7 +1130,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
     ]
     assert por_zaragoza[:2] == por_plasencia
     assert [r.reverse_node_ids for r in por_zaragoza[2:]] == [[ZARAGOZA], [ZARAGOZA, "altsasu"]]
-    assert [r.length_km for r in por_zaragoza[2:]] == [577.5, 578.6]
+    assert [r.length_km for r in por_zaragoza[2:]] == [577.5, 578.7]
     assert all(r.line_ids[0] == BCN for r in por_zaragoza)
     sin_cambio = Scenario(
         closures=[

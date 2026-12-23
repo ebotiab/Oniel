@@ -13,7 +13,7 @@ from oniel.gtfs.trips import (
     route_for_trip,
     select_trips_for_spec,
 )
-from oniel.network.build import build_network
+from oniel.network.build import BuiltNetwork, build_network
 from oniel.network.spec import load_network_spec
 from oniel.sim.passes import LineSegment, resolve_passes
 from oniel.validate import loaded_line
@@ -51,6 +51,25 @@ CASOS = {
     "00622": ("80100", "13:08", "11208", "14:01"),
     "00621": ("11208", "16:23", "80100", "17:21"),
 }
+
+
+def test_pamplona_une_la_710_y_altsasu_llega_al_anden_de_navarra() -> None:
+    def linea(identificador: str) -> BuiltNetwork:
+        spec = load_network_spec(DATA_DIR / "curated" / f"{identificador}.json")
+        return build_network(spec, DATA_DIR)
+
+    llegada = linea("castejon-pamplona")
+    salida = linea(TRONCO)
+    tronco = linea("vitoria-irun")
+    p = (-1.6615534, 42.8250987)
+    assert llegada.segments[-1].coords[-1] == salida.segments[0].coords[0] == p
+    assert salida.node("pamplona").km == pytest.approx(0, abs=1e-8)
+    assert salida.segments[-1].coords[-1] == (-2.1812233, 42.8955541)
+    assert salida.segments[-1].length_km == pytest.approx(1.479799, abs=0.00001)
+    assert salida.length_km == pytest.approx(51.929648, abs=0.00001)
+    (siguiente,) = [s for s in tronco.segments if s.from_node.spec.id == "altsasu"]
+    assert siguiente.coords[0] != salida.segments[-1].coords[-1]
+    assert siguiente.from_node.spec.adif_code == salida.nodes[-1].spec.adif_code == "11300"
 
 
 def test_la_aguja_y_altsasu_pueblo_son_nodos_distintos() -> None:
