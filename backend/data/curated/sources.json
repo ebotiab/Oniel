@@ -1683,6 +1683,181 @@
             "1118312026-11-08",
             "1118312026-12-13"
           ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043712026-11-21",
+            "0043712026-12-12",
+            "0043712026-12-13"
+          ],
+          "road": [
+            "13200",
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043732026-11-21",
+            "0043732026-12-12",
+            "0043732026-12-13"
+          ],
+          "road": "todo"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "road": [
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0468712026-11-21",
+            "0468712026-12-12",
+            "0478612026-11-22",
+            "0478612026-12-13"
+          ],
+          "road": [
+            "81002",
+            "81100"
+          ],
+          "transfer_stop": "11200"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-11-08"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-11-08"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-07"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-12-13"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Alvia",
+            "stops": [
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ],
+            "ticket_product": "Media Distancia"
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-07@2026-11-21",
+            "3743812026-12-13@2026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Alvia",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100"
+            ],
+            "ticket_product": "Media Distancia"
+          }
         }
       ]
     },
@@ -3326,6 +3501,181 @@
             "1118312026-11-12",
             "1118312026-12-13"
           ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043712026-11-21",
+            "0043712026-12-12",
+            "0043712026-12-13"
+          ],
+          "road": [
+            "13200",
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043732026-11-21",
+            "0043732026-12-12",
+            "0043732026-12-13"
+          ],
+          "road": "todo"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "road": [
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0468712026-11-21",
+            "0468712026-12-12",
+            "0478612026-11-22",
+            "0478612026-12-13"
+          ],
+          "road": [
+            "81002",
+            "81100"
+          ],
+          "transfer_stop": "11200"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-11-12"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-11-12"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-11"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-12-13"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Alvia",
+            "stops": [
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ],
+            "ticket_product": "Media Distancia"
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-11@2026-11-21",
+            "3743812026-12-13@2026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Alvia",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100"
+            ],
+            "ticket_product": "Media Distancia"
+          }
         }
       ]
     },
@@ -4859,6 +5209,179 @@
             "1118312026-11-17",
             "1118312026-12-13"
           ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043712026-11-21",
+            "0043712026-12-12",
+            "0043712026-12-13"
+          ],
+          "road": [
+            "13200",
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043732026-11-21",
+            "0043732026-12-12",
+            "0043732026-12-13"
+          ],
+          "road": "todo"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "road": [
+            "11200",
+            "81002"
+          ],
+          "transfer_stop": "81100"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0468712026-11-21",
+            "0468712026-12-12",
+            "0478612026-11-22",
+            "0478612026-12-13"
+          ],
+          "road": [
+            "81002",
+            "81100"
+          ],
+          "transfer_stop": "11200"
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-11-17"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-11-17"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-16"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-11-21",
+            "2026-11-22",
+            "2026-12-12"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200",
+            "13200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "0043832026-12-13"
+          ],
+          "road": "todo",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-13"
+          ],
+          "road": [
+            "81002",
+            "11200"
+          ],
+          "transfer_stop": "81100",
+          "road_dates": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-11-21",
+            "3743712026-12-12",
+            "3743712026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Intercity",
+            "stops": [
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-11-16@2026-11-21",
+            "3743812026-12-13@2026-12-13"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Intercity",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100"
+            ]
+          }
         }
       ]
     },
@@ -19458,7 +19981,7 @@
       "retrieved_on": "2026-12-21",
       "coverage": "Calendario actualizado de sustitución por carretera entre Logroño y Miranda de Ebro.",
       "file": "raw/interrupciones/consultas_2026-12-21_haro.json",
-      "notes": "El aviso de autobuses conserva el 21 y 22 de noviembre y el 12 y 13 de diciembre. El 28 y 29 de noviembre quedan fuera."
+      "notes": "El aviso de autobuses conserva el 21 y 22 de noviembre y el 12 y 13 de diciembre. El 28 y 29 de noviembre quedan fuera. Los trenes 00437 y 00438 enlazaban con autobuses en Logroño para Bilbao y Miranda. Incluían las plazas 37437 y 37438 entre Logroño y Zaragoza. El 04687 y el 04786 enlazaban con los autobuses en Miranda para el recorrido hasta Logroño."
     },
     {
       "id": "adif-aviso-obras-logrono-miranda",

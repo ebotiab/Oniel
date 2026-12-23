@@ -205,7 +205,8 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
     spec = load_network_spec(DATA_DIR / f"curated/{name}.json")
     own = loaded_line(build_network(spec, DATA_DIR))
     viajes = select_trips_for_spec(feed, spec)
-    plazas = {"37437", "37438"} if key == (12, 19) else set()
+    transbordo = key in {(11, 8), (11, 12), (11, 17)}
+    plazas = {"37437", "37438"} if transbordo or key == (12, 19) else set()
     assert {t.train_number for t in viajes} == {
         *plazas,
         "00437",
@@ -225,8 +226,12 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
         ruta = route_for_trip(spec, viaje)
         if viaje.train_number in plazas:
             # La oferta regional termina o empieza en Delicias. Ocupa plazas de
-            # los Intercity que siguen a Lleida o vienen de allí.
-            assert viaje.shared_ticket and ruta and ruta.override.id == "regional-zaragoza-miranda"
+            # los trenes que siguen a Lleida o vienen de allí.
+            regla = "regional-zaragoza-miranda"
+            if transbordo:
+                regla += "-transbordo-logrono"
+                assert "81100" in paradas and "11200" not in paradas
+            assert viaje.shared_ticket and ruta and ruta.override.id == regla
             sale = viaje.train_number == "37438"
             assert (paradas if sale else paradas[::-1])[:2] == ["04040", "81202"]
             regionales[viaje.train_number] += 1
@@ -246,9 +251,9 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
         assert all(t.km_increasing is sale and not t.later_passes for t in tramos)
     assert regionales == ({"37437": 3, "37438": 2} if plazas else {})
     assert (sentidos[True], sentidos[False]) == {
-        (11, 8): (13, 20),
-        (11, 12): (11, 17),
-        (11, 17): (11, 17),
+        (11, 8): (15, 20),
+        (11, 12): (13, 17),
+        (11, 17): (13, 17),
         (12, 16): (10, 10),
         (12, 17): (10, 10),
         (12, 18): (10, 10),
