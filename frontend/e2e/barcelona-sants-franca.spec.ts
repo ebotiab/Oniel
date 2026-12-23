@@ -116,3 +116,28 @@ test('la API da los dos brazos y respeta la restricción de subida o bajada @api
     }
   }
 })
+
+test('el esquema ordena un tramo inverso por su posición en la ficha que lo comparte', async ({ page }) => {
+  // Se invierte el primer tramo del titular en la respuesta de prueba.
+  // Los kilómetros del ramal y el identificador de selección no cambian.
+  await page.route(/\/(data\/index\.json|api\/lines)$/, async (route) => {
+    const response = await route.fetch()
+    const network = await response.json() as typeof indice
+    const f = network.segment_features.features.find((s) => s.id === comun[0])!
+    const p = f.properties
+    Object.assign(p, {
+      from_node_id: p.to_node_id, to_node_id: p.from_node_id,
+      from_name: p.to_name, to_name: p.from_name, seq: 42,
+    })
+    await route.fulfill({ json: network })
+  })
+  await page.goto('/linea/' + linea)
+  const esquema = page.getByTestId('esquema')
+  const tramo = esquema.getByTestId('esquema-tramo-1')
+  await expect(tramo).toHaveAccessibleName(/Passeig.*Sants/)
+  const zona = tramo.locator('rect').first()
+  expect(Number(await zona.getAttribute('height'))).toBeGreaterThan(4)
+  const siguiente = esquema.getByTestId('esquema-tramo-2').locator('rect').first()
+  expect(Number(await zona.getAttribute('y'))).toBeLessThan(Number(await siguiente.getAttribute('y')))
+  await expect(esquema.getByTestId('esquema-tramo-42')).toHaveCount(0)
+})

@@ -4,6 +4,7 @@ Barcelona y llevan los trenes que no paran en la estación que rodean."""
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -250,6 +251,13 @@ def test_bypasses_of_measures_them_on_the_line(
     assert first.note == "No para en Zaragoza-Delicias: por eso va por aquí."
     assert second.note == "No para en Lleida-Pirineus: por eso va por aquí."
     assert all(p.same_direction for b in found for p in b.pieces)
+    branch = loaded_line(zaragoza)
+    leading, *rest = branch.segments
+    reverse = replace(branch, segments=[replace(leading, same_direction=False), *rest])
+    [reversed_access] = bypasses_of(line, [reverse])
+    assert not reversed_access.pieces[0].same_direction
+    assert reversed_access.pieces[0].segment_id == leading.id
+    assert all(p.same_direction for p in reversed_access.pieces[1:])
     # otra línea no los tiene, y un baipás cuyos extremos no están en la línea no se puede seguir
     seville = loaded_line(build_network(load_network_spec(SPEC), DATA_DIR))
     assert bypasses_of(seville, [loaded_line(zaragoza)]) == []

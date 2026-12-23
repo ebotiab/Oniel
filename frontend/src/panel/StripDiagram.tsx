@@ -43,11 +43,14 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
   const annotated = bySegment(annotations)
   const nodes = network.nodes.filter((n) => n.line_id === lineId)
   const line = network.lines.find((l) => l.id === lineId)
-  const kmByNode = new Map(nodes.map((node) => [node.id, node.km]))
+  const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const segments = network.segments.flatMap((segment) => {
     if (segment.line_id === lineId) return [segment]
     if (!line?.shared_segment_ids?.includes(segment.id)) return []
-    return [{ ...segment, km_from: kmByNode.get(segment.from_node_id)!, km_to: kmByNode.get(segment.to_node_id)! }]
+    // El esquema recorre la ficha de arriba abajo aunque el titular mida el tramo al revés.
+    const a = nodeById.get(segment.from_node_id)!
+    const b = nodeById.get(segment.to_node_id)!
+    return [{ ...segment, seq: Math.min(a.seq, b.seq), km_from: Math.min(a.km, b.km), km_to: Math.max(a.km, b.km) }]
   }).sort((a, b) => a.km_from - b.km_from)
   const highSpeed = line ? lineKind(line) === 'alta velocidad' : false
   const withConnections = new Set(network.connections.flatMap((c) => (c.to_node_id ? [c.node_id, c.to_node_id] : [c.node_id])))
