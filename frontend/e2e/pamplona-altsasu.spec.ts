@@ -141,3 +141,18 @@ test('las fichas conservan las ofertas y las paradas del plan antes y después d
     }
   }
 })
+
+test('Pamplona comparte la parada de la 710 y Altsasu distingue los andenes de la 100', () => {
+  const contorno = (id: string) => {
+    const tramo = indice.segment_features.features.find(f => f.id === id)
+    if (tramo?.geometry.type !== 'LineString') throw new Error(id)
+    return tramo.geometry.coordinates
+  }
+  const estacion = contorno('castejon-pamplona:tafalla:pamplona').at(-1)
+  expect(estacion).toEqual([-1.661553, 42.825099])
+  expect(contorno(comun)[0]).toEqual(estacion)
+  expect(contorno(norte).at(-1)).toEqual([-2.181223, 42.895554])
+  const donostia = contorno('vitoria-irun:altsasu:brinkola')[0]
+  expect(contorno('vitoria-irun:bif-altsasu:altsasu').at(-1)).toEqual(donostia)
+  expect(donostia).not.toEqual(contorno(norte).at(-1))
+})

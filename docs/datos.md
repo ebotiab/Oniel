@@ -3025,6 +3025,12 @@ Verificación:
 
 **Proyectos.** No entra ninguno con esta tarea.
 
+**Las dos estaciones de la 710 en Navarra (21 de diciembre de 2026).** En Pamplona la llegada desde Castejón y la salida hacia Altsasu se cortan en la parada 6767679659 de la vía 1. La [relación 9392199](https://www.openstreetmap.org/relation/9392199) ya contiene el punto. La proyección de la estación sobre la segunda parte de la línea dejaba 2,8 m fuera del dibujo. El nodo queda en el origen de Pamplona–Altsasu.
+
+La 710 termina en el andén de Altsasu que usa el Intercity de Barcelona en la [relación 6843273](https://www.openstreetmap.org/relation/6843273), nodo 6575022945. Se conserva el mismo identificador de estación 11300 en la 100 y en la 710. La parada de la 710 está a unos 27 m de las paradas de la 100, a su lado. La vía se incorpora por el norte en el nodo 1189448456. El inventario comprueba el enlace y los andenes sin añadir las vías internas de la estación al dibujo. Hacia Vitoria, los trenes de Pamplona toman el ramal sur en la bifurcación del km 231,5.
+
+El trazado de Pamplona a Altsasu mide 51,930 km. Las coordenadas de los andenes se han contrastado con los arcos 610, 767 y 657 de la red ferroviaria del IGN en Navarra. Los puntos kilométricos y las longitudes de referencia de Adif se conservan.
+
 ## Cómo se construyó la línea Logroño–Haro–Miranda de Ebro
 
 La línea 700 se incorpora entre las estaciones que ya usa el atlas. Haro (81002) es la única alta de viajeros. El nodo OSM 1536500006 queda a 4 m del eje. San Felices, Briones, San Asensio, Cenicero y Fuenmayor figuran en el inventario de Adif y no tienen parada en los tres horarios estudiados. Se retira el croquis de la #264 desde ambos extremos.

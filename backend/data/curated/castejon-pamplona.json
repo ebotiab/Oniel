@@ -39,8 +39,8 @@
             42.1746875
           ],
           "to": [
-            -1.6614867,
-            42.8250496
+            -1.6615534,
+            42.8250987
           ]
         }
       ]
@@ -127,8 +127,8 @@
       "kind": "estacion",
       "adif_code": "80100",
       "position": {
-        "lon": -1.6614867,
-        "lat": 42.8250496
+        "lon": -1.6615534,
+        "lat": 42.8250987
       },
       "reference_pk_km": 181.0,
       "description": "La estación de Pamplona enlaza la línea de Castejón con la de Altsasu. Desde Altsasu se puede continuar hacia Vitoria, San Sebastián e Irún."
