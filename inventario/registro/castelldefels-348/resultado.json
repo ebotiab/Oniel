@@ -1,0 +1,83 @@
+{
+  "15011": {
+    "a_ambos_lados": false,
+    "destino": "71400",
+    "muestras_ambiguas": 2,
+    "origen": "79400",
+    "tramos_inequívocos": [
+      "022000510",
+      "022000490"
+    ]
+  },
+  "15012": {
+    "a_ambos_lados": true,
+    "destino": "79400",
+    "muestras_ambiguas": 2,
+    "origen": "71400",
+    "tramos_inequívocos": [
+      "022000490",
+      "022000500",
+      "022000510",
+      "022000520"
+    ]
+  },
+  "15021": {
+    "a_ambos_lados": true,
+    "destino": "71400",
+    "muestras_ambiguas": 2,
+    "origen": "79400",
+    "tramos_inequívocos": [
+      "022000520",
+      "022000510",
+      "022000480"
+    ]
+  },
+  "15022": {
+    "a_ambos_lados": true,
+    "destino": "79400",
+    "muestras_ambiguas": 1,
+    "origen": "71400",
+    "tramos_inequívocos": [
+      "022000480",
+      "022000490",
+      "022000500",
+      "022000510",
+      "022000520"
+    ]
+  },
+  "17050": {
+    "a_ambos_lados": true,
+    "destino": "79400",
+    "muestras_ambiguas": 2,
+    "origen": "04040",
+    "tramos_inequívocos": [
+      "022000490",
+      "022000510",
+      "022000520"
+    ]
+  },
+  "17056": {
+    "a_ambos_lados": true,
+    "destino": "79400",
+    "muestras_ambiguas": 3,
+    "origen": "04040",
+    "tramos_inequívocos": [
+      "022000490",
+      "022000510",
+      "022000520"
+    ]
+  },
+  "18096": {
+    "a_ambos_lados": true,
+    "destino": "79400",
+    "muestras_ambiguas": 1,
+    "origen": "65000",
+    "tramos_inequívocos": [
+      "022000480",
+      "022000490",
+      "022000500",
+      "022000510",
+      "022000520"
+    ]
+  }
+}
