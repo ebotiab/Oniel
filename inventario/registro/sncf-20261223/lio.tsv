@@ -1,30 +1,31 @@
-consulta	actualización	origen	salida	Portbou	autocar excluido	SIRI anterior	GTFS-RT anterior
-07:46:17	07:46	Perpignan	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
-07:46:17	07:46	Perpignan	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
-07:47:04	07:47	Perpignan	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
-07:47:04	07:47	Perpignan	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
-07:47:53	07:47	Perpignan	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
-07:47:53	07:47	Perpignan	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
-07:48:31	07:48	Perpignan	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
-07:48:31	07:48	Perpignan	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
-07:49:30	07:49	Cerbère	08:40	08:44	—	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
-07:49:30	07:49	Cerbère	09:40	09:44	—	0730 86969 parada anulada	0730 sin coincidencia
-08:17:37	08:17	Cerbère	08:40	08:44	—	0800 86967 EstimatedCall sin hora real	0800 sin coincidencia
-08:17:37	08:17	Cerbère	09:40	09:44	—	0800 86969 parada anulada	0800 sin coincidencia
-08:27:24	08:27	Cerbère	08:40	08:44	—	0817 86967 EstimatedCall sin hora real	0817 sin coincidencia
-08:27:24	08:27	Cerbère	09:40	09:44	—	0817 86969 parada anulada	0817 sin coincidencia
-08:35:53	08:35	Cerbère	08:40	08:44	—	0832 86967 EstimatedCall sin hora real	0832 sin coincidencia
-08:35:53	08:35	Cerbère	09:40	09:44	—	0832 86969 parada anulada	0832 sin coincidencia
-08:36:45	08:36	Cerbère	08:40	08:44	—	0835 86967 EstimatedCall sin hora real	0835 sin coincidencia
-08:36:45	08:36	Cerbère	09:40	09:44	—	0835 86969 parada anulada	0835 sin coincidencia
-08:38:59	08:38	Cerbère	08:40	08:44	—	0837 86967 EstimatedCall sin hora real	0837 sin coincidencia
-08:38:59	08:38	Cerbère	09:40	09:44	—	0837 86969 parada anulada	0837 sin coincidencia
-08:40:39	08:40	Cerbère	08:40	08:44	—	0837 86967 EstimatedCall sin hora real	0837 sin coincidencia
-08:40:39	08:40	Cerbère	09:40	09:44	—	0837 86969 parada anulada	0837 sin coincidencia
-08:41:26	08:41	Cerbère	09:40	09:44	—	0840 86969 parada anulada	0840 sin coincidencia
-09:05:36	09:05	Cerbère	09:40	09:44	—	0902 86969 parada anulada	0902 sin coincidencia
-09:30:56	09:30	Cerbère	09:40	09:44	—	0902 86969 parada anulada	0902 sin coincidencia
-09:37:26	09:37	Cerbère	09:40	09:44	—	0930 86969 parada anulada	0930 sin coincidencia
-09:40:46	09:40	Cerbère	09:40	09:44	—	0939 86969 parada anulada	0939 sin coincidencia
-09:45:49	09:45	Cerbère	11:39	11:44	—	0940 sin coincidencia	0940 sin coincidencia
-09:50:42	09:50	Perpignan	10:54	11:44	—	0946 sin coincidencia	0946 sin coincidencia
+consulta	actualización	origen	destino	salida	llegada	autocar excluido	SIRI anterior	GTFS-RT anterior
+07:46:17	07:46	Perpignan	PortBou	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
+07:46:17	07:46	Perpignan	PortBou	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
+07:47:04	07:47	Perpignan	PortBou	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
+07:47:04	07:47	Perpignan	PortBou	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
+07:47:53	07:47	Perpignan	PortBou	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
+07:47:53	07:47	Perpignan	PortBou	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
+07:48:31	07:48	Perpignan	PortBou	07:55	08:44	sí	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
+07:48:31	07:48	Perpignan	PortBou	08:54	09:44	sí	0730 86969 parada anulada	0730 sin coincidencia
+07:49:30	07:49	Cerbère	PortBou	08:40	08:44	—	0730 86967 EstimatedCall sin hora real	0730 sin coincidencia
+07:49:30	07:49	Cerbère	PortBou	09:40	09:44	—	0730 86969 parada anulada	0730 sin coincidencia
+08:17:37	08:17	Cerbère	PortBou	08:40	08:44	—	0800 86967 EstimatedCall sin hora real	0800 sin coincidencia
+08:17:37	08:17	Cerbère	PortBou	09:40	09:44	—	0800 86969 parada anulada	0800 sin coincidencia
+08:27:24	08:27	Cerbère	PortBou	08:40	08:44	—	0817 86967 EstimatedCall sin hora real	0817 sin coincidencia
+08:27:24	08:27	Cerbère	PortBou	09:40	09:44	—	0817 86969 parada anulada	0817 sin coincidencia
+08:35:53	08:35	Cerbère	PortBou	08:40	08:44	—	0832 86967 EstimatedCall sin hora real	0832 sin coincidencia
+08:35:53	08:35	Cerbère	PortBou	09:40	09:44	—	0832 86969 parada anulada	0832 sin coincidencia
+08:36:45	08:36	Cerbère	PortBou	08:40	08:44	—	0835 86967 EstimatedCall sin hora real	0835 sin coincidencia
+08:36:45	08:36	Cerbère	PortBou	09:40	09:44	—	0835 86969 parada anulada	0835 sin coincidencia
+08:38:59	08:38	Cerbère	PortBou	08:40	08:44	—	0837 86967 EstimatedCall sin hora real	0837 sin coincidencia
+08:38:59	08:38	Cerbère	PortBou	09:40	09:44	—	0837 86969 parada anulada	0837 sin coincidencia
+08:40:39	08:40	Cerbère	PortBou	08:40	08:44	—	0837 86967 EstimatedCall sin hora real	0837 sin coincidencia
+08:40:39	08:40	Cerbère	PortBou	09:40	09:44	—	0837 86969 parada anulada	0837 sin coincidencia
+08:41:26	08:41	Cerbère	PortBou	09:40	09:44	—	0840 86969 parada anulada	0840 sin coincidencia
+09:05:36	09:05	Cerbère	PortBou	09:40	09:44	—	0902 86969 parada anulada	0902 sin coincidencia
+09:30:56	09:30	Cerbère	PortBou	09:40	09:44	—	0902 86969 parada anulada	0902 sin coincidencia
+09:37:26	09:37	Cerbère	PortBou	09:40	09:44	—	0930 86969 parada anulada	0930 sin coincidencia
+09:40:46	09:40	Cerbère	PortBou	09:40	09:44	—	0939 86969 parada anulada	0939 sin coincidencia
+09:45:49	09:45	Cerbère	PortBou	11:39	11:44	—	0940 sin coincidencia	0940 sin coincidencia
+09:50:42	09:50	Perpignan	PortBou	10:54	11:44	—	0946 sin coincidencia	0946 sin coincidencia
+10:01:15	10:01	PortBou	Perpignan	10:03	11:00	sí	1000 86964 EstimatedCall sin hora real	1000 sin coincidencia

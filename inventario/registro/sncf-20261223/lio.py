@@ -1,4 +1,4 @@
-"""Trayectos del buscador liO a Portbou durante la huelga del 23 de diciembre."""
+"""Trayectos del buscador liO con origen o destino en Portbou durante la huelga del 23 de diciembre."""
 
 import argparse
 import csv
@@ -12,7 +12,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).parent
-PANEL = re.compile(r"Récapitulatif de votre trajet (Perpignan|Cerbère) PortBou ")
+PANEL = re.compile(
+    r"Récapitulatif de votre trajet (Perpignan|Cerbère|PortBou) (Perpignan|Cerbère|PortBou) "
+)
 VIAJE = re.compile(r"Départ : (\d\d:\d\d) Train liO : TER Arrivée : (\d\d:\d\d)")
 DIA = "2026-12-23"
 
@@ -24,7 +26,7 @@ def directo(texto):
 
 def extraer(ruta):
     """Admite capturas de texto con hora UTC. Cuenta una sola vez cada consulta."""
-    for p in sorted(ruta.glob("lio*-fichas.json")):
+    for p in sorted([*ruta.glob("lio*-fichas.json"), *ruta.glob("sortie*-fichas.json")]):
         datos = json.loads(p.read_bytes())
         (panel,) = [r for r in datos if r["estado"] == "panel"]
         hora = datetime.fromisoformat(panel["hora"])
@@ -33,7 +35,7 @@ def extraer(ruta):
         assert str(hora.date()) == DIA
         texto = " ".join(panel["txt"].split())
         trayecto = PANEL.search(texto)
-        if not trayecto:
+        if not trayecto or trayecto.groups().count("PortBou") != 1:
             continue
         publicada = re.search(r"Dernière actualisation à (\d\d)h(\d\d)", texto)
         assert publicada
@@ -41,16 +43,17 @@ def extraer(ruta):
             "hora": hora.isoformat(timespec="seconds"),
             "actualización": ":".join(publicada.groups()),
             "origen": trayecto.group(1),
+            "destino": trayecto.group(2),
             "directos": [list(v) for v in directo(texto)],
-            "autocar_458867": "Autocar : 458867" in texto,
+            "autocar": "Autocar :" in texto,
             "sha256_texto": hashlib.sha256(panel["txt"].encode()).hexdigest(),
         }
 
 
-def coincide(mensajes, muestras, hora, llegada, fuente):
+def coincide(mensajes, muestras, hora, prevista, fuente, sentido):
     """El planificador no publica números. Solo se contrasta la hora indicada."""
     consulta = max((k for k in muestras if k < hora.strftime("%H%M")), default=None)
-    if not consulta or llegada == "—":
+    if not consulta or prevista == "—":
         return "—"
     comparables = [
         m
@@ -58,7 +61,7 @@ def coincide(mensajes, muestras, hora, llegada, fuente):
         if m["consulta"] == consulta
         and m["fuente"] == fuente
         and m["respuesta"] <= hora.strftime("%H:%M:%S")
-        and m["hora indicada"] == llegada
+        and m[sentido + " indicada"] == prevista
     ]
     return (
         consulta
@@ -76,8 +79,9 @@ def cotejo(observaciones, mensajes):
             "consulta",
             "actualización",
             "origen",
+            "destino",
             "salida",
-            "Portbou",
+            "llegada",
             "autocar excluido",
             "SIRI anterior",
             "GTFS-RT anterior",
@@ -86,20 +90,24 @@ def cotejo(observaciones, mensajes):
     for panel in observaciones:
         hora = datetime.fromisoformat(panel["hora"])
         assert str(hora.date()) == DIA and re.fullmatch("[0-9a-f]{64}", panel["sha256_texto"])
-        assert panel["origen"] in {"Cerbère", "Perpignan"}
+        extremos = {panel["origen"], panel["destino"]}
+        assert extremos in ({"PortBou", "Cerbère"}, {"PortBou", "Perpignan"})
+        sentido = "salida" if panel["origen"] == "PortBou" else "llegada"
         directos = panel["directos"]
         assert len(directos) == len(set(map(tuple, directos)))
         for salida_h, llegada_h in directos or [("—", "—")]:
+            prevista = salida_h if sentido == "salida" else llegada_h
             salida.writerow(
                 [
                     hora.strftime("%H:%M:%S"),
                     panel["actualización"],
                     panel["origen"],
+                    panel["destino"],
                     salida_h,
                     llegada_h,
-                    "sí" if panel["autocar_458867"] else "—",
-                    coincide(mensajes, muestras, hora, llegada_h, "SIRI"),
-                    coincide(mensajes, muestras, hora, llegada_h, "GTFS-RT"),
+                    "sí" if panel["autocar"] else "—",
+                    coincide(mensajes, muestras, hora, prevista, "SIRI", sentido),
+                    coincide(mensajes, muestras, hora, prevista, "GTFS-RT", sentido),
                 ]
             )
 

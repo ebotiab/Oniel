@@ -3,10 +3,11 @@
 import gzip
 import json
 from copy import deepcopy
+from datetime import datetime
 from unittest import TestCase, main
 
 from evolucion import BASE, estado, numero
-from lio import directo
+from lio import coincide, directo
 from supresion import comprobar
 
 
@@ -62,6 +63,49 @@ class Contraste(TestCase):
             self.assertEqual(portbou["tipo"], tipo)
             self.assertNotIn("ActualArrivalTime", portbou)
             self.assertIn("parada anulada", estado("SIRI", tren))
+
+    def test_portbou_es_origen_del_86964(self):
+        (tren,) = [t for t in self.datos["1001"]["SIRI"]["trenes"] if numero("SIRI", t) == "86964"]
+        self.assertEqual(estado("SIRI", tren)[-4:], ("—", "—", "10:03", "—"))
+        con_hora = deepcopy(tren)
+        con_hora["paradas"][0]["ActualDepartureTime"] = "2026-12-23T10:03:12+01:00"
+        self.assertEqual(estado("SIRI", con_hora)[-4:], ("—", "—", "10:03", "10:03:12"))
+        self.assertIn("hora real de salida comunicada", estado("SIRI", con_hora))
+
+    def test_comparacion_por_sentido_y_hora(self):
+        hora = datetime.fromisoformat("2026-12-23T10:01:15+01:00")
+        fila = {
+            "fuente": "SIRI",
+            "consulta": "1000",
+            "respuesta": "09:59:28",
+            "tren": "86964",
+            "Portbou": "EstimatedCall sin hora real",
+            "salida indicada": "10:03",
+            "llegada indicada": "—",
+        }
+
+        def cotejar(sentido):
+            return coincide([fila], {"1000", "1001"}, hora, "10:03", "SIRI", sentido)
+
+        self.assertIn("86964", cotejar("salida"))
+        self.assertNotIn("86964", cotejar("llegada"))
+        fila["respuesta"] = "10:01:16"
+        self.assertNotIn("86964", cotejar("salida"))
+
+    def test_la_salida_registrada_no_tiene_hora_observada(self):
+        (tren,) = [t for t in self.datos["1005"]["SIRI"]["trenes"] if numero("SIRI", t) == "86964"]
+        self.assertEqual(tren["paradas"][0]["tipo"], "RecordedCall")
+        self.assertEqual(estado("SIRI", tren)[-4:], ("—", "—", "10:03", "—"))
+        self.assertIn("RecordedCall sin hora real", estado("SIRI", tren))
+
+    def test_el_buscador_no_identifica_autocar_como_tren(self):
+        self.assertEqual(
+            directo(
+                "Départ : 10:03 Train liO : TER Arrivée : 11:00 "
+                "Départ : 10:03 Train liO : TER Autocar : 458864 Arrivée : 12:11"
+            ),
+            [("10:03", "11:00")],
+        )
 
     def test_solo_se_recoge_la_parte_ferroviaria_identificada(self):
         self.assertEqual(

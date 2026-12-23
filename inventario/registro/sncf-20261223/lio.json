@@ -3,6 +3,7 @@
     "hora": "2026-12-23T07:46:17+01:00",
     "actualización": "07:46",
     "origen": "Perpignan",
+    "destino": "PortBou",
     "directos": [
       [
         "07:55",
@@ -13,13 +14,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": true,
+    "autocar": true,
     "sha256_texto": "3a356d857629df2d30bcbd70ec92d92b01c5539db056aa058fc0547918acaf03"
   },
   {
     "hora": "2026-12-23T07:47:04+01:00",
     "actualización": "07:47",
     "origen": "Perpignan",
+    "destino": "PortBou",
     "directos": [
       [
         "07:55",
@@ -30,13 +32,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": true,
+    "autocar": true,
     "sha256_texto": "ee7e2db848abd498aab9deb3984cd61be28e0798020ed715a863286c59fff366"
   },
   {
     "hora": "2026-12-23T07:47:53+01:00",
     "actualización": "07:47",
     "origen": "Perpignan",
+    "destino": "PortBou",
     "directos": [
       [
         "07:55",
@@ -47,13 +50,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": true,
+    "autocar": true,
     "sha256_texto": "ee7e2db848abd498aab9deb3984cd61be28e0798020ed715a863286c59fff366"
   },
   {
     "hora": "2026-12-23T07:48:31+01:00",
     "actualización": "07:48",
     "origen": "Perpignan",
+    "destino": "PortBou",
     "directos": [
       [
         "07:55",
@@ -64,13 +68,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": true,
+    "autocar": true,
     "sha256_texto": "4b06a49aeeb3804c5001f8d28eb7301022f8e77acb88c697132dcb0b4b04e1a8"
   },
   {
     "hora": "2026-12-23T07:49:30+01:00",
     "actualización": "07:49",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -81,13 +86,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "1143f34416e688494f6aae85562a2d7e2b115b5e2481457d196168e5df577aeb"
   },
   {
     "hora": "2026-12-23T08:17:37+01:00",
     "actualización": "08:17",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -98,13 +104,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "f8fce6bb4ae3f6744a8b15aed6887ae24fc4d23f6b27c55ba44d30683e819d3e"
   },
   {
     "hora": "2026-12-23T08:27:24+01:00",
     "actualización": "08:27",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -115,13 +122,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "b3fb31f7f1ec6ec3b0fe057cd9dfe5ecd2ce25b798b22777a7ff70c7c188ffbb"
   },
   {
     "hora": "2026-12-23T08:35:53+01:00",
     "actualización": "08:35",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -132,13 +140,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "888cc9fa33ec9a35f987da0407deb095f7c5d4dca3cfbc5d8b17e0887b86cb4d"
   },
   {
     "hora": "2026-12-23T08:36:45+01:00",
     "actualización": "08:36",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -149,13 +158,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "7c73f91ed89d762910b6f8995082de63aa8efb05fc94b5236c3650cadcb6300b"
   },
   {
     "hora": "2026-12-23T08:38:59+01:00",
     "actualización": "08:38",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -166,13 +176,14 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "eb156c44d7ff52f0956dd293ce90bcc58edf190211414a826affc58fad277f87"
   },
   {
     "hora": "2026-12-23T08:40:39+01:00",
     "actualización": "08:40",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "08:40",
@@ -183,98 +194,119 @@
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "441c0471ae4b8b8e24a7db75854b8b615590a1da08ab15ff864c02a7fc664998"
   },
   {
     "hora": "2026-12-23T08:41:26+01:00",
     "actualización": "08:41",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "09:40",
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "c9c88bc7eea5364cb8ae19dfbf28f8c2b28ff540b52ccf08c32ac13c75cd2365"
   },
   {
     "hora": "2026-12-23T09:05:36+01:00",
     "actualización": "09:05",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "09:40",
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "22df67d8ce4c68ecb9208c32805b1114b48bf817d6a8d788d53fb51c6125ec55"
   },
   {
     "hora": "2026-12-23T09:30:56+01:00",
     "actualización": "09:30",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "09:40",
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "deffb96969f0c892f97fc700777ecc00dcff85ddbefe26c3eefe0d7f2cc8b213"
   },
   {
     "hora": "2026-12-23T09:37:26+01:00",
     "actualización": "09:37",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "09:40",
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "2e674cee3c3afe30407a0d560428b48d3f7d2f5c5ad9fd934827a4f6f21a1faf"
   },
   {
     "hora": "2026-12-23T09:40:46+01:00",
     "actualización": "09:40",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "09:40",
         "09:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "98892c1fd3fdb3a31e2526699d10b6f8fb57606bdfecc56a6a250050c95de805"
   },
   {
     "hora": "2026-12-23T09:45:49+01:00",
     "actualización": "09:45",
     "origen": "Cerbère",
+    "destino": "PortBou",
     "directos": [
       [
         "11:39",
         "11:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "3df13b2eb9b28e87acf335f5af4b58562c45fedfa6aefe890194014f4eed1005"
   },
   {
     "hora": "2026-12-23T09:50:42+01:00",
     "actualización": "09:50",
     "origen": "Perpignan",
+    "destino": "PortBou",
     "directos": [
       [
         "10:54",
         "11:44"
       ]
     ],
-    "autocar_458867": false,
+    "autocar": false,
     "sha256_texto": "f6aafe32c699d4bffaeeea925db32b2cdf2bd42d2de372c431823266747e3993"
+  },
+  {
+    "hora": "2026-12-23T10:01:15+01:00",
+    "actualización": "10:01",
+    "origen": "PortBou",
+    "destino": "Perpignan",
+    "directos": [
+      [
+        "10:03",
+        "11:00"
+      ]
+    ],
+    "autocar": true,
+    "sha256_texto": "3fbd11eb78e1e7b4ec0dc77e6b92552e0d27bc8fdea36ff1e9ff36fe8e13c7af"
   }
 ]

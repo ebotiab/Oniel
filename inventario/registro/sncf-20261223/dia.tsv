@@ -1,103 +1,127 @@
-consulta	respuesta	fuente	tren	destino o estado	última sin anular	paradas sin anular	Portbou	hora indicada	llegada real comunicada
-0515	05:14:02	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0515	05:14:02	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0515	05:13:37	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0515	05:13:37	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0530	05:29:52	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0530	05:29:52	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0530	05:29:10	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0530	05:29:10	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0600	05:59:57	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0600	05:59:57	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0600	05:58:45	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0600	05:58:45	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0630	06:30:07	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0630	06:30:07	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0630	06:29:56	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0630	06:29:56	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0700	06:58:47	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0700	06:58:47	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0700	06:59:33	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0700	06:59:33	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0730	07:29:10	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0730	07:29:10	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0730	07:29:40	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0730	07:29:40	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—
-0800	07:59:24	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0800	07:59:24	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0800	07:59:16	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0817	08:16:52	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0817	08:16:52	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0817	08:16:23	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0828	08:27:58	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0828	08:27:58	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0828	08:27:18	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0830	08:29:33	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0830	08:29:33	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0830	08:28:51	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0832	08:31:08	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0832	08:31:08	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0832	08:31:58	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0835	08:34:18	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0835	08:34:18	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0835	08:34:18	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0835	08:33:31	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—
-0837	08:35:53	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0837	08:35:53	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0837	08:35:53	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0837	08:36:38	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0840	08:39:03	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0840	08:39:03	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0840	08:39:03	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0840	08:39:45	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0842	08:40:38	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0842	08:40:38	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0842	08:40:38	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0842	08:41:18	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0843	08:42:14	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0843	08:42:14	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0843	08:42:14	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0843	08:42:52	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0844	08:43:49	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0844	08:43:49	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0844	08:43:49	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0844	08:42:52	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0845	08:43:49	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—
-0845	08:43:49	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0845	08:43:49	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0845	08:44:25	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0846	08:45:24	SIRI	86967	Port-Bou	Portbou	22	RecordedCall sin hora real	08:44	—
-0846	08:45:24	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0846	08:45:24	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0846	08:45:59	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0850	08:48:34	SIRI	86967	Port-Bou	Portbou	22	RecordedCall sin hora real	08:44	—
-0850	08:48:34	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0850	08:48:34	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0850	08:49:06	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0902	09:01:14	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0902	09:01:14	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0902	09:01:34	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0930	09:29:33	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0930	09:29:33	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0930	09:29:33	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0930	09:29:36	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0939	09:39:01	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0939	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0939	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0939	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0940	09:39:01	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0940	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0940	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0940	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0945	09:43:44	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0945	09:43:44	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0945	09:43:44	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0945	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0946	09:45:18	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0946	09:45:18	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0946	09:45:18	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0946	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
-0950	09:50:00	SIRI	86964	Perpignan	87784009	8	EstimatedCall sin hora real	—	—
-0950	09:50:00	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—
-0950	09:50:00	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—
-0950	09:49:50	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—
+consulta	respuesta	fuente	tren	destino o estado	última sin anular	paradas sin anular	Portbou	llegada indicada	llegada real comunicada	salida indicada	salida real comunicada
+0515	05:14:02	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0515	05:14:02	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0515	05:13:37	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0515	05:13:37	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0530	05:29:52	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0530	05:29:52	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0530	05:29:10	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0530	05:29:10	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0600	05:59:57	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0600	05:59:57	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0600	05:58:45	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0600	05:58:45	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0630	06:30:07	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0630	06:30:07	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0630	06:29:56	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0630	06:29:56	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0700	06:58:47	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0700	06:58:47	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0700	06:59:33	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0700	06:59:33	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0730	07:29:10	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0730	07:29:10	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0730	07:29:40	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0730	07:29:40	GTFS-RT	86969	SCHEDULED	Narbonne	10	sin parada en el mensaje	—	—	—	—
+0800	07:59:24	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0800	07:59:24	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0800	07:59:16	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0817	08:16:52	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0817	08:16:52	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0817	08:16:23	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0828	08:27:58	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0828	08:27:58	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0828	08:27:18	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0830	08:29:33	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0830	08:29:33	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0830	08:28:51	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0832	08:31:08	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0832	08:31:08	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0832	08:31:58	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0835	08:34:18	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0835	08:34:18	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0835	08:34:18	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0835	08:33:31	GTFS-RT	86967	ADDED	Cerbère	21	sin parada en el mensaje	—	—	—	—
+0837	08:35:53	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0837	08:35:53	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0837	08:35:53	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0837	08:36:38	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0840	08:39:03	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0840	08:39:03	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0840	08:39:03	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0840	08:39:45	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0842	08:40:38	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0842	08:40:38	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0842	08:40:38	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0842	08:41:18	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0843	08:42:14	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0843	08:42:14	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0843	08:42:14	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0843	08:42:52	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0844	08:43:49	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0844	08:43:49	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0844	08:43:49	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0844	08:42:52	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0845	08:43:49	SIRI	86967	Port-Bou	Portbou	22	EstimatedCall sin hora real	08:44	—	—	—
+0845	08:43:49	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0845	08:43:49	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0845	08:44:25	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0846	08:45:24	SIRI	86967	Port-Bou	Portbou	22	RecordedCall sin hora real	08:44	—	—	—
+0846	08:45:24	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0846	08:45:24	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0846	08:45:59	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0850	08:48:34	SIRI	86967	Port-Bou	Portbou	22	RecordedCall sin hora real	08:44	—	—	—
+0850	08:48:34	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0850	08:48:34	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0850	08:49:06	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0902	09:01:14	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0902	09:01:14	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0902	09:01:34	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0930	09:29:33	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0930	09:29:33	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0930	09:29:33	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0930	09:29:36	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0939	09:39:01	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0939	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0939	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0939	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0940	09:39:01	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0940	09:39:01	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0940	09:39:01	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0940	09:38:56	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0945	09:43:44	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0945	09:43:44	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0945	09:43:44	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0945	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0946	09:45:18	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0946	09:45:18	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0946	09:45:18	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0946	09:45:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+0950	09:50:00	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+0950	09:50:00	SIRI	86969	Narbonne	Narbonne	10	parada anulada	09:44	—	—	—
+0950	09:50:00	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+0950	09:49:50	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1000	09:59:28	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+1000	09:59:28	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1000	09:59:28	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1000	09:59:10	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1001	10:01:04	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+1001	10:01:04	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1001	10:01:04	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1001	10:00:44	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1002	10:01:04	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+1002	10:01:04	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1002	10:01:04	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1002	10:00:44	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1003	10:02:39	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+1003	10:02:39	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1003	10:02:39	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1003	10:02:17	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1004	10:02:39	SIRI	86964	Perpignan	Perpignan	8	EstimatedCall sin hora real	—	—	10:03	—
+1004	10:02:39	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1004	10:02:39	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1004	10:03:51	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—
+1005	10:04:13	SIRI	86964	Perpignan	Perpignan	8	RecordedCall sin hora real	—	—	10:03	—
+1005	10:04:13	SIRI	86981	Port-Bou	Portbou	8	EstimatedCall sin hora real	11:44	—	—	—
+1005	10:04:13	SIRI	86983	Port-Bou	—	0	tren anulado	13:46	—	—	—
+1005	10:03:51	GTFS-RT	86983	CANCELED	—	0	tren anulado	13:46	—	—	—

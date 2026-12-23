@@ -13,7 +13,12 @@ BASE = Path(__file__).parent
 DIA = date(2026, 12, 23)
 ZONA = ZoneInfo("Europe/Madrid")
 PORTBOU = {"71793150", "87785956"}
-NOMBRES = {"87785006": "Cerbère", "87781104": "Narbonne", **dict.fromkeys(PORTBOU, "Portbou")}
+NOMBRES = {
+    "87784009": "Perpignan",
+    "87785006": "Cerbère",
+    "87781104": "Narbonne",
+    **dict.fromkeys(PORTBOU, "Portbou"),
+}
 
 
 def instante(marca):
@@ -55,6 +60,8 @@ def estado(fuente, tren):
         situacion = "parada anulada"
     elif siri and escala[0].get("ActualArrivalTime"):
         situacion = "hora real de llegada comunicada"
+    elif siri and escala[0].get("ActualDepartureTime"):
+        situacion = "hora real de salida comunicada"
     elif siri:
         situacion = escala[0]["tipo"] + " sin hora real"
     else:
@@ -62,6 +69,8 @@ def estado(fuente, tren):
     ultima = fin["punto"][-8:] if fin else "—"
     prevista = escala[0].get("AimedArrivalTime" if siri else "llegada") if escala else None
     real = escala[0].get("ActualArrivalTime") if escala and siri else None
+    salida = escala[0].get("AimedDepartureTime" if siri else "salida") if escala else None
+    salida_real = escala[0].get("ActualDepartureTime") if escala and siri else None
     return (
         tren.get("destino", tren.get("estado")),
         NOMBRES.get(ultima, ultima),
@@ -69,6 +78,8 @@ def estado(fuente, tren):
         situacion,
         instante(prevista).strftime("%H:%M") if prevista else "—",
         instante(real).strftime("%H:%M:%S") if real else "—",
+        instante(salida).strftime("%H:%M") if salida else "—",
+        instante(salida_real).strftime("%H:%M:%S") if salida_real else "—",
     )
 
 
@@ -101,8 +112,10 @@ if __name__ == "__main__":
             "última sin anular",
             "paradas sin anular",
             "Portbou",
-            "hora indicada",
+            "llegada indicada",
             "llegada real comunicada",
+            "salida indicada",
+            "salida real comunicada",
         ]
     )
     salida.writerows(filas(inicial | resto))
