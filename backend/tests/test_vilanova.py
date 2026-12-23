@@ -23,7 +23,9 @@ FIRST = dt.date(2026, 12, 22)
 LAST = dt.date(2027, 1, 15)
 
 
-@pytest.mark.parametrize(("edicion", "ultimo"), [(17, LAST), (18, dt.date(2027, 1, 16))])
+@pytest.mark.parametrize(
+    ("edicion", "ultimo"), [(17, LAST), (18, dt.date(2027, 1, 16)), (23, dt.date(2027, 1, 21))]
+)
 def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_aldea(
     edicion: int, ultimo: dt.date
 ) -> None:
@@ -56,8 +58,9 @@ def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_alde
         for day in dias[oferta["service_id"]]:
             assert day not in fragmentos
             fragmentos[day] = llamadas[id]
+    inicio = max(FIRST, dt.date(2026, 12, edicion))
     assert set(fragmentos) == {
-        FIRST + dt.timedelta(days=i) for i in range((ultimo - FIRST).days + 1)
+        inicio + dt.timedelta(days=i) for i in range((ultimo - inicio).days + 1)
     }
     spec = next(
         s
@@ -209,3 +212,44 @@ def test_una_salida_de_origen_exige_que_coincidan_los_dos_minutos_y_la_posicion(
         )
     with pytest.raises(ValueError, match="incompatible"):
         ejecutar(inicio.model_copy(update={"departure_s": 60, "confirmed_arrival_s": 60}))
+
+
+def test_la_parada_de_ulldecona_a_tortosa_solo_se_anade_hasta_el_21_de_enero() -> None:
+    spec = next(
+        s
+        for s in load_feeds(SOURCES)
+        if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 23)
+    )
+    feed = read_feed(
+        DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
+    )
+    # El paso por L'Aldea que mira a Ulldecona no sustituye al del lado de Barcelona.
+    horarios = {
+        "18054": (24120, 24180),
+        "18055": (81120, 81420),
+        "18093": (45060, 45120),
+        "18096": (73500, 73560),
+    }
+    dias: defaultdict[str, set[dt.date]] = defaultdict(set)
+    for t in feed.trips.values():
+        n = t.train_number
+        if n is None or n not in horarios:
+            continue
+        stops = t.stop_times
+        visitas = [
+            (b.arrival_s, b.departure_s)
+            for a, b, c in zip(stops, stops[1:], stops[2:], strict=False)
+            if b.stop_id == "65402" and {a.stop_id, c.stop_id} == {"65314", "65400"}
+        ]
+        for day in feed.service_dates[t.service_id]:
+            if day < spec.retrieved_on:
+                continue
+            assert day not in dias[n]
+            dias[n].add(day)
+            assert visitas == ([horarios[n]] if day <= dt.date(2027, 1, 21) else []), (n, day)
+            if day <= dt.date(2027, 1, 21):
+                assert sum(s.stop_id == "65402" for s in stops) == 2
+    esperados = {spec.retrieved_on + dt.timedelta(days=i) for i in range(30)}
+    assert set(dias) == set(horarios)
+    assert all(esperados <= fechas for fechas in dias.values())
+    assert all(dt.date(2027, 1, 22) in fechas for fechas in dias.values())

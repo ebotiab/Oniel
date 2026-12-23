@@ -11,8 +11,19 @@ from oniel.gtfs.regional import RegionalFiles, revise_timetable
 from oniel.network.spec import load_feeds
 
 
-def test_los_46_cambios_y_las_dos_supresiones_respetan_los_demas_dias() -> None:
-    spec = [s for s in load_feeds(SOURCES) if s.source_id == "renfe-gtfs-av-ld-md"][-1]
+@pytest.mark.parametrize(
+    ("edicion", "correcciones", "revisiones", "dias"),
+    [(19, 46, 46, 34), (22, 31, 46, 34), (23, 31, 46, 33)],
+)
+def test_los_46_horarios_y_las_dos_supresiones_respetan_los_demas_dias(
+    edicion: int, correcciones: int, revisiones: int, dias: int
+) -> None:
+    (spec,) = (
+        s
+        for s in load_feeds(SOURCES)
+        if s.source_id == "renfe-gtfs-av-ld-md"
+        and s.file.endswith(f"google_transit_av_ld_md_2026-12-{edicion}.zip")
+    )
     path = DATA_DIR / spec.file
     before = read_feed(path)
     after = read_feed(path, trip_changes=spec.trip_changes, active_from=spec.active_from)
@@ -28,7 +39,9 @@ def test_los_46_cambios_y_las_dos_supresiones_respetan_los_demas_dias() -> None:
     christmas = dt.date(2026, 12, 25)
     eve = dt.date(2026, 12, 24)
     seen: set[tuple[str, dt.date]] = set()
-    changed = 0
+    revisados = 0
+    modificados = 0
+    dias_15862 = 0
     for t in after.trips.values():
         n = t.train_number
         if n not in numbers:
@@ -38,16 +51,21 @@ def test_los_46_cambios_y_las_dos_supresiones_respetan_los_demas_dias() -> None:
             assert key not in seen
             seen.add(key)
             old = original[key]
+            if n == "15862" and day >= dt.date(2026, 12, 22):
+                dias_15862 += 1
+                salida = 45300 if edicion >= 22 else 43500
+                assert (old[0].departure_s, old[-1].arrival_s) == (salida, salida + 9300)
+            modificados += t.stop_times != old
             if (
                 day < dt.date(2026, 12, 22)
                 or day > dt.date(2027, 1, 6)
-                or day == eve
+                or (day == eve and edicion < 23)
                 or n in {"15738", "15850"}
                 or (n == "15868" and old[0].stop_id == "79315")
             ):
                 assert t.stop_times == old
                 continue
-            changed += 1
+            revisados += 1
             origin, departure, arrival, stops = {
                 "15770": ("79300", 22440, 27600, 8),
                 "15862": ("79315", 45300, 54600, 27),
@@ -63,7 +81,9 @@ def test_los_46_cambios_y_las_dos_supresiones_respetan_los_demas_dias() -> None:
                 assert current.stop_id == previous.stop_id
                 assert current.pickup_type == previous.pickup_type
                 assert current.drop_off_type == (previous.drop_off_type if i else 1)
-    assert changed == 46
+    assert revisados == revisiones
+    assert modificados == correcciones
+    assert dias_15862 == dias
     assert set(original) - seen == {("15738", christmas), ("15850", christmas)}
     assert ("15738", eve) in seen and ("15850", eve) in seen
 
@@ -87,7 +107,11 @@ def test_se_rechaza_el_cambio_si_los_ficheros_dejan_de_coincidir() -> None:
             feed,
             path,
             change.model_copy(
-                update={"regional_revision": offer.model_copy(update={"except_dates": []})}
+                update={
+                    "regional_revision": offer.model_copy(
+                        update={"except_dates": [dt.date(2026, 12, 24)]}
+                    )
+                }
             ),
             files,
         )

@@ -226,3 +226,34 @@ def test_los_autobuses_por_haro_dejan_intacto_el_resto_del_calendario(edition: i
         )
     trips = select_trips_for_spec(rail, load_network_spec(LOGRONO_MIRANDA_SPEC))
     assert not any(cuts & rail.service_dates[t.service_id] for t in trips)
+
+
+def test_las_plazas_regionales_por_haro_siguen_al_intercity_en_zaragoza() -> None:
+    origen = next(
+        s
+        for s in load_feeds(SOURCES)
+        if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 23)
+    )
+    feed = read_feed(
+        DATA_DIR / origen.file, trip_changes=origen.trip_changes, active_from=origen.active_from
+    )
+    lineas = {
+        "enlace-cambiador-zaragoza": "regional-zaragoza-miranda",
+        "lav-madrid-barcelona": "plazas-regional-delicias-cambiador",
+        "zaragoza-castejon-logrono": "regional-miranda-por-cambiador",
+    }
+    for nombre, regla in lineas.items():
+        spec = load_network_spec(DATA_DIR / "curated" / f"{nombre}.json")
+        fechas: dict[str, set[dt.date]] = {"37437": set(), "37438": set()}
+        for viaje in select_trips_for_spec(feed, spec):
+            numero = viaje.train_number
+            if numero not in fechas:
+                continue
+            assert viaje.shared_ticket
+            ruta = route_for_trip(spec, viaje)
+            assert ruta and ruta.override.id == regla
+            dias = set(feed.service_dates[viaje.service_id])
+            assert fechas[numero].isdisjoint(dias)
+            fechas[numero].update(dias)
+        for dias in fechas.values():
+            assert dias == {dt.date(2026, 12, 23) + dt.timedelta(days=i) for i in range(33)}
