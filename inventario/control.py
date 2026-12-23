@@ -12,6 +12,7 @@ from pathlib import Path
 import alamedilla
 import aldea
 import navarra_710 as na
+import oferta_bidasoa
 import pasillo
 import pasos_sin_parada
 import valladolid_100
@@ -259,12 +260,18 @@ def origin_data(asof, output, downloads=None):
 def regional_stops(model, manifest):
     """Códigos de otras redes. Contrasta la asignación con la coordenada del gestor."""
     result = {}
-    seen = set()
+    # Una estación de enlace figura en cada línea, con un único código y nodo.
+    por_codigo = {}
+    por_nodo = {}
     for row in read_table("paradas"):
         line, node, code = row["línea_oniel"], row["nodo"], row["código"]
-        if code in seen or (line, node) in result or code not in model.points:
+        if (
+            por_codigo.setdefault(code, node) != node
+            or por_nodo.setdefault(node, code) != code
+            or (line, node) in result
+            or code not in model.points
+        ):
             raise ValueError(f"Correspondencia regional repetida o desconocida {code}")
-        seen.add(code)
         result[line, node] = code
     for (line, node), code in result.items():
         detail = manifest.get(f"lines/{line}.json")
@@ -299,6 +306,12 @@ def deployment(manifest, regional):
                 stations[official_key(station["adif_code"])].add(station["id"])
             elif code := regional.get((line, station["id"])):
                 stations[code].add(station["id"])
+            elif (
+                station["kind"] == "referencia"
+                and station["id"] == "frontera-bidasoa-ets"
+                and line == "pasaia-frontera-bidasoa"
+            ):
+                stations["ETS-Bidasoa"].add(station["id"])
             elif (
                 station["kind"] == "referencia"
                 and station["id"] == "frontera-pertus"
@@ -542,6 +555,7 @@ def compare(path, asof, output, material, *, local=False):
     )
     reviewed = pasillo.reviewed(asof, manifest, expected)
     reviewed |= alamedilla.reviewed(asof, manifest, expected)
+    reviewed |= oferta_bidasoa.reviewed(asof, manifest, expected)
     totals = measure(axes, results, seen, same_ends, held, reviewed)
     table(
         output,

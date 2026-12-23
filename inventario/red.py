@@ -36,6 +36,7 @@ import pravia
 import romanos
 import salida_avila
 import santiago
+import topo_bidasoa
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
 from albacete import ALACANT, albacete
@@ -72,6 +73,7 @@ from zumarraga import zumarraga
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
     "37300": "37700",
+    "límite-bidasoa": topo_bidasoa.LIMITE,
     "límite-miño": "22403",
     "límite-portbou": "C7931",
     "79316": "C7931",
@@ -1035,6 +1037,29 @@ class Network:
             via,
         )
 
+    def load_bidasoa(self, records, base=ROOT):
+        eje, paradas = topo_bidasoa.recorrido(
+            lambda k: checked_path(records, k, base), self.points["ETS-2667"]
+        )
+        for clave, nombre, p in paradas:
+            if clave in self.points:
+                raise ValueError(f"Parada repetida en la línea del Bidasoa {clave}")
+            self.points[clave] = p
+            self.names[clave] = nombre
+        self.add(
+            Section(
+                "osm-10025159",
+                "ETS-BID",
+                "BID",
+                "ETS-2667",
+                topo_bidasoa.LIMITE,
+                round(eje.length),
+                "ME",
+                eje,
+            ),
+            {k: p for k, _, p in paradas[:-1]},
+        )
+
     def load_fgc(self, records, base=ROOT):
         with ZipFile(checked_path(records, "fgc", base)) as z:
             points = sorted(
@@ -1119,6 +1144,7 @@ class Network:
         model.load_adif(records, stations, base)
         model.load_fgc(records, base)
         model.load_ets(records, base)
+        model.load_bidasoa(records, base)
         model.load_lfp(records, base)
         model.load_portbou(records, base)
         for key in sorted(stations - set(model.graph)):

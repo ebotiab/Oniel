@@ -20,7 +20,7 @@ class CortosE1(TestCase):
     def setUpClass(cls):
         fuentes = json.loads((ROOT / "fuentes.json").read_text())
         cls.viajes, cls.estaciones, errores = read_trains(
-            "euskotren", ROOT / fuentes["euskotren"]["archivo"]
+            "euskotren", ROOT / fuentes["euskotren-20261221"]["archivo"]
         )
         if errores:
             raise ValueError(errores)

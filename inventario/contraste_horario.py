@@ -51,6 +51,7 @@ def read_tsv(path, key):
 # Códigos franceses del extracto de SNCF que no comparten identificador con
 # Renfe. Se enumeran para que una parada sin revisar no se elimine por prefijo.
 FRENCH_STATIONS = FRANCE | {
+    "ETS-2582",  # Hendaia
     "87686006",
     "87688887",
     "87703975",
@@ -78,6 +79,11 @@ def public_calls(stops):
     if codes in (["94_57497", "37606"], ["37606", "94_57497"]):
         # Elvas da la hora de contraste del lado portugués. La red termina en la 37610.
         return [("37610" if s[0] == "94_57497" else s[0], *s[1:]) for s in calls]
+    if "ETS-2582" in codes:
+        # La hora cotejada es la de Hendaia. No hay parada en el puente.
+        if codes[-2:] != ["ETS-2649", "ETS-2582"] or codes.count("ETS-2582") != 1:
+            raise ValueError("Revisar la continuidad entre Ficoba y Hendaia")
+        return [*calls[:-1], ("ETS-Bidasoa", *calls[-1][1:])]
     if "79315" in codes and "87785006" in codes:
         if codes[:2] == ["79315", "87785006"] and all(c in FRENCH_STATIONS for c in codes[2:]):
             return [calls[0], ("SNCF-portbou", *calls[1][1:])]
@@ -399,6 +405,18 @@ def declared(coverage):
                 if edition_date >= renfe["retrieved_on"]:
                     raise ValueError(f"Fecha de relevo incorrecta en {label}")
                 result[f"renfe-gtfs-av-ld-md-{edition_date}"] = record["sha256"]
+    ets = editions.get("euskotren-e1-gtfs")
+    if ets and ets["retrieved_on"] > "2026-12-21":
+        refs = json.loads((ROOT / "fuentes.json").read_text())
+        if (
+            ets["id"] != "euskotren-e1-gtfs-2026-12-23"
+            or ets["valid_from"] != refs["euskotren"]["desde"]
+            or ets["sha256"] != refs["euskotren"]["sha256"]
+        ):
+            raise ValueError("Revisar la vigencia de Euskotren")
+        # La primera descarga conserva la clave del 20, pero el extracto es el ampliado.
+        result["euskotren-e1-gtfs-2026-12-20"] = refs["euskotren-20261221"]["sha256"]
+        result["euskotren-e1-gtfs-2026-12-22"] = refs["euskotren-20261222"]["sha256"]
     ouigo = editions.get("ouigo-gtfs-nap")
     if ouigo and ouigo["retrieved_on"] > "2026-11-12":
         # La edición histórica no llega al comienzo de la nueva.
@@ -491,6 +509,11 @@ def load_services(path, latest):
                 starts[i] if i else None,
                 starts[i + 1] if i + 1 < len(starts) else None,
             )
+    if "euskotren-e1-gtfs-2026-12-23" in latest:
+        shared["euskotren-e1-gtfs"] = "euskotren"
+        windows["euskotren-e1-gtfs-2026-12-20"] = ("euskotren-e1-gtfs", None, "2026-12-22")
+        windows["euskotren-e1-gtfs-2026-12-22"] = ("euskotren-e1-gtfs", "2026-12-22", "2026-12-23")
+        windows["euskotren-e1-gtfs-2026-12-23"] = ("euskotren-e1-gtfs", "2026-12-23", None)
     if "ouigo-gtfs-nap-2026-12-22" in latest:
         # Intervalos disjuntos. El histórico no se extiende hasta el relevo.
         shared["ouigo-gtfs-nap"] = "ouigo"
@@ -527,10 +550,19 @@ def load_services(path, latest):
                 if expected != obj["días"]:
                     raise ValueError(f"Fechas mal asignadas al relevo {key}")
         if operator == "euskotren":
+            from recorte_e1 import DIRECTO, PARADAS
+
+            producto = "FCC" if obj["viaje"] == DIRECTO else "E1"
+            if producto == "FCC" and (
+                obj["días"] != ["2027-01-02"]
+                or [p[0] for p in obj["paradas"]] != PARADAS
+                or obj["paradas"][0][2] != 64320
+            ):
+                raise ValueError("Revisar el directo de Matiko a Hendaia")
             departure = obj["paradas"][0][2]
             hour, minute = divmod(departure // 60, 60)
             if (
-                number != f"E1 de las {hour:02}:{minute:02}"
+                number != f"{producto} de las {hour:02}:{minute:02}"
                 or departure % 60
                 or obj["producto"] != "Regional"
                 or not all(p[0].startswith("ETS-") for p in obj["paradas"])
@@ -935,18 +967,28 @@ def avisos_e1(coverage):
     if not data:
         return {}
     (ficha,) = data
-    huella = json.loads((ROOT / "recorte-ets.json").read_text())["extracto"]
-    if ficha["sha256"] != huella:
+    oficial = json.loads((ROOT / "recorte-euskotren.json").read_text())["extracto"]
+    anterior = json.loads((ROOT / "fuentes.json").read_text())["euskotren-20261222"]["sha256"]
+    inicial = json.loads((ROOT / "recorte-ets.json").read_text())["extracto"]
+    if ficha["sha256"] not in {inicial, anterior, oficial}:
         raise ValueError("Volver a contrastar el extracto de Euskotren")
     sin_datos = [
         (r["start"], r["end"])
         for r in ficha.get("calendar_limits", [])
         if r["kind"] == "unavailable"
     ]
-    if sin_datos != [(f"2027-01-{d:02}", f"2027-01-{d + 4:02}") for d in (4, 11, 18)]:
+    periodos = [(4, 8), (11, 15), (18, 22)]
+    aviso = ""
+    if ficha["sha256"] != inicial:
+        periodos.append((25, 29))
+    if ficha["sha256"] == oficial:
+        periodos[0] = (8, 8)
+        aviso = " Falta confirmar el servicio del festivo del 6 de enero."
+    if sin_datos != [(f"2027-01-{a:02}", f"2027-01-{b:02}") for a, b in periodos]:
         raise ValueError("Revisar las fechas sin horario de Euskotren")
+    total = sum(b - a + 1 for a, b in periodos)
     return {
-        "euskotren": "15 días sin horario de enero de 2027. Revisar también la parada de Arroa en sentido Bilbao."
+        "euskotren": f"{total} días sin horario de enero de 2027.{aviso} Revisar también la parada de Arroa en sentido Bilbao."
     }
 
 

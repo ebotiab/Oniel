@@ -250,9 +250,9 @@ def inputs(base=ROOT, downloads=None):
             aviso = base / "registro/sncf-20261223/supresion.json"
             trains = suprimir_ter(trains, json.loads(aviso.read_bytes()))
         if source == "euskotren":
-            from recorte_e1 import comprobar
+            from recorte_e1 import ENERO, NUEVA, comprobar
 
-            comprobar(trains, stops)
+            comprobar(trains, stops, ENERO)
         # De la edición más reciente a la más antigua. Cada relevo respeta
         # la fecha de entrada efectiva, aunque el fichero incluya el día anterior.
         historic = sorted(
@@ -262,7 +262,10 @@ def inputs(base=ROOT, downloads=None):
                 if name.startswith(source + "-")
                 and len(name) == len(source) + 9
                 and name[-8:].isdigit()
-                and source in {"renfe", "rodalies", "sncf", "ouigo"}
+                and source in {"renfe", "rodalies", "sncf", "ouigo", "euskotren"}
+                # El 20 y el 21 se hicieron dos recortes de la misma edición.
+                # El segundo incluye los tres cortos y sustituye al primero.
+                and name != "euskotren-20261220"
             ),
             reverse=True,
         )
@@ -281,7 +284,15 @@ def inputs(base=ROOT, downloads=None):
             if source == "sncf" and previous["sha256"] == SNCF_22:
                 aviso = base / "registro/sncf-20261223/supresion.json"
                 older = suprimir_ter(older, json.loads(aviso.read_bytes()))
-            if any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
+            if source == "euskotren":
+                from recorte_e1 import comprobar, mismas_paradas
+
+                if last == "euskotren-20261222":
+                    comprobar(older, stations, NUEVA)
+                else:
+                    comprobar(older, stations)
+                mismas_paradas(stations, stops)
+            elif any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
                 raise ValueError(f"Revisar los cambios de paradas de {source}")
             stops = stations | stops
             issues.update(problems)
@@ -427,7 +438,9 @@ def national(train, stops):
     result = []
     for c in train.calls:
         code = station_code(train.source, c.stop, stops)
-        if code in PORTUGAL:
+        if code == "ETS-2582":
+            code = BORDER + "bidasoa"
+        elif code in PORTUGAL:
             code = BORDER + "miño"
         elif code in FRANCE or code.startswith("FR-"):
             code = BORDER + ("pertús" if train.label in {"AVE", "802A", "AVE INT"} else "portbou")

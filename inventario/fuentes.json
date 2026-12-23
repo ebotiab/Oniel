@@ -11190,18 +11190,33 @@
     "edición": "20261219043158",
     "uso": "Extracto de los 15 patrones entre áreas de la E1. Se comprueban cabeceras, calendarios y permisos por estación. No se asigna parada a Arroa cuando el GTFS la omite."
   },
-  "euskotren": {
-    "archivo": "originales/euskotren_2026-12-21_0003.zip",
-    "autor": "Eusko Trenbideak. Copia transformada por Transitous a partir del fichero de Euskotren de Mobility Database.",
+  "euskotren-20261222": {
+    "archivo": "originales/euskotren_2026-12-22_2112.zip",
+    "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
     "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
     "licencia": "CC BY 4.0",
     "condiciones": "https://creativecommons.org/licenses/by/4.0/",
-    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
-    "consulta": "2026-12-21T00:03:04+01:00",
-    "original_sha256": "70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795",
-    "sha256": "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225",
-    "edición": "20261219043158",
-    "uso": "Extracto de los 18 patrones interurbanos, incluidos los tres cortos entre Durango, Eibar y Elgoibar. Se comprueban cabeceras, calendarios y permisos por estación. No se asigna parada a Arroa cuando el GTFS la omite."
+    "origen": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+    "consulta": "2026-12-22T21:12:44+01:00",
+    "original_sha256": "18b1c3bb78c2fe83f1b3d1352e6471c68578aff04288a0cf6743fe28306fde9a",
+    "sha256": "8178b0c2378e9b7b75f3649d066b3821b0cf030a4e578d9a16035ef0e9c96ebc",
+    "edición": "20261222043201",
+    "uso": "439 expediciones interurbanas de la E1 y el directo de Matiko a Hendaia del 2 de enero. El horario más reciente empieza el 22 de diciembre. Archivo completo en registro/moveuskadi-20261222/originales/euskotren.zip.",
+    "desde": "2026-12-22"
+  },
+  "euskotren": {
+    "archivo": "originales/euskotren_regionales_2026-12-23_0730.zip",
+    "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
+    "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+    "consulta": "2026-12-23T07:30:09+01:00",
+    "original_sha256": "e425e6c0141a4bf6f83f28cc8906acc55b13d56c673abbf7435efc65c36b45ca",
+    "sha256": "46892cc2e4ba3d01e21a4a131cb87e2100654c9501131a36dacfc5e3aacbe772",
+    "edición": "20261223043328",
+    "uso": "472 expediciones interurbanas de la E1 y un directo de Matiko a Hendaia el 2 de enero. El horario del 6 de enero coincide con un lunes laborable y falta confirmarlo. El original íntegro se conserva en originales/euskotren_2026-12-23_0730.zip.",
+    "desde": "2026-12-23"
   },
   "posiciones-2026-12-19_095044": {
     "archivo": "originales/posiciones_renfe_2026-12-19_095044.json.gz",
@@ -13097,5 +13112,44 @@
     "original_sha256": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
     "sha256": "900f48a050bcb5bcbf40df970713af0d8274a442d5cc564ebbe16d44d0919711",
     "desde": "2026-12-18"
+  },
+  "euskotren-20261221": {
+    "archivo": "originales/euskotren_2026-12-21_0003.zip",
+    "autor": "Eusko Trenbideak. Copia transformada por Transitous a partir del fichero de Euskotren de Mobility Database.",
+    "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
+    "consulta": "2026-12-21T00:03:04+01:00",
+    "original_sha256": "70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795",
+    "sha256": "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225",
+    "edición": "20261219043158",
+    "uso": "Extracto de los 18 patrones interurbanos, incluidos los tres cortos entre Durango, Eibar y Elgoibar. Se comprueban cabeceras, calendarios y permisos por estación. No se asigna parada a Arroa cuando el GTFS la omite."
+  },
+  "osm-10025269": {
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/10025269/full.json",
+    "consulta": "2026-12-22T20:34:49+01:00",
+    "sha256": "40da97ba72a72c416ff23386b4fb8494d2c447a1f64d1fc301fdfc1123355f81",
+    "autor": "Colaboradores de OpenStreetMap",
+    "licencia": "ODbL 1.0",
+    "archivo": "registro/hendaia-20261222/originales/osm-10025269.json.gz",
+    "sha256_descarga": "8f718dba8965a28ee3d311e1e7e6920a6872af20036d519e45da45a1529cb2f8"
+  },
+  "osm-10025159": {
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/10025159/full.json",
+    "consulta": "2026-12-22T20:35:01+01:00",
+    "sha256": "33b8cf0ecf544e68db05e81121223dde2487e1c71c35faad9ec51e6816932432",
+    "autor": "Colaboradores de OpenStreetMap",
+    "licencia": "ODbL 1.0",
+    "archivo": "registro/hendaia-20261222/originales/osm-10025159.json.gz",
+    "sha256_descarga": "bd892392c66f1f836e4b881d3aa0e973511fbf72c2e7ef9264c9c28e3126243c"
+  },
+  "ign-bidasoa": {
+    "origen": "https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=43.342,-1.80,43.365,-1.77,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-22T20:35:18+01:00",
+    "sha256": "9200382f7d3896f6633ee4e5a07e38089e797ffbd953c09ad22a0ec73e6942ad",
+    "autor": "Instituto Geográfico Nacional",
+    "licencia": "CC BY 4.0",
+    "archivo": "registro/hendaia-20261222/originales/ign-bidasoa.gml.gz"
   }
 }

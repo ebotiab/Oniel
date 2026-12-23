@@ -43,12 +43,31 @@ SERVICIOS = {
 }
 
 
-def identificar(nombres, horas, dias):
+def dias_nuevos(desde):
+    # La edición del 23 incorpora cuatro fechas. Se señala el festivo del 6
+    # como pendiente hasta comprobar el programa que aplica el operador.
+    if desde == date(2026, 12, 23):
+        return {date(2027, 1, n) for n in (4, 5, 6, 7)}
+    return set()
+
+
+def fechas(servicio, desde, hasta):
+    dias = SERVICIOS[servicio][2]
+    if servicio == (DURANGO, ELGOIBAR):
+        dias = dias | dias_nuevos(desde)
+    # El último domingo de enero aparece en la edición del 22 de diciembre.
+    if servicio == (ELGOIBAR, DURANGO):
+        dias = dias | {date(2027, 1, 31)}
+    return {d for d in dias if desde <= d <= hasta}
+
+
+def identificar(nombres, horas, dias, desde=date(2026, 12, 19), hasta=date(2027, 1, 24)):
     clave = nombres[0], nombres[-1]
     servicio = SERVICIOS.get(clave)
     if not servicio:
         raise ValueError(f"Sentido sin comprobar en la E1 {clave}")
-    paradas, minutos, calendario = servicio
+    paradas, minutos, _ = servicio
+    calendario = fechas(clave, desde, hasta)
     if tuple(nombres) != paradas or " ".join(horas) != minutos:
         raise ValueError(f"Revisar el cuadro de la E1 {clave}")
     if not dias or not set(dias) <= calendario:
@@ -56,9 +75,9 @@ def identificar(nombres, horas, dias):
     return [(clave, d) for d in dias]
 
 
-def revisar(trenes, estaciones):
+def revisar(trenes, estaciones, desde=date(2026, 12, 19), hasta=date(2027, 1, 24)):
     """Compara también los trenes cortos con el trayecto ordinario hasta Matiko."""
-    esperados = Counter((k, d) for k, (_, _, dias) in SERVICIOS.items() for d in dias)
+    esperados = Counter((k, d) for k in SERVICIOS for d in fechas(k, desde, hasta))
     vistos = Counter()
     largos = Counter()
     prefijos = set()
@@ -70,7 +89,7 @@ def revisar(trenes, estaciones):
         horas = [f"{t.departure // 3600:02}:{t.departure % 3600 // 60:02}" for t in tren.calls]
         clave = nombres[0], nombres[-1]
         if clave in SERVICIOS:
-            vistos.update(identificar(nombres, horas, tren.dates))
+            vistos.update(identificar(nombres, horas, tren.dates, desde, hasta))
         if nombres[0] == EIBAR and horas[0] == "20:41":
             if nombres[-1] == "Matiko-Bilbao":
                 largos.update(tren.dates)
@@ -84,7 +103,9 @@ def revisar(trenes, estaciones):
             )
     if vistos != esperados:
         raise ValueError("Faltan circulaciones de la E1 o aparecen duplicadas")
-    if len(prefijos) != 1 or largos != Counter(diciembre(21, 22, 23, 28, 29, 30)):
+    if len(prefijos) != 1 or largos != Counter(
+        d for d in diciembre(21, 22, 23, 28, 29, 30) | dias_nuevos(desde) if desde <= d <= hasta
+    ):
         raise ValueError("No se confirma el primer tramo del tren de Eibar a Matiko")
 
 
@@ -126,7 +147,9 @@ def main():
     cuadros(args.ida, args.vuelta)
     root = Path(__file__).parent
     fuentes = json.loads((root / "fuentes.json").read_text())
-    viajes, estaciones, errores = read_trains("euskotren", root / fuentes["euskotren"]["archivo"])
+    viajes, estaciones, errores = read_trains(
+        "euskotren", root / fuentes["euskotren-20261221"]["archivo"]
+    )
     if errores:
         raise ValueError(errores)
     revisar(viajes, estaciones)

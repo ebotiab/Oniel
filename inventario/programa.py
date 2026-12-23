@@ -193,6 +193,9 @@ def schedule(train, stations, sequence):
             # La huella horaria incluye la parada contigua de Perpiñán. La frontera
             # solo sirve de extremo del patrón español y nunca adquiere una hora.
             code = "LFP-frontera"
+        # La hora cotejada es la de la estación del otro lado, no la del límite.
+        if "ETS-Bidasoa" in sequence and code == "ETS-2582":
+            code = "ETS-Bidasoa"
         if "SNCF-portbou" in sequence and code == "FR-87785006":
             code = "SNCF-portbou"
         labels = rail_codes((code,))

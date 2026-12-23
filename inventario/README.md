@@ -968,3 +968,13 @@ El [contraste de CP](registro/cp-20261222/) conserva las horas de las paradas co
 ## Fin de los desvíos de Castelldefels
 
 El [contraste de los regionales del 22 de diciembre](registro/castelldefels-348/) confirma seis pasos por ambos lados de Castelldefels. Cinco trenes iban hacia Barcelona Estació de França y uno hacia Reus. Las observaciones del 15011 solo prueban el paso al sur de Castelldefels. Esta comprobación fecha la reanudación tras el plan del 15 al 21 de diciembre. Los itinerarios de esos siete días se revisan aparte en [#365](https://github.com/ebotiab/Oniel/issues/365).
+
+## Pasaia, Irun y frontera del Bidasoa (#753)
+
+El [horario de Moveuskadi](registro/moveuskadi-20261222) confirma el viaje 15791310 del sábado 2 de enero de 2027. Sale de Bilbao-Matiko a las 17:52 y llega a Pasaia a las 20:55. A las 20:58 prosigue hasta Hendaia. Se incluye el tramo español por la continuidad del viaje regional. Las demás circulaciones con la etiqueta FCC y un extremo en Lezama quedan fuera del recorte. No se asigna un servicio de vuelta por analogía.
+
+El eje BID comparte Pasaia con la E1. Incorpora nueve paradas hasta Irun Ficoba y termina en el límite del Bidasoa. El [primer contraste](registro/hendaia-20261222) documenta la investigación antes de recibir el horario del Gobierno Vasco. La referencia en dirección a Pasaia suma 13.516 m. El recorrido inverso permite cotejar la plataforma. Los tramos de doble vía se cuentan una vez.
+
+La [edición del 23 de diciembre](registro/e1-20261223/) cubre 24 de los 40 días hasta el 31 de enero. Se conservan la edición de Transitous para los días 19 a 21 y la de Moveuskadi con 440 viajes para el día 22. En las fechas comunes del último recorte se preservan todas las horas y las paradas. El cambio añade 264 circulaciones regionales del 4 al 7 de enero, entre ellas cuatro Durango–Elgoibar de las 06:09. Los datos del 6 de enero requieren confirmación por el festivo. Faltan 16 días de enero. Se mantiene la cobertura parcial de la E1.
+
+Para regenerar el recorte de 473 viajes y 1.116 circulaciones con el original de Open Data Euskadi se ejecuta `uv run python recorte_e1.py originales/euskotren_2026-12-23_0730.zip /tmp/recorte-euskotren-23.zip` con un destino libre y se compara la huella con `recorte-euskotren.json`. Se pueden repetir los controles desde este directorio con `uv run python -m unittest test_bidasoa test_cortos_e1`. Las pruebas revisan la fecha, la clasificación, las paradas, el límite de la red española y la conservación del calendario anterior.
