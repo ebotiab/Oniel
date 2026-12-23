@@ -1,0 +1,14 @@
+{
+  "archivo": "originales/rodalies_2026-12-23.zip",
+  "autor": "Renfe Viajeros",
+  "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
+  "licencia": "CC BY 4.0",
+  "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+  "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "consulta": "2026-12-23T04:30:07+01:00",
+  "original_sha256": "dd22fdd39363fc9db428bc4ad2dcbfcdbd071464f4dd82af6437198233fca781",
+  "sha256": "be8702dc23b554f0cccd5c92c5c65a0333e8cc560cf9e214c8f7e59040d07864",
+  "desde": "2026-12-23",
+  "hasta": "2027-01-21",
+  "nacional_sha256": "85f292039b52c73ec7b92a1f655c80a9ea23ec89ed108a8a90899f319727a6b1"
+}

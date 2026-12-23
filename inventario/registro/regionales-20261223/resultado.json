@@ -1,0 +1,206 @@
+{
+  "Nochebuena R11": {
+    "15770": {
+      "nacional": [
+        "79309",
+        "05:41",
+        "07:40",
+        10
+      ],
+      "regional": [
+        "79300",
+        "06:14",
+        "07:40",
+        8
+      ]
+    },
+    "15862": {
+      "nacional": [
+        "79315",
+        "12:35",
+        "15:10",
+        27
+      ],
+      "regional": [
+        "79315",
+        "12:35",
+        "15:10",
+        27
+      ]
+    },
+    "15866": {
+      "nacional": [
+        "79315",
+        "14:05",
+        "16:40",
+        27
+      ],
+      "regional": [
+        "79315",
+        "14:35",
+        "17:10",
+        27
+      ]
+    },
+    "15868": {
+      "nacional": [
+        "79309",
+        "15:15",
+        "17:10",
+        10
+      ],
+      "regional": [
+        "79309",
+        "15:46",
+        "17:40",
+        10
+      ]
+    }
+  },
+  "clasificación": {
+    "autobús": 17713,
+    "cercanías": 106908,
+    "regional": 3885,
+    "tranvía metropolitano": 1784
+  },
+  "comparación con el 18": {
+    "ahora": {
+      "R11 / común": 39,
+      "R11 / fuera del solapamiento": 219,
+      "R13 / común": 126,
+      "R13 / fuera del solapamiento": 60,
+      "R14 / común": 28,
+      "R14 / fuera del solapamiento": 28,
+      "R15 / común": 12,
+      "R15 / fuera del solapamiento": 186,
+      "R16 / fuera del solapamiento": 120,
+      "R17 / fuera del solapamiento": 30
+    },
+    "antes": {
+      "R11 / común": 41,
+      "R11 / fuera del solapamiento": 207,
+      "R13 / común": 56,
+      "R13 / fuera del solapamiento": 90,
+      "R14 / común": 28,
+      "R14 / fuera del solapamiento": 26,
+      "R15 / común": 46,
+      "R15 / fuera del solapamiento": 226,
+      "R16 / común": 2,
+      "R16 / fuera del solapamiento": 120,
+      "R17 / fuera del solapamiento": 30
+    }
+  },
+  "equivalencias R11": {
+    "30516": {
+      "días": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-17"
+      ],
+      "nacional": "15816"
+    },
+    "30520": {
+      "días": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-17"
+      ],
+      "nacional": "15820"
+    }
+  },
+  "lanzaderas R13": {
+    "2026-12-23": 10,
+    "2026-12-24": 10,
+    "2026-12-25": 10,
+    "2026-12-26": 10,
+    "2026-12-27": 10,
+    "2026-12-28": 10,
+    "2026-12-29": 10,
+    "2026-12-30": 10,
+    "2026-12-31": 10,
+    "2027-01-01": 10,
+    "2027-01-02": 10,
+    "2027-01-03": 10,
+    "2027-01-04": 10,
+    "2027-01-05": 10,
+    "2027-01-06": 10,
+    "2027-01-15": 10,
+    "2027-01-16": 10,
+    "2027-01-17": 10,
+    "2027-01-21": 10
+  },
+  "lanzaderas nuevas R13": {
+    "2026-12-24": 10,
+    "2027-01-01": 10,
+    "2027-01-02": 10,
+    "2027-01-03": 10,
+    "2027-01-04": 10,
+    "2027-01-05": 10,
+    "2027-01-06": 10,
+    "2027-01-17": 10,
+    "2027-01-21": 10
+  },
+  "paradas R16 en L’Aldea por el lado de Ulldecona": {
+    "del 17 al 21": 20,
+    "hasta el 16": 100
+  },
+  "regionales con horario": 3825,
+  "salidas de Nochebuena y Navidad": {
+    "15738": {
+      "coinciden regional y cuadro": false,
+      "días en el nacional": 14,
+      "fechas ausentes en ambos": [
+        "2027-01-02"
+      ],
+      "sin salida en el cuadro": "2026-12-25",
+      "sin salida en el regional": "2026-12-24"
+    },
+    "15850": {
+      "coinciden regional y cuadro": true,
+      "días en el nacional": 15,
+      "fechas ausentes en ambos": [],
+      "sin salida en el cuadro": "2026-12-25",
+      "sin salida en el regional": "2026-12-25"
+    },
+    "18120": {
+      "coinciden regional y cuadro": true,
+      "días en el nacional": 15,
+      "fechas ausentes en ambos": [],
+      "sin salida en el cuadro": "2026-12-25",
+      "sin salida en el regional": "2026-12-25"
+    },
+    "18135": {
+      "coinciden regional y cuadro": true,
+      "días en el nacional": 15,
+      "fechas ausentes en ambos": [],
+      "sin salida en el cuadro": "2026-12-24",
+      "sin salida en el regional": "2026-12-24"
+    }
+  },
+  "secuencias incompletas": {
+    "rodalies 18050 R16 con 1 paradas": 30,
+    "rodalies 18059 R16 con 0 paradas": 30
+  }
+}

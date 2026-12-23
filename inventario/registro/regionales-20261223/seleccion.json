@@ -1,0 +1,226 @@
+{
+  "original": "dd22fdd39363fc9db428bc4ad2dcbfcdbd071464f4dd82af6437198233fca781",
+  "extracto": "be8702dc23b554f0cccd5c92c5c65a0333e8cc560cf9e214c8f7e59040d07864",
+  "selección": [
+    {
+      "criterio": "autobús",
+      "servicio": "BUS",
+      "viajes": 804
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "C2",
+      "viajes": 1929
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "C3",
+      "viajes": 652
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "C5",
+      "viajes": 174
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "C6",
+      "viajes": 81
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "C9",
+      "viajes": 230
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "ER24",
+      "viajes": 78
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "R13",
+      "viajes": 456
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "R3",
+      "viajes": 13290
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "R4",
+      "viajes": 19
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C1",
+      "viajes": 26049
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C10",
+      "viajes": 4098
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C1a",
+      "viajes": 132
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C2",
+      "viajes": 12529
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C2c",
+      "viajes": 16
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C3",
+      "viajes": 12109
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C4",
+      "viajes": 4310
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C4a",
+      "viajes": 2998
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C4b",
+      "viajes": 2972
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C5",
+      "viajes": 9893
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C5a",
+      "viajes": 632
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C6",
+      "viajes": 4127
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C7",
+      "viajes": 3024
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C8",
+      "viajes": 933
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C8a",
+      "viajes": 1296
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "C8b",
+      "viajes": 1278
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R1",
+      "viajes": 4736
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R2",
+      "viajes": 6990
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R3",
+      "viajes": 1036
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R4",
+      "viajes": 4301
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R7",
+      "viajes": 847
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R8",
+      "viajes": 971
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RG1",
+      "viajes": 323
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RL3",
+      "viajes": 272
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RL4",
+      "viajes": 278
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RT1",
+      "viajes": 278
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RT2",
+      "viajes": 480
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R11",
+      "viajes": 1258
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R13",
+      "viajes": 430
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R14",
+      "viajes": 158
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R15",
+      "viajes": 1081
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R16",
+      "viajes": 778
+    },
+    {
+      "criterio": "regional",
+      "servicio": "R17",
+      "viajes": 180
+    },
+    {
+      "criterio": "tranvía metropolitano",
+      "servicio": "T1",
+      "viajes": 1784
+    }
+  ]
+}
