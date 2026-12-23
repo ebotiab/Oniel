@@ -619,7 +619,17 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         acceso = _of(
             exported.segments, "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants"
         )
-        assert acceso.trains == 0
+        # La 276 se acredita por fecha y sentido durante el desvío de Castelldefels.
+        # El 18093 se suma el lunes 21 a los cuatro números ya vistos el viernes 18.
+        pasos, con_otro_camino = {
+            "2026-12-18": (4, 3),
+            "2026-12-21": (5, 4),
+            "2027-01-15": (0, 0),
+        }[str(exported.date)]
+        assert acceso.trains == pasos
+        assert acceso.by_operator == ({"renfe": pasos} if pasos else {})
+        assert acceso.with_alternative == con_otro_camino
+        assert acceso.without_alternative == pasos - con_otro_camino
         for prefix, expected in (
             ("tortosa-l-aldea:", [29, 29] if en_obras else [28, 28]),
             ("salou-tarragona:", [6]),
