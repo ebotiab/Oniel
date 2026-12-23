@@ -49,6 +49,7 @@ NODES = [
     "novelda-aspe",
     "sant-vicent-centre",
     "universidad-de-alicante",
+    "aguja-alicante-iberica",
     "alicante-terminal",
 ]
 ALL_SEGMENTS = [f"{a}:{b}" for a, b in zip(NODES, NODES[1:], strict=False)]
@@ -104,8 +105,9 @@ def test_the_geometry_is_one_piece_from_valencia_to_alicante(line: BuiltNetwork)
 
 def test_nodes_stations_junction_and_dashed_lines(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
-    assert line.node("bif-la-encina").spec.kind == "bifurcacion"
-    assert all(n.spec.kind == "estacion" for n in line.nodes if n.spec.id != "bif-la-encina")
+    bifurcaciones = {"bif-la-encina", "aguja-alicante-iberica"}
+    for n in line.nodes:
+        assert n.spec.kind == ("bifurcacion" if n.spec.id in bifurcaciones else "estacion")
     assert {n.spec.id for n in line.nodes if n.spec.rank != "secundario"} == {
         "valencia-estacio-del-nord",
         "xativa",
@@ -123,6 +125,17 @@ def test_nodes_stations_junction_and_dashed_lines(line: BuiltNetwork) -> None:
     assert elx.nodes[0].id == "alicante-terminal" and elx.nodes[0].shared
     assert elx.nodes[0].position == line.node("alicante-terminal").spec.position
     assert elx.nodes[0].adif_code == ALICANTE
+    aguja = elx.nodes[1]
+    assert aguja.id == "aguja-alicante-iberica" and aguja.shared
+    assert aguja.position == line.node(aguja.id).spec.position
+    assert aguja.segment_owner == LINE and aguja.segment_reversed
+    hacia_murcia = build_network(elx, DATA_DIR)
+    compartido = hacia_murcia.segments[0]
+    ultimo = line.segments[-1]
+    assert compartido.id == ultimo.id == f"{LINE}:aguja-alicante-iberica:alicante-terminal"
+    assert compartido.length_km == pytest.approx(ultimo.length_km, abs=1e-10)
+    assert compartido.length_km == pytest.approx(0.5893, abs=0.0001)
+    assert compartido.max_speed_kmh == ultimo.max_speed_kmh == 40
     assert all(c.id != "conv-alicante-murcia" for c in elx.connections)
     assert all(n.offset_m < 50 for n in line.nodes[1:-1])
 
@@ -132,6 +145,7 @@ def test_it_joins_two_loaded_lines_and_replaces_their_dashed_links(line: BuiltNe
     aquellas se retiran las conexiones a trazos que esta línea sustituye. Las paradas de esta
     línea llevan allí `via`."""
     assert {n.spec.id for n in line.nodes if n.spec.shared} == {
+        "aguja-alicante-iberica",
         "valencia-estacio-del-nord",
         "alicante-terminal",
     }
@@ -154,14 +168,16 @@ def test_kilometre_points_count_from_caudete_on_line_330(line: BuiltNetwork) -> 
     assert [(r.node, r.pk_km) for r in line.spec.line.pk_restarts] == [("caudete", 383.1)]
     caudete = line.node("caudete").km
     with_pk = [n for n in line.nodes if n.spec.reference_pk_km is not None]
-    assert [n.spec.id for n in with_pk] == NODES[5:]
+    # El desvío se localiza por la geometría. No tiene un PK de referencia publicado.
+    assert line.node("aguja-alicante-iberica").spec.reference_pk_km is None
+    assert [n.spec.id for n in with_pk] == NODES[5:-2] + ["alicante-terminal"]
     for node in with_pk:
         assert node.km - caudete + 383.1 == pytest.approx(node.spec.reference_pk_km, abs=0.4)
 
 
 def test_double_track_to_xativa_and_single_from_there(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [2] * 2 + [1] * 9
+    assert [s.tracks for s in line.segments] == [2] * 2 + [1] * 10
     # La predominante se mide por longitud, también en la salida del Nord hasta Silla.
     assert [s.typical_speed_kmh for s in line.segments[:2]] == [160, 160]
     assert line.spec.line.tracks == 1

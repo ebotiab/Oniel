@@ -252,7 +252,21 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 4  # la segunda pasada en Trubia
             + 52  # segunda pasada por el acceso de Murcia de los trenes entre Elx y Cartagena
             + 9 * 2  # segunda pasada en Miranda del Intercity de Irun y Barcelona
+            + 89  # entrada y salida de Alacant Terminal por el mismo acceso ibérico
         )
+        alicante = await conn.fetch(
+            "SELECT left(service_id, 5), count(*), min(ordinal), max(ordinal) "
+            "FROM later_segment_passes WHERE segment_id = $1 GROUP BY 1 ORDER BY 1",
+            "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+        )
+        assert [tuple(row) for row in alicante] == [
+            ("01460", 5, 2, 2),
+            ("01463", 5, 2, 2),
+            ("14123", 34, 2, 2),
+            ("14202", 16, 2, 2),
+            ("35604", 13, 2, 2),
+            ("35623", 16, 2, 2),
+        ]
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo
         trips = first["gtfs"][0]["trips_imported"]
