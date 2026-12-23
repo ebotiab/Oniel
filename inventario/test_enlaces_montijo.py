@@ -66,3 +66,28 @@ class EnlacesDeMontijo(TestCase):
         self.assertEqual(enlaces_de_montijo(TODOS, llamadas, otro), TODOS)
         self.assertIsNone(enlaces_de_montijo(TODOS, llamadas, RECTO + PASO))
         self.assertEqual(enlaces_de_montijo(DIRECTOS, ["caceres", "badajoz"], []), DIRECTOS)
+
+    def test_sin_parada_en_montijo_pasan_a_la_026_en_la_isla(self):
+        nuevas = [
+            ("150260110:9027-10889", 1),
+            ("150260120:0-1992", 1),
+            ("150260120:1992-2802", 1),
+        ]
+        ida = GIRO + PASO[:4] + nuevas + PASO[10:]
+        paradas = ["caceres", "merida", "badajoz"]
+        vias = {
+            GRANJA,
+            ISLA,
+            MONTIJO,
+            "ramal-merida:aljucen:merida",
+            "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla",
+            "enlace-bif-la-isla:bif-la-isla:bif-la-isla-026",
+            VIA + "bif-la-isla-026:bif-montijo-este-026",
+            VIA + "bif-montijo-oeste-026:bif-san-nicolas",
+        }
+        vuelta = [(k, -d) for k, d in ida[::-1]]
+        self.assertEqual(enlaces_de_montijo(vias, paradas, ida), vias - {ISLA})
+        self.assertEqual(enlaces_de_montijo(vias, paradas[::-1], vuelta), vias - {ISLA})
+        # Falta un enlace o el tren no gira en Mérida.
+        self.assertIsNone(enlaces_de_montijo(vias - {GRANJA}, paradas, ida))
+        self.assertEqual(enlaces_de_montijo(vias, paradas, ida[2:]), vias)

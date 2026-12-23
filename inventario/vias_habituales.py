@@ -55,22 +55,32 @@ def habituales(axes, operator, numbers, legs):
 
 
 def reviewed(axes, expected):
-    """Olloniego y el túnel de Villallana se usan en un sentido. No se crea ningún tren de vuelta."""
+    """Cada vía paralela de Asturias se usa en un sentido. No se crea ningún tren de vuelta."""
     usos = set()
-    for eje, numeros in (("132", HACIA_LEON), ("130-I", HACIA_OVIEDO)):
-        partes = {leg.part.key for leg in axes[eje].steps}
-        redes = set()
-        for p in expected.values():
-            pasos = [(t, d) for t, d in p["tramos"] if t in partes]
-            if not pasos:
-                continue
-            trenes = {(operador, numero) for operador, numero, *_ in p["huellas"]}
-            if (
-                len(pasos) != len(partes)
-                or {d for _, d in pasos} != {1}
-                or not trenes <= {("renfe", n) for n in numeros}
-            ):
-                raise ValueError(f"Revisar los trenes de la vía {eje} {sorted(trenes)}")
-            redes.update(p["ámbito"].split("+"))
-        usos |= {(eje, t, r, 1) for t in partes for r in redes}
+    for alterna, propios, resto in (
+        ("132", HACIA_LEON, HACIA_OVIEDO),
+        ("130-I", HACIA_OVIEDO, HACIA_LEON),
+    ):
+        eje = axes[alterna]
+        a, b = eje.stations[0], eje.stations[-1]
+        # En la vía principal circulan también los regionales, que no cuentan como alta velocidad.
+        usos |= en_un_sentido(alterna, eje.cut(a, b), propios, expected, ("AV", "MD"))
+        usos |= en_un_sentido("984", axes["984"].cut(a, b), resto, expected, ("AV",))
     return usos
+
+
+def en_un_sentido(clave, legs, numeros, expected, ambitos):
+    partes = {leg.part.key for leg in legs}
+    sentidos, redes = set(), set()
+    for p in expected.values():
+        pasos = [(t, d) for t, d in p["tramos"] if t in partes]
+        if not pasos or not (propias := set(p["ámbito"].split("+")) & set(ambitos)):
+            continue
+        trenes = {(operador, numero) for operador, numero, *_ in p["huellas"]}
+        if len(pasos) != len(partes) or not trenes <= {("renfe", n) for n in numeros}:
+            raise ValueError(f"Revisar los trenes de la vía {clave} {sorted(trenes)}")
+        redes |= propias
+        sentidos |= {d for _, d in pasos}
+    if len(sentidos) > 1:
+        raise ValueError(f"La vía {clave} tiene trenes en los dos sentidos")
+    return {(clave, t, r, d) for t in partes for r in redes for d in sentidos}

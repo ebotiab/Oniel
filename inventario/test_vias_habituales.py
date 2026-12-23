@@ -61,8 +61,12 @@ class ViasHabituales(unittest.TestCase):
             }
 
         nuevo = habituales(self.ejes, "renfe", {"04110"}, self.legs)
-        usos = reviewed(self.ejes, {"a": patron("04110", nuevo)})
-        self.assertEqual({(e, r, d) for e, _, r, d in usos}, {("132", "AV", 1)})
+        vuelta = habituales(self.ejes, "renfe", {"04121"}, self.vuelta)
+        usos = reviewed(self.ejes, {"a": patron("04110", nuevo), "b": patron("04121", vuelta)})
+        self.assertEqual({e for e, *_ in usos}, {"132", "130-I", "984"})
+        self.assertEqual({r for _, _, r, _ in usos}, {"AV"})
+        # Cada sección figura en un solo sentido.
+        self.assertEqual(len({(e, t) for e, t, *_ in usos}), len(usos))
         with self.assertRaisesRegex(ValueError, "Revisar los trenes"):
             reviewed(self.ejes, {"a": patron("12100", nuevo)})
 

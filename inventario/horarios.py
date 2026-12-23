@@ -19,6 +19,11 @@ SOURCES = ("renfe", "rodalies", "fgc", "iryo", "sncf", "ouigo", "euskotren")
 OPERATORS = {"rodalies": "renfe"}
 
 
+# El archivo de posiciones de Renfe sitúa al 14123 en la Universidad de Alicante ese día.
+# El contraste está en registro/vias-20261223.
+VILLENA_POR_UNIVERSIDAD = frozenset({date(2026, 12, 15)})
+
+
 def calendars(weekly, changes):
     """Expande todas las semanas. Un servicio puede existir solo en calendar_dates."""
     dates = {}
@@ -346,8 +351,8 @@ def combine(trains: list[Train], issues: Counter) -> list[Train]:
             } >= {"06006", "61307"}
             # Las ofertas 38123 y 14123 del 15 de diciembre figuran con
             # salidas de Villena distintas. Mezclarlos colocaría Sant Vicent
-            # Centre antes de Novelda. Se informa la colisión, sin corregir
-            # arbitrariamente ninguna de las dos horas.
+            # Centre antes de Novelda. Se informa la colisión y se conserva
+            # la oferta que circuló, por la Universidad de Alicante a las 08:22.
             conflicting = (
                 main.source == "renfe"
                 and main.number in {"38123", "14123"}
@@ -355,6 +360,8 @@ def combine(trains: list[Train], issues: Counter) -> list[Train]:
             )
             if disconnected or competing or conflicting:
                 issues["días con ramas incompatibles para un mismo número"] += len(days)
+                if conflicting and days <= VILLENA_POR_UNIVERSIDAD:
+                    maximal = [t for t in maximal if "60913" not in t.sequence]
                 for t in maximal:
                     merged.append(
                         Train(

@@ -265,9 +265,11 @@ def enlaces_de_montijo(segments, stops, parts):
     secciones hasta Badajoz antes de separar las ramas. Las paradas por
     sí solas no bastan. Los trenes de La Garrovilla siguen otro recorrido.
     """
-    if not segments or not any(k.startswith("520-ME:") for k, _ in parts):
+    if not segments:
         return segments
     directa = "lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026"
+    if not any(k.startswith("520-ME:") for k, _ in parts):
+        return enlace_de_la_isla(segments, stops, parts, directa)
     variante = "lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026"
     granja = "ramal-merida:bif-granja-las-encinas:aljucen"
     comunes = {
@@ -326,6 +328,41 @@ def enlaces_de_montijo(segments, stops, parts):
     ):
         return segments - {directa, variante, granja}
     return None
+
+
+def enlace_de_la_isla(segments, stops, parts, directa):
+    """Desde Mérida, los trenes que no paran en Montijo pasan de la 520 a la 026 en La Isla.
+
+    La celda de la junta alcanza la vía directa desde Granja, que no recorren.
+    """
+    paso = [
+        ("055100005:0-1487", 1),
+        ("045200130:0-6067", -1),
+        ("045200130:0-6067", 1),
+        ("045200145:0-4560", 1),
+        ("045200145:4560-5483", 1),
+        ("150260110:0-9027", 1),
+        ("150260110:9027-10889", 1),
+        ("150260120:0-1992", 1),
+        ("150260120:1992-2802", 1),
+    ]
+    via, llamadas = [(k, d) for k, d in parts], list(stops or ())
+    if llamadas and llamadas[0] == "badajoz":
+        via = [(k, -d) for k, d in reversed(via)]
+        llamadas.reverse()
+    if directa not in segments or llamadas[-3:] != ["caceres", "merida", "badajoz"]:
+        return segments
+    if not any(via[i : i + len(paso)] == paso for i in range(len(via))):
+        return segments
+    enlaces = {
+        "ramal-merida:bif-granja-las-encinas:aljucen",
+        "ramal-merida:aljucen:merida",
+        "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla",
+        "enlace-bif-la-isla:bif-la-isla:bif-la-isla-026",
+        "lav-plasencia-badajoz:bif-la-isla-026:bif-montijo-este-026",
+        "lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026",
+    }
+    return segments - {directa} if enlaces <= segments else None
 
 
 def expected_reversal(segments, stops, parts):
