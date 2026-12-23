@@ -45,7 +45,7 @@ test('El enlace de Jesús mantiene la vía única al cambiar de tensión', async
 
 test('Una parada en la terminal, dos pasadas por Jesús y ninguna por la entrada del Nord @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Contrasta los días de las distintas ediciones de Renfe.')
-  for (const [date, total] of [['2026-12-11', 66], ['2026-12-18', 56], ['2027-01-15', 58]] as const) {
+  for (const [date, total] of [['2026-12-11', 66], ['2026-12-18', 66], ['2027-01-15', 68]] as const) {
     const params = { date }
     const segmento = async (id: string) => {
       const r = await request.get(`/api/segments/${id}/services`, { params })

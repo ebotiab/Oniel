@@ -46,9 +46,9 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
     // El lunes 21 no pasa Iryo por aquí. El contraste con la API conserva los dos del viernes 18.
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Ouigo España 8')
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
-    await expect(ficha.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+    await expect(ficha.getByTestId('horario-parcial')).toHaveCount(0)
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('Sin dato publicado')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')
   })
@@ -82,21 +82,21 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
 test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de enero', { tag: '@api' }, async ({ request, page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El contraste por fecha necesita la API.')
   const tramos = [
-    ['lav-albacete-alicante:albacete-los-llanos:chinchilla-av', 34, 2, 31, 0],
-    ['lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha', 56, 16, 53, 16],
-    ['lav-madrid-valencia:horcajada:cuenca-fernando-zobel', 68, 16, 65, 16],
-    ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
-    ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 44, 19],
-    ['lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon', 81, 30, 71, 30],
+    ['lav-albacete-alicante:albacete-los-llanos:chinchilla-av', 34, 2, 8, 31, 0, 8],
+    ['lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha', 56, 16, 18, 53, 16, 18],
+    ['lav-madrid-valencia:horcajada:cuenca-fernando-zobel', 68, 16, 18, 65, 16, 18],
+    ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 4, 15, 11, 4],
+    ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 10, 44, 19, 10],
+    ['lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon', 81, 30, 14, 71, 30, 14],
     // El fichero del 19 deja de ofrecer otros diez trenes el 15 de enero
     // entre Madrid y Andalucía. En ambas fechas se cuentan los AVE 02082 y 02193 una
     // sola vez, aunque se vendan también como enlaces con el autobús a Algeciras.
-    ['lav-madrid-sevilla:adamuz:cordoba', 66, 28, 67, 28],
-    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 118, 28, 119, 28],
-    ['lav-madrid-sevilla:cordoba:bif-malaga', 88, 28, 89, 28],
+    ['lav-madrid-sevilla:adamuz:cordoba', 66, 28, 8, 67, 28, 8],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 118, 28, 8, 119, 28, 8],
+    ['lav-madrid-sevilla:cordoba:bif-malaga', 88, 28, 8, 89, 28, 8],
   ] as const
-  for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {
-    for (const [date, renfe, iryo] of [['2026-12-18', renfeDic, iryoDic], ['2027-01-15', renfeEne, iryoEne]] as const) {
+  for (const [id, renfeDic, iryoDic, ouigoDic, renfeEne, iryoEne, ouigoEne] of tramos) {
+    for (const [date, renfe, iryo, ouigo] of [['2026-12-18', renfeDic, iryoDic, ouigoDic], ['2027-01-15', renfeEne, iryoEne, ouigoEne]] as const) {
       const respuesta = await request.get('/api/segments/' + id + '/services', { params: { date } })
       expect(respuesta.ok()).toBe(true)
       const datos = await respuesta.json() as SegmentServicesOut
@@ -104,7 +104,8 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
       const operadores = datos.passes.map((p) => p.service.operator_id)
       expect(operadores.filter((o) => o === 'renfe')).toHaveLength(renfe)
       expect(operadores.filter((o) => o === 'iryo')).toHaveLength(iryo)
-      expect(operadores).toHaveLength(renfe + iryo)
+      expect(operadores.filter((o) => o === 'ouigo')).toHaveLength(ouigo)
+      expect(operadores).toHaveLength(renfe + iryo + ouigo)
       if (id.startsWith('lav-madrid-sevilla:')) {
         const numeros = datos.passes.map((p) => p.service.train_number)
         expect(numeros.filter((n) => n === '02082' || n === '02193').sort()).toEqual(['02082', '02193'])
@@ -113,11 +114,11 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
       }
     }
   }
-  // El viernes de enero solo constan trenes de Renfe al sur de Albacete.
+  // El viernes de enero circulan Renfe y Ouigo al sur de Albacete.
   await page.route('**/api/coverage', (route) => route.fulfill({ json: { ...cobertura, reference_date: '2027-01-15' } }))
   await Promise.all([page.waitForResponse('**/api/lines'), page.waitForResponse('**/api/coverage'), page.goto('/')])
   await expect(page.getByTestId('vista-red')).toBeVisible()
   await page.goto(new URL('#/tramo/' + tramos[0][0], page.url()).href)
-  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 31')
+  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 31 · Ouigo España 8')
   await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
 })

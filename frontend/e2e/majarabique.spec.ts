@@ -28,13 +28,17 @@ test('el esquema de Majarabique distingue el cambio de ancho de las dos bifurcac
 test('los trenes de Cádiz y los de Huelva que paran en Sevilla toman la 442', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario se contrasta con la API')
   for (const [tramo, total] of [
-    [entrada, 8], [centro, 8], [salida, 8], [haciaSevilla, 24], [alta, 64], [desdeSevilla, 10], [comun, 11],
+    [entrada, 8], [centro, 8], [salida, 8], [haciaSevilla, 24], [alta, 68], [desdeSevilla, 10], [comun, 11],
   ] as const) {
     const r = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
     expect(r.ok()).toBe(true)
     const paso = await r.json() as SegmentServicesOut
     const numeros = paso.passes.map((p) => p.service.train_number)
     expect(numeros).toHaveLength(total)
+    const ouigo = paso.passes.filter(p => p.service.operator_id === 'ouigo')
+    expect(ouigo.map(p => p.service.train_number).sort()).toEqual(
+      tramo === alta ? ['6412', '6415', '6507', '6536'] : [],
+    )
     const haciaHuelva = [desdeSevilla, comun].includes(tramo)
     expect(numeros.filter((n) => cambiador.includes(n)).sort()).toEqual(
       tramo === alta ? [] : haciaHuelva ? ['02375', '02494'] : cambiador,

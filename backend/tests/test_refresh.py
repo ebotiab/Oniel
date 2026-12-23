@@ -49,6 +49,10 @@ def data_dir(tmp_path: Path) -> Path:
     for source in raw["sources"]:
         if source["id"] == FEED_SOURCE_ID:
             source["file"] = FEED.relative_to(DATA_DIR).as_posix()
+        elif source["id"] == OUIGO_SOURCE_ID:
+            source["file"] = OUIGO_FEED.relative_to(DATA_DIR).as_posix()
+            source["retrieved_on"] = "2026-11-12"
+            source["coverage"] = "Validez del fichero del 26 de junio al 12 de diciembre de 2026."
     (tmp_path / "curated").mkdir()
     (tmp_path / "curated" / "sources.json").write_text(
         json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

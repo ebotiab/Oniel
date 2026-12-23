@@ -75,18 +75,18 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await expect(ficha).toContainText('Tramo 1 de 1 · Baipás de Zaragoza')
     await expect(ficha).toContainText('20,7 km')
     await expect(page.getByTestId('tramo-tipo')).toHaveText('Alta velocidad')
-    // 22 trenes el día de referencia: los que van de Madrid a Barcelona sin parar en Zaragoza (11 de Renfe y 11 de Iryo)
-    await expect(ficha).toContainText(`22 el ${fechaReferencia}`)
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Iryo 11 · Renfe Viajeros 11')
-    await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+    // 26 trenes el día de referencia: los que van de Madrid a Barcelona sin parar en Zaragoza (11 de Renfe, 11 de Iryo y 4 de Ouigo).
+    await expect(ficha).toContainText(`26 el ${fechaReferencia}`)
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Iryo 11 · Renfe Viajeros 11 · Ouigo España 4')
+    await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toHaveCount(0)
     const trenes = page.getByTestId('lista-servicios').locator('li')
-    await expect(trenes).toHaveCount(22)
+    await expect(trenes).toHaveCount(26)
     // todos con paso estimado, y la explicación empieza por el motivo
-    await expect(page.getByTestId('lista-servicios').locator('[title^="No para en Zaragoza-Delicias: por eso va por aquí. Estimado"]')).toHaveCount(22)
-    // si se cortara, sus trenes entrarían en la estación; uno de los 22 sigue hasta Figueres por la línea de
+    await expect(page.getByTestId('lista-servicios').locator('[title^="No para en Zaragoza-Delicias: por eso va por aquí. Estimado"]')).toHaveCount(26)
+    // si se cortara, sus trenes entrarían en la estación; uno de los 26 sigue hasta Figueres por la línea de
     // Barcelona a Figueres, y su recorrido es otro
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 22 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (21, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min más.',
+      'Si este tramo se cortara, sus 26 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (25, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min más.',
     )
   })
 
@@ -94,13 +94,13 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await page.goto(`/tramo/${ENTRADA_ZARAGOZA}`)
     await abrirPanel(page)
     const ficha = page.getByTestId('detalle-tramo')
-    // Desde Moncasí, 62 trenes toman el acceso a la estación y 22 recorren el baipás.
-    await expect(ficha).toContainText(`62 el ${fechaReferencia}`)
-    await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(62)
+    // Desde Moncasí, 71 trenes toman el acceso a la estación y 26 recorren el baipás.
+    await expect(ficha).toContainText(`71 el ${fechaReferencia}`)
+    await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(71)
     // El baipás sirve a los trenes que siguen a Barcelona. Los tres de Calatayud a
     // Delicias tienen un recorrido físico por Ricla y Casetas, interrumpido por las obras.
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 62 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (19, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min menos.',
+      'Si este tramo se cortara, sus 71 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (27, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min menos.',
     )
     // la ficha de la bifurcación enseña los dos caminos que salen de ella
     await page.goto('/nodo/bif-moncasi')
@@ -119,7 +119,7 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     // el de la línea, uno solo aunque haya cuatro maneras de pasar por Zaragoza y Lleida. Los demás recorridos
     // van por otras líneas (el que baja por València y la costa, en e2e/mediterraneo.spec.ts) y no se cuentan aquí
     await expect(recorridos.filter({ hasText: 'Por la alta velocidad' })).toHaveCount(1)
-    await expect(page.getByTestId('recorridos-resumen')).toHaveText(/recorridos, del más corto al más largo\. Hay 34 trenes directos en este sentido/)
+    await expect(page.getByTestId('recorridos-resumen')).toHaveText(/recorridos, del más corto al más largo\. Hay 40 trenes directos en este sentido/)
     const unico = recorridos.first()
     await expect(unico.getByRole('button', { name: 'Por la alta velocidad' })).toBeVisible()
     await expect(unico).toContainText('620,1 km · 2 h 5 min sin paradas')
@@ -130,7 +130,7 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
       'Rodea Zaragoza y Lleida por sus baipases; el tren que para en Zaragoza-Delicias y en Lleida-Pirineus recorre 7,0 km más.',
     )
     // todos los directos son de este recorrido, paren o no en las dos estaciones
-    await expect(unico.getByTestId('recorrido-trenes')).toContainText('34 trenes directos')
+    await expect(unico.getByTestId('recorrido-trenes')).toContainText('40 trenes directos')
     // el mapa lo dibuja por los dos baipases: quince tramos de la línea y los dos de los baipases, no los veinte
     await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '17')
 

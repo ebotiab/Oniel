@@ -51,11 +51,11 @@ test.describe('Destinos directos de una estación', () => {
     await abrirHoja(page)
     const filas = page.getByTestId('lista-destinos').getByRole('listitem')
     await expect(filas.nth(0)).toContainText('Córdoba')
-    await expect(filas.nth(0)).toContainText('de 06:50 a 20:55 · Renfe Viajeros 23, Iryo 14')
-    await expect(filas.nth(0)).toContainText('37 trenes')
+    await expect(filas.nth(0)).toContainText('de 06:50 a 20:55 · Renfe Viajeros 23, Iryo 14, Ouigo España 4')
+    await expect(filas.nth(0)).toContainText('41 trenes')
     await expect(filas.nth(1)).toContainText('Barcelona-Sants')
-    await expect(filas.nth(1)).toContainText('de 06:09 a 20:30 · Renfe Viajeros 20, Iryo 14')
-    await expect(filas.nth(1)).toContainText('34 trenes')
+    await expect(filas.nth(1)).toContainText('de 06:09 a 20:30 · Renfe Viajeros 20, Iryo 14, Ouigo España 6')
+    await expect(filas.nth(1)).toContainText('40 trenes')
     // un destino con trenes de un solo operador también lo nombra
     await page.getByTestId('destinos-ver-todos').click()
     await expect(filas.filter({ hasText: 'Badajoz' })).toContainText('· Renfe Viajeros')
@@ -69,7 +69,7 @@ test.describe('Destinos directos de una estación', () => {
     await abrirHoja(page)
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 23 trenes directos en este sentido')
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
-    await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 37 trenes directos en este sentido')
+    await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 41 trenes directos en este sentido')
   })
 
   test('un nodo que no es estación no tiene destinos; el detalle de una estación dice cómo se cuentan', async ({ page }) => {

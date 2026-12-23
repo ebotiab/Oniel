@@ -80,7 +80,7 @@ test.describe('Tramos sin otro camino', () => {
     await abrirPanel(page)
     // lo esencial, a la vista: cuántos trenes, si tienen otro camino y dónde se ha buscado
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 93 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más.',
+      'Si este tramo se cortara, sus 101 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (35, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más.',
     )
     const detalle = page.getByTestId('tramo-alternativa-detalle')
     await expect(detalle).toBeHidden()
@@ -91,10 +91,10 @@ test.describe('Tramos sin otro camino', () => {
     // Atraviesan Adamuz una sola vez y ya no forman un grupo propio a Santa Ana.
     // Los tres de Huelva del lunes 21 dejan la alta velocidad en Majarabique.
     await expect(grupos).toHaveCount(12)
-    await expect(grupos.filter({ hasText: '27 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: '31 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
     await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
-      '32 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 5 min más (569,9 km en vez de 470,4).',
+      '35 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 5 min más (569,9 km en vez de 470,4).',
     )
     // para los de Granada el otro camino, por Moreda, es más corto
     await expect(grupos.nth(3)).toContainText('6 trenes entre Madrid-Puerta de Atocha y Cádiz')
@@ -112,8 +112,8 @@ test.describe('Tramos sin otro camino', () => {
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
     await abrirPanel(page)
     const resumen = page.getByTestId('tramo-alternativa')
-    await expect(resumen).toContainText('20 de sus 73 trenes no tendrían otro camino')
-    await expect(resumen).toContainText('32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más')
+    await expect(resumen).toContainText('20 de sus 77 trenes no tendrían otro camino')
+    await expect(resumen).toContainText('35, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más')
     // Iryo también pasa por aquí y sus trenes salen de una compilación no oficial: la ficha lo dice junto al recuento
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Iryo')
     await page.getByTestId('mas-detalle').locator('summary').click()
@@ -150,8 +150,8 @@ test.describe('Tramos sin otro camino', () => {
     // los totales salen del análisis de la instantánea (e2e/instantanea.ts): cambian con cada línea que se carga
     const { sin, con, lineas: esperadas } = sinOtroCamino
     await expect(page.getByTestId('sin-camino-resumen')).toHaveText(`Son ${sin} de los ${sin + con} tramos con trenes analizados, en ${esperadas.length} líneas. En el mapa, lo demás va atenuado.`)
-    // El horario de Ouigo está pendiente, y tanto para Euskotren como para Iryo se identifica la compilación no oficial
-    await expect(page.getByTestId('sin-camino-faltan')).toContainText('Horario no disponible para Ouigo España')
+    // Se identifica la procedencia no oficial de los datos de Euskotren e Iryo.
+    await expect(page.getByTestId('sin-camino-faltan')).toHaveCount(0)
     await expect(page.getByTestId('sin-camino-no-oficiales')).toHaveText('Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.')
     // una línea por renglón, de la que deja a más trenes sin otro camino a la que menos; los tramos de un
     // baipás o de un enlace van en el renglón de su línea, que no cuenta como una línea más
@@ -200,17 +200,17 @@ test.describe('Tramos sin otro camino', () => {
     await expect(merida.locator('.cuantos')).toHaveText('18 trenes · 16 sin él')
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
-    await expect(gavilanes).toContainText('151 trenes')
+    await expect(gavilanes).toContainText('159 trenes')
     await expect(gavilanes).toContainText('30 sin él')
     await expect(gavilanes).toContainText('+100 km · +2 h 5 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
-    await expect(yeles).toContainText('145 trenes')
+    await expect(yeles).toContainText('153 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+100 km · +2 h 5 min')
     // Los trenes largos pueden rodear el corte por Palma del Río.
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
-    await expect(cordoba).toContainText('115 trenes')
+    await expect(cordoba).toContainText('123 trenes')
     await expect(cordoba).toContainText('20 sin él')
     await expect(cordoba).toContainText('+100 km')
     await expect(resto).toContainText('no mira si el tren cabe por él')
