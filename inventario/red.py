@@ -21,6 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
+import acceso_alacant
 import anden_antequera
 import bilbao_pasaia
 import clot
@@ -37,7 +38,7 @@ import salida_avila
 import santiago
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
-from albacete import albacete
+from albacete import ALACANT, albacete
 from altsasu import altsasu
 from atlantico import redondela
 from atocha import accesos, sierra
@@ -150,6 +151,12 @@ class Section:
     clot: clot.Paso | None = None
     extremo_468: Point | None = None
 
+    @property
+    def eje_de_reparto(self):
+        # En Alacant la línea de referencia de Adif continúa más de cien
+        # metros pasada la topera. El reparto de su LONGITUD acaba en la vía 5.
+        return self.contraste_ign if self.key == ALACANT else self.path
+
 
 @dataclass(frozen=True)
 class Part:
@@ -169,7 +176,7 @@ class Part:
 
     @property
     def geometry(self):
-        path = self.section.path
+        path = self.section.eje_de_reparto
         if path is None:
             return None
         return substring(
@@ -180,10 +187,10 @@ class Part:
 def divide(section, via):
     """Prorratea sobre LONGITUD (m). Redondea progresivas para conservar la suma."""
     locators = [(0, section.origin), (section.length, section.destination)]
-    if section.path is None and via:
+    if section.eje_de_reparto is None and via:
         raise ValueError(f"No se puede dividir {section.key} sin trazado")
     for station, point in via.items():
-        offset = round(section.path.project(point, normalized=True) * section.length)
+        offset = round(section.eje_de_reparto.project(point, normalized=True) * section.length)
         if offset <= 0 or offset >= section.length:
             raise ValueError(f"Parada fuera del intervalo {section.key} {station}")
         locators.append((offset, station))
@@ -681,6 +688,17 @@ class Network:
         self.names[miranda.AGUJA] = "Aguja de Haro en Miranda de Ebro"
         self.points[miranda.AGUJA] = junta
         via[miranda.TRONCO][miranda.AGUJA] = junta
+        rama, aguja_336, fraccion_336 = acceso_alacant.contrastar(
+            lambda k: checked_path(records, k, base),
+            project(lines[acceso_alacant.ENTRADA]),
+            control_ign[ALACANT],
+        )
+        if acceso_alacant.ENTRADA in changed or ALACANT in changed:
+            raise ValueError("Correcciones solapadas en la vía 5 de Alacant")
+        changed[acceso_alacant.ENTRADA] = rama
+        self.names[acceso_alacant.AGUJA] = "Aguja de la vía ibérica de Alacant"
+        self.points[acceso_alacant.AGUJA] = aguja_336
+        via[ALACANT][acceso_alacant.AGUJA] = aguja_336
         espeluy.contrastar(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         self.names[olmedo.AGUJA] = "Bifurcación de Medina AV hacia Salamanca"
         self.points[olmedo.AGUJA] = desvio
@@ -694,6 +712,10 @@ class Network:
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key == acceso_alacant.ENTRADA:
+                if (a, b) != ("B6405", "60911"):
+                    raise ValueError("Revisar el límite de la rama ibérica desde Murcia")
+                b = acceso_alacant.AGUJA
             if key == miranda.ENTRADA:
                 if (a, b) != ("B8100", "11200"):
                     raise ValueError("Revisar el límite de la rama de Haro")
@@ -816,6 +838,9 @@ class Network:
                 clot=control_clot.get(key),
                 extremo_468=anden if key == anden_antequera.SECCION else None,
             )
+            if key == acceso_alacant.ENTRADA:
+                # A partir de la aguja la 336 comparte la 330 hasta la vía 5.
+                section = replace(section, length=round(section.length * fraccion_336))
             if key == miranda.ENTRADA:
                 # A partir de la aguja la 700 comparte la 100 hasta 11200.
                 section = replace(section, length=round(path.length))

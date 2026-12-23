@@ -118,7 +118,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 632	MD	Bifurcación La Feredat – bifurcación Vila-seca	B5410 632 B7510	renfe
 342	MD	Xàtiva – Ontinyent – Alcoi	64100 342 69011	renfe
 320	MD	Chinchilla – Cieza – Murcia	B6100 320 61200	renfe
-336	MD	Alacant – Elx – Orihuela – Beniel – Murcia	60911 336 A6137 354 61200	renfe
+336	MD	Alacant – Elx – Orihuela – Beniel – Murcia	60911 330 aguja-alicante-iberica 336 A6137 354 61200	renfe
 352	MD	Murcia – El Reguerón – Torre-Pacheco – Cartagena	61200 354 A6133 352 61307	renfe
 610	MD	Sagunt – Teruel – aguja de la CIM de Zaragoza	65200 610 B7081 214 A7081 284 A7080	renfe
 052	AV	Cambiador de Plasencia de Jalón	B4015 052 70715 282 A7070	renfe

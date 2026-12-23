@@ -1155,11 +1155,21 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                             reference["estación_compartida"] = "02003"
             elif part.section.key in LINEAS_ALBACETE:
                 clave = part.section.key
-                if rule or reference or part.start or part.end != part.section.length:
+                if (
+                    rule
+                    or reference
+                    or (clave != ALACANT and (part.start or part.end != part.section.length))
+                ):
                     raise ValueError(
                         f"Se necesita una sección completa y única de Albacete en {clave}"
                     )
                 nombre = LINEAS_ALBACETE[clave]
+                solo = None
+                if clave == ALACANT and key == "336":
+                    # La 336 sale por el mismo tramo de la vía 5 que la 330,
+                    # con la numeración de la 330 y en sentido contrario.
+                    nombre = "alicante-elx-murcia"
+                    solo = "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
                 if nombre not in lines:
                     spans, ids, max_d = [], [], None
                 else:
@@ -1170,9 +1180,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                         raise ValueError(f"Ancho de línea distinto en {nombre}")
                     if part.section.contraste_ign is None:
                         raise ValueError(f"Falta la vía de contraste en {clave}")
-                    spans, ids, max_d = intervals(
-                        part.section.contraste_ign, part.length, LineGeometry([model])
-                    )
+                    # El tramo B6406–60911 se divide en la aguja de la 336.
+                    via = part.geometry if clave == ALACANT else part.section.contraste_ign
+                    # Una ficha anterior que aún no identifica la aguja no
+                    # permite atribuirle la vía común por mera proximidad.
+                    traza = None
+                    if solo is None or solo in segment_lines(model):
+                        traza = LineGeometry([model], only=solo)
+                    spans, ids, max_d = intervals(via, part.length, traza)
                     if clave == BIFURCACION:
                         # Se coteja una vía completa, sin sumar las dos ni unir
                         # coberturas parciales de ramas distintas del paso elevado.

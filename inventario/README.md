@@ -629,7 +629,13 @@ Cuando el recorrido continúa por la 022900010 hasta el cambiador (70899), por l
 
 Los Intercity 00562 y 00563 enlazan Pamplona y Barcelona por este empalme, con seis fechas cada uno en la edición de Renfe del 19 de diciembre. Las demás ofertas que pasan por la misma aguja se someten al mismo control. Si queda un tramo sin contrastar en otro lugar del recorrido, la oferta sigue pendiente.
 
-## Vía 5 de Alacant-Terminal (#624)
+## Vía 5 de Alacant-Terminal (#624 y #717)
+
+Entre la aguja de salida y la topera de la vía 5, los trenes que enlazan València con Murcia recorren los mismos 563 m dos veces, una de entrada y otra de salida. Los ejes 300-sur, 330 y 336 usan la misma arista. La inversión de sentido se conserva en las dos direcciones y el inventario geográfico solo mide una vez la plataforma.
+
+[El control del acceso](acceso_alacant.py) coteja con las [consultas del 21 de diciembre](fuentes.json) los enlaces 707, 1271, 1, 934 y 1537 de IGR-RT. Los dos últimos coinciden con la vía de la 330 desde la aguja. El 1 mide 67 m y pertenece a la playa de vías. Su ancho nominal figura sin dato en el IGN. Las nueve vías de [OpenStreetMap](https://www.openstreetmap.org/copyright) indican 1.668 mm y forman una cadena que pasa por el punto de parada 11372360346. Se usan las dos relaciones regionales de València y las dos de la C1 en ambos sentidos para controlar la infraestructura. Ningún horario ni parada exclusiva de cercanías se incorpora por esta comprobación.
+
+Desde B6405 hay 1.898,9 m hasta la aguja en los 2.480,4 m del trazado comprobado del IGN, y 581,5 m de vía común. Al prorratear las longitudes de Adif, se conservan 1.995 de los 2.606 m de 033360055. Los otros 611 m se retiran del objetivo y se rehace el cotejo inicial. La longitud común se mide con los 563 m que le corresponden en 033300055. El tramo entre B6405 y la aguja queda sin tensión confirmada. La posición del fin de catenaria en OpenStreetMap difiere de la cobertura del IGN.
 
 La 300 sur y la 330 usan la misma sección 033300055 de Adif, desde la bifurcación B6406 hasta la estación 60911. El inventario la cuenta una sola vez. La geometría de V68 termina 112,6 m más allá de la topera y se separa del acceso de ancho ibérico. No se usa la vecina 042 de ancho estándar para completar el tramo.
 
