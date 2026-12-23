@@ -65,8 +65,7 @@ def _passes(trip: GtfsTrip, feed: GtfsFeed, net: BuiltNetwork) -> list[SegmentPa
     passes, resolution = resolve_passes(
         calls, own.nodes, segments, unresolved_between_nodes=parcial
     )
-    pendiente = route is not None and route.override.id == "huelva-sin-parada-en-sevilla"
-    assert resolution == ("parcial" if pendiente else "completa"), trip.train_number
+    assert resolution == "completa", trip.train_number
     return passes
 
 
@@ -109,9 +108,8 @@ def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
 
 
 def test_santa_justa_is_the_high_speed_node() -> None:
-    """Santa Justa la define la alta velocidad de Madrid: esta línea la incorpora sin moverla. El
-    acceso a Los Naranjos por el cambiador ya figura en la red. Queda a trazos el
-    ramal distinto hacia San Jerónimo."""
+    """Santa Justa la define la alta velocidad de Madrid: esta línea la incorpora sin moverla. Los
+    accesos por el cambiador, a Los Naranjos y a San Jerónimo, son enlaces cargados."""
     lav = load_network_spec(SPEC)
     ours = load_network_spec(SEVILLA_HUELVA_SPEC)
     assert {n.id for n in ours.nodes if n.shared} == {"sevilla-santa-justa"}
@@ -120,9 +118,10 @@ def test_santa_justa_is_the_high_speed_node() -> None:
     assert mine.position == theirs.position
     assert not lav.connections
     enlace = load_network_spec(DATA_DIR / "curated" / "enlace-cambiador-majarabique.json")
-    assert [(c.id, c.node_id, c.to_node_id) for c in enlace.connections] == [
-        ("majarabique-san-jeronimo", "bif-san-jeronimo-cambiador", "bif-san-jeronimo")
-    ]
+    assert not enlace.connections
+    ramal = load_network_spec(DATA_DIR / "curated" / "enlace-san-jeronimo.json")
+    assert ramal.line.link_of == ours.line.id
+    assert [n.id for n in ramal.nodes] == ["bif-san-jeronimo-cambiador", "bif-san-jeronimo"]
 
 
 def test_kilometre_points_start_after_the_junction(line: BuiltNetwork) -> None:

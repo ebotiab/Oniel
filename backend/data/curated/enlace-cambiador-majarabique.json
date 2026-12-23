@@ -11,7 +11,7 @@
     "link_towards": "bif-malaga",
     "tracks": 1,
     "status": "disponible",
-    "description": "Al norte de Sevilla, los trenes de Madrid a Cádiz dejan la alta velocidad en Majarabique. Pasan por el cambiador de ancho y se incorporan a la vía convencional en Los Naranjos. Los trenes de Madrid a Huelva que paran en Santa Justa hacen el mismo recorrido hasta la estación.",
+    "description": "Al norte de Sevilla, los trenes de Madrid a Cádiz dejan la alta velocidad en Majarabique. Pasan por el cambiador de ancho y se incorporan a la vía convencional en Los Naranjos. Los trenes de Madrid a Huelva que paran en Santa Justa hacen el mismo recorrido hasta la estación. Los que no paran en Sevilla se desvían antes, por San Jerónimo.",
     "geometry_source": {
       "source_id": "osm-cambiador-majarabique",
       "parts": [
@@ -209,41 +209,9 @@
       "source_id": "renfe-gtfs-av-ld-md"
     }
   ],
-  "connections": [
-    {
-      "id": "majarabique-san-jeronimo",
-      "node_id": "bif-san-jeronimo-cambiador",
-      "name": "Enlace de San Jerónimo",
-      "towards": "la línea de Huelva en San Jerónimo",
-      "to_node_id": "bif-san-jeronimo",
-      "towards_back": "el cambiador de Majarabique",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.9609238,
-          37.4520522
-        ],
-        [
-          -5.9622584,
-          37.4490108
-        ],
-        [
-          -5.9628483,
-          37.4481715
-        ],
-        [
-          -5.9679357,
-          37.4439434
-        ],
-        [
-          -5.9684027,
-          37.4431863
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "corridor_filter": {
-    "description": "Servicios de Cádiz y Huelva que pasan por el cambiador para entrar o salir de Santa Justa. Los que van a La Palma sin parar en Sevilla quedan pendientes.",
+    "description": "Servicios de Cádiz y Huelva que pasan por el cambiador para entrar o salir de Santa Justa. Una regla añade los de Huelva que no paran en Sevilla, hasta el desvío a San Jerónimo.",
     "required_stop_ids": [
       "60000",
       "51003"
@@ -466,6 +434,33 @@
             {
               "line": "sevilla-cadiz",
               "node": "sevilla-santa-justa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "huelva-sin-parada-en-sevilla",
+      "description": "Los trenes de Huelva que no paran en Sevilla dejan el enlace en el desvío a San Jerónimo.",
+      "consecutive_stop_ids": [
+        "50500",
+        "43011"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "43011",
+      "stop_mappings": {
+        "43011": {
+          "exits": [
+            "bif-san-jeronimo-cambiador"
+          ],
+          "via": [
+            {
+              "line": "enlace-san-jeronimo",
+              "node": "bif-san-jeronimo-cambiador"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-san-jeronimo"
             }
           ]
         }

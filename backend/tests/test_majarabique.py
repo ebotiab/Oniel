@@ -1,6 +1,9 @@
 """Pasos del material de ancho variable por Los Naranjos en ambos sentidos."""
 
+import json
 from collections import Counter
+from itertools import pairwise
+from pathlib import Path
 
 import pytest
 from conftest import DATA_DIR, SOURCES
@@ -16,13 +19,14 @@ from oniel.gtfs.trips import (
 from oniel.network.build import build_network
 from oniel.network.spec import load_feeds, load_network_spec
 from oniel.sim.passes import SegmentPass, resolve_passes
-from oniel.validate import loaded_line
+from oniel.validate import loaded_line, validate_all
 
 LAV = "lav-madrid-sevilla"
 ENLACE = "enlace-cambiador-majarabique"
 CONVENCIONAL = "cordoba-sevilla-convencional"
 HUELVA = "sevilla-huelva"
 CADIZ = "sevilla-cadiz"
+RAMAL = "enlace-san-jeronimo"
 
 
 @pytest.fixture(scope="module")
@@ -31,7 +35,7 @@ def lineas() -> dict[str, LoadedLine]:
         name: loaded_line(
             build_network(load_network_spec(DATA_DIR / "curated" / f"{name}.json"), DATA_DIR)
         )
-        for name in (LAV, ENLACE, CONVENCIONAL, HUELVA, CADIZ)
+        for name in (LAV, ENLACE, CONVENCIONAL, HUELVA, CADIZ, RAMAL)
     }
 
 
@@ -67,12 +71,12 @@ def pasos(
     return [p for tramo in tramos for p in tramo.visits], estado
 
 
-def test_por_el_cambiador_se_cuentan_solo_los_trenes_de_cadiz_y_los_de_huelva_por_sevilla(
+def test_por_el_cambiador_se_cuentan_los_trenes_de_cadiz_y_de_huelva(
     lineas: dict[str, LoadedLine],
     horario: GtfsFeed,
 ) -> None:
     trenes = select_trips_for_spec(horario, lineas[ENLACE].spec)
-    assert len(trenes) == 19
+    assert len(trenes) == 22
     assert Counter(t.train_number for t in trenes for _ in horario.service_dates[t.service_id]) == {
         "02074": 35,
         "02075": 35,
@@ -82,11 +86,12 @@ def test_por_el_cambiador_se_cuentan_solo_los_trenes_de_cadiz_y_los_de_huelva_po
         "02165": 19,
         "02175": 35,
         "02375": 37,
+        "02384": 35,
         "02494": 37,
     }
     assert (
         len({(t.train_number, d) for t in trenes for d in horario.service_dates[t.service_id]})
-        == 309
+        == 344
     )
 
 
@@ -149,38 +154,65 @@ def test_una_sola_hora_por_aguja(
             assert horas[0] == pytest.approx(horas[1], abs=1e-6), (viaje.trip_id, nodo)
 
 
-def test_huelva_sin_parada_en_sevilla_no_se_asigna_a_la_442(
+def test_huelva_sin_parada_en_sevilla_sale_del_cambiador_por_san_jeronimo(
     lineas: dict[str, LoadedLine],
     horario: GtfsFeed,
 ) -> None:
     trenes = [t for t in horario.trips.values() if t.train_number == "02384"]
     assert sum(len(horario.service_dates[t.service_id]) for t in trenes) == 35
+    assert {t.trip_id for t in select_trips_for_spec(horario, lineas[RAMAL].spec)} == {
+        t.trip_id for t in trenes
+    }
     for tren in trenes:
-        for nombre in (ENLACE, CONVENCIONAL):
-            assert route_for_trip(lineas[nombre].spec, tren) is None
-        lista, estado = pasos(lineas, horario, tren, HUELVA)
-        assert estado == "parcial"
-        assert not any("bif-los-naranjos" in p.segment_id for p in lista)
-        assert any(p.segment_id.endswith(":bif-san-jeronimo:bif-cartuja") for p in lista)
-        for via in [LAV, HUELVA]:
-            tramos, estado = pasos(lineas, horario, tren, via)
-            assert estado == "parcial"
-            if via == LAV:
-                assert any(p.segment_id.endswith(":adamuz:cordoba") for p in tramos)
-                assert any(p.segment_id.endswith(":bif-malaga:majarabique") for p in tramos)
-                assert not any(
-                    p.segment_id.endswith(":majarabique:sevilla-santa-justa") for p in tramos
-                )
-            textos = [
-                p.basis
-                for p in tramos
-                if "La Palma del Condado" in p.basis
-                and "Córdoba" in p.basis
-                and p.kind == "estimado"
-            ]
-            assert textos and all(
-                "no está confirmado" in t and "en línea recta" in t for t in textos
-            )
-            assert all(
-                "Los Naranjos" not in t and "con la que este tren enlaza" not in t for t in textos
-            )
+        assert route_for_trip(lineas[CONVENCIONAL].spec, tren) is None
+        recorrido = []
+        for nombre in (LAV, ENLACE, RAMAL, HUELVA):
+            tramos, estado = pasos(lineas, horario, tren, nombre)
+            assert estado == "completa"
+            assert all(p.km_increasing for p in tramos)
+            recorrido += tramos
+        ids = [p.segment_id.split(":", 1)[1] for p in recorrido]
+        assert not any("sevilla-santa-justa" in t or "los-naranjos" in t for t in ids)
+        ramal = ids.index("bif-san-jeronimo-cambiador:bif-san-jeronimo")
+        assert ids[ramal - 1].endswith(":bif-san-jeronimo-cambiador")
+        assert ids[ramal + 1] == "bif-san-jeronimo:bif-cartuja"
+        for antes, despues in pairwise(recorrido[ramal - 1 : ramal + 2]):
+            assert antes.exit_s == pytest.approx(despues.enter_s, abs=1), tren.trip_id
+
+
+def test_el_tiempo_de_viaje_no_deja_entrar_en_santa_justa(horario: GtfsFeed) -> None:
+    """Entre Córdoba y La Palma del Condado, el directo tarda bastante menos que el que entra."""
+    minutos: dict[str, set[int]] = {}
+    for tren in horario.trips.values():
+        horas = {s.stop_id: s for s in tren.stop_times}
+        if not {"50500", "43011"} <= set(horas) or tren.train_number not in {
+            "02384",
+            "02494",
+            "02375",
+        }:
+            continue
+        orden = sorted((horas["50500"], horas["43011"]), key=lambda s: s.arrival_s)
+        total = orden[1].arrival_s - orden[0].departure_s
+        if parada := horas.get("51003"):
+            total -= parada.departure_s - parada.arrival_s
+        minutos.setdefault(tren.train_number, set()).add(total // 60)
+    assert minutos == {"02384": {114}, "02494": {134}, "02375": {122}}
+
+
+@pytest.mark.parametrize(
+    ("estacion", "valida"), [("sevilla-santa-justa", True), ("la-palma-del-condado", False)]
+)
+def test_la_estacion_del_ramal_tiene_que_ser_comun_a_sus_dos_brazos(
+    tmp_path: Path, estacion: str, valida: bool
+) -> None:
+    datos = json.loads((DATA_DIR / "curated" / f"{RAMAL}.json").read_text(encoding="utf-8"))
+    datos["line"]["link_reversal_at"] = estacion
+    ficha = tmp_path / f"{RAMAL}.json"
+    ficha.write_text(json.dumps(datos), encoding="utf-8")
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    otras = [DATA_DIR / "curated" / f"{n}.json" for n in (LAV, ENLACE, CONVENCIONAL, HUELVA)]
+    informe = validate_all(ficha, DATA_DIR / config.file, DATA_DIR, otras, require_rules=False)
+    avisos = [p for p in informe["problems"] if "estación común" in p]
+    assert bool(avisos) is not valida

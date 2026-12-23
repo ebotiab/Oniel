@@ -1118,6 +1118,19 @@ function viaBranchStation(graph: Graph, own: Step[], direct: Step[]): boolean {
   return false
 }
 
+/** El enlace frente a una ida y vuelta a la estación que declara, aunque no forme triángulo. */
+function viaLinkStation(graph: Graph, own: Step[], direct: Step[]): boolean {
+  const link = direct[0]?.[0].line_id
+  const station = link ? graph.linkReversalAt.get(link) : undefined
+  if (!station || !direct.every(([edge]) => edge.line_id === link)) return false
+  const nodes = own.map(([, node]) => node)
+  const at = nodes.indexOf(station)
+  if (at < 0 || nodes.lastIndexOf(station) !== at) return false
+  let reach = 0
+  while (at - reach > 0 && at + reach + 1 < nodes.length && nodes[at - reach - 1] === nodes[at + reach + 1]) reach++
+  return reach > 0 && new Set(nodes).size === nodes.length - reach
+}
+
 /** Las partes distintas son exactamente el enlace y el paso por sus dos brazos con inversión. */
 function stationArms(graph: Graph, own: Step[], direct: Step[]): boolean {
   const link = direct[0]?.[0].line_id
@@ -1147,7 +1160,7 @@ function strays(steps: Step[], shorter: Step[], maxRatio: number, comparisonGrap
   const own = steps.slice(head, steps.length - tail)
   const other = shorter.slice(head, shorter.length - tail)
   if (rawLength(own) <= rawLength(other) * maxRatio) return false
-  if (comparisonGraph && (stationArms(comparisonGraph, own, other) || viaBranchStation(comparisonGraph, own, other))) {
+  if (comparisonGraph && [stationArms, viaBranchStation, viaLinkStation].some((esEstacion) => esEstacion(comparisonGraph, own, other))) {
     // Al comparar el enlace con su estación, se conserva el tope sobre el viaje completo.
     return rawLength(steps) > rawLength(shorter) * maxRatio
   }

@@ -36,7 +36,7 @@ for (const { origen, destino, ave, iryo, ouigo } of sentidos) {
     const porJalon = rutas.nth(1)
     await expect(porJalon).toContainText(/1\.?077,3 km/)
     await expect(porJalon).toContainText('Sin circulación')
-    await expect(porJalon.getByTestId('recorrido-trenes')).toContainText(`Ningún tren con paso acreditado el ${referenciaBreve}.`)
+    await expect(porJalon.getByTestId('recorrido-trenes')).toContainText(`Ningún tren directo en el horario del ${referenciaBreve}.`)
     await expect(curva).toContainText('Por el enlace de Perales del Río')
     await expect(curva).toContainText(/1\.?070,2 km/)
     await expect(porMadrid).toContainText(/1\.?090,5 km/)

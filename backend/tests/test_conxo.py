@@ -2,21 +2,20 @@
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
-import json
-from collections import Counter
-from pathlib import Path
+import gzip
+from collections import Counter, defaultdict
+from zoneinfo import ZoneInfo
 
 import pytest
 from conftest import CONXO_SPEC, DATA_DIR, EJE_ATLANTICO_SPEC, LAV_SANTIAGO_SPEC
 
+from oniel.geo import haversine_km
 from oniel.gtfs.reader import read_feed
 from oniel.gtfs.trips import route_for_trip, select_trips_for_spec
 from oniel.network.build import build_network
 from oniel.network.spec import load_network_spec, load_sources
-
-NOVIEMBRE = dt.date(2026, 11, 17)
-DICIEMBRE = dt.date(2026, 12, 11)
 
 
 def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
@@ -46,105 +45,79 @@ def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
         assert sum(t.length_km for t in madre.segments) == pytest.approx(km, abs=0.001)
 
 
+NUMEROS = {"04515", "04384"}
+PARADAS = ["17000", "30200", "22100", "23008", "23004", "08223"]
+
+
+def _ediciones() -> list[str]:
+    return sorted(p.name for p in (DATA_DIR / "raw/renfe").glob("google_transit_av_ld_md_*.zip"))
+
+
+@pytest.mark.parametrize("edicion", _ediciones())
+def test_los_dos_ave_pasan_por_conxo_en_todas_las_ediciones(edicion: str) -> None:
+    spec = load_network_spec(CONXO_SPEC)
+    feed = read_feed(DATA_DIR / "raw/renfe" / edicion)
+    trenes = [t for t in feed.trips.values() if t.train_number in NUMEROS]
+    assert {t.train_number for t in trenes} == NUMEROS
+    assert {t.trip_id for t in select_trips_for_spec(feed, spec)} == {t.trip_id for t in trenes}
+    oferta: Counter[tuple[str, dt.date]] = Counter()
+    for tren in trenes:
+        ida = tren.train_number == "04515"
+        assert [s.stop_id for s in tren.stop_times] == (PARADAS if ida else PARADAS[::-1])
+        ruta = route_for_trip(spec, tren)
+        assert ruta is not None
+        assert ruta.first_stop_id == ("22100" if ida else "23008")
+        assert ruta.override.observations is None
+        oferta.update((tren.train_number, d) for d in feed.service_dates[tren.service_id])
+    assert set(oferta.values()) == {1}
+
+
 @pytest.mark.parametrize(
     ("fecha", "con_parada"), [("08", (29, 18)), ("12", (28, 17)), ("17", (28, 17))]
 )
-def test_ediciones_de_renfe_y_vigencia_de_las_posiciones(
+def test_los_trenes_que_paran_en_santiago_no_usan_el_enlace(
     fecha: str, con_parada: tuple[int, int]
 ) -> None:
     spec = load_network_spec(CONXO_SPEC)
     feed = read_feed(DATA_DIR / f"raw/renfe/google_transit_av_ld_md_2026-11-{fecha}.zip")
-    candidatas = select_trips_for_spec(feed, spec, include_unconfirmed=True)
-    assert Counter(t.train_number for t in candidatas) == {"04515": 6, "04384": 4}
     en_santiago: Counter[bool] = Counter()
     for trip in feed.trips.values():
         ids = [s.stop_id for s in trip.stop_times]
         if {"22100", "31400", "08223"} <= set(ids):
             en_santiago[ids.index("22100") < ids.index("08223")] += 1
+            assert route_for_trip(spec, trip) is None
     assert (en_santiago[True], en_santiago[False]) == con_parada
-    observados = select_trips_for_spec(feed, spec)
-    fuentes = {s.id: s for s in load_sources(DATA_DIR / "curated/sources.json")}
-    esperados = {
-        (r.train_number, r.date): r.source_id
-        for r in spec.route_overrides[0].observations or ()
-        if feed.feed_start <= r.date <= feed.feed_end
-    }
-    hallados: dict[tuple[str, dt.date], str] = {}
-    for trip in observados:
-        regla = route_for_trip(spec, trip)
-        assert regla is not None
-        dias = feed.service_dates[trip.service_id]
-        fuentes_viaje = regla.observed_sources(trip, dias, "renfe")
-        assert fuentes_viaje
-        for dia, fuente in fuentes_viaje.items():
-            clave = (trip.train_number, dia)
-            assert clave not in hallados
-            hallados[clave] = fuente
-        assert regla.observed_sources(trip, dias, "ouigo") == {}
-        assert regla.observed_sources(trip, {dt.date(2026, 12, 10)}, "renfe") == {}
-        assert regla.observed_sources(trip, {DICIEMBRE}, "renfe") == {
-            DICIEMBRE: "renfe-conxo-valfiguer-20261220"
-        }
-        if NOVIEMBRE not in fuentes_viaje:
-            continue
-        assert fuentes_viaje[NOVIEMBRE] == f"renfe-conxo-{trip.train_number}"
-        assert regla.first_stop_id == ("22100" if trip.train_number == "04515" else "23008")
-        fichero = fuentes[f"renfe-conxo-{trip.train_number}"].file
-        assert fichero
-        captura = json.loads((DATA_DIR / Path(fichero)).read_text())
-        registro = next(r for r in captura["tr"] if r[0] == trip.train_number)
-        assert captura["f"][:10] == NOVIEMBRE.isoformat()
-        assert registro[1:3] == (
-            [4285663, -854723] if trip.train_number == "04515" else [4285580, -854557]
-        )
-
-    assert hallados == esperados
-    assert {n for n, d in hallados if d == NOVIEMBRE} == {"04515", "04384"}
-    assert {n for n, d in hallados if d == DICIEMBRE} == {"04515", "04384"}
 
 
-@pytest.mark.parametrize("edicion", [16, 17, 18, 19, 22])
-def test_cada_edicion_conserva_solo_los_pasos_de_sus_dias(edicion: int) -> None:
-    spec = load_network_spec(CONXO_SPEC)
-    feed = read_feed(DATA_DIR / f"raw/renfe/google_transit_av_ld_md_2026-12-{edicion}.zip")
-    numeros = {"04515", "04384"}
-    ids = ["17000", "30200", "22100", "23008", "23004", "08223"]
-    oferta: Counter[tuple[str, dt.date]] = Counter()
-    for t in feed.trips.values():
-        if t.train_number in numeros:
-            assert [s.stop_id for s in t.stop_times] == (
-                ids if t.train_number == "04515" else ids[::-1]
-            )
-            oferta.update((t.train_number, d) for d in feed.service_dates[t.service_id])
-    assert oferta and set(oferta.values()) == {1}
-    conocidos: Counter[tuple[str, dt.date]] = Counter()
-    for t in select_trips_for_spec(feed, spec):
-        ruta = route_for_trip(spec, t)
-        assert ruta is not None
-        fuentes = ruta.observed_sources(t, feed.service_dates[t.service_id], "renfe")
-        for fecha, fuente in fuentes.items():
-            if fecha <= dt.date(2026, 12, 19):
-                assert fuente == "renfe-conxo-valfiguer-20261220"
-            elif fecha <= dt.date(2026, 12, 21):
-                assert fuente == "renfe-conxo-valfiguer-20261222"
-            else:
-                assert fuente == f"renfe-conxo-{t.train_number}-20261222"
-        conocidos.update((t.train_number, d) for d in fuentes)
-    esperados = Counter((n, dt.date(2026, 12, d)) for n in numeros for d in range(edicion - 1, 20))
-    if edicion < 22:
-        esperados["04384", dt.date(2026, 12, 20)] = 1
-        # calendar_dates excluye el 04515 el domingo 20.
-        assert oferta["04515", dt.date(2026, 12, 20)] == 0
-        assert conocidos["04515", dt.date(2026, 12, 20)] == 0
-    for n in numeros:
-        assert oferta[n, dt.date(2026, 12, 21)] == 1
-        esperados[n, dt.date(2026, 12, 21)] = 1
-        assert oferta[n, dt.date(2026, 12, 22)] == 1
-        assert conocidos[n, dt.date(2026, 12, 22)] == 1
-        esperados[n, dt.date(2026, 12, 22)] = 1
-        assert oferta[n, dt.date(2026, 12, 23)] == 1
-        assert conocidos[n, dt.date(2026, 12, 23)] == 0
-    assert conocidos == esperados
+def test_las_posiciones_quedan_en_el_enlace_y_nunca_en_la_estacion() -> None:
+    enlace, *vecinas = (
+        build_network(load_network_spec(path), DATA_DIR)
+        for path in (CONXO_SPEC, LAV_SANTIAGO_SPEC, EJE_ATLANTICO_SPEC)
+    )
+    estacion = vecinas[0].node("santiago").spec.position
+    fuente = next(
+        s
+        for s in load_sources(DATA_DIR / "curated/sources.json")
+        if s.id == "renfe-conxo-valfiguer-20261223"
+    )
+    assert fuente.file
+    viajes: dict[tuple[str, str], list[float]] = defaultdict(list)
+    with gzip.open(DATA_DIR / fuente.file, "rt", encoding="utf-8") as fichero:
+        for fila in csv.DictReader(fichero):
+            punto = float(fila["lon"]), float(fila["lat"])
+            assert estacion.lon is not None and estacion.lat is not None
+            assert haversine_km(punto, (estacion.lon, estacion.lat)) > 0.3
+            dia = dt.datetime.fromtimestamp(int(fila["reported_at"]), ZoneInfo("Europe/Madrid"))
+            otras = min(v.line.polyline.project(punto).offset_m for v in vecinas)
+            if otras > 50:
+                viajes[fila["trip_id"][:5], f"{dia:%m-%d}"].append(
+                    enlace.line.polyline.project(punto).offset_m
+                )
+    # Las posiciones vienen ajustadas al eje de Adif, que en la curva se separa del de
+    # OpenStreetMap. Ninguna otra vía pasa entre las dos ramas.
+    assert len(viajes) == 69
+    assert Counter(tren for tren, _ in viajes) == {"04384": 39, "04515": 30}
+    assert max(min(d) for d in viajes.values()) < 85
 
 
 def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:

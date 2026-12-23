@@ -1144,7 +1144,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     )
                     assert value.checked_on == dt.date(2026, 12, 17)
                     continue
-                if net.spec.line.id == "enlace-grisen":
+                if net.spec.line.id in {"enlace-grisen", "enlace-san-jeronimo"}:
                     assert value.source_id == DR
                     assert value.checked_on == dt.date(2026, 12, 23)
                     continue

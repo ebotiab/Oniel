@@ -553,6 +553,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
         "enlace-grisen",
+        "enlace-san-jeronimo",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -729,7 +730,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
     # Íllora divide un tramo en el que solo parte de los trenes tienen otra ruta.
     # Los dos tramos de Sol sustituyen a los tres de Recoletos en este recuento.
-    assert (len(none), len(without)) == (341, 800)
+    # El 02384 no para en Sevilla y puede rodear por Extremadura los diez tramos hasta La Palma.
+    assert (len(none), len(without)) == (331, 800)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -974,11 +976,18 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("zafra-huelva", [(2, 0)] * 3 + [(3, 1)] * 9),
         (
             "cordoba-sevilla-convencional",
-            [(38, 24)] * 3 + [(22, 8)] * 2 + [(14, 0)] * 4 + [(16, 0)] * 2 + [(26, 16)],
+            [(38, 24)] * 3
+            + [(22, 8)] * 2
+            + [(14, 0)] * 4
+            + [(16, 0)] * 2
+            # Cerrado el acceso por Los Naranjos, los 14 de Córdoba a Cádiz van por San Jerónimo
+            # e invierten la marcha en Benacazón.
+            + [(26, 2)],
         ),
         (
             "enlace-cambiador-majarabique",
-            [(10, 2)] * 3,
+            # Los dos de Huelva sin parada en Sevilla dejan el enlace en el desvío a San Jerónimo.
+            [(12, 2)] * 2 + [(10, 2)],
         ),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
@@ -1000,15 +1009,17 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
+    # De los 16, los de un sentido van por la vía del río Lena o por la variante de Olloniego:
+    # en el túnel de Villallana quedan nueve y en la vía antigua del Padrún, siete.
     # Los regionales y los trenes de la variante se separan antes de La Robla
     # y vuelven a compartir la vía en Pola de Lena.
     gijon = [s for s in exported.segments if s.segment_id.startswith(f"{LEON_GIJON}:")]
     assert [(s.trains, s.without_alternative) for s in gijon] == (
         [(16, 16)]
         + [(14, 0)] * 3
-        + [(16, 16), (16, 0)]
+        + [(16, 16), (9, 0)]
         + [(16, 16)] * 3
-        + [(16, 0)]
+        + [(7, 0)]
         + [(16, 16)] * 3
         + [(14, 14)] * 2
     )
@@ -1039,7 +1050,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Al separar los anchos, la entrada a Santa Justa desde la 400
     # y el acceso a San Jerónimo no admiten un desvío por la 010.
     huelva = {k: n for k, n in none.items() if k.startswith("sevilla-huelva:")}
-    assert len(huelva) == 13
+    # Desde San Jerónimo, los directos de Madrid tienen otro camino por Extremadura.
+    assert len(huelva) == 3
     assert huelva["sevilla-huelva:sevilla-santa-justa:bif-los-naranjos"] == 38
     assert huelva["sevilla-huelva:bif-los-naranjos:bif-san-jeronimo"] == 10
     irun = {k: n for k, n in none.items() if k.startswith("vitoria-irun:")}
@@ -1278,7 +1290,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert f"{LAV_BADAJOZ}:caceres:bif-la-aldihuela" in lav_badajoz
     assert f"{LAV_BADAJOZ}:bif-san-nicolas:badajoz" in lav_badajoz
     for linea, cifras in [
-        (LAV_BADAJOZ, [(7, 2), (16, 6), (11, 0), (19, 0), (24, 24)]),
+        (LAV_BADAJOZ, [(8, 2), (17, 6), (12, 0), (19, 0), (24, 24)]),
         ("la-isla-san-nicolas", [(7, 0)] * 2 + [(12, 4)] * 3 + [(5, 0)] * 2),
         ("enlace-bif-la-isla", [(9, 8)]),
         ("enlace-montijo-este", [(5, 4)]),

@@ -76,7 +76,8 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
   const isEnd = (n: NodeOut) => n.km === Math.min(...kms) || n.km === Math.max(...kms)
   // Un enlace corto también puede tener una salida intermedia. Rotularla
   // permite distinguir en Majarabique el desvío a San Jerónimo del cambiador.
-  const exitOnLink = (n: NodeOut) => line?.link_of && n.kind === 'bifurcacion' && withConnections.has(n.id)
+  const exitOnLink = (n: NodeOut) => line?.link_of && n.kind === 'bifurcacion'
+    && (withConnections.has(n.id) || network.nodes.some((m) => m.id === n.id && m.line_id !== lineId))
   const unlabelled = (n: NodeOut) => compact && n.rank === 'secundario' && !isEnd(n) && !exitOnLink(n)
   const labelled = nodes.filter((n) => !unlabelled(n)).sort((a, b) => a.km - b.km)
   const anchors = labelled.map((n) => y(n.km) + baseline(n))

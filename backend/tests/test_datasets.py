@@ -249,6 +249,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     assert (
         await _count(conn, "services", FEED_DATASET_ID)
         == 601
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
         + 10
         + 15
         + 37
@@ -343,6 +344,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 10  # seis viajes de Llanes y cuatro de Santander en la 770
         + 8  # seis de Santander y dos de León en la 780
         + 1  # de Ourense a Guillarei
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -385,7 +387,12 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 33 * 7 + 24 * 17  # los de Zafra y los que pasan por Los Rosales
     passes += 30 + 30  # los dos tramos propios de Haro
     passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
-    passes += 5  # las cinco variantes con paso observado por el enlace de Conxo
+    passes += 10  # las diez variantes del 04515 y el 04384 van por el enlace de Conxo
+    passes += 12 + 12 * 2  # el ramal de San Jerónimo y los dos tramos del cambiador hasta él
+    passes += 68 + 64 - 134  # Olloniego y Villallana quitan esos pasos de la 130
+    # las seis variantes separadas en Asturias repiten el recorrido entero de su tren
+    passes += 88 + 18 + 20 + 30 + 60 + 12 + 30 + 8
+    passes += 18  # el 17031 ya pasa por la 026 frente a Montijo
     passes += 3452 + 248  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
     passes += 1463 + 839  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant
@@ -972,6 +979,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     assert (
         await _count(conn, "services", NEWER_ID)
         == 625
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
         + 37
         + 555
         + 8
@@ -1060,6 +1068,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 10  # seis viajes de Llanes y cuatro de Santander en la 770
         + 8  # seis de Santander y dos de León en la 780
         + 1  # de Ourense a Guillarei
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
     )
 
 
@@ -1105,6 +1114,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra
     assert [g["trips_imported"] for g in result["gtfs"]] == [
         626
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
         + 37
         + 555
         + 8
@@ -1191,6 +1201,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 8  # cuatro regionales por sentido en la 740
         + 10  # seis viajes de Llanes y cuatro de Santander en la 770
         + 8  # seis de Santander y dos de León en la 780
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
         + 1,  # de Ourense a Guillarei
     ]
     assert result["datasets_removed"] == []
@@ -1233,6 +1244,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     assert result["datasets_removed"] == [NEWER_ID]
     assert await conn.fetchval("SELECT count(*) FROM services") == (
         626
+        + 6  # pasos por la otra vía de Asturias, separados en su fecha
         + 37
         + 555
         + 8

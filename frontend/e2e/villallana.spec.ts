@@ -4,7 +4,7 @@ import type { ClosureResult, SegmentServicesOut } from '../src/data/types.ts'
 
 const arco = 'villallana-ujo:desvio-villallana:ujo-sur'
 const directo = 'leon-oviedo-gijon:desvio-villallana:ujo-sur'
-const seis = ['04060', '04080', '04110', '04140', '04170', '04190']
+const haciaLeon = ['04060', '04080', '04110', '04140', '04170', '04190']
 
 test('las dos vías de Villallana comparten los extremos y tienen sus propias fichas', async ({ page }) => {
   await page.goto('/linea/villallana-ujo')
@@ -19,41 +19,35 @@ test('las dos vías de Villallana comparten los extremos y tienen sus propias fi
   await expect(esquema.getByTestId('esquema-nodo-ujo-sur')).toBeVisible()
 })
 
-test('cuarenta pasos por el río Lena, sin repetirlos por el túnel @api', async ({ request }) => {
+test('hacia León se pasa junto al río Lena y hacia Oviedo por el túnel, salvo la excepción fechada @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
-  // Números del tramo y subconjunto documentado en el archivo diario de Renfe.
+  // Hacia Oviedo solo toma la vía del río el tren que Renfe situó allí ese día.
   const jornadas: [string, string[], string[]][] = [
-    ['2026-12-15', ['04060', '04110', '04190'], ['04060', '04110', '04190']],
-    ['2026-12-16', seis, seis],
-    ['2026-12-17', seis, ['04080', '04110', '04140']],
-    ['2026-12-18', seis, []],
-    ['2026-12-19', ['04110', '04140', '04190', '04280'], ['04190']],
-    ['2026-12-20', ['04110', '04140', '04170', '04190'], ['04170', '04190']],
-    ['2026-12-21', ['04080', '04110', '04140', '04170', '04190'], ['04080', '04110', '04140', '04170', '04190']],
-    ['2026-12-22', seis, seis],
-    ['2026-12-23', [], []],
+    ['2026-11-26', [], ['04091']],
+    ['2026-12-21', haciaLeon, []],
+    ['2026-12-28', haciaLeon, []],
   ]
-  for (const [date, numeros, archivo] of jornadas) {
+  for (const [date, diarios, excepciones] of jornadas) {
+    const porVia: string[][] = []
     for (const segment_id of [arco, directo]) {
       const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
       expect(r.ok()).toBe(true)
       const tramo = await r.json() as SegmentServicesOut
-      expect(tramo.segment.tracks).toBe(1)
       const trenes = tramo.passes.map((p) => p.service.train_number).sort()
+      porVia.push(trenes)
       if (segment_id === arco) {
-        expect(trenes).toEqual(numeros)
-        for (const paso of tramo.passes) {
-          expect(paso.km_increasing).toBe(false)
-          expect(paso.service.itinerary).toEqual({
-            line_id: 'villallana-ujo',
-            source_id: archivo.includes(paso.service.train_number)
-              ? 'renfe-asturias-' + date
-              : 'renfe-130-' + date.slice(-2) + '-' + paso.service.train_number,
-          })
+        if (diarios.length) expect(trenes).toEqual([...diarios, ...excepciones].sort())
+        const haciaOviedo = tramo.passes.filter((p) => p.km_increasing)
+        expect(haciaOviedo.map((p) => p.service.train_number)).toEqual(excepciones)
+        for (const p of tramo.passes) {
+          expect(p.service.itinerary).toEqual(p.km_increasing
+            ? { line_id: 'villallana-ujo', source_id: 'renfe-asturias-valfiguer-20261223' }
+            : undefined)
         }
       } else {
-        expect(trenes.length).toBeGreaterThan(0)
-        expect(trenes.filter((n) => numeros.includes(n))).toEqual([])
+        expect(tramo.passes.length).toBeGreaterThan(0)
+        // Los demás que van hacia León por la 130 son los regionales.
+        expect(tramo.passes.filter((p) => !p.km_increasing).every((p) => p.service.train_number.startsWith('12'))).toBe(true)
       }
       const c = await request.post('/api/simulations/closure', {
         data: { segment_id, date, start: '00:00', end: '23:59' },
@@ -61,7 +55,7 @@ test('cuarenta pasos por el río Lena, sin repetirlos por el túnel @api', async
       expect(c.ok()).toBe(true)
       const cierre = await c.json() as ClosureResult
       expect(cierre.items.map((p) => p.service.train_number).sort()).toEqual(trenes)
-      if (segment_id === arco) expect(cierre.items.map((p) => p.service.itinerary?.line_id)).toEqual(trenes.map(() => 'villallana-ujo'))
     }
+    expect(porVia[0]!.filter((n) => porVia[1]!.includes(n))).toEqual([])
   }
 })

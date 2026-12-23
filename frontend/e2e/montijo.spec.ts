@@ -29,7 +29,7 @@ test('entre La Isla y San Nicolás los regionales pueden cambiar de vía a mitad
     [este, ['00190', '00295', '18770']],
     [oeste, ['00190', '00295', '18330', '18331', '18770']],
     [antigua, ['00190', '00295', '17801', '17803', '17806', '17810', '18330', '18331', '18770', '18777']],
-    [nueva, ['00192', '00194', '00291', '00293', '17030', '17032', '17033']],
+    [nueva, ['00192', '00194', '00291', '00293', '17030', '17031', '17032', '17033']],
     [guadiana, ['17801', '17803', '17806', '17810', '18777']],
   ] as const) {
     const r = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
@@ -40,9 +40,7 @@ test('entre La Isla y San Nicolás los regionales pueden cambiar de vía a mitad
   const r = await request.get('/api/segments/' + comun + '/services', { params: { date } })
   expect(r.ok()).toBe(true)
   const paso = await r.json() as SegmentServicesOut
-  const parcial = paso.passes.find((p) => p.service.train_number === '17031')
-  expect(parcial?.service.resolution).toBe('parcial')
-  expect(parcial?.basis).toContain('no está confirmado')
+  expect(paso.passes.every((p) => p.service.resolution === 'completa')).toBe(true)
   expect(paso.passes).toHaveLength(18)
 })
 

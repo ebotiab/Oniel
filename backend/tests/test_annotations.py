@@ -85,6 +85,7 @@ SPECS = [
     DATA_DIR / "curated" / "utrera-osuna-bobadilla.json",
     DATA_DIR / "curated" / "bobadilla-el-chorro-malaga.json",
     DATA_DIR / "curated" / "enlace-grisen.json",
+    DATA_DIR / "curated" / "enlace-san-jeronimo.json",
     DATA_DIR / "curated" / "xativa-alcoi.json",
     DATA_DIR / "curated" / "bobadilla-ronda-algeciras.json",
     DATA_DIR / "curated" / "antequera-av-las-maravillas.json",

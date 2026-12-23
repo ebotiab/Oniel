@@ -99,6 +99,8 @@ def route_for_trip(spec: NetworkSpec, trip: GtfsTrip) -> MatchedRoute | None:
         if override.trip_ids is not None and trip.trip_id not in override.trip_ids:
             continue
         reversed_ = match_override(override, stop_ids)
+        if reversed_ and override.usual_source_id:
+            continue  # la vía habitual vale en un solo sentido
         if reversed_ is not None:
             return MatchedRoute(override, reversed_)
     return None

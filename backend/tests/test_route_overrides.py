@@ -739,7 +739,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_MALAGA_SPEC.name: MALAGA_RULES | {"malaga-granada-por-gobantes": 6},
         LAV_GRANADA_SPEC.name: {},
         "enlace-gobantes-bobadilla.json": {},
-        "enlace-conxo.json": {"ourense-vilagarcia-observado": 5},
+        "enlace-conxo.json": {"ourense-vilagarcia": 10},
         # la alta velocidad de Barcelona: los trenes que la dejan por Plasencia de Jalón, los de
         # Huesca y el Alvia que sale por Camp de Tarragona hacia València y Córdoba
         BCN_SPEC.name: {
@@ -798,7 +798,6 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "desde-plasencia-tras-monfrague": 59,
             "por-guadiana": 34,
             "desde-el-molino": 16,
-            "caceres-sin-itinerario-confirmado": 6,
         },
         RAMAL_MERIDA_SPEC.name: {},
         MONFRAGUE_CACERES_SPEC.name: {},
@@ -1005,51 +1004,19 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "chinchilla-murcia.json": {},
         "rampa-pajares.json": {},
         "variante-olloniego.json": {
-            "olloniego-15-04060": 0,
-            "olloniego-17-04060": 0,
-            "olloniego-16-04110": 0,
-            "olloniego-16-04140": 0,
-            "olloniego-20-04170": 0,
-            "olloniego-04060": 0,
-            "olloniego-04170": 0,
-            "olloniego-19-04110": 0,
-            "olloniego-20-04140": 0,
-            "olloniego-21-04080": 0,
-            "olloniego-22-04060": 0,
-            "olloniego-22-04110": 0,
+            "olloniego-15211-15203": 37,
+            "olloniego-15211-15122": 6,
+            "olloniego-15211-15100": 20,
+            "olloniego-hacia-oviedo-04091": 1,
+            "olloniego-hacia-oviedo-04121": 2,
+            "olloniego-hacia-oviedo-04181": 1,
         },
         "villallana-ujo.json": {
-            "villallana-15-16-04060": 0,
-            "villallana-16-04080": 0,
-            "villallana-17-04080": 0,
-            "villallana-15-16-04110": 0,
-            "villallana-17-04110": 0,
-            "villallana-16-04140": 0,
-            "villallana-17-04140": 0,
-            "villallana-16-04170": 0,
-            "villallana-20-04170": 0,
-            "villallana-15-16-04190": 0,
-            "villallana-19-20-04190": 0,
-            "villallana-17-04060": 0,
-            "villallana-17-04170": 0,
-            "villallana-17-04190": 0,
-            "villallana-18-04060": 0,
-            "villallana-18-04080": 0,
-            "villallana-18-04110": 0,
-            "villallana-18-04140": 0,
-            "villallana-18-04170": 0,
-            "villallana-18-04190": 0,
-            "villallana-19-04280": 0,
-            "villallana-19-20-04110": 0,
-            "villallana-19-04140": 0,
-            "villallana-20-04140": 0,
-            "villallana-21-04080": 0,
-            "villallana-22-04060": 0,
-            "villallana-22-04080": 0,
-            "villallana-22-04110": 0,
-            "villallana-22-04140": 0,
-            "villallana-22-04170": 0,
-            "villallana-22-04190": 0,
+            "villallana-15211-15122": 6,
+            "villallana-15211-15100": 20,
+            "villallana-15203-15122": 18,
+            "villallana-15203-15100": 19,
+            "villallana-hacia-oviedo-04091": 1,
         },
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
@@ -1090,54 +1057,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         "sant-vicenc-vilafranca.json": ["trenes-desviados-por-vilafranca"],
-        "hospitalet-sants.json": ["paso-acreditado-por-la-276"],
-        "variante-olloniego.json": [
-            "olloniego-04060",
-            "olloniego-04170",
-            "olloniego-19-04110",
-            "olloniego-20-04140",
-            "olloniego-15-04060",
-            "olloniego-17-04060",
-            "olloniego-16-04110",
-            "olloniego-16-04140",
-            "olloniego-20-04170",
-            "olloniego-21-04080",
-            "olloniego-22-04060",
-            "olloniego-22-04110",
-        ],
-        "villallana-ujo.json": [
-            "villallana-17-04060",
-            "villallana-17-04170",
-            "villallana-17-04190",
-            "villallana-18-04060",
-            "villallana-18-04080",
-            "villallana-18-04110",
-            "villallana-18-04140",
-            "villallana-18-04170",
-            "villallana-18-04190",
-            "villallana-19-04280",
-            "villallana-19-20-04110",
-            "villallana-19-04140",
-            "villallana-20-04140",
-            "villallana-15-16-04060",
-            "villallana-16-04080",
-            "villallana-17-04080",
-            "villallana-15-16-04110",
-            "villallana-17-04110",
-            "villallana-16-04140",
-            "villallana-17-04140",
-            "villallana-16-04170",
-            "villallana-20-04170",
-            "villallana-15-16-04190",
-            "villallana-19-20-04190",
-            "villallana-21-04080",
-            "villallana-22-04060",
-            "villallana-22-04080",
-            "villallana-22-04110",
-            "villallana-22-04140",
-            "villallana-22-04170",
-            "villallana-22-04190",
-        ],
+        "hospitalet-sants.json": ["por-la-276"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
         MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
         ZARAGOZA_LOGRONO_SPEC.name: ["regional-miranda-por-cambiador"],
@@ -1152,7 +1072,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_MURCIA_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
     }
     expected["sant-vicenc-vilafranca.json"] = {"trenes-desviados-por-vilafranca": 0}
-    expected["hospitalet-sants.json"] = {"paso-acreditado-por-la-276": 0}
+    expected["hospitalet-sants.json"] = {"por-la-276": 0}
     expected["barcelona-sants-franca.json"] = {"tunel-de-arago-hasta-franca": 83}
     expected["logrono-miranda.json"] = {}
     expected["pamplona-altsasu.json"] = {}
@@ -1174,9 +1094,11 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "cadiz-sin-paradas": 5,
         "huelva-via-sevilla": 4,
     }
-    expected["enlace-cambiador-majarabique.json"] = majarabique
+    sin_parada = {"huelva-sin-parada-en-sevilla": 12}
+    expected["enlace-cambiador-majarabique.json"] = majarabique | sin_parada
+    expected["enlace-san-jeronimo.json"] = sin_parada
     expected["cordoba-sevilla-convencional.json"].update(majarabique)
-    expected[SEVILLA_HUELVA_SPEC.name].update(majarabique | {"huelva-sin-parada-en-sevilla": 12})
+    expected[SEVILLA_HUELVA_SPEC.name].update(majarabique | sin_parada)
     expected["enlace-bif-la-isla.json"] = {"directo": 37, "hasta-montijo": 41}
     expected["enlace-montijo-este.json"] = {"lado-merida": 41}
     expected["enlace-montijo-oeste.json"] = {"desde-montijo": 41, "desde-el-molino": 16}

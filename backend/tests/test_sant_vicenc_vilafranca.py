@@ -99,7 +99,7 @@ def _passes(
     return sorted(passes, key=lambda p: p.enter_s or 0)
 
 
-def test_works_and_observations_are_limited_to_their_dates() -> None:
+def test_the_diversion_is_limited_to_its_dates() -> None:
     line, link = _build(VILA), _build(ACCESS)
     config = next(
         i for i in load_feeds(SOURCES) if i.file.endswith("google_transit_av_ld_md_2026-12-16.zip")
@@ -116,8 +116,6 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
     candidates = select_trips_for_spec(feed, link.spec, include_unconfirmed=True)
     assert {t.trip_id for t in trips} == {t.trip_id for t in candidates}
     counts: Counter[tuple[dt.date, bool]] = Counter()
-    sources = {s.id: s for s in load_sources(DATA_DIR / "curated/sources.json")}
-    confirmed: set[tuple[str, int]] = set()
     for t in trips:
         route = route_for_trip(link.spec, t)
         assert route
@@ -125,59 +123,57 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
         counts.update((day, route.reversed) for day in days)
         part = _passes(t, feed, line, link)
         assert all("km de referencia" in p.basis and "por esa línea" not in p.basis for p in part)
-        assert not route.observed_sources(t, days, "ouigo")
-        for day, source in route.observed_sources(t, days, "renfe").items():
-            confirmed.add((t.train_number, day.day))
-            assert route.reversed == (t.train_number == "18093") and day.month == 12
-            assert source == f"renfe-276-{day.day}-{t.train_number}"
-            file = sources[source].file
-            assert file
-            data = json.loads((DATA_DIR / file).read_text())
-            if "filas" in data:
-                assert data["salida"] == day.isoformat()
-                assert {r["trip_id"][:5] for r in data["filas"]} == {t.train_number}
-                if day.day == 21:
-                    cifras = {"15032": 9, "17050": 12, "17056": 10, "18093": 5, "18096": 5}
-                    assert data["consulta"] == "2026-12-22"
-                    sufijo = "2026-12-22" if t.train_number == "18096" else "2026-12-20"
-                    assert {r["trip_id"] for r in data["filas"]} == {t.train_number + "1" + sufijo}
-                else:
-                    cifras = {"15032": 2, "17050": 9, "17056": 10, "18096": 7}
-                    assert data["consulta"] == "2026-12-21"
-                assert len(data["filas"]) == cifras[t.train_number]
-                assert "Valfiguer" in data["fuente"]
-                assert all(r["source"] == "renfe_ld" for r in data["filas"])
-                for fila in data["filas"]:
-                    recibida = dt.datetime.fromtimestamp(
-                        int(fila["received_at"]), dt.timezone(dt.timedelta(hours=1))
-                    )
-                    assert recibida.date() == day + dt.timedelta(days=t.train_number == "18096")
-            elif "tr" in data:
-                assert data["tr"][0][0] == t.train_number and data["tr"][0][4:6] == [
-                    "71600",
-                    "71801",
-                ]
-            else:
-                assert any(i["id"] == f"VP_{t.train_number}" for i in data["entity"])
-            access = _passes(t, feed, link, line)
-            whole = access + part if route.reversed else part + access
-            assert all(a.exit_s == pytest.approx(b.enter_s, abs=1) for a, b in pairwise(whole))
+        assert route.override.observations is None
+        access = _passes(t, feed, link, line)
+        whole = access + part if route.reversed else part + access
+        assert all(a.exit_s == pytest.approx(b.enter_s, abs=1) for a, b in pairwise(whole))
     assert counts == {
         (dt.date(2026, 12, d), reverse): 4 for d in range(15, 22) for reverse in (True, False)
     }
-    assert confirmed == {
-        (number, day)
-        for day, numbers in {
-            15: ("17050", "18096"),
-            16: ("15032", "17050", "17056", "18096"),
-            17: ("17050", "17056", "18096"),
-            18: ("15032", "17050", "17056", "18096"),
-            19: ("15032", "17050", "17056", "18096"),
-            20: ("15032", "17050", "17056", "18093", "18096"),
-            21: ("15032", "17050", "17056", "18093", "18096"),
-        }.items()
-        for number in numbers
+
+
+def test_las_posiciones_por_la_276_son_del_tren_y_del_dia() -> None:
+    sources = {s.id: s for s in load_sources(DATA_DIR / "curated/sources.json")}
+    confirmed = {
+        15: ("17050", "18096"),
+        16: ("15032", "17050", "17056", "18096"),
+        17: ("17050", "17056", "18096"),
+        18: ("15032", "17050", "17056", "18096"),
+        19: ("15032", "17050", "17056", "18096"),
+        20: ("15032", "17050", "17056", "18093", "18096"),
+        21: ("15032", "17050", "17056", "18093", "18096"),
     }
+    assert {i for i in sources if i.startswith("renfe-276-")} == {
+        f"renfe-276-{day}-{number}" for day, numbers in confirmed.items() for number in numbers
+    }
+    assert sum(map(len, confirmed.values())) == 27
+    for day, number in [(d, n) for d, numbers in confirmed.items() for n in numbers]:
+        file = sources[f"renfe-276-{day}-{number}"].file
+        assert file
+        data = json.loads((DATA_DIR / file).read_text())
+        if "filas" in data:
+            assert data["salida"] == f"2026-12-{day}"
+            if day == 21:
+                cifras = {"15032": 9, "17050": 12, "17056": 10, "18093": 5, "18096": 5}
+                assert data["consulta"] == "2026-12-22"
+                sufijo = "2026-12-22" if number == "18096" else "2026-12-20"
+                assert {r["trip_id"] for r in data["filas"]} == {number + "1" + sufijo}
+            else:
+                cifras = {"15032": 2, "17050": 9, "17056": 10, "18096": 7}
+                assert data["consulta"] == "2026-12-21"
+                assert {r["trip_id"][:5] for r in data["filas"]} == {number}
+            assert len(data["filas"]) == cifras[number]
+            assert "Valfiguer" in data["fuente"]
+            assert all(r["source"] == "renfe_ld" for r in data["filas"])
+            for fila in data["filas"]:
+                recibida = dt.datetime.fromtimestamp(
+                    int(fila["received_at"]), dt.timezone(dt.timedelta(hours=1))
+                )
+                assert recibida.date() == dt.date(2026, 12, day + (number == "18096"))
+        elif "tr" in data:
+            assert data["tr"][0][0] == number and data["tr"][0][4:6] == ["71600", "71801"]
+        else:
+            assert any(i["id"] == f"VP_{number}" for i in data["entity"])
 
 
 def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
@@ -186,7 +182,7 @@ def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
 
 
 @pytest.mark.parametrize("first", [17, 18, 19])
-def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> None:
+def test_cada_relevo_conserva_los_desvios_por_la_276(first: int) -> None:
     line, link = _build(VILA), _build(ACCESS)
     config = next(
         i
@@ -198,39 +194,14 @@ def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> Non
     )
     trips = select_trips_for_spec(feed, line.spec)
     assert {t.train_number for t in trips} == NUMBERS
-    expected = {
-        (number, dt.date(2026, 12, day))
-        for day, numbers in {
-            17: ("17050", "17056", "18096"),
-            18: ("15032", "17050", "17056", "18096"),
-            19: ("15032", "17050", "17056", "18096"),
-            20: ("15032", "17050", "17056", "18093", "18096"),
-            21: ("15032", "17050", "17056", "18093", "18096"),
-        }.items()
-        if day >= first
-        for number in numbers
-    }
-    assert {t.train_number for t in select_trips_for_spec(feed, link.spec)} == {
-        number for number, _ in expected
-    }
-    seen: set[tuple[str, dt.date]] = set()
+    assert {t.trip_id for t in select_trips_for_spec(feed, link.spec)} == {t.trip_id for t in trips}
     counts: Counter[tuple[dt.date, bool]] = Counter()
     for t in trips:
         route = route_for_trip(link.spec, t)
         assert route
         days = feed.service_dates[t.service_id]
-        found = route.observed_sources(t, days, "renfe")
-        assert found == {
-            d: f"renfe-276-{d.day}-{t.train_number}"
-            for d in days
-            if (t.train_number, d) in expected
-        }
-        if found:
-            assert route.reversed == (t.train_number == "18093")
-            seen.update((t.train_number, d) for d in found)
         counts.update((day, route.reversed) for day in days)
         _passes(t, feed, line, link)
-    assert seen == expected
     assert counts == {
         (dt.date(2026, 12, d), reverse): 4 for d in range(first, 22) for reverse in (True, False)
     }
