@@ -156,6 +156,16 @@ Una prueba (`tests/test_importing.py`) cuenta las idas y vueltas de una importac
 
 `ONIEL_CORS_ORIGINS` debe incluir el dominio del visor (`["https://oniel.vercel.app"]` por defecto); los dominios de vista previa `*.vercel.app` se aceptan por expresión regular.
 
+### Transferencia desde PostgreSQL
+
+El 23 de diciembre de 2026 la base agotó la transferencia mensual al desplegar el cambio de Haro ([#771](https://github.com/ebotiab/Oniel/issues/771)). Es un límite distinto del espacio en disco. En el [plan gratuito de Neon](https://neon.com/docs/introduction/plans), si se supera, las conexiones dejan de estar disponibles hasta que se renueve la cuota. Repetir el despliegue durante la suspensión no recupera la API. El visor puede seguir mostrando la instantánea de Vercel mientras Render conserva una versión anterior. Hay que comprobar los dos despliegues y la lectura de los horarios antes de dar el cambio por publicado.
+
+La cobertura pide las longitudes de los tramos compartidos y cuenta cada uso por otra línea. El mapa sigue pidiendo las coordenadas de los tramos. Las fichas reciben la posición de cada viaje dentro de la consulta para asociar sus paradas sin repetir los identificadores de viaje y edición en cada fila.
+
+En PostgreSQL local, con los datos de [241d2a0](https://github.com/ebotiab/Oniel/commit/241d2a05c440415260ad55db0465615ac835811b), se midieron los bytes que recibió el cliente de la base al pedir dos veces cobertura, mapa, dos líneas, dos tramos y una estación y al consultar 7.723 variantes en 460 grupos de fichas. El total pasó de 26.154.583 a 17.057.090 bytes (un 34,8 % menos). Las 474 respuestas HTTP conservaron su tamaño y su huella SHA-256. Parte del tráfico de cobertura pasa a la primera carga del mapa, por eso se miden juntos.
+
+En la misma prueba, una importación completa sin exportar la instantánea recibió 2.499.867 bytes. La siguiente, con la misma huella, recibió 1.468 bytes y se saltó la carga. Estas medidas locales no predicen el consumo mensual de Neon. La frecuencia de las visitas, los arranques y las verificaciones también influyen.
+
 ### Lo que la API guarda en memoria
 
 La red y los horarios solo cambian al importar, pero cada petición volvía a leerlos: abrir una línea eran diez consultas seguidas, dos de ellas sobre los horarios de toda la red (el día de referencia y los pasos por tramo). Desde el 18 de noviembre de 2026 la API guarda en memoria lo que lee (`oniel.repo.cache`) y lo reutiliza mientras los datos sean los mismos.
