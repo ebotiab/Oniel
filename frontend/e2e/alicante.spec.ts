@@ -45,8 +45,8 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await page.goto('/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
-    // El lunes 21 no pasa Iryo por aquí. El contraste con la API conserva los dos del viernes 18.
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Ouigo España 8')
+    // El lunes 28 no pasa Iryo por aquí. El contraste con la API conserva los dos del viernes 18.
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 32 · Ouigo España 8')
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
     await expect(ficha.getByTestId('horario-parcial')).toHaveCount(0)
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('Sin dato publicado')

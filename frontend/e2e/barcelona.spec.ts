@@ -51,7 +51,7 @@ test.describe('La línea de alta velocidad Madrid – Zaragoza – Barcelona', (
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 67 · Iryo 28 · Ouigo España 13')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 63 · Iryo 28 · Ouigo España 13')
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)
     await expect(page.getByTestId('trenes-ouigo').locator('li')).toHaveCount(13)

@@ -21,14 +21,14 @@ test.describe('Trenes por operador', () => {
     if (await asa.isVisible()) await asa.click()
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     // Los trenes del día de referencia, del operador que más tiene al que menos.
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 87 · Iryo 28 · Ouigo España 8')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 88 · Iryo 28 · Ouigo España 8')
     // Iryo no publica sus horarios: sus trenes salen de una compilación no oficial y el panel lo dice
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)
     // la lista va agrupada por operador, cada grupo con su nombre y su cifra
     const lista = page.getByTestId('lista-servicios')
-    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 87', 'Iryo · 28', 'Ouigo España · 8'])
-    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(87)
+    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 88', 'Iryo · 28', 'Ouigo España · 8'])
+    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(88)
     await expect(page.getByTestId('trenes-ouigo').locator('li')).toHaveCount(8)
     await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toHaveCount(0)
     await expect(page.getByTestId('trenes-iryo').locator('li')).toHaveCount(28)
@@ -38,7 +38,7 @@ test.describe('Trenes por operador', () => {
     await expect(page.getByTestId('trenes-iryo')).not.toContainText('Madrid Atocha')
     // la barra del esquema lleva el total de todos los operadores
     await page.getByRole('button', { name: '← Toda la línea' }).click()
-    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('123')
+    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('124')
   })
 
   test('la nota del esquema dice de quién son los trenes de las barras', async ({ page }, testInfo) => {
@@ -79,7 +79,7 @@ test.describe('Trenes por operador', () => {
     await expect(fgc.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible()
     const sncf = operadores.getByTestId('operador-sncf')
     await expect(sncf).toContainText('SNCF Voyageurs')
-    await expect(sncf).toContainText('Horarios cargados, válidos del 18 de diciembre de 2026 al 31 de mayo de 2027.')
+    await expect(sncf).toContainText('Horarios cargados, válidos del 22 de diciembre de 2026 al 31 de mayo de 2027.')
     await expect(sncf.getByRole('link', { name: 'ODbL 1.0' })).toBeVisible()
     await expect(sncf.getByRole('link', { name: /Horarios de SNCF/ })).toHaveAttribute('href', 'https://transport.data.gouv.fr/datasets/horaires-sncf')
     // los de Iryo salen de una compilación no oficial: lo dice el estado, y la ficha, quién la compila y con qué licencia
@@ -184,8 +184,8 @@ test('el día del transbordo la API devuelve solo la parte en tren y conserva am
 test('en Mérida la API y el visor cuentan una vez cada tren entre Madrid y Zafra', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el cotejo con el horario de Mérida necesita la API')
   const publicado = await (await request.get('/data/nodes/merida.json')).json() as NodeServicesOut
-  expect(publicado.date).toBe('2026-12-21')
-  for (const date of ['2026-12-16', '2026-12-18', publicado.date, '2027-01-15']) {
+  expect(publicado.date).toBe('2026-12-28')
+  for (const date of ['2026-12-16', '2026-12-18', '2026-12-21', publicado.date, '2027-01-15']) {
     const respuesta = await request.get('/api/nodes/merida/services', { params: { date } })
     expect(respuesta.ok()).toBe(true)
     const dia = await respuesta.json() as NodeServicesOut

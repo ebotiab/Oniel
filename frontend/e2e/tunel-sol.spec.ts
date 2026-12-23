@@ -14,7 +14,7 @@ const paso = 'paso-nuevos-ministerios-sol'
 const sur = [sol, atocha, paso].join(':')
 const norte = [sol, paso, chamartin].join(':')
 const paseo = [recoletos, atocha, 'madrid-recoletos'].join(':')
-const date = '2026-12-21'
+const date = '2026-12-28'
 
 test('un corte en cada túnel deja libre el otro en ambos sentidos', () => {
   const indice = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf-8')) as NetworkIndexOut

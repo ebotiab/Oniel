@@ -80,7 +80,7 @@ test.describe('Tramos sin otro camino', () => {
     await abrirPanel(page)
     // lo esencial, a la vista: cuántos trenes, si tienen otro camino y dónde se ha buscado
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 101 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (35, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más.',
+      'Si este tramo se cortara, sus 102 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (35, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más.',
     )
     const detalle = page.getByTestId('tramo-alternativa-detalle')
     await expect(detalle).toBeHidden()
@@ -97,9 +97,9 @@ test.describe('Tramos sin otro camino', () => {
       '35 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 5 min más (569,9 km en vez de 470,4).',
     )
     // para los de Granada el otro camino, por Moreda, es más corto
-    await expect(grupos.nth(3)).toContainText('6 trenes entre Madrid-Puerta de Atocha y Cádiz')
-    await expect(grupos.nth(2)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Granada')
-    await expect(grupos.nth(2)).toContainText('82 km')
+    await expect(grupos.nth(2)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Cádiz')
+    await expect(grupos.nth(3)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Granada')
+    await expect(grupos.nth(3)).toContainText('82 km')
     // Los dos grupos de Intercity desviados por Manzanares ya no circulan en esta fecha.
     await expect(detalle).not.toContainText('7 km y 38 min más')
     // el detalle dice qué significa y qué no mira el cálculo
@@ -112,7 +112,7 @@ test.describe('Tramos sin otro camino', () => {
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
     await abrirPanel(page)
     const resumen = page.getByTestId('tramo-alternativa')
-    await expect(resumen).toContainText('20 de sus 77 trenes no tendrían otro camino')
+    await expect(resumen).toContainText('20 de sus 78 trenes no tendrían otro camino')
     await expect(resumen).toContainText('35, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 5 min más')
     // Iryo también pasa por aquí y sus trenes salen de una compilación no oficial: la ficha lo dice junto al recuento
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Iryo')
@@ -200,17 +200,17 @@ test.describe('Tramos sin otro camino', () => {
     await expect(merida.locator('.cuantos')).toHaveText('18 trenes · 16 sin él')
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
-    await expect(gavilanes).toContainText('159 trenes')
+    await expect(gavilanes).toContainText('160 trenes')
     await expect(gavilanes).toContainText('30 sin él')
     await expect(gavilanes).toContainText('+100 km · +2 h 5 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
-    await expect(yeles).toContainText('153 trenes')
+    await expect(yeles).toContainText('154 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+100 km · +2 h 5 min')
     // Los trenes largos pueden rodear el corte por Palma del Río.
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
-    await expect(cordoba).toContainText('123 trenes')
+    await expect(cordoba).toContainText('124 trenes')
     await expect(cordoba).toContainText('20 sin él')
     await expect(cordoba).toContainText('+100 km')
     await expect(resto).toContainText('no mira si el tren cabe por él')

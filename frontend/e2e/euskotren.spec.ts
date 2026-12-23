@@ -23,7 +23,7 @@ for (const [extremo, tramo, n] of [['Matiko', matiko, 63], ['Pasaia', pasaia, 32
     const ampliar = page.getByRole('button', { name: 'Ampliar el panel' })
     if (await ampliar.isVisible()) await ampliar.click()
     await expect(panel).toContainText('1,5 kV CC')
-    if (cobertura.reference_date === '2026-12-21') {
+    if (cobertura.reference_date === '2026-12-21' || cobertura.reference_date === '2026-12-28') {
       await expect(panel.getByTestId('horario-parcial')).toContainText('Horario parcial de Euskotren')
       const trenes = panel.getByTestId('lista-servicios').locator('li')
       await expect(trenes).toHaveCount(n)

@@ -29,7 +29,7 @@ test('los dos regionales se pueden consultar en el comparador @api', async ({ pa
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El detalle de los trenes necesita la API.')
   for (const [a, b] of viajes) {
     await page.goto('/recorridos/' + a + '/' + b)
-    await expect(page.getByTestId('recorrido-trenes')).toContainText('Ningún tren directo en el horario del 21 dic.')
+    await expect(page.getByTestId('recorrido-trenes')).toContainText('Ningún tren directo en el horario del 28 dic.')
   }
   // Selecciona el viernes en el comparador. Los horarios se consultan en la API real.
   await page.route(/\/(api\/coverage|data\/coverage\.json)(\?|$)/, async route => {

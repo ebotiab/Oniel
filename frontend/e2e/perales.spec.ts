@@ -6,7 +6,7 @@ import { composeNetwork } from '../src/data/network.ts'
 import type { NetworkIndexOut, NodeServicesOut, Route, SegmentServicesOut } from '../src/data/types.ts'
 import { buildGraph, findRoutes } from '../src/routing/graph.ts'
 import { scenarioFromCode } from '../src/routing/scenario.ts'
-import { referenciaBreve } from './instantanea.ts'
+import { cobertura, referenciaBreve } from './instantanea.ts'
 
 const perales = 'enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes'
 const atocha = 'madrid-puerta-de-atocha'
@@ -18,9 +18,9 @@ const sentidos = [
   { origen: 'sevilla-santa-justa', destino: 'barcelona-sants', ave: ['03941', '03943'], iryo: ['06013', '06017'], ouigo: '6415', antes: ['06011', '06015', '6415'] },
 ]
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
-const referencia = '2026-12-21'
-// El Ouigo de Sevilla a Barcelona no circula el lunes de referencia; el de vuelta sí.
-const circulaOuigo = (n: string, dia: string) => dia !== '2026-12-13' && !(n === '6415' && dia === referencia)
+const referencia = cobertura.reference_date!
+// El Ouigo de Sevilla a Barcelona no circula los lunes, como el de referencia; el de Barcelona a Sevilla sí.
+const circulaOuigo = (n: string, dia: string) => dia !== '2026-12-13' && !(n === '6415' && new Date(dia).getUTCDay() === 1)
 
 for (const { origen, destino, ave, iryo, ouigo } of sentidos) {
   const porAtocha = circulaOuigo(ouigo, referencia) ? [...iryo, ouigo] : iryo
@@ -84,7 +84,7 @@ test('La API y el cliente respetan por separado los dos accesos de Atocha y el e
 
 test('El paso estimado enlaza las dos líneas sin paradas en las agujas ni duplicados @api', async ({ request }) => {
   test.skip(estatico, 'Contrasta la instantánea de diciembre y las ediciones de enero.')
-  for (const date of ['2026-12-11', '2026-12-13', '2026-12-17', '2026-12-18', referencia, '2027-01-15']) {
+  for (const date of ['2026-12-11', '2026-12-13', '2026-12-17', '2026-12-18', '2026-12-21', referencia, '2027-01-15']) {
     const acceso = async (id: string) => {
       const r = await request.get(`/api/segments/${id}/services`, { params: { date } })
       expect(r.ok()).toBeTruthy()

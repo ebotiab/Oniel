@@ -94,8 +94,9 @@ test('el comparador mantiene los horarios sin atribuir el acceso de los trenes p
         await expect(porDentro).toContainText('Ningún tren con paso acreditado')
       }
     }
-    if (cobertura.reference_date === '2027-01-15') {
-      await expect(page.getByTestId('recorridos-resumen')).toContainText(a === sant ? '37 trenes directos' : '36 trenes directos')
+    if (cobertura.reference_date === '2026-12-28' || cobertura.reference_date === '2027-01-15') {
+      const n = (a === sant ? 37 : 36) + Number(cobertura.reference_date === '2026-12-28')
+      await expect(page.getByTestId('recorridos-resumen')).toContainText(n + ' trenes directos')
       await expect(page.getByTestId('itinerario-pendiente')).toHaveCount(0)
     }
   }

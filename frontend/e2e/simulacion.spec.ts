@@ -179,11 +179,12 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
 
   for (const [fecha, trenes] of [
     ['2026-12-18', 124],
-    [cobertura.reference_date, 123],
+    ['2026-12-21', 123],
+    [cobertura.reference_date, 124],
     ['2027-01-15', 125],
   ] as const) {
     test(`el cierre del ${fecha} con los tres horarios completos distingue cero afectados de un dato ausente`, async ({ page }) => {
-      expect(cobertura.reference_date).toBe('2026-12-21')
+      expect(cobertura.reference_date).toBe('2026-12-28')
       await page.goto(cierre + fecha + '/02:00-04:00')
       const resultado = page.getByTestId('sim-resultado')
       await expect(resultado).toContainText(`0 trenes afectados de ${trenes} considerados`)

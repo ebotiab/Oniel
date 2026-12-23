@@ -16745,6 +16745,82 @@
       "stop_id_aliases": {},
       "names_stops": true,
       "train_number_field": "trip_short_name"
+    },
+    {
+      "file": "raw/sncf/gtfs_sncf_espagne_2026-12-22.zip",
+      "source_id": "sncf-horarios-abiertos",
+      "operator_id": "sncf",
+      "retrieved_on": "2026-12-22",
+      "stop_id_prefix": "StopPoint:OCETGV INOUI-",
+      "stop_id_aliases": {
+        "71718010": "71801",
+        "71793000": "79300",
+        "71043075": "04307",
+        "87784009": "87374",
+        "87781104": "87088",
+        "87773002": "87173",
+        "87775007": "87302",
+        "87763029": "87810",
+        "StopPoint:OCETrain TER-71793150": "79315",
+        "StopPoint:OCETrain TER-87785006": "87785006",
+        "StopPoint:OCETrain TER-87611004": "87611004",
+        "StopPoint:OCETrain TER-87611707": "87611707",
+        "StopPoint:OCETrain TER-87611723": "87611723",
+        "StopPoint:OCETrain TER-87612002": "87612002",
+        "StopPoint:OCETrain TER-87612010": "87612010",
+        "StopPoint:OCETrain TER-87615013": "87615013",
+        "StopPoint:OCETrain TER-87615039": "87615039",
+        "StopPoint:OCETrain TER-87615054": "87615054",
+        "StopPoint:OCETrain TER-87615112": "87615112",
+        "StopPoint:OCETrain TER-87615286": "87615286",
+        "StopPoint:OCETrain TER-87616011": "87616011",
+        "StopPoint:OCETrain TER-87618215": "87618215",
+        "StopPoint:OCETrain TER-87703975": "87703975",
+        "StopPoint:OCETrain TER-87765008": "87765008",
+        "StopPoint:OCETrain TER-87765354": "87765354",
+        "StopPoint:OCETrain TER-87773002": "87173",
+        "StopPoint:OCETrain TER-87773200": "87773200",
+        "StopPoint:OCETrain TER-87773408": "87773408",
+        "StopPoint:OCETrain TER-87773457": "87773457",
+        "StopPoint:OCETrain TER-87773556": "87773556",
+        "StopPoint:OCETrain TER-87775007": "87302",
+        "StopPoint:OCETrain TER-87775023": "87775023",
+        "StopPoint:OCETrain TER-87775114": "87775114",
+        "StopPoint:OCETrain TER-87781005": "87781005",
+        "StopPoint:OCETrain TER-87781062": "87781062",
+        "StopPoint:OCETrain TER-87781088": "87781088",
+        "StopPoint:OCETrain TER-87781104": "87088",
+        "StopPoint:OCETrain TER-87781278": "87781278",
+        "StopPoint:OCETrain TER-87784009": "87374",
+        "StopPoint:OCETrain TER-87784157": "87784157",
+        "StopPoint:OCETrain TER-87784173": "87784173",
+        "StopPoint:OCETrain TER-87784207": "87784207",
+        "StopPoint:OCETrain TER-87784231": "87784231",
+        "StopPoint:OCETrain TER-87784256": "87784256",
+        "StopPoint:OCETrain TER-87784264": "87784264",
+        "StopPoint:OCETrain TER-87784298": "87784298"
+      },
+      "names_stops": false,
+      "train_number_field": "trip_headsign",
+      "trip_changes": [
+        {
+          "source_id": "sncf-ter-portbou-2026-12-23",
+          "trip_ids": [
+            "OCESN86983F1187_F:TER:FR:Line::C51AD929-0AAF-4A21-8B81-C1C0102525F5::87765008:71793150:26:1346:20270531"
+          ],
+          "cancelled_train": {
+            "number": "86983",
+            "origin": "87765008",
+            "destination": "79315",
+            "departure_s": 34440,
+            "arrival_s": 49560
+          },
+          "period": [
+            "2026-12-23",
+            "2026-12-23"
+          ]
+        }
+      ]
     }
   ],
   "sources": [
@@ -18838,10 +18914,10 @@
       "url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "retrieved_on": "2026-12-18",
-      "coverage": "Los TGV de Barcelona a París paran en Girona y Figueres-Vilafant y cruzan la frontera por el Pertús. Dos trenes por sentido cada día del 18 de diciembre de 2026 al 31 de mayo de 2027. Los TER de las líneas K3, K8 y P13 cruzan entre Portbou y Cerbère por la vía de ancho estándar. Los días de circulación dependen del tren.",
-      "notes": "El 18 de diciembre de 2026 SNCF publicó 74 variantes de TGV con 660 circulaciones y 36 de TER con 2.250. Los trenes conservan sus calendarios, paradas, estaciones padre y restricciones de subida y bajada. Se excluyen los autocares 459960 y 459989 del día 18 y el 459973 del 20. La edición se obtuvo después de la salida prevista del TER 86960 del 18 y vuelve a incluir ese paso, ausente el día anterior. El domingo 20 se retiran cinco pasos respecto a la edición del 17. Procedencia, huellas y viajes excluidos en gtfs_sncf_espagne_2026-12-18.json.",
-      "file": "raw/sncf/gtfs_sncf_espagne_2026-12-18.zip"
+      "retrieved_on": "2026-12-22",
+      "coverage": "Los TGV de Barcelona a París paran en Girona y Figueres-Vilafant y cruzan la frontera por el Pertús. Dos trenes por sentido cada día del 22 de diciembre de 2026 al 31 de mayo de 2027. Los TER de las líneas K3, K8 y P13 cruzan entre Portbou y Cerbère por la vía de ancho estándar. Los días de circulación dependen del tren. El 23 de diciembre se anuló el 86983. Las fuentes discrepan sobre la llegada del 86967 a Portbou. Ese día no hay horario confirmado para los TER de la frontera.",
+      "notes": "La descarga del 22 de diciembre de 2026 a las 22:31 contiene 72 variantes de TGV con 644 circulaciones y 34 variantes de TER con 2.184. Se conservan las paradas, las estaciones padre, los calendarios y las restricciones de subida y bajada. En Portbou el horario de la noche recoge doce TER el día 22 y solo el 86983 el día 23, frente a los catorce de cada día en la edición del 18. El 86985 termina en Narbonne el día 22 según la previsión de SNCF. El aviso de la tarde confirma la anulación de las paradas de Portbou y Cerbère del 86994 de las 16:02. El 86979 del día 23 figuraba por la mañana y desaparece del horario de la noche. Se excluye el autocar 459994 de las 16:15 entre Portbou y Cerbère. Procedencia, huellas y viaje excluido en gtfs_sncf_espagne_2026-12-22.json. La supresión posterior del 86983 afecta solo al 23 de diciembre de 2026. Se conservan las otras 109 fechas y todos los TGV.",
+      "file": "raw/sncf/gtfs_sncf_espagne_2026-12-22.zip"
     },
     {
       "id": "osm-relation-15616205",
@@ -24577,6 +24653,18 @@
       "coverage": "Posiciones del 00437 y del 00438 entre Logroño y la aguja de Haro el 14 de diciembre de 2026.",
       "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). El archivo de Valfiguer es de terceros. Se conservan las marcas de tiempo originales y las indicaciones del archivo sobre el reloj de la cabecera.",
       "file": "raw/interrupciones/consultas_2026-12-21_haro.json"
+    },
+    {
+      "id": "sncf-ter-portbou-2026-12-23",
+      "name": "Anulación del TER 86983 entre Avignon Centre y Portbou",
+      "publisher": "SNCF Voyageurs",
+      "url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-23",
+      "coverage": "El 23 de diciembre de 2026 se anula la llegada del 86983 a Portbou a las 13:46.",
+      "notes": "A las 08:37 de Madrid, GTFS-RT y SIRI-Lite anulan el tren y sus 26 paradas. Coinciden la fecha y la hora prevista en Portbou. El identificador completo del viaje en GTFS-RT coincide con el de la edición del 22. Se guardan los dos extractos con las direcciones, las horas de consulta y las huellas de las respuestas de SNCF.",
+      "file": "raw/sncf/ter_portbou_2026-12-23.json"
     }
   ]
 }

@@ -93,7 +93,7 @@ for (const [origen, destino, brazo] of controles.slice(0, 3)) {
 test('las fichas conservan las ofertas y las paradas del plan antes y después del cambio de horario @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
   const numeros = (f: SegmentServicesOut) => f.passes.map((p) => p.service.train_number).sort()
-  for (const date of ['2026-11-20', '2026-12-11', '2026-12-18', '2026-12-21', '2027-01-15']) {
+  for (const date of ['2026-11-20', '2026-12-11', '2026-12-18', '2026-12-21', '2026-12-28', '2027-01-15']) {
     const irun = date >= '2026-12-18'
     for (const [id, total] of [[comun, 14], [norte, 2], [sur, 12]] as const) {
       const response = await request.get(`/api/segments/${id}/services`, { params: { date } })
@@ -116,8 +116,13 @@ test('las fichas conservan las ofertas y las paradas del plan antes y después d
         expect(publicada?.arrival).toBe(llegada)
         const actual = llamadas(id).find((c) => c.train_number === numero)
         expect(actual).toBeDefined()
-        if (date === '2026-12-21') {
+        if (date === '2026-12-28') {
           expect(publicada).toEqual(actual)
+        } else if (date === '2026-12-21') {
+          const viaje = numero === '00530' || numero === '00533'
+            ? `${numero}12026-12-19+${numero}22026-12-19`
+            : numero + '12026-12-18'
+          expect(publicada).toEqual({ ...actual, service_id: viaje })
         } else if (date === '2026-12-18') {
           const viaje = numero === '00530' || numero === '00533'
             ? `${numero}12026-12-18+${numero}22026-12-18`

@@ -30,9 +30,9 @@ test('hasta Antequera-Santa Ana hay vÃ­a por Osuna y alta velocidad con inversiÃ
   }
 })
 
-test('los 13051 y 13052 solo circulan por el lado de Sevilla en Osuna @api', async ({ page, request }) => {
+test('los viernes, los 13051 y 13052 solo circulan por el lado de Sevilla en Osuna @api', async ({ page, request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Se consulta el detalle de los pasos.')
-  for (const [tramo, cantidad] of [[norte, 12], [sur, 10]] as const) {
+  for (const tramo of [norte, sur]) {
     const viernes = await request.get('/api/segments/' + tramo + '/services?date=2026-12-18')
     expect(viernes.ok()).toBe(true)
     const { passes } = await viernes.json() as { passes: { service: { train_number: string } }[] }
@@ -41,14 +41,10 @@ test('los 13051 y 13052 solo circulan por el lado de Sevilla en Osuna @api', asy
     expect(cortos.sort()).toEqual(tramo === norte ? ['13051', '13052'] : [])
     await page.goto('/tramo/' + tramo)
     const lista = page.getByTestId('lista-servicios')
-    await expect(lista.locator('li')).toHaveCount(cantidad)
+    // el lunes de referencia, 28 de diciembre, esos dos no circulan
+    await expect(lista.locator('li')).toHaveCount(10)
     for (const tren of ['13900', '13901', '13910', '13911']) await expect(lista).toContainText(tren)
-    if (tramo === norte) {
-      await expect(lista).toContainText('13051')
-      await expect(lista).toContainText('13052')
-    } else {
-      await expect(lista).not.toContainText(/13051|13052/)
-    }
+    await expect(lista).not.toContainText(/13051|13052/)
   }
 })
 
