@@ -1,0 +1,242 @@
+{
+  "line": {
+    "id": "enlace-grisen",
+    "name": "Enlace de Grisén a Cabañas de Ebro",
+    "short_name": "702",
+    "sort_order": 145,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "zaragoza-castejon-logrono",
+    "link_reversal_at": "casetas",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 5.846,
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Une el valle del Jalón con el del Ebro sin pasar por Zaragoza. Lo usan los trenes de Madrid a Pamplona y Logroño, que ya han cambiado de ancho en Plasencia de Jalón.\n\nEl trazado empieza en la estación de Grisén, donde Adif sitúa el origen de la línea. La estación está en obras y la aguja en la que se separan las vías de Casetas y de Cabañas puede quedar unos cientos de metros antes. Ningún tren de los horarios cargados para en Grisén ni en Cabañas cuando pasa por el enlace.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "027020010"
+          ],
+          "from": [
+            -1.166075,
+            41.7453888
+          ],
+          "to": [
+            -1.1676631,
+            41.7879433
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "grisen",
+      "name": "Grisén",
+      "kind": "estacion",
+      "adif_code": "70706",
+      "position": {
+        "lon": -1.16590263,
+        "lat": 41.74519878
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cabanas-de-ebro",
+      "name": "Cabañas de Ebro",
+      "kind": "estacion",
+      "adif_code": "81209",
+      "position": {
+        "lon": -1.1684037,
+        "lat": 41.7883119
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 2,
+      "from_node": "grisen",
+      "to_node": "cabanas-de-ebro",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "Mapas 3 y 4. Vía doble de 1.668 mm a 3 kV entre la línea de Calatayud y la de Castejón. OpenStreetMap indica una vía en los primeros metros de cada sentido junto a Grisén."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 160,
+      "from_node": "grisen",
+      "to_node": "cabanas-de-ebro",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "Mapa 3. Velocidad máxima de 160 km/h rotulada junto al enlace."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "grisen",
+      "to_node": "cabanas-de-ebro",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "Mapa 4. Tren tierra y ASFA convencional junto al enlace."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "bab",
+      "from_node": "grisen",
+      "to_node": "cabanas-de-ebro",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "Mapa 4. Bloqueo automático banalizado, con su propio rótulo «BAB ctc»."
+    },
+    {
+      "attribute": "mando",
+      "value": "ctc",
+      "from_node": "grisen",
+      "to_node": "cabanas-de-ebro",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-23",
+      "note": "Mapa 4. Control de tráfico centralizado, con su propio rótulo «BAB ctc»."
+    }
+  ],
+  "stop_mappings": {
+    "60000": {
+      "exits": [
+        "grisen"
+      ],
+      "via": [
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
+        },
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
+    },
+    "70600": {
+      "exits": [
+        "grisen"
+      ],
+      "via": [
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
+        },
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
+    },
+    "81202": {
+      "exits": [
+        "cabanas-de-ebro"
+      ],
+      "via": {
+        "line": "zaragoza-castejon-logrono",
+        "node": "cabanas-de-ebro"
+      }
+    },
+    "80100": {
+      "exits": [
+        "cabanas-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "60000",
+        "81202"
+      ],
+      [
+        "70600",
+        "81202"
+      ],
+      [
+        "70600",
+        "80100"
+      ]
+    ],
+    "description": "No hay paradas comerciales en el recorrido por el enlace. Las secuencias de dos paradas seguidas distinguen los trenes que evitan Zaragoza de los que entran en Delicias."
+  },
+  "route_overrides": [
+    {
+      "id": "calatayud-tudela-por-la-702",
+      "description": "Los trenes de Madrid al valle del Ebro que paran en Calatayud y Tudela pasan de Grisén a Cabañas de Ebro sin entrar en Zaragoza.",
+      "consecutive_stop_ids": [
+        "70600",
+        "81202"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "81202"
+    },
+    {
+      "id": "calatayud-pamplona-por-la-702",
+      "description": "Los trenes que van de Calatayud a Pamplona sin parar en Tudela usan el mismo enlace.",
+      "consecutive_stop_ids": [
+        "70600",
+        "80100"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "80100"
+    },
+    {
+      "id": "madrid-tudela-por-la-702",
+      "description": "Los trenes de Madrid que no paran hasta Tudela usan el mismo enlace.",
+      "consecutive_stop_ids": [
+        "60000",
+        "81202"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "81202"
+    }
+  ]
+}

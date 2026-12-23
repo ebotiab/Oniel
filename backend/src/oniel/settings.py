@@ -170,6 +170,7 @@ class Settings(BaseSettings):
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
         "bobadilla-el-chorro-malaga",
+        "enlace-grisen",
     ]
 
 

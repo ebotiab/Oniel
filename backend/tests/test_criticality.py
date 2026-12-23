@@ -552,6 +552,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-espeluy",
         "bilbao-pasaia",
         "pasaia-frontera-bidasoa",
+        "enlace-grisen",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -799,7 +800,16 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
     assert len(jalon) == 35
-    assert all(s.trains == s.without_alternative == 0 and not s.groups for s in jalon)
+    por_grisen = "guadalajara-casetas:aguja-plasencia-de-jalon:grisen"
+    assert all(
+        s.trains == s.without_alternative == 0 and not s.groups
+        for s in jalon
+        if s.segment_id != por_grisen
+    )
+    # De la aguja a Cabañas, los mismos trenes que cambian de ancho.
+    for tramo_id in (por_grisen, "enlace-grisen:grisen:cabanas-de-ebro"):
+        recorrido = _of(exported.segments, tramo_id)
+        assert (recorrido.trains, recorrido.without_alternative) == (12, 0)
     plasencia = [
         s
         for s in exported.segments
@@ -1015,7 +1025,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     santander = {k: n for k, n in none.items() if k.startswith("palencia-santander:")}
     assert len(santander) == 21 and set(santander.values()) == {13}
     pamplona = [s for s in exported.segments if s.segment_id.startswith("castejon-pamplona:")]
-    assert [(s.trains, s.with_alternative) for s in pamplona] == [(28, 13)] * 5
+    # Los diez Intercity de Madrid tienen el recorrido completo desde que está el enlace de Grisén:
+    # se compara el viaje entero y pueden llegar a Pamplona por Burgos y Altsasu.
+    assert [(s.trains, s.with_alternative) for s in pamplona] == [(28, 23)] * 5
     altsasu = [s for s in exported.segments if s.segment_id.startswith("pamplona-altsasu:")]
     assert [(s.trains, s.with_alternative) for s in altsasu] == [(14, 14)] * 4 + [(2, 2)]
     sur = _of(exported.segments, "enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu")
@@ -1150,9 +1162,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         *([(70, 49)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
-    # Quedan nueve con un desvío compatible con los grupos de vías de Ciudad Real.
+    # Quedan nueve con un desvío compatible con los grupos de vías de Ciudad Real y cuatro de
+    # León a Príncipe Pío, que pueden dar la vuelta por Burgos, Logroño y Grisén.
     assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
-        [(12, 0)] * 4 + [(43, 34)] * 4 + [(36, 27)] * 12
+        [(12, 0)] * 4 + [(43, 30)] * 4 + [(36, 23)] * 12
     )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes

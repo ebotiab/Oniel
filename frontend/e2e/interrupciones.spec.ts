@@ -170,8 +170,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
     await page.goto('/cobertura')
     const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
-    await expect(cortes).toHaveCount(13)
-    for (const tramo of ['Huércal-Viator – Almería', 'Bobadilla – Algeciras', 'Bifurcación de Chinchilla de Montearagón – Murcia del Carmen', 'Aguja de Las Maravillas – Antequera AV', 'Antequera-Santa Ana – Aguja sur de Antequera-Santa Ana', 'Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Xàtiva – Alcoi', 'Guillarei – Aguja de entrada a Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
+    await expect(cortes).toHaveCount(14)
+    for (const tramo of ['Huércal-Viator – Almería', 'Bobadilla – Algeciras', 'Bifurcación de Chinchilla de Montearagón – Murcia del Carmen', 'Aguja de Las Maravillas – Antequera AV', 'Antequera-Santa Ana – Aguja sur de Antequera-Santa Ana', 'Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Aguja de Plasencia de Jalón', 'Grisén – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Xàtiva – Alcoi', 'Guillarei – Aguja de entrada a Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
       await expect(cortes.filter({ hasText: tramo })).toHaveCount(1)
     }
   })
@@ -207,7 +207,7 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(18)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(19)
     await expect(cobertura).toContainText('Bifurcación de Chinchilla de Montearagón – Murcia del Carmen')
     await expect(cobertura).toContainText('Huércal-Viator – Almería')
     await expect(cobertura).toContainText('Bobadilla – Algeciras')
@@ -216,7 +216,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(cobertura).toContainText('Xàtiva – Alcoi')
     await expect(cobertura).toContainText('Aguja de Torralba – Soria')
     await expect(cobertura).toContainText('Madrid-Chamartín – Guadalajara')
-    await expect(cobertura).toContainText('Guadalajara – Casetas')
+    await expect(cobertura).toContainText('Guadalajara – Aguja de Plasencia de Jalón')
+    await expect(cobertura).toContainText('Grisén – Casetas')
     await expect(cobertura).toContainText('Aguja de la CIM de Zaragoza – Sagunt')
     await expect(cobertura).toContainText('Les Borges Blanques – La Plana-Picamoixons')
     await expect(cobertura).toContainText('Bifurcación La Sagra – Córdoba')

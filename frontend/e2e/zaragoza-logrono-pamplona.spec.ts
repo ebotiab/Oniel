@@ -14,6 +14,7 @@ const EBRO = 'zaragoza-castejon-logrono'
 const NAVARRA = 'castejon-pamplona'
 const LAV = 'lav-madrid-barcelona'
 const ATOCHA = 'madrid-puerta-de-atocha'
+const GRISEN = 'enlace-grisen:grisen:cabanas-de-ebro'
 const CASTEJON_ALFARO = `${EBRO}:castejon-de-ebro:alfaro`
 const TAFALLA_PAMPLONA = `${NAVARRA}:tafalla:pamplona`
 
@@ -63,24 +64,25 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.every((s) => s.tracks === 1)).toBe(true)
   })
 
-  test('las dos líneas de Casetas están trazadas y queda pendiente el acceso de Plasencia de Jalón', () => {
+  test('las líneas de Casetas y el acceso de Plasencia de Jalón están trazados, sin conexiones a trazos', () => {
     const ids = red.connections.map((c) => c.id)
     expect(ids).not.toContain('convencional-zaragoza-norte')
     const de = (nodo: string) => red.connections.filter((c) => c.node_id === nodo).map((c) => c.id)
     expect(de('casetas')).toEqual([])
     expect(de('pamplona')).toEqual([])
     expect(de('cambiador-plasencia-de-jalon')).toEqual([])
-    expect(de('aguja-plasencia-de-jalon')).toEqual(['convencional-plasencia-de-jalon-tudela'])
+    expect(de('aguja-plasencia-de-jalon')).toEqual([])
+    expect(de('cabanas-de-ebro')).toEqual([])
   })
 
-  test('el comparador distingue el enlace de Plasencia del acceso por Delicias y los caminos por Haro', () => {
-    const [porPlasencia, aPamplona] = findRoutes(grafo, ATOCHA, 'pamplona')
-    // Hasta resolver el enlace de Grisén, el camino calculado sigue por Casetas.
-    // No se asigna a los Intercity como parte de su itinerario comercial.
-    expect(porPlasencia.length_km).toBe(462.6)
-    expect(porPlasencia.line_ids).toEqual([LAV, 'guadalajara-casetas', EBRO, NAVARRA])
-    expect(porPlasencia.node_ids).toContain('casetas')
-    expect(porPlasencia.node_ids).not.toContain('zaragoza-delicias')
+  test('el comparador lleva a Pamplona y a Logroño por el enlace de Grisén y conserva los demás caminos', () => {
+    const [porGrisen, porCasetas] = findRoutes(grafo, ATOCHA, 'pamplona')
+    expect(porGrisen.length_km).toBe(441)
+    expect(porGrisen.line_ids).toEqual([LAV, 'guadalajara-casetas', EBRO, NAVARRA])
+    expect(porGrisen.segment_ids).toContain(GRISEN)
+    expect(porGrisen.node_ids).not.toContain('casetas')
+    expect(porGrisen.node_ids).not.toContain('zaragoza-delicias')
+    expect(porGrisen.reverse_node_ids).toEqual([])
     const enlace = nodosDe('enlace-cambiador-plasencia-de-jalon').map((n) => n.id)
     expect(enlace).toEqual([
       'bif-plasencia-de-jalon',
@@ -88,27 +90,27 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
       'cambiador-plasencia-de-jalon',
       'aguja-plasencia-de-jalon',
     ])
-    const inicio = porPlasencia.node_ids.indexOf('calatayud')
-    expect(porPlasencia.node_ids.slice(inicio, inicio + 6)).toEqual(['calatayud', ...enlace, 'grisen'])
+    const inicio = porGrisen.node_ids.indexOf('calatayud')
+    expect(porGrisen.node_ids.slice(inicio, inicio + 7)).toEqual(['calatayud', ...enlace, 'grisen', 'cabanas-de-ebro'])
     const [vuelta] = findRoutes(grafo, 'pamplona', ATOCHA)
-    expect(vuelta.segment_ids).toEqual([...porPlasencia.segment_ids].reverse())
-    expect(aPamplona.length_km).toBe(483.6)
-    expect(aPamplona.reverse_node_ids).toEqual(['zaragoza-delicias'])
-    expect(aPamplona.node_ids).toContain('cambiador-zaragoza-delicias')
-    expect(aPamplona.line_ids).toEqual([LAV, EBRO, NAVARRA])
+    expect(vuelta.segment_ids).toEqual([...porGrisen.segment_ids].reverse())
+    // Por Casetas se llega también, pero el tren tiene que invertir la marcha.
+    expect(porCasetas.length_km).toBe(462.6)
+    expect(porCasetas.segment_ids).not.toContain(GRISEN)
+    expect(porCasetas.reverse_node_ids).toEqual(['casetas'])
     // No se pasa de Recoletos a la alta velocidad en Chamartín.
-    const [porElCambio, porZaragoza, porCasetas, porSol, porPio, porRecoletos, porSolYHaro] = findRoutes(grafo, ATOCHA, 'logrono')
-    expect(porElCambio.length_km).toBe(451.2)
-    expect(porElCambio.node_ids).toContain('cambiador-plasencia-de-jalon')
-    expect(porElCambio.node_ids).toContain('casetas')
-    expect(porCasetas.length_km).toBe(484.7)
-    expect(porCasetas.line_ids).toEqual(['enlace-atocha-chamartin', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
-    expect(porCasetas.node_ids).toContain('casetas')
-    expect(porCasetas.node_ids).not.toContain('zaragoza-delicias')
-    expect(porCasetas.reverse_node_ids).toEqual([])
-    expect(porSol.length_km).toBe(485.5)
-    expect(porSol.line_ids).toEqual(['enlace-tunel-sol', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
-    expect(porSol.reverse_node_ids).toEqual([])
+    const aLogrono = findRoutes(grafo, ATOCHA, 'logrono')
+    expect(aLogrono.slice(0, 6).map((r) => [r.length_km, r.reverse_node_ids, r.segment_ids.includes(GRISEN)])).toEqual([
+      [429.6, [], true],
+      [451.2, ['casetas'], false],
+      [463.1, [], true],
+      [463.9, [], true],
+      [484.7, ['casetas'], false],
+      [485.5, ['casetas'], false],
+    ])
+    expect(aLogrono[2].line_ids).toEqual(['enlace-atocha-chamartin', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
+    expect(aLogrono[3].line_ids).toEqual(['enlace-tunel-sol', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
+    const [porPio, porRecoletos, porSolYHaro] = aLogrono.slice(6)
     expect(porPio.length_km).toBe(534.2)
     expect(porPio.node_ids).toContain('madrid-principe-pio')
     expect(porRecoletos.length_km).toBe(535.6)
@@ -121,8 +123,6 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
       expect(r.node_ids).toContain('haro')
       expect(r.reverse_node_ids).toEqual(['miranda-de-ebro'])
     }
-    expect(porZaragoza.length_km).toBe(472.1)
-    expect(porZaragoza.line_ids).toEqual([LAV, EBRO])
     const [desdeZaragoza] = findRoutes(grafo, 'zaragoza-delicias', 'pamplona')
     expect(desdeZaragoza.length_km).toBe(177.1)
   })
@@ -176,8 +176,29 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     await page.goto(`/recorridos/${ATOCHA}/pamplona`)
     const recorrido = page.getByTestId('recorrido').first()
     await expect(recorrido).toBeVisible()
-    await expect(recorrido).toContainText('462,6 km')
-    await expect(page.getByTestId('recorrido').nth(1)).toContainText('483,6 km')
+    await expect(recorrido).toContainText('441,0 km')
+    await expect(page.getByTestId('recorrido').nth(1)).toContainText('462,6 km')
+    await expect(page.getByTestId('recorrido').nth(1).getByTestId('recorrido-inversion')).toContainText('Casetas')
     await expect(recorrido).toContainText('Castejón de Ebro')
+  })
+
+  test('el enlace de Grisén tiene su ficha, con sus dos estaciones y los trenes que pasan', async ({ page }) => {
+    await page.goto('/linea/enlace-grisen')
+    await expect(page.getByRole('heading', { name: 'Enlace de Grisén a Cabañas de Ebro' })).toBeVisible()
+    for (const [nombre, id] of [['Grisén', 'grisen'], ['Cabañas de Ebro', 'cabanas-de-ebro']]) {
+      await page.getByTestId('esquema').getByRole('button', { name: new RegExp(`^${nombre}`) }).click()
+      await expect(page).toHaveURL(new RegExp(`/nodo/${id}$`))
+      await expect(page.getByTestId('nodo-lineas')).toContainText('Enlace de Grisén a Cabañas de Ebro')
+      await page.goto('/linea/enlace-grisen')
+    }
+    await page.goto(`/tramo/${GRISEN}`)
+    const ficha = page.getByTestId('detalle-tramo')
+    await expect(ficha).toBeVisible()
+    const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+    if (await asa.isVisible()) await asa.click()
+    await expect(ficha.getByTestId('tramo-vias')).toHaveText('Vía doble')
+    await expect(ficha.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ASFA')
+    await expect(ficha.getByTestId('lista-servicios')).toContainText('Intercity')
+    await expect(ficha.getByTestId('interrupcion')).toHaveCount(0)
   })
 })

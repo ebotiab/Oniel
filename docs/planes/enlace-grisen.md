@@ -1,5 +1,7 @@
 # Enlace de Grisén entre la alta velocidad de Madrid y el valle del Ebro
 
+**Cargado el 23 de diciembre de 2026.** El resultado y lo que queda por precisar están en `docs/datos.md`, «Cómo se cargó el enlace de Grisén a Cabañas de Ebro». Este documento se conserva como registro de la preparación.
+
 **Preparación documental del 26 de noviembre de 2026.** El objetivo de la [incidencia de implementación #310](https://github.com/ebotiab/Oniel/issues/310) es que se pueda seguir desde Madrid el camino por Plasencia de Jalón y Grisén hasta Cabañas de Ebro y, desde allí, a Pamplona o Logroño. El horario distingue ya los trenes que salen de la alta velocidad antes de Zaragoza. La pieza que falta es la vía que recorren entre las dos líneas.
 
 **Estado de los datos.** La implementación comienza después de la fusión de [Príncipe Pío – Pinar de las Rozas, #308](https://github.com/ebotiab/Oniel/issues/308), desde el nuevo `main` y en un turno sin otra regeneración de la instantánea, incluidos los refrescos GTFS. Antes de importar hay que resolver la selección de vías sin referencia alrededor del cambiador y fijar los empalmes y atributos que se detallan abajo. Cercanías queda aplazado.

@@ -28,6 +28,8 @@ EBRO = "zaragoza-castejon-logrono"
 PAMPLONA_LINE = "castejon-pamplona"
 LAV = "lav-madrid-barcelona"
 PLASENCIA = "enlace-cambiador-plasencia-de-jalon"
+JALON = "guadalajara-casetas"
+ENLACE_GRISEN = "enlace-grisen"
 MAP = "adif-declaracion-red-2026-mapas"
 DELICIAS, UTEBO, CASETAS, GRISEN, CALATAYUD = "04040", "70801", "70800", "70706", "70600"
 TUDELA, CASTEJON, ALFARO, CALAHORRA, LOGRONO = "81202", "81200", "81110", "81108", "81100"
@@ -310,6 +312,8 @@ def test_madrid_trains_join_at_cabanas_de_ebro(
     for stop_id in (ATOCHA, "04007", CALATAYUD):
         assert spec.stop_mappings[stop_id].exits == ["cabanas-de-ebro"]
         assert _via(spec, stop_id) == [
+            (ENLACE_GRISEN, "cabanas-de-ebro"),
+            (JALON, "grisen"),
             (PLASENCIA, "aguja-plasencia-de-jalon"),
             (LAV, "bif-plasencia-de-jalon"),
         ]
@@ -367,21 +371,24 @@ def test_the_high_speed_line_reaches_them_by_zaragoza_or_by_the_gauge_changer() 
     rule = next(r for r in lav.route_overrides if r.id == "madrid-tudela-por-plasencia-de-jalon")
     by_changer = rule.stop_mappings
     assert by_changer[TUDELA].exits == ["bif-plasencia-de-jalon"]
-    assert by_changer[TUDELA].via[0].connection_after == "convencional-plasencia-de-jalon-tudela"
     assert [(v.line, v.node) for v in by_changer[TUDELA].via] == [
         (PLASENCIA, "bif-plasencia-de-jalon"),
+        (JALON, "aguja-plasencia-de-jalon"),
+        (ENLACE_GRISEN, "grisen"),
         (EBRO, "cabanas-de-ebro"),
     ]
     assert [(v.line, v.node) for v in by_changer[PAMPLONA].via] == [
         (PLASENCIA, "bif-plasencia-de-jalon"),
+        (JALON, "aguja-plasencia-de-jalon"),
+        (ENLACE_GRISEN, "grisen"),
         (EBRO, "cabanas-de-ebro"),
         (PAMPLONA_LINE, "castejon-de-ebro"),
     ]
     assert [c.id for c in lav.connections if c.node_id == "zaragoza-delicias"] == []
     ramal = load_network_spec(DATA_DIR / "curated" / f"{PLASENCIA}.json")
-    changer = next(c for c in ramal.connections if c.node_id == "aguja-plasencia-de-jalon")
-    assert changer.to_node_id == "cabanas-de-ebro"
-    assert changer.sketch[-1] == (-1.1684037, 41.7883119)
+    assert not ramal.connections
+    grisen = load_network_spec(DATA_DIR / "curated" / f"{ENLACE_GRISEN}.json")
+    assert [n.id for n in grisen.nodes] == ["grisen", "cabanas-de-ebro"]
 
 
 def test_what_stays_dashed(ebro: BuiltNetwork, navarra: BuiltNetwork) -> None:

@@ -143,7 +143,7 @@
         "lat": 41.7883119
       },
       "reference_pk_km": 29.9,
-      "description": "Junto a esta estación se une a la línea la vía que viene del cambiador de ancho de Plasencia de Jalón. Por ella llegan los trenes de Madrid a Pamplona y a Logroño, que dejan la alta velocidad antes de Zaragoza y no pasan por la ciudad. Esa vía no está cargada."
+      "description": "Junto a esta estación se une a la línea la vía que viene de Grisén. Por ella llegan los trenes de Madrid a Pamplona y a Logroño, que dejan la alta velocidad antes de Zaragoza y no pasan por la ciudad."
     },
     {
       "id": "pedrola",
@@ -494,6 +494,14 @@
       ],
       "via": [
         {
+          "line": "enlace-grisen",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
+        },
+        {
           "line": "enlace-cambiador-plasencia-de-jalon",
           "node": "aguja-plasencia-de-jalon"
         },
@@ -509,6 +517,14 @@
       ],
       "via": [
         {
+          "line": "enlace-grisen",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
+        },
+        {
           "line": "enlace-cambiador-plasencia-de-jalon",
           "node": "aguja-plasencia-de-jalon"
         },
@@ -523,6 +539,14 @@
         "cabanas-de-ebro"
       ],
       "via": [
+        {
+          "line": "enlace-grisen",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "guadalajara-casetas",
+          "node": "grisen"
+        },
         {
           "line": "enlace-cambiador-plasencia-de-jalon",
           "node": "aguja-plasencia-de-jalon"
