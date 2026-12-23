@@ -2,6 +2,8 @@
 
 El [seguimiento en directo](https://github.com/ebotiab/Oniel/issues/344) se apoya en este inventario y en las comprobaciones de publicación de [#357](https://github.com/ebotiab/Oniel/issues/357). El corte inicial fue el **16 de diciembre de 2026 a las 10:37:19**, hora de Madrid. La fecha de cada consulta figura en [fuentes.json](fuentes.json). El inventario sigue abierto.
 
+**Tramos compartidos en sentido inverso.** El control de continuidad usa la secuencia de nodos de cada ficha. Si un tramo aparece al revés, exige el identificador compartido, otra línea titular, dos nodos consecutivos y el kilómetro local de cada extremo. Para medir el salto entre tramos se lee en sentido contrario la geometría del titular. El control de duplicados sigue comparando la geometría original, los dos extremos, los atributos y los pasos por operador sin invertirlos.
+
 ## Consulta rápida
 
 - [Corredores y secuencia de dependencias](criterios/ejes.tsv), [itinerarios por patrón](criterios/itinerarios.tsv) y [servicios temporalmente afectados](criterios/suspensiones.tsv).

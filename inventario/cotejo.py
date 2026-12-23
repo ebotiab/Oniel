@@ -144,15 +144,41 @@ def continuity(data):
     pieces = segment_lines(data)
     segments = sorted(data["segments"], key=lambda s: s["seq"])
     errors = []
-    for a, b in itertools.pairwise(segments):
-        if a["to_node_id"] != b["from_node_id"] or b["seq"] != a["seq"] + 1:
+    # Los extremos y la geometría vienen en el sentido del titular. Solo se
+    # orientan para recorrer esta ficha. La firma de la arista no se modifica.
+    nodes = {n["id"]: n for n in data["nodes"]}
+    shared = set(data["line"].get("shared_segment_ids") or ())
+    oriented = []
+    for segment in segments:
+        key = segment["id"]
+        start, end = segment["from_node_id"], segment["to_node_id"]
+        if start not in nodes or end not in nodes:
+            errors.append(("extremo desconocido", key))
+            continue
+        a, b = nodes[start], nodes[end]
+        before, after = sorted((a["seq"], b["seq"]))
+        if before != segment["seq"] or after != before + 1:
+            errors.append(("orden local", key))
+        coords = pieces[key].coords
+        if a["seq"] > b["seq"]:
+            if key not in shared or segment["line_id"] == data["line"]["id"]:
+                errors.append(("sentido inverso sin titular externo", key))
+            if not (segment["km_from"] == a["km"] > b["km"] == segment["km_to"]):
+                errors.append(("kilómetros invertidos sin correspondencia", key))
+            oriented.append((b["id"], a["id"], coords[-1], coords[0]))
+        else:
+            oriented.append((start, end, coords[0], coords[-1]))
+    for (a, b), (first, second) in zip(
+        itertools.pairwise(segments), itertools.pairwise(oriented), strict=True
+    ):
+        if first[1] != second[0] or b["seq"] != a["seq"] + 1:
             errors.append(("secuencia", a["id"], b["id"]))
         else:
-            last = shapely.Point(pieces[a["id"]].coords[-1])
-            first = shapely.Point(pieces[b["id"]].coords[0])
-            if last.distance(first) > 2:
+            last = shapely.Point(first[3])
+            initial = shapely.Point(second[2])
+            if last.distance(initial) > 2:
                 errors.append(
-                    ("salto de la polilínea", a["id"], b["id"], round(last.distance(first), 1))
+                    ("salto de la polilínea", a["id"], b["id"], round(last.distance(initial), 1))
                 )
     return errors
 

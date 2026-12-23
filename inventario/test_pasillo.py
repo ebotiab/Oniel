@@ -56,7 +56,10 @@ def detail():
         )
     return {
         "line": {"id": LINE, "gauge_mm": 1668, "operator_ids": ["renfe"]},
-        "nodes": [dict(id=n, adif_code=c) for n, c in zip(NODES, CODES, strict=True)],
+        "nodes": [
+            dict(id=n, adif_code=c, seq=i)
+            for i, (n, c) in enumerate(zip(NODES, CODES, strict=True), 1)
+        ],
         "segments": segments,
         "segment_features": {"features": features},
     }
