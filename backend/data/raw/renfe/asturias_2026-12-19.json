@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-19",
+  "procedencia": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+  "sha256_original_gz": "e2b5e5252a5df77e6da9e3910a60dbe757c1be82ba1fcae0667adddec7130147",
+  "consulta": "2026-12-21",
+  "atribucion": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "circulaciones": [
+    {
+      "zona": "Villallana",
+      "numero": "04190",
+      "filas": [
+        {
+          "received_at": "1797704452",
+          "reported_at": "1797704441",
+          "train_id": "renfe_ld:0419012026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419012026-12-18",
+          "lat": "43.20243",
+          "lon": "-5.790735",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "15122",
+          "delay_s": "180",
+          "speed_kmh": "83",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704452",
+          "reported_at": "1797704441",
+          "train_id": "renfe_ld:0419022026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419022026-12-18",
+          "lat": "43.20243",
+          "lon": "-5.790735",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "",
+          "delay_s": "180",
+          "speed_kmh": "83",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704482",
+          "reported_at": "1797704471",
+          "train_id": "renfe_ld:0419012026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419012026-12-18",
+          "lat": "43.197254",
+          "lon": "-5.791123",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "15122",
+          "delay_s": "-120",
+          "speed_kmh": "69",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704482",
+          "reported_at": "1797704471",
+          "train_id": "renfe_ld:0419022026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419022026-12-18",
+          "lat": "43.197254",
+          "lon": "-5.791123",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "",
+          "delay_s": "-120",
+          "speed_kmh": "69",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704527",
+          "reported_at": "1797704516",
+          "train_id": "renfe_ld:0419012026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419012026-12-18",
+          "lat": "43.19192",
+          "lon": "-5.793921",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "15122",
+          "delay_s": "-120",
+          "speed_kmh": "51",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704527",
+          "reported_at": "1797704516",
+          "train_id": "renfe_ld:0419022026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419022026-12-18",
+          "lat": "43.19192",
+          "lon": "-5.793921",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "",
+          "delay_s": "-120",
+          "speed_kmh": "51",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704557",
+          "reported_at": "1797704546",
+          "train_id": "renfe_ld:0419012026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419012026-12-18",
+          "lat": "43.187237",
+          "lon": "-5.79939",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "15122",
+          "delay_s": "-120",
+          "speed_kmh": "82",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        },
+        {
+          "received_at": "1797704557",
+          "reported_at": "1797704546",
+          "train_id": "renfe_ld:0419022026-12-18",
+          "source": "renfe_ld",
+          "trip_id": "0419022026-12-18",
+          "lat": "43.187237",
+          "lon": "-5.79939",
+          "status": "IN_TRANSIT_TO",
+          "stop_id": "",
+          "delay_s": "-120",
+          "speed_kmh": "82",
+          "flags": "hora_de_cabecera|reloj_fuente_corregido_1h"
+        }
+      ]
+    }
+  ]
+}

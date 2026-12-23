@@ -981,7 +981,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 33 * 7 + 24 * 17  # Zafra y Los Rosales
     renfe_passes += 30 + 30  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
-    renfe_passes += 5  # cinco variantes del 04515 y el 04384 con 52 pasos fechados por la 842
+    renfe_passes += 5  # cinco variantes del 04515 y el 04384 con 57 pasos fechados por la 842
     renfe_passes += (
         3452 + 248
     )  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
@@ -4037,6 +4037,10 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # cuatro llegadas y una salida de Sants con fecha comercial del 21
             + 2  # supresión y vuelta de la parada de Haro
             + 1  # supresión del TER de Portbou el 23 de diciembre
+            + 5  # cinco días más de posiciones en Villallana y Olloniego
+            + 2  # observaciones del 21 y el 22 de diciembre en Asturias
+            + 1  # posiciones de Valfiguer en Conxo del 20 y el 21 de diciembre
+            + 2  # pasos del 04515 y el 04384 por la 842 el día 22
             + 1  # Billetes de Salamanca a Valladolid y Miranda de Ebro
             + 1  # Plazas Avant de Galicia
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
@@ -4047,6 +4051,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     )
     assert {
         "rodalies-r11-navidad-2026",
+        "renfe-asturias-2026-12-21",
+        "renfe-asturias-2026-12-22",
         "sncf-ter-portbou-2026-12-23",
         "renfe-regionales-2026-12-23",
         "renfe-salamanca-zaragoza-2026-11",
@@ -4084,6 +4090,11 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "renfe-130-20-04140",
         "renfe-132-19-04110",
         "renfe-132-20-04140",
+        "renfe-asturias-2026-12-15",
+        "renfe-asturias-2026-12-16",
+        "renfe-asturias-2026-12-17",
+        "renfe-asturias-2026-12-19",
+        "renfe-asturias-2026-12-20",
     } <= {s["id"] for s in cov["sources"]}
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1

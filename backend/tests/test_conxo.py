@@ -103,7 +103,7 @@ def test_ediciones_de_renfe_y_vigencia_de_las_posiciones(
     assert {n for n, d in hallados if d == DICIEMBRE} == {"04515", "04384"}
 
 
-@pytest.mark.parametrize("edicion", [16, 17, 18, 19])
+@pytest.mark.parametrize("edicion", [16, 17, 18, 19, 22])
 def test_cada_edicion_conserva_solo_los_pasos_de_sus_dias(edicion: int) -> None:
     spec = load_network_spec(CONXO_SPEC)
     feed = read_feed(DATA_DIR / f"raw/renfe/google_transit_av_ld_md_2026-12-{edicion}.zip")
@@ -122,14 +122,29 @@ def test_cada_edicion_conserva_solo_los_pasos_de_sus_dias(edicion: int) -> None:
         ruta = route_for_trip(spec, t)
         assert ruta is not None
         fuentes = ruta.observed_sources(t, feed.service_dates[t.service_id], "renfe")
-        assert set(fuentes.values()) == {"renfe-conxo-valfiguer-20261220"}
+        for fecha, fuente in fuentes.items():
+            if fecha <= dt.date(2026, 12, 19):
+                assert fuente == "renfe-conxo-valfiguer-20261220"
+            elif fecha <= dt.date(2026, 12, 21):
+                assert fuente == "renfe-conxo-valfiguer-20261222"
+            else:
+                assert fuente == f"renfe-conxo-{t.train_number}-20261222"
         conocidos.update((t.train_number, d) for d in fuentes)
-    assert conocidos == Counter(
-        (n, dt.date(2026, 12, d)) for n in numeros for d in range(edicion - 1, 20)
-    )
+    esperados = Counter((n, dt.date(2026, 12, d)) for n in numeros for d in range(edicion - 1, 20))
+    if edicion < 22:
+        esperados["04384", dt.date(2026, 12, 20)] = 1
+        # calendar_dates excluye el 04515 el domingo 20.
+        assert oferta["04515", dt.date(2026, 12, 20)] == 0
+        assert conocidos["04515", dt.date(2026, 12, 20)] == 0
     for n in numeros:
         assert oferta[n, dt.date(2026, 12, 21)] == 1
-        assert conocidos[n, dt.date(2026, 12, 21)] == 0
+        esperados[n, dt.date(2026, 12, 21)] = 1
+        assert oferta[n, dt.date(2026, 12, 22)] == 1
+        assert conocidos[n, dt.date(2026, 12, 22)] == 1
+        esperados[n, dt.date(2026, 12, 22)] = 1
+        assert oferta[n, dt.date(2026, 12, 23)] == 1
+        assert conocidos[n, dt.date(2026, 12, 23)] == 0
+    assert conocidos == esperados
 
 
 def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:

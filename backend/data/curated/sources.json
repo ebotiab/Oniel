@@ -25578,6 +25578,42 @@
       "file": "raw/renfe/conxo-renfe_2026-12-20.csv.gz"
     },
     {
+      "id": "renfe-conxo-valfiguer-20261222",
+      "name": "Pasos por Conxo del 20 y el 21 de diciembre de 2026",
+      "publisher": "Renfe Viajeros, archivo de Valfiguer",
+      "url": "https://trenes.valfiguer.com/datos",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de los dos trenes con una cabecera común.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "El AVE 04384 hacia Ourense el 20 y el 21 de diciembre de 2026 y el AVE 04515 hacia Vigo el día 21.",
+      "notes": "Las posiciones de Renfe pueden ser estimadas. Para cada tren y fecha se contrasta una posición interior en la línea 842 de Adif con las anteriores y posteriores en las ramas de Ourense y Vilagarcía. Se conserva la hora de recepción en España peninsular. El identificador de la emisión en directo puede cambiar entre ediciones del horario.",
+      "file": "raw/renfe/conxo-renfe_2026-12-22.csv.gz"
+    },
+    {
+      "id": "renfe-conxo-04515-20261222",
+      "name": "El AVE 04515 por Conxo el 22 de diciembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Selección de las entradas del AVE 04515, con las cabeceras de origen.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "El AVE 04515 de Ourense a Vilagarcía de Arousa el 22 de diciembre de 2026.",
+      "notes": "El mismo viaje aparece en las dos ramas y en la línea 842. Las posiciones pueden ser estimadas. Los relojes del operador difieren de la hora de consulta. La actualización de Renfe para Vilagarcía indica 39 minutos de demora y una hora de llegada incompatible con ese dato. Solo se utiliza el recorrido y la fecha.",
+      "file": "raw/renfe/renfe-04515_2026-12-22.json.gz"
+    },
+    {
+      "id": "renfe-conxo-04384-20261222",
+      "name": "El AVE 04384 por Conxo el 22 de diciembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+      "license": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Selección de las entradas del AVE 04384, con las cabeceras de origen.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "El AVE 04384 de Vilagarcía de Arousa a Ourense el 22 de diciembre de 2026.",
+      "notes": "El AVE figura en las dos ramas y en la 842 a las 18:25, hora de consulta. Las posiciones pueden ser estimadas y la hora de cabecera difiere de la consulta. La demora comunicada en Vilagarcía es de seis minutos. No se corrige el horario comercial a partir de esos relojes.",
+      "file": "raw/renfe/renfe-04384_2026-12-22.json.gz"
+    },
+    {
       "id": "tramos-logrono-miranda",
       "name": "Adif, tramos en servicio de la línea 700",
       "publisher": "Adif",
@@ -30226,6 +30262,90 @@
       "coverage": "El 23 de diciembre de 2026 se anula la llegada del 86983 a Portbou a las 13:46.",
       "notes": "A las 08:37 de Madrid, GTFS-RT y SIRI-Lite anulan el tren y sus 26 paradas. Coinciden la fecha y la hora prevista en Portbou. El identificador completo del viaje en GTFS-RT coincide con el de la edición del 22. Se guardan los dos extractos con las direcciones, las horas de consulta y las huellas de las respuestas de SNCF.",
       "file": "raw/sncf/ter_portbou_2026-12-23.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-15",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 15 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-15.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "23 posiciones distintas para comprobar el itinerario en Asturias el 15 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-15.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-16",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 16 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-16.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "39 posiciones distintas para comprobar el itinerario en Asturias el 16 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-16.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-17",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 17 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-17.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "23 posiciones distintas para comprobar el itinerario en Asturias el 17 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-17.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-19",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 19 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "4 posiciones distintas para comprobar el itinerario en Asturias el 19 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-19.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-20",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 20 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-20.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-21",
+      "coverage": "13 posiciones distintas para comprobar el itinerario en Asturias el 20 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-20.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-21",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 21 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-22",
+      "coverage": "39 posiciones distintas para comprobar el itinerario en Asturias el 21 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-21.json"
+    },
+    {
+      "id": "renfe-asturias-2026-12-22",
+      "name": "Posiciones de Renfe entre Oviedo y Villallana el 22 de diciembre",
+      "publisher": "Renfe Viajeros",
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-22.csv.gz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-23",
+      "coverage": "44 posiciones distintas para comprobar el itinerario en Asturias el 22 de diciembre de 2026.",
+      "notes": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer). Se conservan las filas de las circulaciones comprobadas, con la huella de la descarga diaria. Pueden estar ajustadas a la línea. No se estiman horas a partir de las coordenadas. Las dos ofertas del 04190 con la misma posición se cuentan una sola vez.",
+      "file": "raw/renfe/asturias_2026-12-22.json"
     }
   ]
 }

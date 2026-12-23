@@ -29,16 +29,21 @@ test('las dos vías de El Padrún tienen un esquema propio y se pueden distingui
   await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
 })
 
-test('cuatro pasos por Olloniego en tres fechas, sin repetirlos en la 130 @api', async ({ request }) => {
+test('catorce pasos por Olloniego en ocho fechas, sin repetirlos en la 130 @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
-  const jornadas: [string, string[]][] = [
-    ['2026-12-17', []],
-    ['2026-12-18', comprobados],
-    ['2026-12-19', ['04110']],
-    ['2026-12-20', ['04140']],
-    ['2026-12-21', []],
+  // Números del tramo y subconjunto documentado en el archivo diario de Renfe.
+  const jornadas: [string, string[], string[]][] = [
+    ['2026-12-15', ['04060'], ['04060']],
+    ['2026-12-16', ['04110', '04140'], ['04110', '04140']],
+    ['2026-12-17', ['04060'], ['04060']],
+    ['2026-12-18', comprobados, []],
+    ['2026-12-19', ['04110'], []],
+    ['2026-12-20', ['04140', '04170'], ['04170']],
+    ['2026-12-21', ['04080', '04140', '04170'], ['04080', '04140', '04170']],
+    ['2026-12-22', ['04060', '04110'], ['04060', '04110']],
+    ['2026-12-23', [], []],
   ]
-  for (const [date, numeros] of jornadas) {
+  for (const [date, numeros, archivo] of jornadas) {
     for (const segment_id of [arco, directo]) {
       const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
       expect(r.ok()).toBe(true)
@@ -49,7 +54,10 @@ test('cuatro pasos por Olloniego en tres fechas, sin repetirlos en la 130 @api',
         for (const paso of tramo.passes) {
           expect(paso.km_increasing).toBe(false)
           expect(paso.service.itinerary).toEqual({
-            line_id: 'variante-olloniego', source_id: 'renfe-132-' + date.slice(-2) + '-' + paso.service.train_number,
+            line_id: 'variante-olloniego',
+            source_id: archivo.includes(paso.service.train_number)
+              ? 'renfe-asturias-' + date
+              : 'renfe-132-' + date.slice(-2) + '-' + paso.service.train_number,
           })
         }
       } else {

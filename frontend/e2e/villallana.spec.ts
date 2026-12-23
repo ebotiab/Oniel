@@ -4,7 +4,7 @@ import type { ClosureResult, SegmentServicesOut } from '../src/data/types.ts'
 
 const arco = 'villallana-ujo:desvio-villallana:ujo-sur'
 const directo = 'leon-oviedo-gijon:desvio-villallana:ujo-sur'
-const viernes = ['04060', '04080', '04110', '04140', '04170', '04190']
+const seis = ['04060', '04080', '04110', '04140', '04170', '04190']
 
 test('las dos vías de Villallana comparten los extremos y tienen sus propias fichas', async ({ page }) => {
   await page.goto('/linea/villallana-ujo')
@@ -19,16 +19,21 @@ test('las dos vías de Villallana comparten los extremos y tienen sus propias fi
   await expect(esquema.getByTestId('esquema-nodo-ujo-sur')).toBeVisible()
 })
 
-test('catorce pasos por el río Lena, sin repetirlos por el túnel @api', async ({ request }) => {
+test('cuarenta pasos por el río Lena, sin repetirlos por el túnel @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
-  const jornadas: [string, string[]][] = [
-    ['2026-12-17', ['04060', '04170', '04190']],
-    ['2026-12-18', viernes],
-    ['2026-12-19', ['04110', '04140', '04280']],
-    ['2026-12-20', ['04110', '04140']],
-    ['2026-12-21', []],
+  // Números del tramo y subconjunto documentado en el archivo diario de Renfe.
+  const jornadas: [string, string[], string[]][] = [
+    ['2026-12-15', ['04060', '04110', '04190'], ['04060', '04110', '04190']],
+    ['2026-12-16', seis, seis],
+    ['2026-12-17', seis, ['04080', '04110', '04140']],
+    ['2026-12-18', seis, []],
+    ['2026-12-19', ['04110', '04140', '04190', '04280'], ['04190']],
+    ['2026-12-20', ['04110', '04140', '04170', '04190'], ['04170', '04190']],
+    ['2026-12-21', ['04080', '04110', '04140', '04170', '04190'], ['04080', '04110', '04140', '04170', '04190']],
+    ['2026-12-22', seis, seis],
+    ['2026-12-23', [], []],
   ]
-  for (const [date, numeros] of jornadas) {
+  for (const [date, numeros, archivo] of jornadas) {
     for (const segment_id of [arco, directo]) {
       const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
       expect(r.ok()).toBe(true)
@@ -40,7 +45,10 @@ test('catorce pasos por el río Lena, sin repetirlos por el túnel @api', async 
         for (const paso of tramo.passes) {
           expect(paso.km_increasing).toBe(false)
           expect(paso.service.itinerary).toEqual({
-            line_id: 'villallana-ujo', source_id: 'renfe-130-' + date.slice(-2) + '-' + paso.service.train_number,
+            line_id: 'villallana-ujo',
+            source_id: archivo.includes(paso.service.train_number)
+              ? 'renfe-asturias-' + date
+              : 'renfe-130-' + date.slice(-2) + '-' + paso.service.train_number,
           })
         }
       } else {

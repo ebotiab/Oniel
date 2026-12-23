@@ -99,8 +99,24 @@ def _separate_observed_days(
     plans: dict[str, _TripPlan],
     feed: GtfsFeed,
     changes: dict[str, dict[dt.date, list[_ParallelPass]]],
-) -> None:
-    """La vía se elige por circulación. Las otras fechas conservan la asignación del horario."""
+) -> GtfsFeed:
+    """Separa las circulaciones y enlaza cada billete con el tren de ese día."""
+    if not changes:
+        return feed
+    # Una plaza regional solo hereda la variante si atraviesa el tramo observado.
+    changes = {code: dict(days) for code, days in changes.items()}
+    for (seat, day), vehicle in feed.shared_runs.items():
+        paths = changes.get(vehicle, {}).get(day)
+        ticket = plans.get(seat)
+        if not paths or ticket is None:
+            continue
+        segments = {p.segment_id for p in ticket.passes}
+        shared = [path for path in paths if path.original in segments]
+        if shared:
+            days = changes.setdefault(seat, {})
+            if days.setdefault(day, shared) != shared:
+                raise ValueError(f"Itinerarios incompatibles de la plaza {seat} el {day}")
+    aliases: dict[tuple[str, dt.date], str] = {}
     for code, by_day in changes.items():
         plan = plans.get(code)
         if plan is None:
@@ -135,6 +151,7 @@ def _separate_observed_days(
                 sources[path.replacement] = path.source
                 links.append(path.replacement.split(":")[0])
             key = code if len(dates) == 1 else f"{code}@{day}"
+            aliases[code, day] = key
             if key != code and (key in feed.trips or key in plans):
                 raise ValueError(f"Ya existe la variante {key}")
             # La ficha general retiene la primera referencia. Cada paso remite a su propia prueba.
@@ -152,6 +169,19 @@ def _separate_observed_days(
             plan.active_dates = rest
         elif len(dates) > 1:
             del plans[code]
+
+    # Los identificadores originales se conservan en el horario y en las fechas sin cambios.
+    return replace(
+        feed,
+        shared_runs={
+            (aliases.get((seat, day), seat), day): aliases.get((vehicle, day), vehicle)
+            for (seat, day), vehicle in feed.shared_runs.items()
+        },
+        seat_order={
+            (aliases.get((seat, day), seat), day): order
+            for (seat, day), order in feed.seat_order.items()
+        },
+    )
 
 
 def file_sha256(path: Path) -> str:
@@ -437,7 +467,7 @@ async def import_gtfs(
                 "resolution": dict(resolutions),
                 "route_overrides": dict(rules),
             }
-        _separate_observed_days(plans, feed, variants)
+        feed = _separate_observed_days(plans, feed, variants)
         _check_shared_runs(plans, feed)
         # Un baipás lleva los trenes que la línea de la que sale ha mandado por él.
         for current in network.lines:
