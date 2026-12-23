@@ -1,10 +1,11 @@
 """Una coincidencia horaria es un candidato. La fuente del servicio decide si hay un solo tren."""
 
+import csv
 from dataclasses import replace
-from datetime import timedelta
+from datetime import date, timedelta
 from unittest import TestCase
 
-from horarios import Call, Train
+from horarios import ROOT, Call, Train
 from plazas import (
     CALATAYUD,
     CORTE,
@@ -14,6 +15,7 @@ from plazas import (
     MIRANDA,
     PARADAS_SALAMANCA,
     informe,
+    recuentos_previos,
     solapes,
 )
 
@@ -156,3 +158,15 @@ class BilletesComprobados(TestCase):
         for a, b, n in [("11200", "04040", 6), ("04040", "11200", 7)]:
             with self.assertRaisesRegex(ValueError, "Ha cambiado"):
                 list(informe({("37437", "Regional", "00437", "Intercity", a, b, n): {CORTE}}, {}))
+
+
+class EdicionDelDia23(TestCase):
+    def test_los_billetes_retirados_no_descuentan_el_avlo(self):
+        previos = recuentos_previos(date(2026, 12, 23))
+        self.assertEqual(previos["37121", "04121"], 25)
+        self.assertEqual(previos["37190", "04190"], 28)
+        with (ROOT / "criterios/plazas-20261223.tsv").open(encoding="utf-8") as f:
+            filas = {(r["número"], r["otro"]): r for r in csv.DictReader(f, delimiter="\t")}
+        self.assertNotIn("2027-01-03", filas["37121", "04121"]["fechas"].split(","))
+        for pareja in DOCUMENTADAS:
+            self.assertEqual(int(filas[pareja]["días"]), previos[pareja])

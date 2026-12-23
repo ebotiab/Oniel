@@ -1,0 +1,374 @@
+{
+  "día": "2026-12-23",
+  "incidencias": {
+    "renfe-17beb53306b675": "#691",
+    "renfe-48df963e2b2d2c": "#691",
+    "renfe-72774b435a9211": "#691",
+    "renfe-84dee9f0ada195": "#691"
+  },
+  "patrones_con_consultas_conformes": 773,
+  "solo_histórico": [
+    {
+      "destino": "71300",
+      "números": [
+        "15031",
+        "15039"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-01779cd9203db5",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15040"
+      ],
+      "operador": "renfe",
+      "origen": "73100",
+      "patrón": "renfe-02d6fe7ac0c47f",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "60000",
+      "números": [
+        "02063",
+        "02109",
+        "02149"
+      ],
+      "operador": "renfe",
+      "origen": "54413",
+      "patrón": "renfe-054396bff5a584",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15042"
+      ],
+      "operador": "renfe",
+      "origen": "73100",
+      "patrón": "renfe-081bbfeca41582",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15050",
+        "15052"
+      ],
+      "operador": "renfe",
+      "origen": "73100",
+      "patrón": "renfe-140d0a036e6e35",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "18054"
+      ],
+      "operador": "renfe",
+      "origen": "65312",
+      "patrón": "renfe-1977f134038f57",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "18120",
+        "18122",
+        "18126",
+        "18130",
+        "18132"
+      ],
+      "operador": "renfe",
+      "origen": "65400",
+      "patrón": "renfe-3a2277ba54ab07",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "51003",
+      "números": [
+        "02096",
+        "02156",
+        "02176"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-3c10d8b15a0509",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "51003",
+      "números": [
+        "02070",
+        "02210"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-45f9227ea9142b",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15044",
+        "15046"
+      ],
+      "operador": "renfe",
+      "origen": "73100",
+      "patrón": "renfe-4be0fe03a745eb",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71210",
+      "números": [
+        "15009"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-5aaf99c02b6aea",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71400",
+      "números": [
+        "15001",
+        "15003",
+        "15005",
+        "15007",
+        "15011",
+        "15013",
+        "15015",
+        "15017",
+        "15019",
+        "15021",
+        "15023",
+        "15033",
+        "35561",
+        "35563",
+        "35565",
+        "35567",
+        "35569"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-5fce5834568155",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "65411",
+      "números": [
+        "15061",
+        "15063",
+        "15065"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-6541ea174499e1",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "73100",
+      "números": [
+        "15045"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-70f335966568ce",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "54413",
+      "números": [
+        "02108",
+        "02188"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-71e345ded415b7",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15030",
+        "15036"
+      ],
+      "operador": "renfe",
+      "origen": "71300",
+      "patrón": "renfe-72f46894cca5c0",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "65400",
+      "números": [
+        "18121",
+        "18125",
+        "18129"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-7e38fa2520903f",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "73100",
+      "números": [
+        "15041",
+        "15043"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-91e4e5f51e0702",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15000",
+        "15002",
+        "15004",
+        "15006",
+        "15010",
+        "15012",
+        "15014",
+        "15016",
+        "15018",
+        "15020",
+        "15022",
+        "15024",
+        "15034",
+        "35562",
+        "35564",
+        "35568"
+      ],
+      "operador": "renfe",
+      "origen": "71400",
+      "patrón": "renfe-9ae5f096e69b52",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "73100",
+      "números": [
+        "15047"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-a5a8019b708636",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "65312",
+      "números": [
+        "18055"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-a83861e487626e",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "18124",
+        "18128",
+        "18134"
+      ],
+      "operador": "renfe",
+      "origen": "65400",
+      "patrón": "renfe-ae04269ad9fe9e",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "54413",
+      "números": [
+        "02162"
+      ],
+      "operador": "renfe",
+      "origen": "60000",
+      "patrón": "renfe-ca8c40f88ef409",
+      "ámbito": "AV",
+      "último_día": "2026-12-16"
+    },
+    {
+      "destino": "65400",
+      "números": [
+        "18123",
+        "18127",
+        "18131",
+        "18133",
+        "18135"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-e1925b81dc27c2",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15038"
+      ],
+      "operador": "renfe",
+      "origen": "71210",
+      "patrón": "renfe-eaacceb915ef27",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "71600",
+      "números": [
+        "15060",
+        "15062",
+        "15064"
+      ],
+      "operador": "renfe",
+      "origen": "65411",
+      "patrón": "renfe-ecb0d9a33abd11",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    },
+    {
+      "destino": "73100",
+      "números": [
+        "15053",
+        "15055"
+      ],
+      "operador": "renfe",
+      "origen": "71600",
+      "patrón": "renfe-fd96116de2bff8",
+      "ámbito": "MD",
+      "último_día": "2026-12-21"
+    }
+  ],
+  "vigentes": {
+    "AV": 283,
+    "MD": 499,
+    "ambas": 40,
+    "total": 742
+  }
+}

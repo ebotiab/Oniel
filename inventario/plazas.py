@@ -11,6 +11,10 @@ from pathlib import Path
 from horarios import ROOT, combine, read_trains
 
 CORTE = date(2026, 12, 19)
+EDICIONES = {
+    CORTE: "originales/google_transit_av_ld_md_2026-12-19.zip",
+    date(2026, 12, 23): "registro/renfe-20261223/originales/google_transit_av_ld_md_2026-12-23.zip",
+}
 # Pares de esta edición contrastados por corredor con las OSP. Hay otras
 # coincidencias, por ejemplo, entre trenes acoplados que luego se separan.
 PAJARES = {
@@ -122,7 +126,28 @@ def importados(path):
     return numbers
 
 
-def informe(pairs, numbers):
+# Billetes regionales sin venta el 3 de enero (37121) y del 1 al 3 (37190).
+RETIRADAS = {date(2026, 12, 23): {("37121", "04121"): 1, ("37190", "04190"): 3}}
+
+
+def recuentos_previos(corte):
+    """Días que la edición del 19 da a cada pareja desde el nuevo corte.
+
+    Se descuentan los billetes que Renfe retira en la edición posterior. El AVLO sigue.
+    """
+    with (ROOT / "criterios/plazas-20261219.tsv").open(encoding="utf-8") as source:
+        filas = [r for r in csv.DictReader(source, delimiter="\t") if r["estado"] != "revisar"]
+    recuentos = Counter()
+    for r in filas:
+        recuentos[r["número"], r["otro"]] += sum(
+            date.fromisoformat(d) >= corte for d in r["fechas"].split(",")
+        )
+    for pareja, dias in RETIRADAS.get(corte, {}).items():
+        recuentos[pareja] -= dias
+    return recuentos
+
+
+def informe(pairs, numbers, recuentos=None):
     checked = Counter()
     usados = defaultdict(set)
     for key, days in sorted(pairs.items()):
@@ -161,7 +186,8 @@ def informe(pairs, numbers):
             usados[code].update(days)
             checked[code, other] += len(common)
         yield (*key, len(days), len(common), state, ",".join(d.isoformat() for d in sorted(days)))
-    for key, (_, _, count) in DOCUMENTADAS.items():
+    for key, (_, _, original) in DOCUMENTADAS.items():
+        count = original if recuentos is None else recuentos[key]
         if checked[key] != count:
             raise ValueError(f"Revisar el calendario de {key}: {checked[key]} de {count}")
 
@@ -170,13 +196,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--viajes", type=Path, required=True)
     parser.add_argument("--salida", type=Path, required=True)
+    parser.add_argument("--edición", type=date.fromisoformat, choices=EDICIONES, default=CORTE)
     args = parser.parse_args()
-    source = ROOT / "originales/google_transit_av_ld_md_2026-12-19.zip"
+    corte = args.edición
+    source = ROOT / EDICIONES[corte]
     trains, _, _ = read_trains("renfe", source)
     warnings = Counter()
-    daily = combine([t for t in trains if max(t.dates) >= CORTE], warnings)
-    pairs = solapes(daily, CORTE)
-    rows = list(informe(pairs, importados(args.viajes)))
+    daily = combine([t for t in trains if max(t.dates) >= corte], warnings)
+    pairs = solapes(daily, corte)
+    recuentos = None if corte == CORTE else recuentos_previos(corte)
+    rows = list(informe(pairs, importados(args.viajes), recuentos))
     with args.salida.open("w", encoding="utf-8", newline="") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
         writer.writerow(

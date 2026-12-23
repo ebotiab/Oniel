@@ -1,5 +1,11 @@
 # Tiempo de las entregas y alcance de la previsión
 
+## Corte del 23 de diciembre de 2026 a las 16:45 en Madrid
+
+La cola preparada está publicada y verificada. Desde la reanudación se han comprobado en producción trece incidencias en siete entregas, entre las 12:16 y las 16:21. El [contraste nacional](vigencias-20261223/README.md) se ha repetido con esa versión.
+
+Queda una entrega con trabajo posible, la parte acreditada de la 702 entre Grisén y Cabañas de Ebro (#310). El resto espera a que se publique un dato, como el horario de enero de Euskotren, un nuevo fichero de Rodalies o posiciones de trenes en los desvíos. No se puede poner plazo a esas esperas, así que no se da un intervalo ni una fecha de cierre nacional.
+
 ## Corte del 23 de diciembre de 2026 a las 13:05 en Madrid
 
 Para el trabajo identificado la estimación provisional es **de 9 a 39 horas naturales**, aproximadamente del **23 al 25 de diciembre** con actividad seguida y las fuentes disponibles. La confianza es baja. Quedan diez entregas en la cola tras verificar Haro (#730), que llevó 46 minutos desde la reanudación, con el borrador ya preparado. Es la única entrega medida en el entorno nuevo y no basta para corregir el intervalo, que sigue usando los tiempos anteriores. No hay fecha de cierre nacional.

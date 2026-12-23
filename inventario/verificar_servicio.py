@@ -234,15 +234,30 @@ def plazas_por_dia(compiled, active, day, records):
     return linked
 
 
+PLAZAS = {
+    "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08": "plazas-20261219.tsv",
+    "85f292039b52c73ec7b92a1f655c80a9ea23ec89ed108a8a90899f319727a6b1": "plazas-20261223.tsv",
+}
+
+
 def billetes_regionales(compiled, datasets, day):
-    sha = "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08"
-    active = {e["id"] for e in datasets if e.get("sha256") == sha}
-    if not active:
-        return {}
-    path = Path(__file__).parent / "criterios" / "plazas-20261219.tsv"
-    with path.open(encoding="utf-8") as f:
-        rows = (r | {"huella": sha} for r in csv.DictReader(f, delimiter="\t"))
-        return plazas_por_dia(compiled, active, day, rows)
+    linked = {}
+    for sha, name in PLAZAS.items():
+        active = {e["id"] for e in datasets if e.get("sha256") == sha}
+        if not active:
+            continue
+        with (Path(__file__).parent / "criterios" / name).open(encoding="utf-8") as f:
+            rows = [r | {"huella": sha} for r in csv.DictReader(f, delimiter="\t")]
+        # Cada día pertenece a una sola edición. Las demás no tienen viajes en esa fecha.
+        rows = [
+            r
+            for r in rows
+            if any(
+                item["edición"] in active for item in compiled.get(("renfe", r["número"], day), ())
+            )
+        ]
+        linked |= plazas_por_dia(compiled, active, day, rows)
+    return linked
 
 
 def segment_counts(compiled, coverage, lines):
