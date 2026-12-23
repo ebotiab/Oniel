@@ -11,6 +11,7 @@ from pathlib import Path
 
 import alamedilla
 import aldea
+import navarra_710 as na
 import pasillo
 import valladolid_100
 from accesos import REFERENCES, verify_pair
@@ -568,6 +569,21 @@ def compare(path, asof, output, material, *, local=False):
         bypart[f"{x['sección']}:{x['desde']}-{x['hasta']}"].append(x)
         ids.update(x["referencias"])
     mismatches = list(mismatches_100)
+    puntos = na.referencia(
+        lambda k: checked_path(records, k),
+        {k: g.sections[k].path for k in ("017100010", "017100030", "017100040", "011000380")},
+    )
+    tramos_navarra = {}
+    control_navarra = None
+    ids_navarra = (na.ENTRADA, na.SALIDA, na.NORTE, na.VITORIA, na.DONOSTIA)
+    for nombre in {i.split(":")[0] for i in ids_navarra}:
+        clave = f"lines/{nombre}.json"
+        if clave in manifest:
+            tramos_navarra.update(segment_lines(manifest[clave]))
+    if set(ids_navarra) <= tramos_navarra.keys():
+        control_navarra = na.contraste(puntos, tramos_navarra)
+        if not control_navarra["coincide"]:
+            mismatches.append(("Línea 710", "80100 y 11300", str(control_navarra)))
     centro = aldea.referencia(
         lambda k: checked_path(records, k),
         [g.sections[k].path for k in ("036000140", "036000145", "036200010")],
@@ -748,6 +764,7 @@ def compare(path, asof, output, material, *, local=False):
         "catálogo_en_estudio": totals,
         "comprobaciones_de_integridad_fallidas": len(problems),
         "control_100": {"cota_ign_m": round(cota, 3), "valladolid": paso},
+        "control_navarra": control_navarra,
         "control_aldea": control_aldea,
         "cobertura_nacional": None,
     }
