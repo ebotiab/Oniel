@@ -526,6 +526,7 @@ class Network:
             self.names[nombre] = desc
             self.points[nombre] = punto
             via[tramo][nombre] = punto
+            via["061300190"][nombre] = punto
 
         # La V68 agrupa los dos extremos del enlace de La Isla en B3750 y
         # sitúa San Nicolás 1,1 km después de la aguja en servicio. Conservar

@@ -26,9 +26,6 @@ CLASES = {
     "mercancías",
     "sin servicio",
 }
-# Hay trenes acreditados por estas vías en días sueltos, o falta decidir si el 02384 las usa.
-# Cuentan en el objetivo aunque ningún patrón las tenga asignadas.
-PENDIENTES = {"130-I": "Villallana", "132": "Olloniego", "454": "Majarabique, #311"}
 # Ejes estudiados que no recorre ningún tren de alta velocidad ni de Media Distancia.
 SIN_USO = {
     "204-directa": "Directa de Huesca. Los seis regionales de Canfranc paran en la estación.",
@@ -98,9 +95,6 @@ def objetivo(geometria, uso):
         parte = (x["sección"], x["desde"], x["hasta"])
         clave = f"{parte[0]}:{parte[1]}-{parte[2]}"
         redes = {r for r in ("AV", "MD") if clave in uso[r] or r in x["suspendido"]}
-        if not redes and x["eje"] in PENDIENTES:
-            redes = {"AV", *(["MD"] if x["eje"] == "130-I" else [])}
-            pendientes[x["eje"]].append(parte)
         if not redes:
             sobrantes[x["eje"]].append(parte)
             continue
@@ -111,6 +105,15 @@ def objetivo(geometria, uso):
         partes["total"].append(parte)
         if x["contrastado"]:
             vistas["total"].append(parte)
+        else:
+            pendientes[x["eje"]].append(parte)
+    # Una vía sin contrastar en un eje puede estarlo en otro que la comparte.
+    visto = total(sin_repetir(vistas["total"]))
+    faltan = {
+        eje: m
+        for eje, ps in sorted(pendientes.items())
+        if (m := total(sin_repetir(vistas["total"] + ps)) - visto)
+    }
     en_uso = sin_repetir(partes["total"])
     medida = total(en_uso)
     # Un eje puede compartir vía con otro que sí se usa. Solo sobra lo que añadiría metros.
@@ -121,8 +124,6 @@ def objetivo(geometria, uso):
     }
     if set(fuera) != set(SIN_USO):
         raise ValueError(f"Revisar los ejes sin trenes {sorted(set(fuera) ^ set(SIN_USO))}")
-    if set(pendientes) != set(PENDIENTES):
-        raise ValueError("Una vía pendiente ya tiene trenes asignados o ha dejado de estudiarse")
     return {
         "redes": {
             r: {
@@ -131,7 +132,7 @@ def objetivo(geometria, uso):
             }
             for r in CATEGORIES
         },
-        "pendientes_m": {k: total(sin_repetir(v)) for k, v in sorted(pendientes.items())},
+        "pendientes_m": faltan,
         "sin_uso_m": fuera,
     }
 
@@ -149,8 +150,7 @@ def recorridos(servicios, cotejo, geografia, corte, hoy):
         if s["hasta"] < corte.isoformat():
             c["fuera"]["terminados antes del corte"] += 1
             continue
-        # Los dos Madrid–Huelva esperan la vía de Majarabique. Son de alta velocidad.
-        redes = ["AV"] if s["ámbito"] == "por determinar" else s["ámbito"].split("+")
+        redes = s["ámbito"].split("+")
         completo = camino[k] == "pendiente de revisión"
         for r in (*redes, "total"):
             c[r]["esperados"] += 1

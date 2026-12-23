@@ -6,7 +6,6 @@ from unittest import TestCase
 
 from alcance import (
     CRITERIOS,
-    PENDIENTES,
     SIN_USO,
     comprobar_exclusiones,
     descubierto,
@@ -35,7 +34,7 @@ class Alcance(TestCase):
             seccion("a", "010", 1000, ["AV"]),
             seccion("b", "100", 2000, ["MD"]),
             seccion("c", "100", 500, suspendido=["MD"]),
-            *(seccion(k, k, 10) for k in (*PENDIENTES, *SIN_USO)),
+            *(seccion(k, k, 10) for k in SIN_USO),
         ]
         self.patrones = {
             "uno": {"ámbito": "AV", "tramos": [["a:0-1000", 1]]},
@@ -76,21 +75,27 @@ class Alcance(TestCase):
             descubierto(tramos, secciones), ({"220": 7}, {"mercancías": 7, "cercanías": 7})
         )
 
-    def test_cuentan_los_trenes_las_suspensiones_y_lo_pendiente(self):
+    def test_cuentan_los_trenes_y_las_suspensiones(self):
         r = objetivo(self.geometria, usados(self.patrones))
-        # 3.500 m de trenes y cortes, más las tres vías pendientes de 10 m.
-        self.assertEqual(r["redes"]["total"], {"objetivo_m": 3530, "verificados_m": 3000})
-        self.assertEqual(r["redes"]["AV"]["objetivo_m"], 3030)
-        self.assertEqual(r["redes"]["MD"]["objetivo_m"], 3510)
+        self.assertEqual(r["redes"]["total"], {"objetivo_m": 3500, "verificados_m": 3000})
+        self.assertEqual(r["redes"]["AV"]["objetivo_m"], 3000)
+        self.assertEqual(r["redes"]["MD"]["objetivo_m"], 3500)
+        self.assertEqual(r["pendientes_m"], {"100": 500})
         self.assertEqual(r["sin_uso_m"], dict.fromkeys(sorted(SIN_USO), 10))
 
     def test_un_eje_que_gana_o_pierde_trenes_obliga_a_revisar(self):
         self.patrones["tres"] = {"ámbito": "MD", "tramos": [["930:0-10", 1]]}
         with self.assertRaisesRegex(ValueError, "930"):
             objetivo(self.geometria, usados(self.patrones))
-        self.patrones["tres"]["tramos"] = [["454:0-10", 1]]
-        with self.assertRaisesRegex(ValueError, "pendiente"):
+        del self.patrones["tres"]
+        self.geometria.append(seccion("z", "454", 10))
+        with self.assertRaisesRegex(ValueError, "454"):
             objetivo(self.geometria, usados(self.patrones))
+
+    def test_una_vía_contrastada_por_otro_eje_no_queda_pendiente(self):
+        self.geometria.append(seccion("a", "200", 1000))
+        r = objetivo(self.geometria, usados(self.patrones))
+        self.assertEqual(r["pendientes_m"], {"100": 500})
 
     def test_los_recorridos_comunes_se_cuentan_una_vez(self):
         def fila(patron, ambito, hasta):
@@ -101,7 +106,7 @@ class Alcance(TestCase):
             fila("acabado", "MD", "2026-12-21"),
             fila("anterior", "AV", "2026-12-15"),
             fila("intercity", "otra LD en estudio", "2027-01-24"),
-            fila("huelva", "por determinar", "2027-01-24"),
+            fila("huelva", "AV", "2027-01-24"),
         ]
         bien = "pendiente de comprobar en producción"
         cotejo = [{"patrón": s["patrón"], "estado": bien} for s in servicios]

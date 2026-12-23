@@ -470,16 +470,6 @@ def patterns(downloads: Path | None = None):
             # entre Barcelona y Tortosa, pero siguen dos itinerarios distintos.
             via = "Vilafranca" if any(n.startswith("desvío por Vilafranca") for n in notes) else ""
             via = via or paso_burgos(train.operator, tag, seq, train.number)
-            if (
-                train.operator == "renfe"
-                and tag == "MD"
-                and train.number == "17031"
-                and tuple(seq) == ("37606", "35400")
-            ):
-                via = "Montijo por contrastar"
-                notes.append(
-                    "El 17031 no tiene parada entre Badajoz y Cáceres. Las posiciones de Renfe no acreditan el itinerario entre Montijo y Granja-Las Encinas."
-                )
             key = (train.operator, tag, seq, via)
             p = catalogue.setdefault(key, Pattern(*key))
             p.add(train, notes)

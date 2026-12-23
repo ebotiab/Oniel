@@ -607,13 +607,13 @@ La V68 de Adif sitúa el punto de origen de la 016 en 37803, antes de que su ví
 | 016 desde la aguja al cambiador | 679 m | Se retira la zona común con la 010. OSM rotula también este brazo como 442. Adif lo distingue como 016 y es el de ancho estándar. |
 | 442 hasta el desvío a San Jerónimo | 162 m | Se cuenta una vez, aunque también dé acceso a la 454. |
 | 442 desde ese desvío hasta la aguja de Los Naranjos | 849 m | El enlace acaba en la aguja. Los 334 m hasta B5101 ya se miden en la 400. |
-| 454 desde el desvío hacia San Jerónimo | 1.163 m | Se mantiene en estudio. No se asigna a un tren por el solo hecho de que no pare en Santa Justa. |
+| 454 desde el desvío hacia San Jerónimo | 1.163 m | Lo toman el 02384 y el 02285, según el tiempo de viaje. |
 
 El enlace aporta 1.690 m a la unión de ambas redes. La alta velocidad comparte ahora también 334 m de la 400 que ya se contabilizaban en Media Distancia. La ficha de la app usa su propia distancia a lo largo de la traza, 1,692 km. La comparación conserva la misma referencia en los dos cortes.
 
 Se han revisado las [posiciones de Renfe](originales/posiciones-majarabique/fuentes.json) disponibles hasta las 12:23 de Madrid del 19 de diciembre. Se conserva la primera respuesta completa para cada posición distinta de cada tren en su día. Son 414 puntos de los días 17 a 19. El [cotejo](registro/majarabique/observaciones.tsv) distingue una vía solo si la distancia es menor de 15 m y la siguiente está más de 8 m más lejos. Quedan 97 puntos sin atribuir. En los [19 pasos observados de ocho números](registro/majarabique/por-tren.tsv) hay al menos una posición en la parte exclusiva de la 442 y en 18 hay alguna sobre la 016. Se incluyen pasos de los directos 02164 y 02175. En la edición vigente también se oferta el 02165 a partir del 24 de diciembre. Su paso por Sevilla se contrasta con las paradas y el cambio de ancho.
 
-El 02384 tiene 35 días de circulación desde el 19 de diciembre. No se le asigna ni el paso por Santa Justa ni la 454. No hay un registro concluyente para reconstruir el tramo desde la bifurcación de Majarabique hasta San Jerónimo. Los dos patrones de Huelva sin parada en Sevilla, uno de ellos histórico, quedan sin itinerario completo en [#311](https://github.com/ebotiab/Oniel/issues/311). Se conservan en Oniel los tramos confirmados de cada lado.
+El 02384 y el 02285 van y vuelven de Huelva sin parar en Santa Justa. Desde el 23 de diciembre se les asigna la 454. Se deduce del [tiempo de viaje](registro/vias-20261223/README.md), porque el enlace no tiene posiciones propias. Hasta entonces quedaban sin itinerario completo en [#311](https://github.com/ebotiab/Oniel/issues/311).
 
 Para repetir la comprobación desde este directorio, ejecutar `.venv/bin/python pasos_majarabique.py`, comparar `salida/majarabique` con `registro/majarabique` y ejecutar `.venv/bin/python -m unittest test_majarabique test_montijo`. El control general contrasta los tramos compartidos y la asignación del enlace por separado de la observación de vehículos.
 
@@ -951,6 +951,10 @@ El [cotejo con el 22](registro/renfe-20261223/) separa las 210 altas de planes a
 El [contraste de los regionales de Catalunya](registro/regionales-20261223/) abarca del 23 de diciembre al 21 de enero. El inventario conserva hasta el 22 la edición anterior. Se comprueban 50 salidas de la R11 en el periodo de Navidad, incluidas las cuatro de Nochebuena ya confirmadas en el horario regional. Queda abierta la diferencia del 15738 entre el cuadro y el fichero del 23. Se aplican las exclusiones del 25 del cuadro de la Generalitat.
 
 La R13 añade 90 circulaciones entre Lleida y Les Borges Blanques en nueve días. Se mantiene la incertidumbre de las fechas que carecen de oferta y los transbordos por carretera se excluyen del recuento ferroviario. Los siete fragmentos del 30505 de la R15 se cotejan con el 17505. La R16 incorpora 20 segundas visitas a L’Aldea entre el 17 y el 21 de enero. La edición regional ya excluye las dos salidas suprimidas por el cuadro de la R16.
+
+## La vía habitual donde el horario no la dice
+
+El [archivo de posiciones de Renfe de 53 días](registro/vias-20261223/README.md) decide la vía de los trenes de Olloniego, Villallana, Conxo, Montijo y L’Hospitalet. Los apartados siguientes conservan los contrastes anteriores, hechos fecha a fecha.
 
 ## Villallana y Olloniego por fecha de servicio
 

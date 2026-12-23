@@ -22,6 +22,7 @@ from programa import CASTELLDEFELS, DIVERTED, Pattern, periods, rail_portion
 from r16 import corregir
 from red import TO_GRID, Network, checked_path
 from test_sants import sample
+from vias_habituales import SANTS
 from vilafranca import diversion, passages
 
 
@@ -53,7 +54,7 @@ class Vilafranca(unittest.TestCase):
         cls.observations = tuple(positions(model))
         cls.confirmed = passages(cls.observations)
 
-    def test_cuatro_por_sentido_y_dia_sin_atribuir_los_dos_accesos(self):
+    def test_cuatro_por_sentido_y_dia_con_los_dos_accesos_por_la_276(self):
         days = Counter()
         approved = set()
         pending = set()
@@ -64,14 +65,13 @@ class Vilafranca(unittest.TestCase):
             self.assertEqual(sum(leg.part.length for leg in access), 3964)
             self.assertEqual(len(legs), 12)
             self.assertEqual(len(access), 1)
-            if complete:
-                full.append(p)
-                self.assertIn(access[0], complete)
+            full.append(p)
+            self.assertIn(access[0], complete)
             for _, train, day, station, common, line, sources in records:
                 self.assertEqual(common, "240")
-                self.assertEqual(line, "276" if sources else "")
+                self.assertEqual(line, "276")
                 days[day, station] += 1
-                (approved if sources else pending).add((train, day))
+                (pending if sources == SANTS else approved).add((train, day))
         self.assertEqual(days, {(d, s): 4 for d in CASTELLDEFELS for s in ("71600", "71801")})
         self.assertEqual((len(approved), len(pending)), (27, 29))
         self.assertTrue(approved.isdisjoint(pending))
@@ -85,15 +85,7 @@ class Vilafranca(unittest.TestCase):
             self.assertIn((numero, date(2026, 12, 19)), approved)
         for numero in ("17501", "18093"):
             self.assertIn((numero, date(2026, 12, 18)), pending)
-        self.assertEqual(len(full), 3)
-        self.assertEqual(
-            {(tuple(p.trains), frozenset(p.dates)) for p in full},
-            {
-                (("18096",), frozenset({date(2026, 12, 15)})),
-                (("18096",), frozenset(CASTELLDEFELS) - {date(2026, 12, 15)}),
-                (("17050",), frozenset(CASTELLDEFELS)),
-            },
-        )
+        self.assertEqual({n for p in full for n in p.trains}, DIVERTED)
 
     def test_sentido_de_los_pasos_del_19_y_20_por_la_276(self):
         fuentes = json.loads((ROOT / "fuentes.json").read_text())

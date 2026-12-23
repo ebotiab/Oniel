@@ -619,42 +619,10 @@ def load_services(path, latest):
     return by_key, issues
 
 
-# Se contrasta la 132 en sus dos secciones por número, sentido y fecha.
-# Las otras consultas no demuestran el uso sistemático de una de las vías.
-OLLONIEGO = {
-    ("04060", "2026-12-15"): "15100",
-    ("04110", "2026-12-16"): "15100",
-    ("04140", "2026-12-16"): "15203",
-    ("04060", "2026-12-17"): "15100",
-    ("04060", "2026-12-18"): "15100",
-    ("04170", "2026-12-18"): "15122",
-    ("04110", "2026-12-19"): "15100",
-    ("04140", "2026-12-20"): "15203",
-    ("04170", "2026-12-20"): "15122",
-}
-
-
-def por_olloniego(segments, operator, number, day, calls):
-    direct = "leon-oviedo-gijon:padrun-sur:padrun-norte"
-    if (
-        not segments
-        or direct not in segments
-        or operator != "renfe"
-        or (number, day) not in OLLONIEGO
-        or "15211" not in calls
-    ):
-        return segments
-    dest = OLLONIEGO[number, day]
-    start = calls.index("15211")
-    if len(calls) <= start + 1 or calls[start + 1] != dest:
-        return segments
-    return (segments - {direct}) | {"variante-olloniego:padrun-sur:padrun-norte"}
-
-
 VIA_POR_CONFIRMAR = "horario por comprobar en producción, vía por confirmar"
 
-# Parejas de vías de la 130 que el visor dibuja por separado. El horario no dice cuál toma
-# cada tren. Sin una posición del día se muestra una estimación.
+# Parejas de vías de la 130 que el visor dibuja por separado. La de los trenes de larga
+# distancia está en vias_habituales. La de los regionales en Villallana sigue sin observar.
 VIAS_ASTURIAS = tuple(
     map(
         frozenset,
@@ -1073,11 +1041,10 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                         segments,
                     )
                 else:
-                    actual_path = por_olloniego(segments, p["operador"], number, day, p["paradas"])
                     errors = check_run(
-                        item, p["paradas"], stops, fingerprints[number, day], actual_path
+                        item, p["paradas"], stops, fingerprints[number, day], segments
                     )
-                    if solo_cambia_la_via(item, actual_path, errors):
+                    if solo_cambia_la_via(item, segments, errors):
                         errors = set()
                         otra_via += 1
                 problems.update(errors)

@@ -48,12 +48,16 @@ class Cambiador(unittest.TestCase):
                     all(a.destination == b.origin for a, b in zip(legs, legs[1:], strict=False))
                 )
 
-    def test_sin_parada_no_se_infiere_el_acceso(self):
-        seq = ("60000", "50500", "43011", "43019")
-        for calls in [seq, seq[::-1]]:
-            self.assertEqual(
-                itinerary(self.ejes, read_rules(), "IC", calls, "renfe"), ((), "sin asignar")
-            )
+    def test_sin_parada_en_santa_justa_van_por_la_454(self):
+        for calls in [
+            ("60000", "50500", "43011", "43019"),
+            ("60000", "50500", "51003", "43011", "43019"),
+        ]:
+            for seq in (calls, calls[::-1]):
+                camino, estado = itinerary(self.ejes, read_rules(), "IC", seq, "renfe")
+                self.assertEqual(estado, "asignado")
+                lineas = {x.part.section.line for x in camino}
+                self.assertEqual("454" in lineas, "51003" not in calls)
 
     def test_una_posicion_cercana_a_dos_ramas_no_decide(self):
         ejes = {"442": LineString([(0, 0), (50, 0)]), "454": LineString([(0, 10), (50, 10)])}

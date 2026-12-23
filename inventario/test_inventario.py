@@ -507,12 +507,6 @@ class Infraestructura(unittest.TestCase):
                     )
                     self.assertNotIn("045200148:1208-2753", {x.part.key for x in legs})
                 self.assertEqual((legs[0].origin, legs[-1].destination), (seq[0], seq[-1]))
-        self.assertEqual(
-            itinerary(
-                self.axes, rules, "MD", ["37606", "35400"], "renfe", "Montijo por contrastar"
-            ),
-            ((), "sin asignar"),
-        )
 
     def test_villallana_mide_solo_la_parte_separada(self):
         arc = self.axes["130-I"]
@@ -646,39 +640,6 @@ class Infraestructura(unittest.TestCase):
         por_estacion = {p for k, p in contradiccion if k in {"061320010", "061320020"}}
         self.assertEqual((len(por_tunel), len(por_estacion)), (3, 1))
         self.assertFalse(por_tunel & por_estacion)
-
-    def test_la_132_no_se_extiende_a_otros_numeros_ni_a_la_vuelta(self):
-        from contraste_horario import por_olloniego
-
-        original = {"leon-oviedo-gijon:padrun-sur:padrun-norte", "otro"}
-        esperado = {"variante-olloniego:padrun-sur:padrun-norte", "otro"}
-        for n, d, fin in [
-            ("04060", 15, "15100"),
-            ("04110", 16, "15100"),
-            ("04140", 16, "15203"),
-            ("04060", 17, "15100"),
-            ("04170", 20, "15122"),
-            ("04060", 18, "15100"),
-            ("04170", 18, "15122"),
-            ("04110", 19, "15100"),
-            ("04140", 20, "15203"),
-        ]:
-            dia = f"2026-12-{d}"
-            calls = ["15211", fin]
-            self.assertEqual(por_olloniego(original, "renfe", n, dia, calls), esperado)
-            for op, num, fecha, seq in [
-                ("renfe", n, dia, calls[::-1]),
-                ("renfe", n, "2026-12-21", calls),
-                ("renfe", "12100", dia, calls),
-                ("otro", n, dia, calls),
-            ]:
-                self.assertEqual(por_olloniego(original, op, num, fecha, seq), original)
-        self.assertIsNone(por_olloniego(None, "renfe", "04110", "2026-12-19", ["15211", "15100"]))
-        # La posición de una sola sección el 16 no permite acreditar el paso completo.
-        self.assertEqual(
-            por_olloniego(original, "renfe", "04060", "2026-12-16", ["15211", "15100"]),
-            original,
-        )
 
     def test_el_padrun_no_suma_dos_veces_la_plataforma_comun(self):
         arc = self.axes["132"]

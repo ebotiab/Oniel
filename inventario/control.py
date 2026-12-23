@@ -16,6 +16,7 @@ import oferta_bidasoa
 import pasillo
 import pasos_sin_parada
 import valladolid_100
+import vias_habituales
 import vilecha
 from accesos import REFERENCES, verify_pair
 from agujas import sin_repetir
@@ -115,6 +116,7 @@ def origin_data(asof, output, downloads=None):
         if FORBIDDEN.intersection(label.upper() for label in p.labels):
             raise ValueError(f"Cercanías entre los servicios esperados {p.key}")
         legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator, p.via)
+        legs = vias_habituales.habituales(axes, p.operator, p.trains, legs)
         if not supported(p):
             legs, reason = (), "desvío fuera del periodo o de los trenes confirmados"
         current = any(d >= asof for d in p.dates)
@@ -558,6 +560,7 @@ def compare(path, asof, output, material, *, local=False):
     reviewed |= alamedilla.reviewed(asof, manifest, expected)
     reviewed |= oferta_bidasoa.reviewed(asof, manifest, expected)
     reviewed |= vilecha.reviewed(asof, expected)
+    reviewed |= vias_habituales.reviewed(axes, expected)
     totals = measure(axes, results, seen, same_ends, held, reviewed)
     table(
         output,

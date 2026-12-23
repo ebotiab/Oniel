@@ -1,4 +1,4 @@
-"""El recorrido común de la R15 y la R16 y los pasos acreditados de L’Hospitalet."""
+"""El desvío de la R15 y la R16 por Vilafranca y su llegada a Sants por la 276."""
 
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -8,6 +8,7 @@ from ejes import read_table
 from horarios import ROOT
 from itinerarios import Rule
 from programa import CASTELLDEFELS, DIVERTED
+from vias_habituales import SANTS
 
 
 def passages(observations, base=ROOT):
@@ -59,7 +60,7 @@ def passages(observations, base=ROOT):
 
 
 def diversion(pattern, axes, rules, confirmed):
-    """El tramo común es seguro aunque la salida final siga sin determinar."""
+    """Los días sin una posición propia en el acceso siguen el uso observado en los demás."""
     if pattern.via != "Vilafranca":
         raise ValueError(pattern.key)
     seq = pattern.sequence
@@ -91,18 +92,15 @@ def diversion(pattern, axes, rules, confirmed):
                     day,
                     station,
                     "240",
-                    "276" if refs else "",
-                    " ".join(sorted(refs)),
+                    "276",
+                    " ".join(sorted(refs)) or SANTS,
                 )
             )
-    # Solo los días respaldados pueden aportar una dirección de recorrido a la 276.
     access = (
         axes["276-sants"].cut("72305", "71801")
         if station == "71600"
         else axes["276-sants"].cut("71801", "72305")
     )
-    if not all(row[5] for row in records):
-        return common, access, records, ()
     k = ("MD", *sorted((seq[0], seq[-1])))
     candidates = [
         Rule(
