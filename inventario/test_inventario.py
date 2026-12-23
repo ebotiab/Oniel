@@ -1213,18 +1213,19 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(paso_burgos("renfe", "MD", normal[:2], "37167"), "")
         self.assertEqual(paso_burgos("sncf", "MD", normal, "37167"), "")
 
-    def test_el_valle_del_jalon_no_da_por_acreditado_el_acceso_del_alvia(self):
+    def test_el_valle_del_jalon_solo_cuenta_para_av_hasta_grisen(self):
         eje = "200-este"
         axis = self.axes[eje]
         checks = reviewed_intervals(self.axes, read_table("revisiones"))
         av = checks[eje, "AV"]
         md = checks[eje, "MD"]
-        self.assertEqual(av, review_parts(axis, "70800:04040"))
+        self.assertEqual(av, review_parts(axis, "A7070:70706,70800:04040"))
         self.assertEqual(md, review_parts(axis, "70101:04040"))
         self.assertEqual(checks["200-centro", "MD"], review_parts(self.axes["200-centro"], "-"))
         self.assertNotIn(("930", "MD"), checks)
         self.assertLess(av, md)
-        self.assertFalse(av & review_parts(axis, "A7070:70800"))
+        self.assertTrue(review_parts(axis, "A7070:70706") <= av)
+        self.assertFalse(av & review_parts(axis, "70706:70800"))
         self.assertTrue(review_parts(axis, "A7070:70800") <= md)
         both = {"eje": eje, "ámbito": "AV+MD", "intervalos": "70800:04040"}
         with self.assertRaisesRegex(ValueError, "duplicada"):

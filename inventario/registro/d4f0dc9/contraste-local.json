@@ -1,0 +1,42 @@
+{
+  "commit_del_mapa": "d4f0dc90a622aab973f9737efe0e36c99b630ea2",
+  "ediciones": {
+    "cp-raiano-2026-12-16": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+    "cp-raiano-2026-12-19": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "cp-raiano-2026-12-22": "78c61ea7d5c67eaa7ea7e164541078df4cc120a214ba008818aadd1b82f433bf",
+    "euskotren-e1-gtfs-2026-12-20": "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225",
+    "euskotren-e1-gtfs-2026-12-22": "8178b0c2378e9b7b75f3649d066b3821b0cf030a4e578d9a16035ef0e9c96ebc",
+    "euskotren-e1-gtfs-2026-12-23": "46892cc2e4ba3d01e21a4a131cb87e2100654c9501131a36dacfc5e3aacbe772",
+    "fgc-rl2-2026-12-16": "d196195a2981dbf8e6fba64b10013b810430630b818b6652f165494252b53f28",
+    "iryo-gtfs-no-oficial-2026-11-18": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570",
+    "ouigo-gtfs-nap-2026-11-12": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638",
+    "ouigo-gtfs-nap-2026-12-22": "5e24e4bfbc1c4b40c8ef7e6f7e71b772481e7966bb526a7ca4e8b124e443de4a",
+    "renfe-gtfs-av-ld-md-2026-12-16": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+    "renfe-gtfs-av-ld-md-2026-12-17": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+    "renfe-gtfs-av-ld-md-2026-12-18": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+    "renfe-gtfs-av-ld-md-2026-12-19": "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08",
+    "renfe-gtfs-av-ld-md-2026-12-22": "a83acae490ceb152d58da573d56558cc31be3d94bcd46dce9c99ab665e2c402e",
+    "renfe-gtfs-av-ld-md-2026-12-23": "85f292039b52c73ec7b92a1f655c80a9ea23ec89ed108a8a90899f319727a6b1",
+    "sncf-horarios-abiertos-2026-12-16": "80e0886fb460c5aa6dfe73a8a7e4e842487469ac10970040abd7af7deb30d676",
+    "sncf-horarios-abiertos-2026-12-17": "3a404f8fcd6f0c249481333d5720bd4ab7f4797ef39163918572ee9f42d9083d",
+    "sncf-horarios-abiertos-2026-12-18": "206ee96aaa81889912d677a2fd2e2288999e57c60cf14006d4d4bf1cf087c1a3",
+    "sncf-horarios-abiertos-2026-12-22": "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636"
+  },
+  "fase": "contraste con la importación aislada",
+  "incidencias": {
+    "varios patrones de referencia": 4
+  },
+  "patrones": {
+    "anterior al corte": 18,
+    "discrepancias": 44,
+    "geografía pendiente": 8,
+    "horario parcial": 21,
+    "pendiente de comprobar en producción": 786,
+    "revisar incidencias": 7,
+    "ámbito por contrastar": 14
+  },
+  "sha256_cobertura": "f71c239d599083272520bc8c9d160c1823285e749600d0aeec45330b6748549c",
+  "sha256_importación": "6ac1dbf5128ca7a78c5cbf1d9e91216f820309ac2e05738c6085c0482904fe2f",
+  "sha256_inventario": "6324f5be3f15a514df572a126a224ec21e927d7c712276253557c29dd5493c3d",
+  "trenes_día": 93319
+}

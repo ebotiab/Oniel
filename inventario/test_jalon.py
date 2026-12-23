@@ -53,7 +53,8 @@ class Cambiador(TestCase):
         for v in seleccion:
             self.assertIn("B4015 052 A7070 200-este 70706 702 81209 700", v["ejes"])
             self.assertNotIn("70800", v["ejes"])
-        self.assertFalse(any(v["eje"] == "702" for v in read_table("correspondencias")))
+        fichas = [v["línea_oniel"] for v in read_table("correspondencias") if v["eje"] == "702"]
+        self.assertEqual(fichas, ["enlace-grisen"])
 
     def test_rechaza_un_salto_una_vuelta_atras_y_una_aguja_fuera_de_la_via(self):
         tramo = LineString(((0, 0), (100, 0)))

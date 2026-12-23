@@ -1,5 +1,23 @@
 # Tiempo de las entregas y alcance de la previsión
 
+## Corte del 23 de diciembre de 2026 a las 18:30 en Madrid
+
+El enlace de Grisén (#310) está publicado y verificado, 28 min 42 s después de abrir la PR. No queda ninguna entrega de datos con trabajo posible sin una fuente nueva. El [contraste nacional](vigencias-20261223/README.md) se ha repetido con esa versión.
+
+Quedan 32,856 km de la referencia en estudio por contrastar.
+
+| Referencia | Metros | Qué falta |
+|---|---:|---|
+| 930, Atocha a San Fernando por Vallecas | 18.300 | Un tren del alcance que use esta alternativa. |
+| 132, Olloniego | 3.912 | Posiciones de más días y sentidos para distinguirla de El Padrún. |
+| 420, Las Maravillas a Bobadilla | 3.310 | Un tren que evite Antequera-Santa Ana. |
+| 130, túnel de Villallana | 2.803 | Posiciones por tren para distinguirlo de la vía junto al río. |
+| 204, directa de la Hoya de Huesca | 2.296 | Un tren que no entre en Huesca. |
+| 454, salida de Majarabique hacia Huelva | 1.163 | El itinerario del 02384 (#311). |
+| 416, Moreda | 1.072 | Un tren que llegue al extremo de la línea. |
+
+También esperan una fuente externa los accesos a Sants (#365), Montijo (#607), Tortosa (#691), Portbou (#396), el 15 de diciembre en Villena (#626), los días de enero sin horario de Euskotren (#375) y la aguja de Grisén (#310). No se puede poner plazo a esas esperas, así que no se da una fecha de cierre nacional. El total de España sigue en estudio en #357.
+
 ## Corte del 23 de diciembre de 2026 a las 16:45 en Madrid
 
 La cola preparada está publicada y verificada. Desde la reanudación se han comprobado en producción trece incidencias en siete entregas, entre las 12:16 y las 16:21. El [contraste nacional](vigencias-20261223/README.md) se ha repetido con esa versión.

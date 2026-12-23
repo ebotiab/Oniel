@@ -6,7 +6,7 @@
     "renfe-72774b435a9211": "#691",
     "renfe-84dee9f0ada195": "#691"
   },
-  "patrones_con_consultas_conformes": 773,
+  "patrones_con_consultas_conformes": 786,
   "solo_histórico": [
     {
       "destino": "71300",
@@ -366,9 +366,9 @@
     }
   ],
   "vigentes": {
-    "AV": 283,
+    "AV": 296,
     "MD": 499,
     "ambas": 40,
-    "total": 742
+    "total": 755
   }
 }

@@ -2,14 +2,16 @@
 
 El [contraste de producción](../3f1faeb/servicios.json) se hizo entre las 16:24 y las 16:31 de Madrid con la versión `3f1faeba863d2fc9b67125b43df8df9400c95231`. Se consultaron 10.040 variantes de viaje en 597 peticiones y ninguna difiere de la importación separada. Los 1.441 recuentos por tramo del 28 de diciembre coinciden.
 
-| | 72ea51f | 3f1faeb |
-|---|---:|---:|
-| Recorridos con trazado completo | 814 | 845 |
-| Sin diferencias en la API | 744 | 773 |
-| Con horario vigente comprobado | 713 | 742 |
-| Kilómetros contrastados | 13.361,152 | 13.374,668 |
+| | 72ea51f | 3f1faeb | d4f0dc9 |
+|---|---:|---:|---:|
+| Recorridos con trazado completo | 814 | 845 | 858 |
+| Sin diferencias en la API | 744 | 773 | 786 |
+| Con horario vigente comprobado | 713 | 742 | 755 |
+| Kilómetros contrastados | 13.361,152 | 13.374,668 | 13.380,514 |
 
-De los 773 terminaron 27 antes del 23 de diciembre y cuatro siguen aplazados por las diferencias de #691. La R16 de #688 sale de los aplazamientos tras su publicación. De los otros 72 con trazado completo, 44 tienen discrepancias, 21 un calendario parcial y siete una incidencia por revisar.
+La última columna corresponde al [contraste repetido](../d4f0dc9/servicios.json) de 18:03 a 18:09, tras publicar el enlace de Grisén. Son 10.147 variantes en 603 peticiones y 1.442 recuentos por tramo, sin diferencias. Los trece recorridos que se añaden figuran en la [revisión 144](../revision-144/README.md).
+
+De los 786 terminaron 27 antes del 23 de diciembre y cuatro siguen aplazados por las diferencias de #691. La R16 de #688 sale de los aplazamientos tras su publicación. De los otros 72 con trazado completo, 44 tienen discrepancias, 21 un calendario parcial y siete una incidencia por revisar.
 
 Los 44 con discrepancias dependen de datos que aún faltan.
 
