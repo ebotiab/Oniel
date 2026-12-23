@@ -50,18 +50,22 @@ async def load_line_model(
     )
     seg_rows = await conn.fetch(
         """
-        SELECT s.id, a.km AS km_from, b.km AS km_to
+        SELECT s.id, least(a.km, b.km) AS km_from, greatest(a.km, b.km) AS km_to,
+               a.seq < b.seq AS same_direction
         FROM lines l JOIN segments s ON s.line_id = l.id OR s.id = ANY(l.shared_segment_ids)
         JOIN line_nodes a ON a.line_id = l.id AND a.node_id = s.from_node_id
         JOIN line_nodes b ON b.line_id = l.id AND b.node_id = s.to_node_id
-        WHERE l.id = $1 ORDER BY a.seq
+        WHERE l.id = $1 ORDER BY least(a.seq, b.seq)
         """,
         line_id,
     )
     nodes = {
         r["id"]: LineNode(r["id"], float(r["km"]), r["lon"], r["lat"], r["name"]) for r in node_rows
     }
-    segments = [LineSegment(r["id"], float(r["km_from"]), float(r["km_to"])) for r in seg_rows]
+    segments = [
+        LineSegment(r["id"], float(r["km_from"]), float(r["km_to"]), r["same_direction"])
+        for r in seg_rows
+    ]
     return nodes, segments
 
 

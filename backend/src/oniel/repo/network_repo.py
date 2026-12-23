@@ -603,7 +603,9 @@ async def fetch_line_detail(
             (
                 s.model_copy(
                     update={
-                        "seq": seq[s.from_node_id],
+                        # La geometría y los extremos se publican siempre en
+                        # el sentido del titular, con la posición de esta ficha.
+                        "seq": min(seq[s.from_node_id], seq[s.to_node_id]),
                         "km_from": km[s.from_node_id],
                         "km_to": km[s.to_node_id],
                     }

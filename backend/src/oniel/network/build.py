@@ -451,9 +451,12 @@ def cut_segments(
                 assert position.lon is not None and position.lat is not None
                 coords[index] = (position.lon, position.lat)
         primary = source_at(line, spec, (a.km + b.km) / 2)
+        # La identidad pertenece a la ficha titular. Las distancias de este
+        # trazado siguen creciendo en el orden local, incluso al volver por él.
+        first, last = (b, a) if b.spec.segment_reversed else (a, b)
         segments.append(
             BuiltSegment(
-                id=f"{b.spec.segment_owner or spec.line.id}:{a.spec.id}:{b.spec.id}",
+                id=f"{b.spec.segment_owner or spec.line.id}:{first.spec.id}:{last.spec.id}",
                 seq=seq,
                 from_node=a,
                 to_node=b,

@@ -46,7 +46,10 @@ LENGTH_TOLERANCE_KM = 3.0
 
 def loaded_line(net: BuiltNetwork) -> LoadedLine:
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat, n.spec.name) for n in net.nodes}
-    segments = [LineSegment(s.id, s.km_from, s.km_to) for s in net.segments]
+    segments = [
+        LineSegment(s.id, s.km_from, s.km_to, not s.to_node.spec.segment_reversed)
+        for s in net.segments
+    ]
     return LoadedLine(net.spec, nodes, segments)
 
 

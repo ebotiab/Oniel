@@ -46,8 +46,10 @@ class NodeSpec(BaseModel):
     shared: bool = False
     #: Ajuste cartográfico al eje publicado de otra vía de la misma estación.
     anchor_geometry: bool = False
-    #: Línea propietaria del tramo que llega desde el nodo anterior, en el mismo sentido.
+    #: Línea propietaria del tramo que llega desde el nodo anterior.
     segment_owner: str | None = None
+    #: La ficha titular recorre el tramo desde este nodo hasta el anterior.
+    segment_reversed: bool = False
     source_id: str | None = None
     position: Position
     reference_pk_km: float | None = None
@@ -558,6 +560,8 @@ class NetworkSpec(BaseModel):
         if len(ids) != len(self.nodes):
             raise ValueError("ids de nodo repetidos")
         for i, node in enumerate(self.nodes):
+            if node.segment_reversed and not node.segment_owner:
+                raise ValueError(f"{node.id}: solo se puede invertir un tramo compartido")
             if node.segment_owner is not None and (
                 i == 0
                 or node.segment_owner == self.line.id

@@ -235,9 +235,9 @@ def bypasses_of(line: LoadedLine, others: Sequence[LoadedLine]) -> list[Bypass]:
         km_from, km_to = sorted((line.nodes[first.id].km, line.nodes[last.id].km))
         pieces = sorted(
             (
-                BypassPiece(s.id, s.km_from - first.km, s.km_to - first.km, True)
+                BypassPiece(s.id, s.km_from - first.km, s.km_to - first.km, s.same_direction)
                 if same
-                else BypassPiece(s.id, last.km - s.km_to, last.km - s.km_from, False)
+                else BypassPiece(s.id, last.km - s.km_to, last.km - s.km_from, not s.same_direction)
                 for s in other.segments
             ),
             key=lambda p: p.km_from,
