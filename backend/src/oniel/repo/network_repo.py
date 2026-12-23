@@ -159,7 +159,11 @@ async def fetch_lines(conn: asyncpg.Connection) -> list[LineSummary]:
 async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
     rows = await conn.fetch(
         """
-        SELECT l.*, o.id AS op_id, o.name AS op_name, o.role AS op_role,
+        SELECT l.id, l.name, l.short_name, l.sort_order, l.zone_id, l.mode,
+               l.gauge_mm, l.electrification, l.max_speed_kmh, l.opened_on,
+               l.length_km, l.reference_length_km, l.status, l.description,
+               l.source_id, l.bypass_of, l.link_of, l.link_towards, l.link_reversal_at,
+               l.shared_segment_ids, o.id AS op_id, o.name AS op_name, o.role AS op_role,
                z.name AS zone_name, z.sort_order AS zone_order, z.cities AS zone_cities,
                (SELECT count(*) FROM line_nodes ln WHERE ln.line_id = l.id) AS node_count,
                l.id IN (SELECT d.itinerary_line_id FROM service_dates d
@@ -749,16 +753,20 @@ async def _build_coverage(conn: asyncpg.Connection) -> CoverageOut:
         "SELECT count(DISTINCT train_number) FROM services WHERE dataset_id = ANY($1::text[])",
         [d.id for d in active],
     )
+    # La longitud de cada línea incluye los tramos que toma de otra. Descontamos
+    # cada uso compartido sin traer a la API las coordenadas de toda la red.
+    shared = await conn.fetch(
+        """
+        SELECT s.length_km
+        FROM lines l JOIN segments s ON s.id = ANY(l.shared_segment_ids)
+        JOIN lines owner ON owner.id = s.line_id
+        ORDER BY owner.sort_order, s.line_id, s.seq
+        """
+    )
     return CoverageOut(
         lines=lines,
         total_length_km=round(
-            sum(line.length_km for line in lines)
-            - sum(
-                segment.length_km
-                for segment, _ in await fetch_segments(conn)
-                for line in lines
-                if segment.id in line.shared_segment_ids
-            ),
+            sum(line.length_km for line in lines) - sum(float(r["length_km"]) for r in shared),
             1,
         ),
         station_count=station_count,
