@@ -58,6 +58,7 @@ def build(archive, entries):
                     (ENTRONCAMENTO, "Entroncamento"),
                     (BORDER, "Elvas - Fronteira"),
                 ]
+                if s != BORDER or any(e["paso_frontera_pt"] for e in entries)
             ],
         ],
         "routes": [

@@ -29,8 +29,11 @@ FROM_BORDER = "24-94_57604-94_34009"
 ROUTES = {TOWARDS_BADAJOZ, TOWARDS_ENTRONCAMENTO, TO_BORDER, FROM_BORDER}
 
 
-def facts(base=ROOT):
-    with (base / "criterios/raiano.tsv").open(encoding="utf-8") as f:
+def facts(base=ROOT, *, edition=None):
+    if edition not in (None, "20261219"):
+        raise ValueError("Edición de CP desconocida")
+    name = "raiano.tsv" if edition is None else f"raiano-{edition}.tsv"
+    with (base / "criterios" / name).open(encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
@@ -90,7 +93,14 @@ def feed_check(archive, entries, wanted):
             for x in rows(z, "routes")
             if BADAJOZ in x["route_id"] or BORDER in x["route_id"]
         }
-        if set(routes) != ROUTES or any(
+        # Hasta el 21 de diciembre, dos números terminaban en Elvas - Fronteira.
+        expected_routes = {
+            (FROM_BORDER if item["sentido"] == "a Elvas" else TO_BORDER)
+            if item["paso_frontera_pt"]
+            else (TOWARDS_ENTRONCAMENTO if item["sentido"] == "a Elvas" else TOWARDS_BADAJOZ)
+            for item in entries
+        }
+        if set(routes) != expected_routes or any(
             (r["route_short_name"], r["route_type"]) != ("R", "2") for r in routes.values()
         ):
             raise ValueError("Han cambiado las rutas de Badajoz")

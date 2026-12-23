@@ -149,12 +149,12 @@
     "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo."
   },
   "cp": {
-    "selección": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "selección": "78c61ea7d5c67eaa7ea7e164541078df4cc120a214ba008818aadd1b82f433bf",
     "autor": "Comboios de Portugal",
-    "uso": "Calendarios de los cuatro regionales Raiano. El 481 y el 482 incluyen un paso por la frontera y carecen de fecha el 25 de diciembre de 2026. El cuadro general de CP no detalla esa excepción.",
+    "uso": "Calendario, excepciones y horas del Regional Raiano en Elvas. La edición del 22 de diciembre ya no incluye el paso de frontera.",
     "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
-    "consulta": "2026-12-19T04:10:06+01:00",
-    "sha256": "2c24f8bc4c6098898e881a15877cfb911e9925e05372a3a306756a27e502bdaf",
+    "consulta": "2026-12-22T12:30:08+01:00",
+    "sha256": "97e8f9c4cbbff982488aec315e67260de8832e6707ae05f883f30a3ef4332fbe",
     "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
     "ficha": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176"
   },
@@ -162,7 +162,7 @@
     "autor": "Comboios de Portugal",
     "uso": "Linha do Leste, vigente desde el 13/12/2026. Acredita la estación española.",
     "origen": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
-    "consulta": "2026-12-19T04:11:29+01:00",
+    "consulta": "2026-12-22T12:58:36+01:00",
     "sha256": "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },
@@ -13026,6 +13026,16 @@
     "consulta": "2026-12-21T03:58:32+01:00",
     "sha256": "1391fadfc7d046fd5191cafe4ad8fc5b67037e4410a7955705eca16f633f09fb",
     "archivo": "originales/osm-acceso-alacant-16801769_2026-12-21.json.gz"
+  },
+  "cp-20261219": {
+    "selección": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "autor": "Comboios de Portugal",
+    "uso": "Calendarios de los cuatro regionales Raiano. El 481 y el 482 incluyen un paso por la frontera y carecen de fecha el 25 de diciembre de 2026. El cuadro general de CP no detalla esa excepción.",
+    "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
+    "consulta": "2026-12-19T04:10:06+01:00",
+    "sha256": "2c24f8bc4c6098898e881a15877cfb911e9925e05372a3a306756a27e502bdaf",
+    "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
+    "ficha": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176"
   },
   "ouigo-20261112": {
     "archivo": "../backend/data/raw/ouigo/gtfs_ouigo_2026-11-12.zip",

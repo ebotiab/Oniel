@@ -416,14 +416,20 @@ def declared(coverage):
         # El GTFS portugués no trae Badajoz. Las huellas identifican los extractos
         # hechos con el cuadro español. No confundirlos con el ZIP de partida.
         refs = json.loads((ROOT / "fuentes.json").read_text())
+        current = refs["cp"]["consulta"][:10]
         if (
-            cp["retrieved_on"] != "2026-12-19"
-            or cp["valid_from"] != "2026-12-19"
-            or cp["id"] != "cp-raiano-2026-12-19"
+            cp["retrieved_on"] != current
+            or cp["valid_from"] != current
+            or cp["id"] != f"cp-raiano-{current}"
             or cp["sha256"] != refs["cp"]["selección"]
         ):
             raise ValueError("Revisar el relevo de CP en Badajoz")
-        result["cp-raiano-2026-12-16"] = refs["cp-20261216"]["selección"]
+        for key, entry in refs.items():
+            if key.startswith("cp-") and len(key) == 11 and key[-8:].isdigit():
+                day = date.fromisoformat(key[-8:]).isoformat()
+                if day >= current:
+                    raise ValueError("Fecha de relevo incorrecta para CP")
+                result[f"cp-raiano-{day}"] = entry["selección"]
     sncf = editions.get("sncf-horarios-abiertos")
     if sncf and sncf["retrieved_on"] > "2026-12-16":
         # Los dos recortes de cada original de SNCF son independientes.
@@ -583,14 +589,17 @@ def load_services(path, latest):
 
 # Se contrasta la 132 en sus dos secciones por número, sentido y fecha.
 # Las otras consultas no demuestran el uso sistemático de una de las vías.
-OLLONIEGO = frozenset(
-    {
-        ("04060", "2026-12-18"),
-        ("04170", "2026-12-18"),
-        ("04110", "2026-12-19"),
-        ("04140", "2026-12-20"),
-    }
-)
+OLLONIEGO = {
+    ("04060", "2026-12-15"): "15100",
+    ("04110", "2026-12-16"): "15100",
+    ("04140", "2026-12-16"): "15203",
+    ("04060", "2026-12-17"): "15100",
+    ("04060", "2026-12-18"): "15100",
+    ("04170", "2026-12-18"): "15122",
+    ("04110", "2026-12-19"): "15100",
+    ("04140", "2026-12-20"): "15203",
+    ("04170", "2026-12-20"): "15122",
+}
 
 
 def por_olloniego(segments, operator, number, day, calls):
@@ -603,7 +612,7 @@ def por_olloniego(segments, operator, number, day, calls):
         or "15211" not in calls
     ):
         return segments
-    dest = {"04060": "15100", "04170": "15122", "04110": "15100", "04140": "15203"}[number]
+    dest = OLLONIEGO[number, day]
     start = calls.index("15211")
     if len(calls) <= start + 1 or calls[start + 1] != dest:
         return segments

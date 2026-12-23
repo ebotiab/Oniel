@@ -948,3 +948,23 @@ El [cotejo con el 22](registro/renfe-20261223/) separa las 210 altas de planes a
 El [contraste de los regionales de Catalunya](registro/regionales-20261223/) abarca del 23 de diciembre al 21 de enero. El inventario conserva hasta el 22 la edición anterior. Se comprueban 50 salidas de la R11 en el periodo de Navidad, incluidas las cuatro de Nochebuena ya confirmadas en el horario regional. Queda abierta la diferencia del 15738 entre el cuadro y el fichero del 23. Se aplican las exclusiones del 25 del cuadro de la Generalitat.
 
 La R13 añade 90 circulaciones entre Lleida y Les Borges Blanques en nueve días. Se mantiene la incertidumbre de las fechas que carecen de oferta y los transbordos por carretera se excluyen del recuento ferroviario. Los siete fragmentos del 30505 de la R15 se cotejan con el 17505. La R16 incorpora 20 segundas visitas a L’Aldea entre el 17 y el 21 de enero. La edición regional ya excluye las dos salidas suprimidas por el cuadro de la R16.
+
+## Villallana y Olloniego por fecha de servicio
+
+Las [observaciones de Renfe](registro/asturias-20261222/) permiten distinguir 38 pasos. De los 20 adicionales, 15 corresponden a la línea del río y cinco a la de Olloniego. El 19 y el 20, el 37190 comparte con el 04190 la vía del río. Las dos ofertas se conservan y el tren cuenta una vez en cada sección física. Los puntos incompatibles entre sí permanecen en la relación de discrepancias.
+
+## Variantes de Asturias los días 21 y 22 de diciembre
+
+El [contraste de las posiciones archivadas de Renfe](registro/ramales-20261223/) documenta otros 16 pasos. El 21 se ven cinco por Villallana y tres por Olloniego. El 22 se ven seis y dos, respectivamente. Algunos trenes usan ambos ramales. Las plazas del 37190 en el 04190 no suman otro tren. La evidencia es individual para cada fecha y cada paso.
+
+## Observaciones de Conxo desde el 20 de diciembre de 2026
+
+Los [archivos de posiciones](registro/conxo-20261222/) permiten cotejar los dos lados de la bifurcación y el paso por la 842. El 22 se comprueban los dos sentidos con las posiciones del [04515 hacia Vigo](registro/conxo-20261222/directo/) y del [04384 hacia Ourense](registro/conxo-20261222/vuelta/). La excepción de calendario del 20 retira ese tren de la relación de viajes esperados. Una fecha sin posición observada no se interpreta como una supresión.
+
+## Regional Raiano del 22 de diciembre de 2026
+
+El [contraste de CP](registro/cp-20261222/) conserva las horas de las paradas comerciales en Elvas y Badajoz. Las 708 diferencias entre las 1.454 combinaciones de tren y día afectan a la referencia de la frontera. Se conserva la hora publicada en las fechas del 19 al 21. Desde el 22, el paso del 481 y el 482 por el límite se identifica como estimado. El 25 no se acredita un horario para estos dos números. El [corte histórico](criterios/raiano-20261219.tsv) se conserva aparte del [vigente](criterios/raiano.tsv).
+
+## Fin de los desvíos de Castelldefels
+
+El [contraste de los regionales del 22 de diciembre](registro/castelldefels-348/) confirma seis pasos por ambos lados de Castelldefels. Cinco trenes iban hacia Barcelona Estació de França y uno hacia Reus. Las observaciones del 15011 solo prueban el paso al sur de Castelldefels. Esta comprobación fecha la reanudación tras el plan del 15 al 21 de diciembre. Los itinerarios de esos siete días se revisan aparte en [#365](https://github.com/ebotiab/Oniel/issues/365).

@@ -653,6 +653,11 @@ class Infraestructura(unittest.TestCase):
         original = {"leon-oviedo-gijon:padrun-sur:padrun-norte", "otro"}
         esperado = {"variante-olloniego:padrun-sur:padrun-norte", "otro"}
         for n, d, fin in [
+            ("04060", 15, "15100"),
+            ("04110", 16, "15100"),
+            ("04140", 16, "15203"),
+            ("04060", 17, "15100"),
+            ("04170", 20, "15122"),
             ("04060", 18, "15100"),
             ("04170", 18, "15122"),
             ("04110", 19, "15100"),
@@ -669,6 +674,11 @@ class Infraestructura(unittest.TestCase):
             ]:
                 self.assertEqual(por_olloniego(original, op, num, fecha, seq), original)
         self.assertIsNone(por_olloniego(None, "renfe", "04110", "2026-12-19", ["15211", "15100"]))
+        # La posición de una sola sección el 16 no permite acreditar el paso completo.
+        self.assertEqual(
+            por_olloniego(original, "renfe", "04060", "2026-12-16", ["15211", "15100"]),
+            original,
+        )
 
     def test_el_padrun_no_suma_dos_veces_la_plataforma_comun(self):
         arc = self.axes["132"]

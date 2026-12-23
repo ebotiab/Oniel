@@ -418,13 +418,17 @@ class Contraste(unittest.TestCase):
 
     def test_relevo_del_raiano_no_suplanta_la_seleccion_del_dia_16(self):
         item = {
-            "id": "cp-raiano-2026-12-19",
+            "id": "cp-raiano-2026-12-22",
             "source_id": "cp-raiano",
-            "retrieved_on": "2026-12-19",
-            "valid_from": "2026-12-19",
-            "sha256": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+            "retrieved_on": "2026-12-22",
+            "valid_from": "2026-12-22",
+            "sha256": "78c61ea7d5c67eaa7ea7e164541078df4cc120a214ba008818aadd1b82f433bf",
         }
         known = declared({"datasets": [item]})
+        self.assertEqual(
+            known["cp-raiano-2026-12-19"],
+            "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+        )
         self.assertEqual(
             known["cp-raiano-2026-12-16"],
             "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",

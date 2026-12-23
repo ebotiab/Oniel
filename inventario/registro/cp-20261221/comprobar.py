@@ -39,7 +39,7 @@ def huella(datos):
 def verificar_oferta(gtfs, cuadro):
     if huella(gtfs.read_bytes()) != HUELLA_CP or huella(cuadro.read_bytes()) != HUELLA_CUADRO:
         raise ValueError("La edición del GTFS o del cuadro cambió. Se necesita un nuevo cotejo.")
-    fichas = raiano.facts()
+    fichas = raiano.facts(edition="20261219")
     patrones = raiano.expected(fichas)
     raiano.feed_check(gtfs, fichas, patrones)
     raiano.check_board(cuadro, fichas)

@@ -49,6 +49,15 @@ class RegionalRaiano(unittest.TestCase):
         stops.append(("otra", 3, 3, False, True))
         self.assertEqual(public_calls(stops), stops)
 
+    def test_se_retira_solo_el_punto_horario_en_la_edicion_del_22(self):
+        before = facts(edition="20261219")
+        current = facts()
+        self.assertEqual(expected(before), expected(current))
+        self.assertEqual({e["tren"] for e in before if e["paso_frontera_pt"]}, {"481", "482"})
+        self.assertFalse(any(e["paso_frontera_pt"] for e in current))
+        with self.assertRaises(ValueError):
+            facts(edition="20261220")
+
     def test_falla_ante_uso_de_hora_portuguesa_en_badajoz(self):
         rows = facts()
         rows[0]["badajoz_es"] = "11:55:00"
@@ -86,7 +95,9 @@ class RegionalRaiano(unittest.TestCase):
                 f"ida,{ELVAS},11:39:00,11:40:00,0,0\n"
                 f"vuelta,{ELVAS},13:24:30,13:25:30,0,0\n",
             )
-        subset = build(archive, [f for f in facts() if f["tren"] in {"481", "482"}])
+        subset = build(
+            archive, [f for f in facts(edition="20261219") if f["tren"] in {"481", "482"}]
+        )
         self.assertEqual(
             [s[0] for s in subset["stops"][1:]], ["37606", ELVAS, ENTRONCAMENTO, BORDER]
         )
