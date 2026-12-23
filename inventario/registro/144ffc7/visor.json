@@ -1,0 +1,137 @@
+{
+  "commit": "144ffc72592e81f27975fbe59d4b2d2f2935d919",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T00:57:20+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-22T23:57:35.072Z",
+    "fin": "2026-12-22T23:58:25.923Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 670,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/merida-zafra-los-rosales",
+        "identificador": "esquema",
+        "t": 2456,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/zafra",
+        "identificador": "detalle-nodo",
+        "t": 2352,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "detalle-tramo",
+        "t": 2643,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "detalle-tramo",
+        "t": 1683,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/merida/los-rosales",
+        "identificador": "recorrido",
+        "t": 1968,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/los-rosales/merida",
+        "identificador": "recorrido",
+        "t": 2602,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 74
+  },
+  "movil": {
+    "inicio": "2026-12-22T23:58:26.039Z",
+    "fin": "2026-12-22T23:59:10.492Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1251,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/merida-zafra-los-rosales",
+        "identificador": "esquema",
+        "t": 2837,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/zafra",
+        "identificador": "detalle-nodo",
+        "t": 5812,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "detalle-tramo",
+        "t": 2248,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "detalle-tramo",
+        "t": 1214,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/merida/los-rosales",
+        "identificador": "recorrido",
+        "t": 873,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/los-rosales/merida",
+        "identificador": "recorrido",
+        "t": 1491,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 44
+  }
+}

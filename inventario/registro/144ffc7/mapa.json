@@ -1,0 +1,32 @@
+{
+  "commit": "144ffc72592e81f27975fbe59d4b2d2f2935d919",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Verificar los extremos del regional de Madrid en Zafra En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/merida-zafra-los-rosales",
+      "comprobado": "2026-12-22T23:58:00.648Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        11705,
+        12248,
+        12787
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/merida-zafra-los-rosales",
+      "comprobado": "2026-12-22T23:58:20.055Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17182,
+        18171,
+        19104
+      ],
+      "errores": 0
+    }
+  ]
+}
