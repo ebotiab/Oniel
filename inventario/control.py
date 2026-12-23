@@ -13,6 +13,7 @@ import alamedilla
 import aldea
 import navarra_710 as na
 import pasillo
+import pasos_sin_parada
 import valladolid_100
 from accesos import REFERENCES, verify_pair
 from agujas import sin_repetir
@@ -32,7 +33,7 @@ from horarios import ROOT
 from itinerarios import itinerary, read_rules
 from posiciones import positions, supported
 from programa import INITIAL_DATE, dates_as_ranges, patterns
-from red import ALIASES, TO_GRID, Network, checked_path
+from red import ALIASES, TO_GRID, Network, checked_path, features
 from vilafranca import diversion, passages
 
 CATEGORIES = ("AV", "MD", "total")
@@ -648,6 +649,23 @@ def compare(path, asof, output, material, *, local=False):
         return " ".join(sorted(stations.get(code, ())))
 
     suspended = without_rail(asof, read_table("suspensiones"), read_table("paradas-suspendidas"))
+    secciones = {s.part.section.key for eje in axes.values() for s in eje.steps}
+    referencias = pasos_sin_parada.pasos(
+        features(records, "dependencias", "COD_DEPEND"),
+        secciones,
+        stations,
+        segments,
+        ids,
+        calls,
+        suspended,
+    )
+    recorridos = {
+        tramo
+        for ficha in expected.values()
+        for trayecto in (ficha, *ficha.get("movimientos", ()))
+        for tramo, _ in trayecto["tramos"]
+    }
+    acceso = pasos_sin_parada.acceso_guillarei(g.sections, axes, segments, ids, recorridos)
     for code in sorted(calls | stations.keys()):
         if not station(code):
             mismatches.append(
@@ -661,10 +679,28 @@ def compare(path, asof, output, material, *, local=False):
                     station(code) + " · " + suspended[code],
                 )
             )
+        elif code in referencias:
+            ficha_paso = referencias[code]
+            mismatches.append(
+                (
+                    "punto de paso sin parada comercial",
+                    code,
+                    f"{ficha_paso.nodo} · {ficha_paso.tramo} · {ficha_paso.motivo}",
+                )
+            )
         elif code not in calls:
             mismatches.append(("parada del visor sin patrón esperado", code, station(code)))
     for k in sorted(segments.keys() - ids):
-        mismatches.append(("tramo publicado sin correspondencia revisada", k, ""))
+        if acceso and k == pasos_sin_parada.ACCESO:
+            mismatches.append(
+                (
+                    "acceso conservado fuera del itinerario del Celta",
+                    k,
+                    "068140010 · 858 m entre 22200 y A2240. El Celta utiliza la 816.",
+                )
+            )
+        else:
+            mismatches.append(("tramo publicado sin correspondencia revisada", k, ""))
     for source in coverage.get("datasets", []) + coverage.get("unavailable_datasets", []):
         if date.fromisoformat(source["valid_to"]) < asof:
             mismatches.append(
