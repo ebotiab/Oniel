@@ -1,0 +1,18 @@
+{
+  "soria": {
+    "autor": "Renfe",
+    "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-soria-madrid",
+    "consulta": "2026-12-23T01:46:31+01:00",
+    "sha256": "3f14bf3667d121d66332762feb9e6a7096b008c9e5f717869795c9b2d5ca689e",
+    "situación": "El servicio entre Soria y Madrid se presta por carretera durante las obras.",
+    "uso": "Referencia y comprobación de hechos, sin redistribución del aviso."
+  },
+  "jalon": {
+    "autor": "Renfe",
+    "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-zaragoza-guadalajara",
+    "consulta": "2026-12-23T01:46:31+01:00",
+    "sha256": "99f9275807c6d854b5c22d7449e25b2014764e0f9de7a4616607e79521494a34",
+    "situación": "El plan prevé carretera entre Zaragoza y Guadalajara y Cercanías de Guadalajara a Madrid.",
+    "uso": "Referencia y comprobación de hechos, sin redistribución del aviso."
+  }
+}

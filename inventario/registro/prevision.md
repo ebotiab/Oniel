@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 01:39 en Madrid
+## Corte del 23 de diciembre de 2026 a las 01:52 en Madrid
 
-Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 11 a 58 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 12 a 60 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Hora de cierre de cada entrega
 
@@ -47,7 +47,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 703–3.423 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
+En total son 745–3.542 minutos. Este intervalo combina la tabla con la cola de entregas individuales según los dos escenarios anteriores.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -922,3 +922,7 @@ Van 163 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 Desde las 02:54:40 hasta el [último control en producción](be4b84f/) a las 01:39:50 transcurrieron 2805 min 10 s. Desde el último control de la entrega anterior a las 01:03:46 transcurrieron 36 min 04 s. La [PR #762](https://github.com/ebotiab/Oniel/pull/762) se abrió a las 01:08:48 y se fusionó a las 01:21:07. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51205014858) y la fusión llevaron 12 min 19 s. El despliegue y su verificación ocuparon 18 min 43 s.Se comprueban los recorridos de los servicios con discrepancias de horario o de trazado.
 
 Van 164 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 26 s en 149 ciclos de servidor. Entre entregas de datos hubo 132 intervalos con una mediana de 42 min 56 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 15 entregas separadas. Sus turnos ocuparían entre 630 y 1785 minutos dentro de la estimación. El 00530 y el 00533 circulan en ambos sentidos en las fechas publicadas. El contraste de posición se limita a las circulaciones observadas. El Intercity de Barcelona llega a Irún por Donostia, Pasaia y Lezo-Rentería. Los registros de circulación acreditan el recorrido ferroviario en ambos sentidos.
+
+### Edición de Renfe del día 23
+
+El [nuevo horario](renfe-20261223) exige comprobar por separado el relevo de la edición del 22. Con [#765](https://github.com/ebotiab/Oniel/issues/765) quedan 16 entregas identificadas. Los intervalos entre las últimas 20 entregas sitúan la cola entre 672 y 1.904 minutos. La muestra aún no cambia. El intervalo total incluye las comprobaciones del inventario y los demás trabajos pendientes.
