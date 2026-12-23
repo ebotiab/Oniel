@@ -1,0 +1,15 @@
+{
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-22",
+  "selección": "Filas completas de renfe_ld del 15032, 17050, 17056, 18093 y 18096 en el orden de cada original, con una sola cabecera.",
+  "sha256_csv": "ab7e4e234c7c01dcc044cecbc123aca859a032d5239cdb80c3367f3815fce1b6",
+  "días": {
+    "2026-12-21": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-21.csv.gz",
+      "sha256_gz": "f86645ecbd011b46fadcd7b3d79ec1f872e44db050200f3fbe624c1e58c1e7ef",
+      "sha256_filas": "09077b1279ef4c68cd11b3bddcd814a290f1b7b3a5570d7dacfd7b3c9d89f453",
+      "filas": 3337
+    }
+  }
+}

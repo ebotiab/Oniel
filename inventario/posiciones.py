@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from shapely import Point, STRtree
 
+import hospitalet
 from horarios import ROOT
 from programa import PAT_DAYS, TRANSFER
 from red import TO_GRID, checked_path
@@ -93,6 +94,8 @@ def positions(model, base=ROOT):
             point = Point(*TO_GRID(train[2] / 100_000, train[1] / 100_000))
             row = (meta["consulta"], stamp.isoformat(), key, train[0])
             yield locate(point, row, "posición archivada", sections, tree)
+
+    yield from hospitalet.observaciones(base, sections, tree)
 
 
 def locate(point, row, state, sections, tree):

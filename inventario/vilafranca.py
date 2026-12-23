@@ -3,6 +3,7 @@
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
+import hospitalet
 from ejes import read_table
 from horarios import ROOT
 from itinerarios import Rule
@@ -29,6 +30,12 @@ def passages(observations, base=ROOT):
         if len(evidence) != 1:
             raise ValueError(f"Acceso sin localizar o ambiguo {spec}")
         row = evidence[0]
+        if source.startswith(hospitalet.PREFIJO) and (
+            station != ("71801" if (train, day) == hospitalet.DESDE_SANTS else "71600")
+            or row[4] != hospitalet.ESTADO
+            or (train, day) not in hospitalet.SALIDAS
+        ):
+            raise ValueError(f"El archivo solo acredita el sentido y la salida comprobados {spec}")
         # En directo se conserva la hora de consulta de Madrid. Para la copia
         # archivada se usa la marca temporal de la posición, no la de descarga.
         stamp = datetime.fromisoformat(row[1] if row[4] == "posición archivada" else row[0])
@@ -43,6 +50,11 @@ def passages(observations, base=ROOT):
         if source in accepted[k]:
             raise ValueError(f"Observación repetida {spec}")
         accepted[k].add(source)
+    for (number, day), (_, cantidad) in hospitalet.SALIDAS.items():
+        origen = "71801" if (number, day) == hospitalet.DESDE_SANTS else "71600"
+        source_ids = accepted.get((number, day, origen), set())
+        if len([s for s in source_ids if s.startswith(hospitalet.PREFIJO)]) != cantidad:
+            raise ValueError(f"Serie incompleta de {number} del {day}")
     return dict(accepted)
 
 

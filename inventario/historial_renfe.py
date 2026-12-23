@@ -5,7 +5,7 @@ import gzip
 import hashlib
 import io
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,7 +16,7 @@ CABECERA = b"received_at,reported_at,train_id,source,trip_id,lat,lon,status,stop
 
 
 def seleccion(numeros):
-    primero, segundo = numeros
+    primero, segundo = ", ".join(numeros[:-1]), numeros[-1]
     return f"Filas completas de renfe_ld del {primero} y {segundo} en el orden de cada original, con una sola cabecera."
 
 
@@ -59,7 +59,7 @@ def extraer(ruta: Path, destino: Path, nombre, numeros, dias, consulta):
     (destino / "fuentes.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n")
 
 
-def leer(directorio, nombre, numeros, dias):
+def leer(directorio, nombre, numeros, dias, *, dias_utc=False):
     registro = json.loads((directorio / "fuentes.json").read_bytes())
     datos = gzip.decompress((directorio / nombre).read_bytes())
     if (
@@ -90,7 +90,11 @@ def leer(directorio, nombre, numeros, dias):
             or fila["source"] != "renfe_ld"
             or fila["train_id"] != "renfe_ld:" + fila["trip_id"]
         ):
-            raise ValueError("La posición no corresponde a uno de los dos trenes")
+            raise ValueError("La posición no corresponde a los trenes seleccionados")
         instante = datetime.fromtimestamp(int(fila["received_at"]), ZONA)
-        if instante.date() in dias:
+        # Los CSV diarios se agrupan por fecha UTC. El día del tren se
+        # determina después en hora local y puede ser el anterior al del paso.
+        if dias_utc and instante.astimezone(UTC).date() not in dias:
+            raise ValueError("Fecha distinta a la del archivo diario de Valfiguer")
+        if dias_utc or instante.date() in dias:
             yield instante, numero, fila

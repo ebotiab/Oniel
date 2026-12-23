@@ -11,6 +11,7 @@ from pathlib import Path
 
 from shapely import Point
 
+import hospitalet
 from cotejo import calders_platform
 from datos_prueba import horarios_de_prueba
 from ejes import corridors, read_table
@@ -72,7 +73,7 @@ class Vilafranca(unittest.TestCase):
                 days[day, station] += 1
                 (approved if sources else pending).add((train, day))
         self.assertEqual(days, {(d, s): 4 for d in CASTELLDEFELS for s in ("71600", "71801")})
-        self.assertEqual((len(approved), len(pending)), (18, 38))
+        self.assertEqual((len(approved), len(pending)), (27, 29))
         self.assertTrue(approved.isdisjoint(pending))
         self.assertEqual(approved | pending, {(n, d) for n in DIVERTED for d in CASTELLDEFELS})
         self.assertIn(("18096", date(2026, 12, 16)), approved)
@@ -81,11 +82,18 @@ class Vilafranca(unittest.TestCase):
             self.assertIn((numero, date(2026, 12, 17)), approved)
         for numero in ("15032", "17050", "17056", "18096"):
             self.assertIn((numero, date(2026, 12, 18)), approved)
-            self.assertIn((numero, date(2026, 12, 19)), approved if numero == "15032" else pending)
+            self.assertIn((numero, date(2026, 12, 19)), approved)
         for numero in ("17501", "18093"):
             self.assertIn((numero, date(2026, 12, 18)), pending)
-        self.assertEqual(len(full), 1)
-        self.assertEqual(full[0].dates, {date(2026, 12, 15)})
+        self.assertEqual(len(full), 3)
+        self.assertEqual(
+            {(tuple(p.trains), frozenset(p.dates)) for p in full},
+            {
+                (("18096",), frozenset({date(2026, 12, 15)})),
+                (("18096",), frozenset(CASTELLDEFELS) - {date(2026, 12, 15)}),
+                (("17050",), frozenset(CASTELLDEFELS)),
+            },
+        )
 
     def test_sentido_de_los_pasos_del_19_y_20_por_la_276(self):
         fuentes = json.loads((ROOT / "fuentes.json").read_text())
@@ -144,6 +152,75 @@ class Vilafranca(unittest.TestCase):
                 (numero, date(2026, 12, dia), "71600" if salida_de_sants else "71801"),
                 self.confirmed,
             )
+
+    def test_ocho_entradas_y_una_salida_con_las_dos_consultas_del_archivo(self):
+        fuentes = set()
+        for (numero, dia), (viaje, cantidad) in hospitalet.SALIDAS.items():
+            salida = numero == "18093" and dia == date(2026, 12, 21)
+            origen, otro = ("71801", "71600") if salida else ("71600", "71801")
+            claves = self.confirmed[numero, dia, origen]
+            self.assertEqual(len(claves), cantidad)
+            self.assertNotIn((numero, dia, otro), self.confirmed)
+            filas = [r for r in self.observations if r[2] in claves]
+            self.assertEqual({r[3] for r in filas}, {viaje})
+            self.assertEqual({r[5] for r in filas}, {"022760200"})
+            self.assertTrue(all(r[6] < 1 and not r[7] for r in filas))
+            self.assertEqual(
+                {datetime.fromisoformat(r[0]).day for r in filas}, {dia.day + (numero == "18096")}
+            )
+            fuentes.update(claves)
+        self.assertEqual(len(fuentes), 69)
+        self.assertEqual(len(hospitalet.SALIDAS), 9)
+        self.assertEqual(
+            sum(r[0].startswith("2026-12-22") for r in self.observations if r[2] in fuentes), 5
+        )
+        self.assertEqual(fuentes, {r[2] for r in self.observations if r[4] == hospitalet.ESTADO})
+        self.assertNotIn(("15032", date(2026, 12, 17), "71600"), self.confirmed)
+        self.assertIn(("17056", date(2026, 12, 21), "71600"), self.confirmed)
+        self.assertNotIn(("17056", date(2026, 12, 22), "71600"), self.confirmed)
+
+    def test_no_cambia_de_dia_ni_de_viaje_en_el_archivo(self):
+        noche = datetime.fromisoformat("2026-12-20T00:10:29+01:00")
+        fila = {"trip_id": "1809612026-12-18"}
+        self.assertEqual(
+            hospitalet.identificar(noche, "18096", fila), ("18096", date(2026, 12, 19))
+        )
+        self.assertIsNone(hospitalet.identificar(noche + timedelta(days=1), "18096", fila))
+        with self.assertRaises(ValueError):
+            hospitalet.identificar(noche, "18096", {"trip_id": "1809612026-12-20"})
+
+        origen = datetime.fromisoformat("2026-12-22T00:00:01+01:00")
+        nuevo = origen + timedelta(seconds=15)
+        antes = {"trip_id": "1809612026-12-20"}
+        despues = {"trip_id": "1809612026-12-22"}
+        for hora, serie, otra in [(origen, antes, despues), (nuevo, despues, antes)]:
+            self.assertEqual(
+                hospitalet.identificar(hora, "18096", serie), ("18096", date(2026, 12, 21))
+            )
+            with self.assertRaisesRegex(ValueError, "Otra edición"):
+                hospitalet.identificar(hora, "18096", otra)
+
+    def test_falta_una_posicion_o_cambia_el_sentido(self):
+        a = datetime.fromisoformat("2026-12-16T13:44:52+01:00")
+        b = a + timedelta(seconds=15)
+        c = b + timedelta(seconds=60)
+        inicio = (a, a, 2323)
+        fin = (b, b, 2195)
+        hospitalet.comprobar_serie([inicio, fin], 2)
+        hospitalet.comprobar_serie([inicio, (b, b, 2556)], 2, desde_sants=True)
+        with self.assertRaises(ValueError):
+            hospitalet.comprobar_serie([inicio, fin], 2, desde_sants=True)
+        for malos in (
+            [inicio],
+            [fin, inicio],
+            [inicio, inicio],
+            [inicio, (b, b, 2500)],
+            [inicio, (b, a, 2195)],
+            [inicio, (b, b, 2274)],
+            [inicio, (c, c, 2195)],
+        ):
+            with self.assertRaises(ValueError):
+                hospitalet.comprobar_serie(malos, 2)
 
     def test_no_prolonga_la_observacion_a_la_salida_siguiente(self):
         header = "número\tsalida\tdesde\tfuente\n"
