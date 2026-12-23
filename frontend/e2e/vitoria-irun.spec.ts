@@ -60,6 +60,8 @@ test.describe('Vitoria – Altsasu – San Sebastián – Irún', () => {
   test('la salida pendiente a Hendaya y los atributos conservan su significado', async ({ page }) => {
     await page.goto('/nodo/irun')
     await expect(page.getByTestId('detalle-nodo')).toContainText('Hendaya')
+    await expect(page.getByTestId('detalle-nodo')).toContainText('Intercity de Barcelona')
+    await expect(page.getByTestId('detalle-nodo')).toContainText('Pasaia y Lezo-Rentería')
     await page.goto('/nodo/bif-altsasu')
     await expect(page.getByTestId('detalle-nodo')).toContainText('Pamplona')
     await page.goto('/nodo/pamplona')
