@@ -430,9 +430,11 @@ def declared(coverage):
         # Se exige el mismo original, aunque difieran los ZIP derivados.
         records = json.loads((ROOT / "fuentes.json").read_text())
         copies = json.loads((ROOT / "ediciones_visor_sncf.json").read_text())
-        current = records["sncf"]["desde"]
+        # La edición consultada el 22 ya incluye el día 21. El identificador
+        # lleva la fecha de consulta. La vigencia determina el relevo.
+        current = records["sncf"]["consulta"][:10]
         if (
-            sncf["valid_from"] != current
+            sncf["valid_from"] != records["sncf"]["desde"]
             or sncf["retrieved_on"] != current
             or copies[current]["extracto_visor"] != sncf["sha256"]
             or sncf["id"] != f"sncf-horarios-abiertos-{current}"
@@ -449,6 +451,8 @@ def declared(coverage):
         if set(copies) != set(editions_by_day):
             raise ValueError("Revisar la lista de originales de SNCF")
         for day, record in editions_by_day.items():
+            if copies[day].get("desde", day) != record.get("desde", day):
+                raise ValueError("Fecha de efecto incorrecta para SNCF")
             if copies[day]["original"] != record["original_sha256"]:
                 raise ValueError("El visor y el inventario parten de distintos originales de SNCF")
             result[f"sncf-horarios-abiertos-{day}"] = copies[day]["extracto_visor"]
@@ -467,13 +471,19 @@ def load_services(path, latest):
         days = sorted(e.removeprefix(family + "-") for e in latest if e.startswith(family + "-"))
         if len(days) < 2:
             continue
+        starts = days
+        if family == "sncf-horarios-abiertos":
+            copies = json.loads((ROOT / "ediciones_visor_sncf.json").read_text())
+            starts = [copies.get(day, {}).get("desde", day) for day in days]
+            if starts != sorted(set(starts)):
+                raise ValueError("Vigencias de SNCF desordenadas o repetidas")
         for i, day in enumerate(days):
             # Se incluye todo el histórico de la primera edición. El día de
             # un relevo ya pertenece por completo al fichero nuevo.
             windows[family + "-" + day] = (
                 family,
-                day if i else None,
-                days[i + 1] if i + 1 < len(days) else None,
+                starts[i] if i else None,
+                starts[i + 1] if i + 1 < len(starts) else None,
             )
     if "ouigo-gtfs-nap-2026-12-22" in latest:
         # Intervalos disjuntos. El histórico no se extiende hasta el relevo.
@@ -897,6 +907,19 @@ def checked_sol_train(pattern, days, segments):
     return segments == previstos
 
 
+def aviso_portbou(coverage):
+    from horarios import SNCF_22
+
+    if any(
+        d.get("source_id") == "sncf-horarios-abiertos" and d.get("sha256") == SNCF_22
+        for d in coverage["datasets"]
+    ):
+        return {
+            "sncf:portbou": "El 23 de diciembre falta confirmar el horario de los TER de Portbou tras la anulación del 86983."
+        }
+    return {}
+
+
 def avisos_e1(coverage):
     """El extracto reproduce la copia pública, también donde la copia está incompleta."""
     data = [d for d in coverage["datasets"] if d.get("source_id") == "euskotren-e1-gtfs"]
@@ -980,6 +1003,14 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
             status = "geografía pendiente"
         elif problems or matches != count:
             status = "discrepancias"
+        elif (
+            parciales
+            and "sncf:portbou" in parciales
+            and p["operador"] == "sncf"
+            and "SNCF-portbou" in p["paradas"]
+        ):
+            status = "horario parcial"
+            problems[parciales["sncf:portbou"]] += 1
         elif parciales and p["operador"] in parciales:
             status = "horario parcial"
             problems[parciales[p["operador"]]] += 1
@@ -1039,7 +1070,7 @@ def compare_import(source, data, publication, coverage, out):
         if len(v["identificadores_oniel"].split()) == 1
     }
     matches, conflicts, checks = reconcile(
-        patterns, actual, routes, mapping, summary["corte"], avisos_e1(ficha)
+        patterns, actual, routes, mapping, summary["corte"], avisos_e1(ficha) | aviso_portbou(ficha)
     )
     conflicts.update(issues)
     table(out, "cotejo-local", "patrón ámbito trenes_día coincidencias estado alertas", matches)

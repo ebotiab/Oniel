@@ -113,17 +113,17 @@
     "desde": "2026-12-18"
   },
   "sncf": {
-    "archivo": "originales/sncf_2026-12-18.zip",
+    "archivo": "registro/sncf-20261222-noche/recorte.zip",
     "autor": "SNCF Voyageurs",
     "ficha": "https://transport.data.gouv.fr/datasets/horaires-sncf",
     "licencia": "ODbL 1.0",
     "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
     "origen": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
-    "consulta": "2026-12-18T22:10:04+01:00",
-    "original_sha256": "a23511bcfbcac4ff4bd5b4e8935bca9b6a491611c2893bea6794fec28e3d9a84",
-    "sha256": "d58b5b4ccf1f0b36f9a4745c13b7e26c998eb3fa0ca82cbabeb703a12143fff3",
-    "desde": "2026-12-18",
-    "uso": "TGV y TER con al menos una parada en España. Se excluyen tres viajes en autocar de la K8 de los días 18 y 20 de diciembre por el modo de todas sus paradas."
+    "consulta": "2026-12-22T22:31+01:00",
+    "original_sha256": "19a0f258f723c003396c102a19f12d3fd414697904569df75a3b6a6edd63674e",
+    "sha256": "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636",
+    "desde": "2026-12-22",
+    "uso": "TGV y TER con al menos una parada en España. Se comprueban aparte los autocares. La edición de la noche empieza el día 22. Ver registro/sncf-20261222-noche."
   },
   "rfig": {
     "archivo": "originales/rfig_2026-12-16.tsv",
@@ -13035,5 +13035,18 @@
     "descarga": "2026-11-12",
     "consulta": "2026-12-16",
     "sha256": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638"
+  },
+  "sncf-20261218": {
+    "archivo": "originales/sncf_2026-12-18.zip",
+    "autor": "SNCF Voyageurs",
+    "ficha": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "origen": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+    "consulta": "2026-12-18T22:10:04+01:00",
+    "original_sha256": "a23511bcfbcac4ff4bd5b4e8935bca9b6a491611c2893bea6794fec28e3d9a84",
+    "sha256": "d58b5b4ccf1f0b36f9a4745c13b7e26c998eb3fa0ca82cbabeb703a12143fff3",
+    "desde": "2026-12-18",
+    "uso": "TGV y TER con al menos una parada en España. Se excluyen tres viajes en autocar de la K8 de los días 18 y 20 de diciembre por el modo de todas sus paradas."
   }
 }

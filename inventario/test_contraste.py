@@ -230,6 +230,46 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             read([row, row])
 
+    def test_la_edicion_de_sncf_nocturna_del_22_conserva_el_dia_21_anterior(self):
+        family = "sncf-horarios-abiertos"
+        latest = {
+            "id": family + "-2026-12-22",
+            "source_id": family,
+            "retrieved_on": "2026-12-22",
+            "valid_from": "2026-12-22",
+            "sha256": "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636",
+        }
+        checked = declared({"datasets": [latest]})
+        self.assertEqual(len(checked), 4)
+        self.assertEqual(checked[latest["id"]], latest["sha256"])
+        for bad in [
+            {"valid_from": "2026-12-21"},
+            {"retrieved_on": "2026-12-21"},
+            {"id": family + "-2026-12-21"},
+            {"sha256": checked[family + "-2026-12-18"]},
+        ]:
+            with self.assertRaisesRegex(ValueError, "vigencia de la edición de SNCF"):
+                declared({"datasets": [latest | bad]})
+
+        days = ["2026-12-20", "2026-12-21", "2026-12-22"]
+        old = family + "-2026-12-18"
+        common = source() | {"operador": "sncf", "fuente": family, "días_originales": days}
+        before = common | {"edición": old, "sha256": checked[old], "días": days[:2]}
+        after = common | {
+            "edición": latest["id"],
+            "sha256": latest["sha256"],
+            "días": days[2:],
+        }
+        known = {old: checked[old], latest["id"]: latest["sha256"]}
+        _, errors = read([before, after], known)
+        self.assertFalse(errors)
+        with self.assertRaisesRegex(ValueError, "Fechas mal asignadas"):
+            read([before | {"días": days[:1]}, after], known)
+        with self.assertRaisesRegex(ValueError, "Edición anticipada"):
+            read([before, after | {"días": days[1:]}], known)
+        with self.assertRaisesRegex(ValueError, "Fechas mal asignadas"):
+            read([before, after | {"días_originales": [*days, "2026-12-23"]}], known)
+
     def test_ouigo_conserva_el_historico_y_deja_sin_cubrir_el_13_y_el_14(self):
         old = "ouigo-gtfs-nap-2026-11-12"
         current = {

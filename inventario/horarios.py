@@ -207,6 +207,35 @@ def relevo(older: list[Train], newer: list[Train], start: date) -> list[Train]:
     return result
 
 
+SNCF_22 = "6cd7e8048dc242151ce1023f9454aba8cd189edb7a9bbcbf7972d2bc9b91a636"
+
+
+def suprimir_ter(trains, prueba):
+    """El TER de Avignon a Portbou del 23 figura anulado en SIRI y GTFS-RT."""
+    dia = date(2026, 12, 23)
+    if (
+        prueba["fecha"] != dia.isoformat()
+        or prueba["tren"] != "86983"
+        or prueba["hora_prevista"] != "13:46"
+        or "0837" not in prueba["avisos_coincidentes"]
+    ):
+        raise ValueError("Revisar el aviso del TER a Portbou")
+    (viaje,) = [t for t in trains if t.trip == prueba["viaje"]]
+    if (
+        viaje.source != "sncf"
+        or viaje.number != "86983"
+        or dia not in viaje.dates
+        or len(viaje.dates) != 110
+        or len(viaje.calls) != 26
+        or viaje.calls[0].stop[-8:] != "87765008"
+        or viaje.calls[0].departure != 34440
+        or viaje.calls[-1].stop[-8:] != "71793150"
+        or viaje.calls[-1].arrival != 49560
+    ):
+        raise ValueError("No coincide la expedición anulada del 23 de diciembre")
+    return [replace(t, dates=t.dates - {dia}) if t is viaje else t for t in trains]
+
+
 def inputs(base=ROOT, downloads=None):
     data = json.loads((base / "fuentes.json").read_text(encoding="utf-8"))
     for source in SOURCES:
@@ -217,6 +246,9 @@ def inputs(base=ROOT, downloads=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
+        if source == "sncf" and record["sha256"] == SNCF_22:
+            aviso = base / "registro/sncf-20261223/supresion.json"
+            trains = suprimir_ter(trains, json.loads(aviso.read_bytes()))
         if source == "euskotren":
             from recorte_e1 import comprobar
 
@@ -246,6 +278,9 @@ def inputs(base=ROOT, downloads=None):
             if hashlib.sha256(old.read_bytes()).hexdigest() != previous["sha256"]:
                 raise ValueError(f"La huella de {last} no coincide")
             older, stations, problems = read_trains(source, old)
+            if source == "sncf" and previous["sha256"] == SNCF_22:
+                aviso = base / "registro/sncf-20261223/supresion.json"
+                older = suprimir_ter(older, json.loads(aviso.read_bytes()))
             if any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
                 raise ValueError(f"Revisar los cambios de paradas de {source}")
             stops = stations | stops
