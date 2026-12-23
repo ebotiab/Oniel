@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 18:30 en Madrid
+## Corte del 23 de diciembre de 2026 a las 18:10 en Madrid
 
 El enlace de Grisén (#310) está publicado y verificado, 28 min 42 s después de abrir la PR. No queda ninguna entrega de datos con trabajo posible sin una fuente nueva. El [contraste nacional](vigencias-20261223/README.md) se ha repetido con esa versión.
 
