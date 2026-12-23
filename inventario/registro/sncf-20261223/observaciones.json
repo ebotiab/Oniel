@@ -1,0 +1,1428 @@
+{
+  "0515": {
+    "SIRI": {
+      "respuesta": "2026-12-23T04:14:02.815Z",
+      "sha256": "8be5753a6fbc3b7401937ef09377f4c0b853782f2fe40126a19f90239beb5f4c",
+      "trenes": [
+        {
+          "anulada": null,
+          "destino": "Narbonne",
+          "origen": "Nîmes Centre",
+          "paradas": [
+            {
+              "AimedDepartureTime": "2026-12-23T06:11:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:11:00+01:00",
+              "anulada": null,
+              "nombre": "Nîmes Centre",
+              "orden": "1",
+              "punto": "87775007",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:20:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:21:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:20:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:21:00+01:00",
+              "anulada": null,
+              "nombre": "Vergèze - Codognan",
+              "orden": "2",
+              "punto": "87775114",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:27:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:29:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:27:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:29:00+01:00",
+              "anulada": null,
+              "nombre": "Lunel",
+              "orden": "3",
+              "punto": "87773408",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:36:00+01:00",
+              "anulada": null,
+              "nombre": "Baillargues",
+              "orden": "4",
+              "punto": "87773457",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:45:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:49:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:45:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:49:00+01:00",
+              "anulada": null,
+              "nombre": "Montpellier Saint-Roch",
+              "orden": "5",
+              "punto": "87773002",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:03:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:04:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:03:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:04:00+01:00",
+              "anulada": null,
+              "nombre": "Frontignan",
+              "orden": "6",
+              "punto": "87773556",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:09:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:11:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:09:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:11:00+01:00",
+              "anulada": null,
+              "nombre": "Sète",
+              "orden": "7",
+              "punto": "87773200",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:25:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:25:00+01:00",
+              "anulada": null,
+              "nombre": "Agde",
+              "orden": "8",
+              "punto": "87781278",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:36:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:38:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:36:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:38:00+01:00",
+              "anulada": null,
+              "nombre": "Béziers",
+              "orden": "9",
+              "punto": "87781005",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:54:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:54:00+01:00",
+              "anulada": null,
+              "nombre": "Narbonne",
+              "orden": "10",
+              "punto": "87781104",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:19:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:20:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:19:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:20:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-la-Nouvelle",
+              "orden": "11",
+              "punto": "87781062",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:26:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:27:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:26:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:27:00+01:00",
+              "anulada": "true",
+              "nombre": "Leucate La Franqui",
+              "orden": "12",
+              "punto": "87781088",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:36:00+01:00",
+              "anulada": "true",
+              "nombre": "Salses",
+              "orden": "13",
+              "punto": "87784157",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:42:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:43:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:42:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:43:00+01:00",
+              "anulada": "true",
+              "nombre": "Rivesaltes",
+              "orden": "14",
+              "punto": "87784173",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:49:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:54:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:49:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:54:00+01:00",
+              "anulada": "true",
+              "nombre": "Perpignan",
+              "orden": "15",
+              "punto": "87784009",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:02:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:03:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:02:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:03:00+01:00",
+              "anulada": "true",
+              "nombre": "Elne",
+              "orden": "16",
+              "punto": "87784207",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:09:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:10:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:09:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:10:00+01:00",
+              "anulada": "true",
+              "nombre": "Argelès-sur-Mer",
+              "orden": "17",
+              "punto": "87784231",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:14:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:15:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:14:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:15:00+01:00",
+              "anulada": "true",
+              "nombre": "Collioure",
+              "orden": "18",
+              "punto": "87784256",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:18:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:19:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:18:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:19:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-Vendres",
+              "orden": "19",
+              "punto": "87784264",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:24:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:24:00+01:00",
+              "anulada": "true",
+              "nombre": "Banyuls-sur-Mer",
+              "orden": "20",
+              "punto": "87784298",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:30:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:30:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:40:00+01:00",
+              "anulada": "true",
+              "nombre": "Cerbère",
+              "orden": "21",
+              "punto": "87785006",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:44:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:44:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-Bou",
+              "orden": "22",
+              "punto": "87785956",
+              "tipo": "EstimatedCall"
+            }
+          ],
+          "referencia": "FR:VehicleJourney::86969d1588d9d6575961ca25ded79d3af2af4:LOC",
+          "registro": "2026-12-22T20:27:16Z"
+        },
+        {
+          "anulada": null,
+          "destino": "Port-Bou",
+          "origen": "Nîmes Centre",
+          "paradas": [
+            {
+              "AimedDepartureTime": "2026-12-23T05:13:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:13:00+01:00",
+              "anulada": null,
+              "nombre": "Nîmes Centre",
+              "orden": "1",
+              "punto": "87775007",
+              "tipo": "RecordedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:22:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:23:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:22:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:23:00+01:00",
+              "anulada": null,
+              "nombre": "Vergèze - Codognan",
+              "orden": "2",
+              "punto": "87775114",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:29:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:31:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:29:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:31:00+01:00",
+              "anulada": null,
+              "nombre": "Lunel",
+              "orden": "3",
+              "punto": "87773408",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:37:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:38:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:37:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:38:00+01:00",
+              "anulada": null,
+              "nombre": "Baillargues",
+              "orden": "4",
+              "punto": "87773457",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:47:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:51:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:47:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:51:00+01:00",
+              "anulada": null,
+              "nombre": "Montpellier Saint-Roch",
+              "orden": "5",
+              "punto": "87773002",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:02:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:03:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:02:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:03:00+01:00",
+              "anulada": null,
+              "nombre": "Frontignan",
+              "orden": "6",
+              "punto": "87773556",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:08:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:10:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:08:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:10:00+01:00",
+              "anulada": null,
+              "nombre": "Sète",
+              "orden": "7",
+              "punto": "87773200",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:25:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:25:00+01:00",
+              "anulada": null,
+              "nombre": "Agde",
+              "orden": "8",
+              "punto": "87781278",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:38:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:38:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:40:00+01:00",
+              "anulada": null,
+              "nombre": "Béziers",
+              "orden": "9",
+              "punto": "87781005",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:54:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:07:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:54:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:07:00+01:00",
+              "anulada": null,
+              "nombre": "Narbonne",
+              "orden": "10",
+              "punto": "87781104",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:19:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:20:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:19:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:20:00+01:00",
+              "anulada": null,
+              "nombre": "Port-la-Nouvelle",
+              "orden": "11",
+              "punto": "87781062",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:26:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:27:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:26:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:27:00+01:00",
+              "anulada": null,
+              "nombre": "Leucate La Franqui",
+              "orden": "12",
+              "punto": "87781088",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:36:00+01:00",
+              "anulada": null,
+              "nombre": "Salses",
+              "orden": "13",
+              "punto": "87784157",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:42:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:43:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:42:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:43:00+01:00",
+              "anulada": null,
+              "nombre": "Rivesaltes",
+              "orden": "14",
+              "punto": "87784173",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:50:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:55:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:50:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:55:00+01:00",
+              "anulada": null,
+              "nombre": "Perpignan",
+              "orden": "15",
+              "punto": "87784009",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:03:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:04:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:03:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:04:00+01:00",
+              "anulada": null,
+              "nombre": "Elne",
+              "orden": "16",
+              "punto": "87784207",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:10:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:11:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:10:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:11:00+01:00",
+              "anulada": null,
+              "nombre": "Argelès-sur-Mer",
+              "orden": "17",
+              "punto": "87784231",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:14:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:15:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:14:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:15:00+01:00",
+              "anulada": null,
+              "nombre": "Collioure",
+              "orden": "18",
+              "punto": "87784256",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:18:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:19:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:18:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:19:00+01:00",
+              "anulada": null,
+              "nombre": "Port-Vendres",
+              "orden": "19",
+              "punto": "87784264",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:24:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:24:00+01:00",
+              "anulada": null,
+              "nombre": "Banyuls-sur-Mer",
+              "orden": "20",
+              "punto": "87784298",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:30:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:30:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:40:00+01:00",
+              "anulada": null,
+              "nombre": "Cerbère",
+              "orden": "21",
+              "punto": "87785006",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:44:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:44:00+01:00",
+              "anulada": null,
+              "nombre": "Port-Bou",
+              "orden": "22",
+              "punto": "87785956",
+              "tipo": "EstimatedCall"
+            }
+          ],
+          "referencia": "FR:VehicleJourney::869672fa7d02bb78bc308a937ccc68b014e12:LOC",
+          "registro": "2026-12-21T13:52:13Z"
+        }
+      ]
+    },
+    "avisos": {
+      "avisos": [],
+      "respuesta": "2026-12-23T05:14:18+01:00",
+      "sha256": "a091a544e606413bd73b4466ac7a5a0ac02561d8dee458f86fc7a9d2522784e9"
+    },
+    "trenes": {
+      "respuesta": "2026-12-23T05:13:37+01:00",
+      "sha256": "c9dd629c14633afa5dc22f25a5747438604c7252db40325b64e348bdf5a48bec",
+      "trenes": [
+        {
+          "estado": "ADDED",
+          "fecha": "20261223",
+          "paradas": [
+            {
+              "estado": "SCHEDULED",
+              "llegada": null,
+              "punto": "StopArea:OCE87775007",
+              "salida": "2026-12-23T05:13:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:22:00+01:00",
+              "punto": "StopArea:OCE87775114",
+              "salida": "2026-12-23T05:23:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:29:00+01:00",
+              "punto": "StopArea:OCE87773408",
+              "salida": "2026-12-23T05:31:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:37:00+01:00",
+              "punto": "StopArea:OCE87773457",
+              "salida": "2026-12-23T05:38:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:47:00+01:00",
+              "punto": "StopArea:OCE87773002",
+              "salida": "2026-12-23T05:51:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:02:00+01:00",
+              "punto": "StopArea:OCE87773556",
+              "salida": "2026-12-23T06:03:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:08:00+01:00",
+              "punto": "StopArea:OCE87773200",
+              "salida": "2026-12-23T06:10:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:23:00+01:00",
+              "punto": "StopArea:OCE87781278",
+              "salida": "2026-12-23T06:25:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:38:00+01:00",
+              "punto": "StopArea:OCE87781005",
+              "salida": "2026-12-23T06:40:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:54:00+01:00",
+              "punto": "StopArea:OCE87781104",
+              "salida": "2026-12-23T07:07:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:19:00+01:00",
+              "punto": "StopArea:OCE87781062",
+              "salida": "2026-12-23T07:20:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:26:00+01:00",
+              "punto": "StopArea:OCE87781088",
+              "salida": "2026-12-23T07:27:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:35:00+01:00",
+              "punto": "StopArea:OCE87784157",
+              "salida": "2026-12-23T07:36:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:42:00+01:00",
+              "punto": "StopArea:OCE87784173",
+              "salida": "2026-12-23T07:43:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:50:00+01:00",
+              "punto": "StopArea:OCE87784009",
+              "salida": "2026-12-23T07:55:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:03:00+01:00",
+              "punto": "StopArea:OCE87784207",
+              "salida": "2026-12-23T08:04:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:10:00+01:00",
+              "punto": "StopArea:OCE87784231",
+              "salida": "2026-12-23T08:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:14:00+01:00",
+              "punto": "StopArea:OCE87784256",
+              "salida": "2026-12-23T08:15:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:18:00+01:00",
+              "punto": "StopArea:OCE87784264",
+              "salida": "2026-12-23T08:19:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:23:00+01:00",
+              "punto": "StopArea:OCE87784298",
+              "salida": "2026-12-23T08:24:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:30:00+01:00",
+              "punto": "StopArea:OCE87785006",
+              "salida": null
+            }
+          ],
+          "referencia": "OCESN86967F",
+          "registro": "2026-12-23T04:12:41+01:00"
+        },
+        {
+          "estado": "SCHEDULED",
+          "fecha": "20261223",
+          "paradas": [
+            {
+              "estado": "SCHEDULED",
+              "llegada": null,
+              "punto": "StopPoint:OCETrain TER-87775007",
+              "salida": "2026-12-23T06:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:20:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87775114",
+              "salida": "2026-12-23T06:21:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:27:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773408",
+              "salida": "2026-12-23T06:29:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:35:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773457",
+              "salida": "2026-12-23T06:36:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:45:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773002",
+              "salida": "2026-12-23T06:49:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:03:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773556",
+              "salida": "2026-12-23T07:04:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:09:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773200",
+              "salida": "2026-12-23T07:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:23:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781278",
+              "salida": "2026-12-23T07:25:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:36:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781005",
+              "salida": "2026-12-23T07:38:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:54:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781104",
+              "salida": null
+            }
+          ],
+          "referencia": "OCESN86969F1187_F:TER:FR:Line::C51AD929-0AAF-4A21-8B81-C1C0102525F5::87775007:87781104:10:754:20261223",
+          "registro": "2026-12-23T05:10:40+01:00"
+        }
+      ]
+    }
+  },
+  "0530": {
+    "SIRI": {
+      "respuesta": "2026-12-23T04:29:52.619Z",
+      "sha256": "af8fe0082a2f72d061b153d05947cb2fac8cb9779b9e3490e9904667c786d246",
+      "trenes": [
+        {
+          "anulada": null,
+          "destino": "Narbonne",
+          "origen": "Nîmes Centre",
+          "paradas": [
+            {
+              "AimedDepartureTime": "2026-12-23T06:11:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:11:00+01:00",
+              "anulada": null,
+              "nombre": "Nîmes Centre",
+              "orden": "1",
+              "punto": "87775007",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:20:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:21:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:20:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:21:00+01:00",
+              "anulada": null,
+              "nombre": "Vergèze - Codognan",
+              "orden": "2",
+              "punto": "87775114",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:27:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:29:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:27:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:29:00+01:00",
+              "anulada": null,
+              "nombre": "Lunel",
+              "orden": "3",
+              "punto": "87773408",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:36:00+01:00",
+              "anulada": null,
+              "nombre": "Baillargues",
+              "orden": "4",
+              "punto": "87773457",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:45:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:49:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:45:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:49:00+01:00",
+              "anulada": null,
+              "nombre": "Montpellier Saint-Roch",
+              "orden": "5",
+              "punto": "87773002",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:03:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:04:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:03:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:04:00+01:00",
+              "anulada": null,
+              "nombre": "Frontignan",
+              "orden": "6",
+              "punto": "87773556",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:09:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:11:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:09:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:11:00+01:00",
+              "anulada": null,
+              "nombre": "Sète",
+              "orden": "7",
+              "punto": "87773200",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:25:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:25:00+01:00",
+              "anulada": null,
+              "nombre": "Agde",
+              "orden": "8",
+              "punto": "87781278",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:36:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:38:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:36:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:38:00+01:00",
+              "anulada": null,
+              "nombre": "Béziers",
+              "orden": "9",
+              "punto": "87781005",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:54:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:54:00+01:00",
+              "anulada": null,
+              "nombre": "Narbonne",
+              "orden": "10",
+              "punto": "87781104",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:19:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:20:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:19:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:20:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-la-Nouvelle",
+              "orden": "11",
+              "punto": "87781062",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:26:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:27:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:26:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:27:00+01:00",
+              "anulada": "true",
+              "nombre": "Leucate La Franqui",
+              "orden": "12",
+              "punto": "87781088",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:36:00+01:00",
+              "anulada": "true",
+              "nombre": "Salses",
+              "orden": "13",
+              "punto": "87784157",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:42:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:43:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:42:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:43:00+01:00",
+              "anulada": "true",
+              "nombre": "Rivesaltes",
+              "orden": "14",
+              "punto": "87784173",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:49:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:54:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:49:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:54:00+01:00",
+              "anulada": "true",
+              "nombre": "Perpignan",
+              "orden": "15",
+              "punto": "87784009",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:02:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:03:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:02:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:03:00+01:00",
+              "anulada": "true",
+              "nombre": "Elne",
+              "orden": "16",
+              "punto": "87784207",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:09:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:10:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:09:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:10:00+01:00",
+              "anulada": "true",
+              "nombre": "Argelès-sur-Mer",
+              "orden": "17",
+              "punto": "87784231",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:14:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:15:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:14:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:15:00+01:00",
+              "anulada": "true",
+              "nombre": "Collioure",
+              "orden": "18",
+              "punto": "87784256",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:18:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:19:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:18:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:19:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-Vendres",
+              "orden": "19",
+              "punto": "87784264",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:24:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:24:00+01:00",
+              "anulada": "true",
+              "nombre": "Banyuls-sur-Mer",
+              "orden": "20",
+              "punto": "87784298",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:30:00+01:00",
+              "AimedDepartureTime": "2026-12-23T09:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:30:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T09:40:00+01:00",
+              "anulada": "true",
+              "nombre": "Cerbère",
+              "orden": "21",
+              "punto": "87785006",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T09:44:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T09:44:00+01:00",
+              "anulada": "true",
+              "nombre": "Port-Bou",
+              "orden": "22",
+              "punto": "87785956",
+              "tipo": "EstimatedCall"
+            }
+          ],
+          "referencia": "FR:VehicleJourney::86969d1588d9d6575961ca25ded79d3af2af4:LOC",
+          "registro": "2026-12-22T20:27:16Z"
+        },
+        {
+          "anulada": null,
+          "destino": "Port-Bou",
+          "origen": "Nîmes Centre",
+          "paradas": [
+            {
+              "AimedDepartureTime": "2026-12-23T05:13:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:13:00+01:00",
+              "anulada": null,
+              "nombre": "Nîmes Centre",
+              "orden": "1",
+              "punto": "87775007",
+              "tipo": "RecordedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:22:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:23:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:22:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:23:00+01:00",
+              "anulada": null,
+              "nombre": "Vergèze - Codognan",
+              "orden": "2",
+              "punto": "87775114",
+              "tipo": "RecordedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:29:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:31:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:29:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:31:00+01:00",
+              "anulada": null,
+              "nombre": "Lunel",
+              "orden": "3",
+              "punto": "87773408",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:37:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:38:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:37:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:38:00+01:00",
+              "anulada": null,
+              "nombre": "Baillargues",
+              "orden": "4",
+              "punto": "87773457",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T05:47:00+01:00",
+              "AimedDepartureTime": "2026-12-23T05:51:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T05:47:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T05:51:00+01:00",
+              "anulada": null,
+              "nombre": "Montpellier Saint-Roch",
+              "orden": "5",
+              "punto": "87773002",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:02:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:03:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:02:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:03:00+01:00",
+              "anulada": null,
+              "nombre": "Frontignan",
+              "orden": "6",
+              "punto": "87773556",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:08:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:10:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:08:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:10:00+01:00",
+              "anulada": null,
+              "nombre": "Sète",
+              "orden": "7",
+              "punto": "87773200",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:25:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:25:00+01:00",
+              "anulada": null,
+              "nombre": "Agde",
+              "orden": "8",
+              "punto": "87781278",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:38:00+01:00",
+              "AimedDepartureTime": "2026-12-23T06:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:38:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T06:40:00+01:00",
+              "anulada": null,
+              "nombre": "Béziers",
+              "orden": "9",
+              "punto": "87781005",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T06:54:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:07:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T06:54:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:07:00+01:00",
+              "anulada": null,
+              "nombre": "Narbonne",
+              "orden": "10",
+              "punto": "87781104",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:19:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:20:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:19:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:20:00+01:00",
+              "anulada": null,
+              "nombre": "Port-la-Nouvelle",
+              "orden": "11",
+              "punto": "87781062",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:26:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:27:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:26:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:27:00+01:00",
+              "anulada": null,
+              "nombre": "Leucate La Franqui",
+              "orden": "12",
+              "punto": "87781088",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:35:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:36:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:35:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:36:00+01:00",
+              "anulada": null,
+              "nombre": "Salses",
+              "orden": "13",
+              "punto": "87784157",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:42:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:43:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:42:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:43:00+01:00",
+              "anulada": null,
+              "nombre": "Rivesaltes",
+              "orden": "14",
+              "punto": "87784173",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T07:50:00+01:00",
+              "AimedDepartureTime": "2026-12-23T07:55:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T07:50:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T07:55:00+01:00",
+              "anulada": null,
+              "nombre": "Perpignan",
+              "orden": "15",
+              "punto": "87784009",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:03:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:04:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:03:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:04:00+01:00",
+              "anulada": null,
+              "nombre": "Elne",
+              "orden": "16",
+              "punto": "87784207",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:10:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:11:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:10:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:11:00+01:00",
+              "anulada": null,
+              "nombre": "Argelès-sur-Mer",
+              "orden": "17",
+              "punto": "87784231",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:14:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:15:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:14:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:15:00+01:00",
+              "anulada": null,
+              "nombre": "Collioure",
+              "orden": "18",
+              "punto": "87784256",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:18:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:19:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:18:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:19:00+01:00",
+              "anulada": null,
+              "nombre": "Port-Vendres",
+              "orden": "19",
+              "punto": "87784264",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:23:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:24:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:23:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:24:00+01:00",
+              "anulada": null,
+              "nombre": "Banyuls-sur-Mer",
+              "orden": "20",
+              "punto": "87784298",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:30:00+01:00",
+              "AimedDepartureTime": "2026-12-23T08:40:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:30:00+01:00",
+              "ExpectedDepartureTime": "2026-12-23T08:40:00+01:00",
+              "anulada": null,
+              "nombre": "Cerbère",
+              "orden": "21",
+              "punto": "87785006",
+              "tipo": "EstimatedCall"
+            },
+            {
+              "AimedArrivalTime": "2026-12-23T08:44:00+01:00",
+              "ExpectedArrivalTime": "2026-12-23T08:44:00+01:00",
+              "anulada": null,
+              "nombre": "Port-Bou",
+              "orden": "22",
+              "punto": "87785956",
+              "tipo": "EstimatedCall"
+            }
+          ],
+          "referencia": "FR:VehicleJourney::869672fa7d02bb78bc308a937ccc68b014e12:LOC",
+          "registro": "2026-12-21T13:52:13Z"
+        }
+      ]
+    },
+    "avisos": {
+      "avisos": [],
+      "respuesta": "2026-12-23T05:29:56+01:00",
+      "sha256": "153aaa067eeb43948d54a60674ddc3304202fdf203f80ebab7590f01f0b4b2d9"
+    },
+    "trenes": {
+      "respuesta": "2026-12-23T05:29:10+01:00",
+      "sha256": "fcf6043721db5eca4afef1c1790006e73c48c94d07de4777052180925de81a7a",
+      "trenes": [
+        {
+          "estado": "ADDED",
+          "fecha": "20261223",
+          "paradas": [
+            {
+              "estado": "SCHEDULED",
+              "llegada": null,
+              "punto": "StopArea:OCE87775007",
+              "salida": "2026-12-23T05:13:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:22:00+01:00",
+              "punto": "StopArea:OCE87775114",
+              "salida": "2026-12-23T05:23:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:29:00+01:00",
+              "punto": "StopArea:OCE87773408",
+              "salida": "2026-12-23T05:31:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:37:00+01:00",
+              "punto": "StopArea:OCE87773457",
+              "salida": "2026-12-23T05:38:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T05:47:00+01:00",
+              "punto": "StopArea:OCE87773002",
+              "salida": "2026-12-23T05:51:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:02:00+01:00",
+              "punto": "StopArea:OCE87773556",
+              "salida": "2026-12-23T06:03:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:08:00+01:00",
+              "punto": "StopArea:OCE87773200",
+              "salida": "2026-12-23T06:10:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:23:00+01:00",
+              "punto": "StopArea:OCE87781278",
+              "salida": "2026-12-23T06:25:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:38:00+01:00",
+              "punto": "StopArea:OCE87781005",
+              "salida": "2026-12-23T06:40:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:54:00+01:00",
+              "punto": "StopArea:OCE87781104",
+              "salida": "2026-12-23T07:07:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:19:00+01:00",
+              "punto": "StopArea:OCE87781062",
+              "salida": "2026-12-23T07:20:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:26:00+01:00",
+              "punto": "StopArea:OCE87781088",
+              "salida": "2026-12-23T07:27:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:35:00+01:00",
+              "punto": "StopArea:OCE87784157",
+              "salida": "2026-12-23T07:36:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:42:00+01:00",
+              "punto": "StopArea:OCE87784173",
+              "salida": "2026-12-23T07:43:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:50:00+01:00",
+              "punto": "StopArea:OCE87784009",
+              "salida": "2026-12-23T07:55:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:03:00+01:00",
+              "punto": "StopArea:OCE87784207",
+              "salida": "2026-12-23T08:04:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:10:00+01:00",
+              "punto": "StopArea:OCE87784231",
+              "salida": "2026-12-23T08:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:14:00+01:00",
+              "punto": "StopArea:OCE87784256",
+              "salida": "2026-12-23T08:15:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:18:00+01:00",
+              "punto": "StopArea:OCE87784264",
+              "salida": "2026-12-23T08:19:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:23:00+01:00",
+              "punto": "StopArea:OCE87784298",
+              "salida": "2026-12-23T08:24:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T08:30:00+01:00",
+              "punto": "StopArea:OCE87785006",
+              "salida": null
+            }
+          ],
+          "referencia": "OCESN86967F",
+          "registro": "2026-12-23T04:12:41+01:00"
+        },
+        {
+          "estado": "SCHEDULED",
+          "fecha": "20261223",
+          "paradas": [
+            {
+              "estado": "SCHEDULED",
+              "llegada": null,
+              "punto": "StopPoint:OCETrain TER-87775007",
+              "salida": "2026-12-23T06:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:20:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87775114",
+              "salida": "2026-12-23T06:21:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:27:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773408",
+              "salida": "2026-12-23T06:29:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:35:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773457",
+              "salida": "2026-12-23T06:36:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T06:45:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773002",
+              "salida": "2026-12-23T06:49:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:03:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773556",
+              "salida": "2026-12-23T07:04:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:09:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87773200",
+              "salida": "2026-12-23T07:11:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:23:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781278",
+              "salida": "2026-12-23T07:25:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:36:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781005",
+              "salida": "2026-12-23T07:38:00+01:00"
+            },
+            {
+              "estado": "SCHEDULED",
+              "llegada": "2026-12-23T07:54:00+01:00",
+              "punto": "StopPoint:OCETrain TER-87781104",
+              "salida": null
+            }
+          ],
+          "referencia": "OCESN86969F1187_F:TER:FR:Line::C51AD929-0AAF-4A21-8B81-C1C0102525F5::87775007:87781104:10:754:20261223",
+          "registro": "2026-12-23T05:10:40+01:00"
+        }
+      ]
+    }
+  }
+}
