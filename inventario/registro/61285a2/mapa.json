@@ -1,0 +1,32 @@
+{
+  "commit": "61285a2150a81d0aba27c80f294d4e5cf80db6d9",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Conservar el sentido de marcha en los tramos compartidos En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-23T02:06:57.781Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        13020,
+        13622,
+        14264
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-23T02:07:18.766Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        18900,
+        19589,
+        20302
+      ],
+      "errores": 0
+    }
+  ]
+}

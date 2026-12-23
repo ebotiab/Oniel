@@ -1,0 +1,60 @@
+{
+  "catálogo_en_estudio": {
+    "AV": {
+      "metros_contrastados": 7254045,
+      "metros_de_ejes_en_estudio": 9105623
+    },
+    "MD": {
+      "metros_contrastados": 12009441,
+      "metros_de_ejes_en_estudio": 12963021
+    },
+    "total": {
+      "metros_contrastados": 13361763,
+      "metros_de_ejes_en_estudio": 13400465
+    }
+  },
+  "cobertura_nacional": null,
+  "commit": "61285a2150a81d0aba27c80f294d4e5cf80db6d9",
+  "comprobaciones_de_integridad_fallidas": 0,
+  "con_última_fecha_anterior": 40,
+  "control_100": {
+    "cota_ign_m": 1.142,
+    "valladolid": {
+      "continuo": true,
+      "cota_m": 0.285,
+      "salto_m": 0.0
+    }
+  },
+  "control_aldea": {
+    "continuo": true,
+    "distancia_eje_m": 0.332,
+    "salto_m": 0.0
+  },
+  "control_navarra": {
+    "coincide": true,
+    "distancia_parada_710_m": 0.027,
+    "salto_pamplona_m": 0.0,
+    "separación_andenes_m": 34.339
+  },
+  "corte": "2026-12-16",
+  "diferencias": {
+    "fuente caducada en la aplicación": 1,
+    "parada conservada durante el transbordo": 116,
+    "parada del visor sin patrón esperado": 8,
+    "tramo publicado sin correspondencia revisada": 1
+  },
+  "día_del_visor": "2026-12-21",
+  "ejes_con_algún_intervalo": 125,
+  "estado_de_la_asignación": {
+    "asignado": 878,
+    "sin asignar": 11
+  },
+  "patrones": 889,
+  "ámbitos": {
+    "AV": 280,
+    "AV+MD": 42,
+    "MD": 553,
+    "otra LD en estudio": 12,
+    "por determinar": 2
+  }
+}
