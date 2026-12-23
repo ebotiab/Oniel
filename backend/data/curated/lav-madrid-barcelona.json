@@ -1242,6 +1242,50 @@
     },
     {
       "consecutive_stop_ids": [
+        "04040",
+        "81202",
+        "81200",
+        "81108",
+        "81100"
+      ],
+      "description": "En las fechas de transbordo por Haro, el billete regional 37437 o 37438 cubre solo la parte en tren entre Logroño y Zaragoza. El Intercity 00437 o 00438 que lo admite sigue por el cambiador de Zaragoza en ambos sentidos. La parte de autobús se excluye antes de asignar el recorrido.",
+      "id": "plazas-regional-delicias-cambiador-transbordo-logrono",
+      "to_stop_id": "81202",
+      "stop_mappings": {
+        "81202": {
+          "exits": [
+            "bif-cambiador-zaragoza"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-zaragoza",
+              "node": "bif-cambiador-zaragoza"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "aguja-cim-zaragoza"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "37437",
+        "37438"
+      ],
+      "trip_ids": [
+        "3743712026-11-21",
+        "3743712026-12-12",
+        "3743712026-12-13",
+        "3743812026-11-07@2026-11-21",
+        "3743812026-11-11@2026-11-21",
+        "3743812026-11-16@2026-11-21",
+        "3743812026-12-13@2026-12-13"
+      ],
+      "from_stop_id": "04040",
+      "shared_ticket_only": true
+    },
+    {
+      "consecutive_stop_ids": [
         "78400",
         "04040",
         "81202"

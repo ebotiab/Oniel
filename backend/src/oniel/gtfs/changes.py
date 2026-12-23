@@ -129,6 +129,8 @@ def _split_period(
     code: str,
     period: tuple[dt.date, dt.date],
     omit: frozenset[dt.date] = frozenset(),
+    *,
+    only: tuple[dt.date, ...] | None = None,
 ) -> str:
     """Divide solo este viaje, sin tocar el calendario que pueden compartir otros."""
     trip = trips[code]
@@ -136,6 +138,10 @@ def _split_period(
         raise ValueError(f"Viaje sin calendario: {code}")
     start, end = period
     affected = {d for d in original if start <= d <= end and d not in omit}
+    if only is not None:
+        if not affected.issuperset(only):
+            raise ValueError(f"Día de autobús ajeno al calendario del viaje {code}")
+        affected = set(only)
     if not affected:
         raise ValueError(f"El aviso no afecta a ningún día del viaje {code}")
     if affected == original:
@@ -358,7 +364,9 @@ def keep_rail(
     transfers_at: dict[str, str] = {}
     extensions: dict[str, tuple[str, str]] = {}
     transfers: dict[str, tuple[str, str]] = {}
-    for change in sorted(changes, key=lambda c: c.period is not None):
+    for change in sorted(changes, key=lambda c: bool(c.period or c.road_dates)):
+        road_days = change.road_dates
+        period = (road_days[0], road_days[-1]) if road_days else change.period
         if (
             change.additional_call
             or change.confirmed_departure
@@ -369,14 +377,16 @@ def keep_rail(
             continue
         updated: set[str] = set()
         for original in change.trip_ids:
-            key = (original, change.period is not None)
+            key = (original, period is not None)
             if original not in trips or key in seen:
                 raise ValueError(
                     f"Viaje inexistente o repetido en el cambio de servicio: {original}"
                 )
             seen.add(key)
             code = (
-                _split_period(trips, dates, original, change.period) if change.period else original
+                _split_period(trips, dates, original, period, only=road_days)
+                if period
+                else original
             )
             if code != original and original in transfers_at:
                 # El plan temporal del otro extremo puede partir un viaje que

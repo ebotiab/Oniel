@@ -782,7 +782,7 @@ class RegionalSeat(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     regional_number: str = Field(min_length=1)
-    ticket_product: Literal["Regional", "Avant"] = "Regional"
+    ticket_product: Literal["Regional", "Media Distancia", "Avant"] = "Regional"
     train_number: str = Field(min_length=1)
     # La misma oferta puede viajar en trenes distintos en fechas disjuntas.
     other_train_numbers: tuple[str, ...] = ()
@@ -803,6 +803,8 @@ class TripChange(BaseModel):
     # Los extremos se dan en el orden de las paradas o en el contrario.
     # En un traslado completo se escribe «todo» expresamente.
     road: Literal["todo"] | list[str] | None = Field(default=None, min_length=1)
+    # Un aviso puede afectar a fines de semana separados de un mismo viaje.
+    road_dates: tuple[dt.date, ...] | None = Field(default=None, min_length=1)
     terminal: RailTerminal | None = None
     # Exprésalo cuando el fichero da la llegada y salida de ambos medios
     # en la misma parada. Se descarta la hora que corresponde al autobús.
@@ -847,6 +849,11 @@ class TripChange(BaseModel):
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
         if bool(self.join_at) != bool(self.extension_of or self.transfer_to):
             raise ValueError("el enlace requiere el tren y la parada común")
+        if self.road_dates is not None:
+            if self.road is None or self.period is not None:
+                raise ValueError("los días de autobús requieren carretera y excluyen el periodo")
+            if tuple(sorted(set(self.road_dates))) != self.road_dates:
+                raise ValueError("los días de autobús deben ser únicos y estar ordenados")
         if self.transfer_stop and (
             not isinstance(self.road, list)
             or self.terminal

@@ -744,7 +744,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # Huesca y el Alvia que sale por Camp de Tarragona hacia València y Córdoba
         BCN_SPEC.name: {
             "plazas-regional-delicias-cambiador": 0,
-            "delicias-cambiador-tudela": 33,
+            "plazas-regional-delicias-cambiador-transbordo-logrono": 5,
+            "delicias-cambiador-tudela": 35,
             "calatayud-tudela-por-plasencia-de-jalon": 24,
             "calatayud-pamplona-por-plasencia-de-jalon": 3,
             "madrid-tudela-por-plasencia-de-jalon": 53,
@@ -892,9 +893,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # Los autobuses del Jalón quedan fuera de los recuentos en Casetas.
         ZARAGOZA_LOGRONO_SPEC.name: {
             "regional-miranda-por-cambiador": 0,
-            "miranda-por-logrono": 12,
-            "tudela-cambiador-delicias": 23,
-            "cambiador-y-miranda-por-logrono": 10,
+            "regional-miranda-por-cambiador-transbordo-logrono": 5,
+            "miranda-por-logrono": 9,
+            "tudela-cambiador-delicias": 28,
+            "cambiador-y-miranda-por-logrono": 7,
         },
         CASTEJON_PAMPLONA_SPEC.name: {},
         # la de Miranda de Ebro a Bilbao tampoco: todos sus trenes paran en Miranda y en Bilbao
@@ -1031,7 +1033,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {
             "regional-zaragoza-miranda": 0,
-            "lleida-tudela-cambiador-zaragoza": 33,
+            "regional-zaragoza-miranda-transbordo-logrono": 5,
+            "lleida-tudela-cambiador-zaragoza": 35,
         },
         "enlace-cambiador-plasencia-de-jalon.json": {
             "calatayud-tudela-por-el-cambiador": 24,
@@ -1141,7 +1144,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 290 + 20 + 267
     assert reports[SPEC.name]["gtfs"]["trips"] == 311 + 47 + 36 + 132 + 40
     assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 144
-    assert reports[BCN_SPEC.name]["gtfs"]["trips"] == 571
+    assert reports[BCN_SPEC.name]["gtfs"]["trips"] == 571 + 2 + 5
     assert reports[MADRID_PLASENCIA_SPEC.name]["gtfs"]["trips"] == 267
     assert reports[LAV_BADAJOZ_SPEC.name]["gtfs"]["trips"] == 330
     assert reports[RAMAL_MERIDA_SPEC.name]["gtfs"]["trips"] == 198

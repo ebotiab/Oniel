@@ -252,13 +252,13 @@ def test_sources_and_operators_are_registered(ebro: BuiltNetwork, navarra: Built
 def test_the_filters_take_the_trains_that_run_on_each_line(
     trenes_noviembre: GtfsFeed, ouigo_feed: GtfsFeed, ebro: BuiltNetwork, navarra: BuiltNetwork
 ) -> None:
-    """185 viajes de Renfe en la línea del Ebro y 128 en la de Pamplona; ninguno de Ouigo. Los
+    """189 variantes de Renfe en la línea del Ebro y 128 en la de Pamplona. Ninguna de Ouigo. Los
     Intercity de Madrid-Chamartín a Logroño por Burgos, que solo tocan Logroño, quedan fuera."""
     trips = select_trips_for_spec(trenes_noviembre, ebro.spec)
     assert Counter(t.product for t in trips) == {
-        "Alvia": 97,
+        "Alvia": 99,
         "Regional Exprés": 33,
-        "Media Distancia": 33,
+        "Media Distancia": 35,
         "Intercity": 22,
     }
     assert not any(CHAMARTIN in _stops(t) for t in trips)
@@ -281,14 +281,15 @@ def test_the_filters_take_the_trains_that_run_on_each_line(
 def test_trains_per_segment_on_the_ebro_line(
     trenes_noviembre: GtfsFeed, ebro: BuiltNetwork
 ) -> None:
-    """De Delicias salen 58 trenes por la 200 y otros 33 pasan primero por el cambiador.
+    """En Delicias hay 55 variantes por la 200 y 40 por el cambiador. Cinco de estas
+    últimas son plazas regionales que comparten tren cuando hay transbordo en Logroño.
     Los 23 viajes del plan de Calatayud se hacen por carretera.
     En Cabañas de Ebro entran los 80 de Madrid, que vienen del cambiador de Plasencia de Jalón, y
-    hasta Castejón son 171. Hacia Alfaro siguen 43, y allí se suman los 13 regionales de Logroño
+    hasta Castejón son 175. Hacia Alfaro siguen 47, y allí se suman los 13 regionales de Logroño
     que acaban en Alfaro."""
     counts = _counts(trenes_noviembre, ebro)
     names = _segments(EBRO_NODES)
-    expected = [58] + [91] * 4 + [171] * 7 + [43] + [56] * 6
+    expected = [55] + [95] * 4 + [175] * 7 + [47] + [60] * 6
     assert [counts[name] for name in names] == expected
 
 
@@ -322,9 +323,10 @@ def test_madrid_trains_join_at_cabanas_de_ebro(
         if (route := route_for_trip(spec, t))
     )
     assert matched == {
-        "miranda-por-logrono": 12,
-        "cambiador-y-miranda-por-logrono": 10,
-        "tudela-cambiador-delicias": 23,
+        "miranda-por-logrono": 9,
+        "cambiador-y-miranda-por-logrono": 7,
+        "tudela-cambiador-delicias": 28,
+        "regional-miranda-por-cambiador-transbordo-logrono": 5,
     }
     regionals = [t for t in select_trips_for_spec(trenes_noviembre, spec) if GRISEN in _stops(t)]
     assert regionals == []
