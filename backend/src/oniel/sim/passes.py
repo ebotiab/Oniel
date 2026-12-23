@@ -72,6 +72,8 @@ class LineSegment:
     id: str
     km_from: float
     km_to: float
+    #: El kilometraje local crece en el sentido del tramo titular.
+    same_direction: bool = True
 
 
 @dataclass(frozen=True)
@@ -417,7 +419,9 @@ def _leg_passes(
             f"{a.call.stop_name} y {b.call.stop_name}."
         )
         return [
-            SegmentPass(s.id, "indeterminado", None, None, 0.0, 0.0, km_increasing, why)
+            SegmentPass(
+                s.id, "indeterminado", None, None, 0.0, 0.0, km_increasing == s.same_direction, why
+            )
             for s in inside
         ]
 
@@ -462,7 +466,7 @@ def _leg_passes(
     # desde ``lo`` a su principio y a su final, si su kilometraje va en el sentido del de la línea
     # y, en los de un baipás, la frase que lo explica.
     stretches: list[tuple[str, float, float, bool, str]] = [
-        (s.id, along(s.km_from), along(s.km_to), True, "")
+        (s.id, along(s.km_from), along(s.km_to), s.same_direction, "")
         for s in inside
         if not any(
             s.km_from >= bp.km_from - KM_TOLERANCE and s.km_to <= bp.km_to + KM_TOLERANCE
