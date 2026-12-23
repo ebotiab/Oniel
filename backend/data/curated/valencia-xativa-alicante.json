@@ -55,6 +55,7 @@
     {"id": "novelda-aspe", "name": "Novelda-Aspe", "kind": "estacion", "adif_code": "60907", "rank": "secundario", "position": {"lon": -0.777744, "lat": 38.407086}, "reference_pk_km": 424.5},
     {"id": "sant-vicent-centre", "name": "Sant Vicent Centre", "kind": "estacion", "adif_code": "60913", "rank": "secundario", "position": {"lon": -0.5287247, "lat": 38.3946533}, "reference_pk_km": 447.0},
     {"id": "universidad-de-alicante", "name": "Universidad de Alicante", "kind": "estacion", "adif_code": "60914", "rank": "secundario", "position": {"lon": -0.528411, "lat": 38.384165}, "reference_pk_km": 448.7},
+    {"id": "aguja-alicante-iberica", "name": "Aguja de Alicante Terminal", "kind": "bifurcacion", "rank": "secundario", "shared": true, "position": {"lon": -0.5029861, "lat": 38.3467109}, "source_id": "osm-way-403284469", "description": "Las vías hacia La Encina y hacia Sant Gabriel se separan aquí. Los trenes que entran desde València y siguen hacia Murcia vuelven a pasar por esta aguja al salir de la estación. Las vías de alta velocidad quedan aparte."},
     {"id": "alicante-terminal", "name": "Alicante/Alacant-Terminal", "kind": "estacion", "adif_code": "60911", "shared": true, "position": {"lon": -0.4955241, "lat": 38.3447127}, "reference_pk_km": 454.7}
   ],
   "attribute_sections": [

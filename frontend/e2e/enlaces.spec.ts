@@ -78,12 +78,12 @@ test.describe('El enlace de Monforte del Cid', () => {
     const grupo = tramo.groups.find((g) =>
       g.from_node_id === 'alicante-terminal' && g.to_node_id === 'murcia-del-carmen',
     )!
-    expect(grupo.alternative?.line_ids).toEqual(['alicante-elx-murcia', 'lav-monforte-murcia'])
+    expect(grupo.alternative?.line_ids).toEqual(['valencia-xativa-alicante', 'alicante-elx-murcia', 'lav-monforte-murcia'])
     expect(grupo.alternative?.via).toContain('Elx-Parc')
-    expect(grupo.alternative?.extra_km).toBe(-10.9)
-    expect(grupo.alternative?.extra_min).toBe(4)
+    expect(grupo.alternative?.extra_km).toBe(-11)
+    expect(grupo.alternative?.extra_min).toBe(8)
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      `Si este tramo se cortara, ${fraseOtroCamino(ENLACE)} en las líneas que Oniel tiene cargadas; los demás, sí. Para los más numerosos (${grupo.trains}, entre ${grupo.from_name} y ${grupo.to_name}), 11 km menos y 4 min más.`,
+      `Si este tramo se cortara, ${fraseOtroCamino(ENLACE)} en las líneas que Oniel tiene cargadas; los demás, sí. Para los más numerosos (${grupo.trains}, entre ${grupo.from_name} y ${grupo.to_name}), 11 km menos y 8 min más.`,
     )
     // de Monforte del Cid ya no sale ninguna conexión a trazos: el enlace está cargado
     await page.goto('/nodo/monforte-del-cid-av')
@@ -99,7 +99,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos).toHaveCount(2)
     const convencional = recorridos.first()
-    await expect(convencional).toContainText('77,6 km · 30 min sin paradas')
+    await expect(convencional).toContainText('77,5 km · 34 min sin paradas')
     const altaVelocidad = recorridos.nth(1)
     await expect(altaVelocidad).toContainText('88,5 km · 26 min sin paradas')
     await expect(altaVelocidad).toContainText('Recorre dos líneas')

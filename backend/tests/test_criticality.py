@@ -317,6 +317,28 @@ def test_el_cambio_de_sentido_conserva_los_dos_brazos_y_la_visita_a_la_estacion(
             assert len(partial) < len(target)
 
 
+def test_el_regreso_por_la_via_iberica_de_alicante_conserva_el_recorrido(
+    graph: Graph, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    entrada = "valencia-xativa-alicante:universidad-de-alicante:aguja-alicante-iberica"
+    comun = "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+    salida = "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant"
+    tramos = frozenset((entrada, comun, salida))
+    esperado = [entrada, comun, comun, salida]
+    for tramo in tramos:
+        _, pasos = corridor(graph, tramos, tramo, shared_returns=frozenset([comun]))
+        assert [p.id for p in pasos] in (esperado, esperado[::-1])
+        _, sin_regreso = corridor(graph, tramos, tramo)
+        assert [p.id for p in sin_regreso] == [tramo]
+
+    # Si otra entrada pudiera compartir estas vías, la bifurcación quedaría sin resolver.
+    grupos = graph.nodes["alicante-terminal"].track_groups
+    for grupo in ("", "estandar iberico"):
+        monkeypatch.setitem(grupos, "lav-albacete-alicante", grupo)
+        _, pasos = corridor(graph, tramos, comun, shared_returns=frozenset([comun]))
+        assert [p.id for p in pasos] == [comun]
+
+
 def test_shared_return_at_huesca_does_not_break_the_journey_at_the_junction(graph: Graph) -> None:
     first = "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca"
     shared = "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca"
@@ -695,7 +717,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
     # Íllora divide un tramo en el que solo parte de los trenes tienen otra ruta.
     # Los dos tramos de Sol sustituyen a los tres de Recoletos en este recuento.
-    assert (len(none), len(without)) == (341, 799)
+    assert (len(none), len(without)) == (341, 800)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -1424,8 +1446,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
     # todos sin otro camino. Desde Murcia se puede llegar a València por Cieza y Albacete.
     xativa = [s for s in exported.segments if s.segment_id.startswith("valencia-xativa-alicante:")]
-    assert [s.trains for s in xativa] == [27] * 2 + [27, 17, 21] + [40] * 6
-    assert [s.without_alternative for s in xativa] == [7] * 5 + [26] * 6
+    assert [s.trains for s in xativa] == [27] * 2 + [27, 17, 21] + [40] * 7
+    assert [s.without_alternative for s in xativa] == [7] * 5 + [26] * 7
     # un regional de València a Vinaròs (151,0 km) no tiene otro camino: los 1.026 km por Madrid
     # no cuentan
     coast = _of(exported.segments, f"{MEDITERRANEO}:castello-de-la-plana:benicassim")

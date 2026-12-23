@@ -27,7 +27,8 @@ async function abrirBuscador(page: import('@playwright/test').Page) {
 test.describe('Línea de València a Alicante por Xàtiva', () => {
   test('va de la Estació del Nord a Alicante/Alacant-Terminal, dos estaciones que ya definían otras líneas', () => {
     const nodos = red.nodes.filter((n) => n.line_id === LINEA).sort((a, b) => a.km - b.km)
-    expect(nodos).toHaveLength(12)
+    expect(nodos).toHaveLength(13)
+    expect(nodos.at(-2)?.id).toBe('aguja-alicante-iberica')
     expect(nodos.slice(0, 3).map((n) => n.id)).toEqual([NORD, 'silla', 'xativa'])
     expect(nodos[0].id).toBe(NORD)
     expect(nodos.at(-1)?.id).toBe(ALICANTE)
@@ -39,8 +40,8 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
 
   test('toda la línea es de ancho ibérico: dos vías hasta Xàtiva y una desde allí', () => {
     const tramos = red.segments.filter((s) => s.line_id === LINEA).sort((a, b) => a.km_from - b.km_from)
-    expect(tramos).toHaveLength(11)
-    expect(tramos.map((s) => s.tracks)).toEqual([...Array(2).fill(2), ...Array(9).fill(1)])
+    expect(tramos).toHaveLength(12)
+    expect(tramos.map((s) => s.tracks)).toEqual([...Array(2).fill(2), ...Array(10).fill(1)])
     expect(tramos.filter((s) => s.attributes?.gauge)).toEqual([])
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
   })

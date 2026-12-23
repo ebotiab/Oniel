@@ -466,7 +466,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("moreda-guadix-almeria", 22, 10, {"estimado": 130, "publicado": 24}),
         ("enlace-moreda", 22, 10, {"estimado": 22}),
         ("murcia-cartagena", 108, 23, {"estimado": 324, "publicado": 108}),
-        ("alicante-elx-murcia", 89, 6, {"estimado": 724, "publicado": 344}),
+        ("alicante-elx-murcia", 89, 6, {"estimado": 813, "publicado": 344}),
         ("chinchilla-murcia", 0, 0, {}),
         ("rampa-pajares", 25, 3, {"estimado": 25, "publicado": 200}),
         ("variante-olloniego", 0, 0, {}),
@@ -840,7 +840,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 11  # la de València a Alicante por Xàtiva
+        + 12  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -918,7 +918,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 9
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
-        + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 13  # Doce tramos propios de la 336 y la división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
         + 1  # Variante de Olloniego
@@ -988,7 +988,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 1720 + 1165  # la de Barcelona a Portbou con un paso más por tren
     renfe_passes += 249 + 83  # regionales del sur desde Sants hasta Estació de França
     renfe_passes += 209 + 394  # la de Tarragona a Barcelona por la costa
-    renfe_passes += 739 + 2480  # València a Alicante, sin los enlaces de la C2
+    renfe_passes += (
+        550 + 3049
+    )  # València a Alicante, con el acceso a la terminal y sin los enlaces de la C2
     renfe_passes += 2375 + 3164  # la de Madrid a Valladolid, con el acceso compartido en Ávila
     renfe_passes += 372 + 993  # la de Palencia a Santander
     renfe_passes += 413 + 1585  # la de Zaragoza a Logroño
@@ -1005,7 +1007,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 76 + 374  # de la bifurcación Utrera a Bobadilla
     renfe_passes += 24 + 130 + 22  # a Huércal-Viator desde la bifurcación Almería
     renfe_passes += 108 * 5  # Murcia a Cartagena, con la entrada común por El Reguerón
-    renfe_passes += 89 * 12 + 256  # Por Elx y el tramo dividido en la aguja de El Reguerón
+    renfe_passes += (
+        89 * 12 + 256
+    )  # Por Elx sin contar dos veces la vía 5 y la división en El Reguerón
     renfe_passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     renfe_passes += 8 * 51  # ocho regionales de la costa de Galicia
     renfe_passes += 4 * (35 + 9 + 9)  # en Trubia hay dos visitas a un solo tramo
@@ -1218,7 +1222,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 11  # la de València a Alicante por Xàtiva
+        + 12  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -1296,7 +1300,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 9
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
-        + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 13  # Doce tramos propios de la 336 y la división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
         + 1  # Variante de Olloniego
@@ -1874,7 +1878,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 11  # la de València a Alicante por Xàtiva
+        + 12  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -1952,7 +1956,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 9
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
-        + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 13  # Doce tramos propios de la 336 y la división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
         + 1  # Variante de Olloniego
@@ -2151,6 +2155,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if s["attribute"] == "tracks" and s["segment_id"].startswith("alicante-elx-murcia:")
     }
     assert len(elx) == 12
+    acceso_alacant = "alicante-elx-murcia:aguja-alicante-iberica:bif-alacant"
+    assert acceso_alacant in elx
+    # El límite de la catenaria y la máxima antes de la bifurcación no están documentados.
+    elx_desde_bifurcacion = elx - {acceso_alacant}
     cieza = {
         s["segment_id"]
         for s in rows
@@ -2716,7 +2724,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         },
         **dict.fromkeys(enlace_moreda, 90),
         **{k: 150 if k.split(":")[1] == "aguja-cartagena" else 160 for k in cartagena},
-        **{k: {"elx-parc": 80, "el-regueron": 120}.get(k.split(":")[1], 160) for k in elx},
+        **{
+            k: {"elx-parc": 80, "el-regueron": 120}.get(k.split(":")[1], 160)
+            for k in elx_desde_bifurcacion
+        },
         **{k: 155 if k.split(":")[1] == "murcia-mercancias" else 160 for k in cieza},
         **{k: 160 if k.split(":")[1] == "bif-pajares" else 105 for k in rampa},
         **{
@@ -2866,7 +2877,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         },
         **dict.fromkeys(enlace_moreda, "Sin electrificar"),
         **dict.fromkeys(cartagena, "Sin electrificar"),
-        **dict.fromkeys(elx, "Sin electrificar"),
+        **dict.fromkeys(elx_desde_bifurcacion, "Sin electrificar"),
         **dict.fromkeys(rampa, "3 kV CC"),
         **{
             k: "3 kV CC" if k.split(":")[1] == "bif-chinchilla" else "Sin electrificar"
@@ -4015,6 +4026,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Billetes de Salamanca a Valladolid y Miranda de Ebro
             + 1  # Plazas Avant de Galicia
             + 2  # Salida de la vía ibérica de Valladolid hacia Universidad
+            + 9  # Acceso desde B6405 a la vía 5 de Alacant
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
@@ -4024,6 +4036,15 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "renfe-plazas-avant-galicia-2026-11",
         "osm-way-1284411034",
         "osm-way-1284411035",
+        "osm-way-1174628807",
+        "osm-way-403284469",
+        "osm-way-403284468",
+        "osm-way-502918470",
+        "osm-way-403309135",
+        "osm-way-822573749",
+        "osm-way-396455661",
+        "osm-way-561208038",
+        "osm-way-396455659",
         "renfe-276-19-15032",
         "renfe-276-20-15032",
         "renfe-276-20-17050",
@@ -4921,6 +4942,44 @@ async def test_la_exportacion_conserva_los_pasos_y_su_orden_al_leer_varios_tramo
                 assert any(p.segment_pass.later_passes for p in batch[plasencia])
             if day.year == 2025:
                 assert not any(batch.values())
+
+
+async def test_la_inversion_en_alacant_comparte_los_dos_pasos(client: httpx.AsyncClient) -> None:
+    segmento = "valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal"
+    dia = "2026-11-13"
+    r = await client.get(f"/api/segments/{segmento}/services", params={"date": dia})
+    assert r.status_code == 200
+    previstos = {
+        "01460": ("14:30", "14:40"),
+        "01463": ("17:39", "17:51"),
+        "14123": ("09:13", "09:20"),
+        "14202": ("18:41", "18:53"),
+        "35604": ("09:09", "09:17"),
+        "35623": ("18:45", "18:51"),
+    }
+    entradas = r.json()["passes"]
+    con_regreso = [p for p in entradas if p.get("later_passes")]
+    assert sorted(p["service"]["train_number"] for p in con_regreso) == sorted(previstos)
+    assert sum(p["service"]["train_number"] in previstos for p in entradas) == 6
+    for paso in con_regreso:
+        (salida,) = paso["later_passes"]
+        numero = paso["service"]["train_number"]
+        assert (paso["km_increasing"], salida["km_increasing"]) == (True, False)
+        assert (paso["exit"], salida["enter"]) == previstos[numero]
+        assert paso["direction_label"] != salida["direction_label"]
+    for inicio, fin, esperado in [
+        ("14:28", "14:30", "afectado_estimado"),
+        ("14:30", "14:40", "no_afectado"),
+        ("14:40", "14:42", "afectado_estimado"),
+        ("00:00", "23:59", "afectado_estimado"),
+    ]:
+        cierre = await client.post(
+            "/api/simulations/closure",
+            json={"segment_id": segmento, "date": dia, "start": inicio, "end": fin},
+        )
+        assert cierre.status_code == 200
+        (tren,) = [t for t in cierre.json()["items"] if t["service"]["train_number"] == "01460"]
+        assert tren["status"] == esperado
 
 
 async def test_inversion_entre_dos_lineas_en_miranda(client: httpx.AsyncClient) -> None:

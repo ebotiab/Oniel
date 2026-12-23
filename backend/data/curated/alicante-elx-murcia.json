@@ -18,8 +18,124 @@
       "source_id": "adif-tramos-v68",
       "parts": [
         {
+          "source_id": "osm-way-1174628807",
+          "file": "raw/osm/via_1174628807_alicante_2026-12-21.json",
+          "way_id": 1174628807,
+          "from": [
+            -0.4964544,
+            38.3453702
+          ],
+          "to": [
+            -0.5008156,
+            38.3461811
+          ]
+        },
+        {
+          "source_id": "osm-way-403284469",
+          "file": "raw/osm/via_403284469_alicante_2026-12-21.json",
+          "way_id": 403284469,
+          "from": [
+            -0.5008156,
+            38.3461811
+          ],
+          "to": [
+            -0.5029861,
+            38.3467109
+          ]
+        },
+        {
+          "source_id": "osm-way-403284468",
+          "file": "raw/osm/via_403284468_alicante_2026-12-21.json",
+          "way_id": 403284468,
+          "from": [
+            -0.5029861,
+            38.3467109
+          ],
+          "to": [
+            -0.5034359,
+            38.3468021
+          ]
+        },
+        {
+          "source_id": "osm-way-502918470",
+          "file": "raw/osm/via_502918470_alicante_2026-12-21.json",
+          "way_id": 502918470,
+          "from": [
+            -0.5034359,
+            38.3468021
+          ],
+          "to": [
+            -0.5036175,
+            38.3468488
+          ]
+        },
+        {
+          "source_id": "osm-way-403309135",
+          "file": "raw/osm/via_403309135_alicante_2026-12-21.json",
+          "way_id": 403309135,
+          "from": [
+            -0.5036175,
+            38.3468488
+          ],
+          "to": [
+            -0.5043015,
+            38.3470635
+          ]
+        },
+        {
+          "source_id": "osm-way-822573749",
+          "file": "raw/osm/via_822573749_alicante_2026-12-21.json",
+          "way_id": 822573749,
+          "from": [
+            -0.5043015,
+            38.3470635
+          ],
+          "to": [
+            -0.5154075,
+            38.3501999
+          ]
+        },
+        {
+          "source_id": "osm-way-396455661",
+          "file": "raw/osm/via_396455661_alicante_2026-12-21.json",
+          "way_id": 396455661,
+          "from": [
+            -0.5154075,
+            38.3501999
+          ],
+          "to": [
+            -0.517522,
+            38.350126
+          ]
+        },
+        {
+          "source_id": "osm-way-561208038",
+          "file": "raw/osm/via_561208038_alicante_2026-12-21.json",
+          "way_id": 561208038,
+          "from": [
+            -0.517522,
+            38.350126
+          ],
+          "to": [
+            -0.5188084,
+            38.3492605
+          ]
+        },
+        {
+          "source_id": "osm-way-396455659",
+          "file": "raw/osm/via_396455659_alicante_2026-12-21.json",
+          "way_id": 396455659,
+          "from": [
+            -0.5188084,
+            38.3492605
+          ],
+          "to": [
+            -0.5198532,
+            38.3458693
+          ]
+        },
+        {
           "adif_sections": [
-            "033360055",
             "033360045",
             "033360040",
             "033360030"
@@ -28,8 +144,8 @@
           "file": "raw/adif/tramos_2026-12-16.geojson.gz",
           "trim": true,
           "from": [
-            -0.4955887,
-            38.3445273
+            -0.5198532,
+            38.3458693
           ],
           "to": [
             -0.93964,
@@ -82,7 +198,7 @@
       ]
     },
     "pk_origin_km": 0,
-    "electrification": "Sin electrificar"
+    "electrification": null
   },
   "operators": [
     {
@@ -108,8 +224,22 @@
         "lat": 38.3447127
       },
       "shared": true,
-      "anchor_geometry": true,
       "adif_code": "60911"
+    },
+    {
+      "id": "aguja-alicante-iberica",
+      "name": "Aguja de Alicante Terminal",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -0.5029861,
+        "lat": 38.3467109
+      },
+      "source_id": "osm-way-403284469",
+      "description": "Las vías hacia La Encina y hacia Sant Gabriel se separan aquí. Los trenes que entran desde València y siguen hacia Murcia vuelven a pasar por esta aguja al salir de la estación. Las vías de alta velocidad quedan aparte.",
+      "segment_owner": "valencia-xativa-alicante",
+      "segment_reversed": true
     },
     {
       "id": "bif-alacant",
@@ -121,7 +251,7 @@
         "lon": -0.519932242505602,
         "lat": 38.3458861176608
       },
-      "description": "Entre la terminal de Alicante y Sant Gabriel, en el kilómetro 2,6 de la línea 336."
+      "description": "Por aquí salen los regionales hacia Sant Gabriel, donde cambian de sentido para seguir a Elx. En Alicante Terminal usan la vía de ancho ibérico con catenaria. Entre la aguja de la estación y esta bifurcación, el IGN y OpenStreetMap no coinciden en dónde acaba el tendido."
     },
     {
       "id": "sant-gabriel",
@@ -305,16 +435,16 @@
     },
     {
       "attribute": "electrification",
-      "from_node": "alicante-terminal",
+      "from_node": "bif-alacant",
       "to_node": "aguja-el-regueron",
       "value": "Sin electrificar",
       "source_id": "adif-tramos-v68",
       "checked_on": "2026-12-19",
-      "note": "Los siete tramos de la 336 figuran sin electrificar en la tramificación de Adif."
+      "note": "La 336 figura sin electrificar en Adif. En la entrada de Alicante hay catenaria. Las fuentes discrepan sobre su límite entre la aguja de la estación y la bifurcación Alacant."
     },
     {
       "attribute": "max_speed_kmh",
-      "from_node": "alicante-terminal",
+      "from_node": "bif-alacant",
       "to_node": "elx-parc",
       "value": 160,
       "source_id": "adif-declaracion-red-2026-mapas",
@@ -347,6 +477,15 @@
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-12-19",
       "note": "El mapa 3 indica 120 km/h en el acceso convencional desde El Reguerón a Murcia."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-alicante-iberica",
+      "value": "3 kV CC",
+      "source_id": "osm-way-403284469",
+      "checked_on": "2026-12-21",
+      "note": "La vía 5 y su prolongación hasta la aguja tienen catenaria a 3.000 V. El IGN indica electrificación en los dos enlaces comunes."
     }
   ],
   "corridor_filter": {
