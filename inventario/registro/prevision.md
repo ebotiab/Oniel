@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 23 de diciembre de 2026 a las 03:07 en Madrid
+## Corte del 23 de diciembre de 2026 a las 04:22 en Madrid
 
 Para el trabajo identificado, si los despliegues pueden continuar, la estimación provisional es **de 11 a 56 horas naturales**, aproximadamente del **23 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. El archivo de Ouigo del 21 de diciembre empieza el día 15. Quedan por acreditar los días 13 y 14 y verificar la nueva edición en producción. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -34,7 +34,7 @@ En [#709](https://github.com/ebotiab/Oniel/pull/709) se agotó la memoria. En [#
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-138/ejes.tsv) y las [familias de recorridos](preparacion-119/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-139/ejes.tsv) y las [familias de recorridos](preparacion-120/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -42,7 +42,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–141 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–282 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–282 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 134 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 3 | 43–132 | Mediana de los 135 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–282 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -944,3 +944,9 @@ Van 166 entregas verificadas. La mediana desde la apertura de la PR es de 31 min
 El 23 de diciembre se incorpora la [revisión de interrupciones](castelldefels-348/) a la cola. En el primer día posterior al plan de transporte se ha acreditado el paso de seis regionales por Castelldefels en los dos sentidos en conjunto. Siguen pendientes los desvíos de la semana anterior. La nueva tarea incluye el contraste de los demás avisos sin fecha de fin.
 
 Con la misma muestra de 134 intervalos y los cuartiles de los últimos 20, las 15 tareas ocuparían entre 630 y 1785 minutos. Al considerar las demás comprobaciones, el cálculo pasa de 11–56 a 11–58 horas para el trabajo identificado. El tiempo de espera de nuevas fuentes no tiene una fecha de fin conocida.
+
+### el acceso ibérico a Alacant-Terminal
+
+Desde las 04:04:50 hasta el [último control en producción](43c0f72/) a las 04:22:50 transcurrieron 2898 min 00 s. Desde el último control de la entrega anterior a las 03:07:18 transcurrieron 75 min 32 s. La [PR #767](https://github.com/ebotiab/Oniel/pull/767) se abrió a las 03:22:20 y se fusionó a las 04:03:39. El [CI](https://github.com/ebotiab/Oniel/actions/runs/51232195544) y la fusión llevaron 41 min 19 s. El despliegue y su verificación ocuparon 19 min 11 s.Se contrasta el estado de los horarios de frontera y de los desvíos.
+
+Van 167 entregas verificadas. La mediana desde la apertura de la PR es de 31 min 35 s en 152 ciclos de servidor. Entre entregas de datos hubo 135 intervalos con una mediana de 43 min 12 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El cruce del plan con el registro deja 14 entregas separadas. Sus turnos ocuparían entre 588 y 1666 minutos dentro de la estimación. La aguja de Alacant separa las vías hacia La Encina y Sant Gabriel. El acceso a la terminal es común y conserva ambas visitas. No se asigna electrificación donde difieren las fuentes. Al cotejar el acceso, la longitud única disminuye 611 m. Se cuentan una sola vez los 563 m compartidos en la referencia y se ajustan 48 m de la rama. La 330 y la 336 comparten la entrada a la vía 5 de Alacant. Los seis trenes que invierten la marcha en la estación entran y salen por el mismo tramo. Las vías de alta velocidad quedan aparte.

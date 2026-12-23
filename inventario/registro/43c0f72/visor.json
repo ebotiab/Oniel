@@ -1,0 +1,153 @@
+{
+  "commit": "43c0f726b5589a4fe1032586eab2bfb6af2a08b7",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-23T04:15:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-23T03:15:25.671Z",
+    "fin": "2026-12-23T03:16:34.468Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1803,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/alicante-elx-murcia",
+        "identificador": "esquema",
+        "t": 2730,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/valencia-xativa-alicante",
+        "identificador": "esquema",
+        "t": 2139,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/bif-alacant",
+        "identificador": "detalle-nodo",
+        "t": 6992,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+        "identificador": "detalle-tramo",
+        "t": 2146,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
+        "identificador": "detalle-tramo",
+        "t": 2285,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/universidad-de-alicante/sant-gabriel",
+        "identificador": "recorrido",
+        "t": 1572,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-gabriel/universidad-de-alicante",
+        "identificador": "recorrido",
+        "t": 3430,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 9,
+      "oniel.vercel.app net::ERR_ABORTED": 12,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 60
+  },
+  "movil": {
+    "inicio": "2026-12-23T03:16:34.664Z",
+    "fin": "2026-12-23T03:18:00.925Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2501,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/alicante-elx-murcia",
+        "identificador": "esquema",
+        "t": 4873,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/valencia-xativa-alicante",
+        "identificador": "esquema",
+        "t": 4020,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/bif-alacant",
+        "identificador": "detalle-nodo",
+        "t": 6481,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:aguja-alicante-iberica:alicante-terminal",
+        "identificador": "detalle-tramo",
+        "t": 4602,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:aguja-alicante-iberica:bif-alacant",
+        "identificador": "detalle-tramo",
+        "t": 3549,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/universidad-de-alicante/sant-gabriel",
+        "identificador": "recorrido",
+        "t": 2589,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-gabriel/universidad-de-alicante",
+        "identificador": "recorrido",
+        "t": 3684,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 62
+  }
+}

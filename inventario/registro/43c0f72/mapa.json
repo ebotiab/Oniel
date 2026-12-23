@@ -1,0 +1,32 @@
+{
+  "commit": "43c0f726b5589a4fe1032586eab2bfb6af2a08b7",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema Unir los dos accesos ibéricos de Alacant-Terminal En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/valencia-xativa-alicante",
+      "comprobado": "2026-12-23T03:18:24.592Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        15350,
+        15912,
+        16757
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/valencia-xativa-alicante",
+      "comprobado": "2026-12-23T03:18:40.986Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        14345,
+        15207,
+        16017
+      ],
+      "errores": 0
+    }
+  ]
+}
