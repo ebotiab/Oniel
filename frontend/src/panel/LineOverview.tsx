@@ -5,7 +5,7 @@ import { TimetableNotice } from './TimetableNotice'
 import { AtlasLink } from '../app/AtlasLink'
 import { capasDe } from '../app/annotationLayers'
 import type { Selection } from '../app/state'
-import { formatDate, formatDayShort, formatLength, gaugeLabel, listaEs, sinVigencia } from '../app/state'
+import { horarioNoOficial, formatDate, formatDayShort, formatLength, gaugeLabel, listaEs, sinVigencia } from '../app/state'
 import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { ClaveEsquema } from './ClaveEsquema'
@@ -60,7 +60,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
   const faltan = detail?.missing_operator_ids ?? sinVigencia(coverage).filter((id) => line.operator_ids?.includes(id))
   const conHorarios = operadores.filter((o) => o.timetable !== 'no_publicado' && !faltan.includes(o.id)).map((o) => o.name)
   const sinHorarios = operadores.filter((o) => o.timetable === 'no_publicado').map((o) => o.name)
-  const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial' && !faltan.includes(o.id)).map((o) => o.name)
+  const noOficiales = operadores.filter((o) => horarioNoOficial(o, dia) && !faltan.includes(o.id)).map((o) => o.name)
   const conBarras = Boolean((!faltan.length || conHorarios.length) && counts && dia && (countsMax ?? Object.keys(counts).length))
   return (
     <section className="resumen-linea" aria-labelledby="linea-titulo">

@@ -159,7 +159,7 @@ test.describe('«Cómo citar Oniel»', () => {
     // de quién son los datos: los operadores con horarios cargados, con su licencia, y el trazado
     const datos = page.getByTestId('citar-datos')
     for (const o of cobertura.operators.filter((o) => o.timetable === 'cargado')) await expect(datos).toContainText(o.name)
-    await expect(datos).toContainText('Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.')
+    await expect(datos).toContainText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     // Ouigo España vuelve a tener horario en la fecha de referencia: se cita como los demás
     await expect(datos).not.toContainText('se conservan en el histórico')
     await expect(datos).toContainText('CC BY 4.0')

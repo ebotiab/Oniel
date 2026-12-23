@@ -1484,7 +1484,7 @@ async def test_corregir_el_calendario_conserva_los_hijos_del_mismo_tren(
 async def test_la_e1_solo_comparte_clave_al_ampliar_su_unico_recorte(
     conn: asyncpg.Connection,
 ) -> None:
-    from oniel.domain.availability import E1_498, E1_506
+    from oniel.domain.availability import E1_498, E1_506, EUSKOTREN_440, EUSKOTREN_473
     from oniel.gtfs.importer import upsert_dataset
 
     clave = "euskotren-e1-gtfs-2026-12-20"
@@ -1533,5 +1533,44 @@ async def test_la_e1_solo_comparte_clave_al_ampliar_su_unico_recorte(
                 dt.date(2026, 12, 21),
                 "raw/euskotren/gtfs_euskotren_e1_2026-12-21.zip",
             )
+            # La nueva publicación mantiene el recorte de los días 19 a 21.
+            nueva = "euskotren-e1-gtfs-2026-12-22"
+            for repetida in (False, True):
+                assert await upsert_dataset(
+                    conn,
+                    source_id="euskotren-e1-gtfs",
+                    operator_id="euskotren",
+                    file="raw/euskotren/gtfs_euskotren_regionales_2026-12-22.zip",
+                    sha256=EUSKOTREN_440,
+                    retrieved_on=dt.date(2026, 12, 22),
+                    valid_from=dt.date(2026, 12, 22),
+                    valid_to=dt.date(2027, 1, 31),
+                    limits=(),
+                    sole_extract=False,
+                ) == (nueva, repetida)
+            assert dict(
+                await conn.fetch(
+                    "SELECT id, sha256 FROM datasets WHERE source_id='euskotren-e1-gtfs'"
+                )
+            ) == {clave: E1_506, nueva: EUSKOTREN_440}
+            enero = "euskotren-e1-gtfs-2026-12-23"
+            for repetida in (False, True):
+                assert await upsert_dataset(
+                    conn,
+                    source_id="euskotren-e1-gtfs",
+                    operator_id="euskotren",
+                    file="raw/euskotren/gtfs_euskotren_regionales_2026-12-23.zip",
+                    sha256=EUSKOTREN_473,
+                    retrieved_on=dt.date(2026, 12, 23),
+                    valid_from=dt.date(2026, 12, 23),
+                    valid_to=dt.date(2027, 1, 31),
+                    limits=(),
+                    sole_extract=False,
+                ) == (enero, repetida)
+            assert dict(
+                await conn.fetch(
+                    "SELECT id, sha256 FROM datasets WHERE source_id='euskotren-e1-gtfs'"
+                )
+            ) == {clave: E1_506, nueva: EUSKOTREN_440, enero: EUSKOTREN_473}
         finally:
             await tr.rollback()

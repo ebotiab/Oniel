@@ -1,0 +1,1 @@
+{"node": {"id": "oiartzun-euskotren", "name": "Oiartzun", "kind": "estacion", "rank": "principal", "lon": -1.879184, "lat": 43.308661, "adif_code": null, "description": null, "details": {}, "line_id": "pasaia-frontera-bidasoa", "km": 3.414, "reference_pk_km": null, "seq": 7}, "date": "2026-12-28", "calls": [], "partial_operator_ids": ["euskotren"], "destinations": []}

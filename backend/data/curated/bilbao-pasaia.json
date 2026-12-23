@@ -46,7 +46,7 @@
       "name": "Euskotren",
       "role": "operador",
       "source_id": "euskotren-e1-gtfs",
-      "timetable": "no_oficial"
+      "timetable": "cargado"
     }
   ],
   "nodes": [
@@ -487,7 +487,8 @@
       "position": {
         "lon": -2.3995191,
         "lat": 43.2358159
-      }
+      },
+      "description": "El cuadro ordinario de sábados no indica parada a las 19:26. El horario del 2 de enero de 2027 sí la recoge para el tren de Matiko a Hendaia."
     },
     {
       "id": "mendaro",
@@ -770,7 +771,7 @@
         "lon": -1.91787,
         "lat": 43.3171642
       },
-      "description": "Aquí termina la E1. La estación de Pasaia de la línea de Adif a Irún está en otro trazado."
+      "description": "Aquí termina la E1. El 2 de enero, el regional de las 17:52 de Matiko llega a las 20:55 y sale a las 20:58 hacia Hendaia. La estación de Pasaia de la línea de Adif a Irún está en otro trazado."
     }
   ],
   "attribute_sections": [
@@ -1637,10 +1638,97 @@
     },
     "ETS-2667": {
       "node": "pasaia-euskotren"
+    },
+    "ETS-2610": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2665": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2625": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2612": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2654": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2632": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2636": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2589": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2649": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "via": {
+        "line": "pasaia-frontera-bidasoa",
+        "node": "pasaia-euskotren"
+      }
+    },
+    "ETS-2582": {
+      "exits": [
+        "pasaia-euskotren"
+      ],
+      "track_km": 13.856
     }
   },
   "corridor_filter": {
-    "description": "Servicios interurbanos de la E1. El extracto se limita a los trenes que enlazan dos áreas y exige al menos dos estaciones del trazado.",
+    "description": "Servicios interurbanos de la E1 y el regional de Matiko a Hendaia del 2 de enero. El extracto exige al menos dos estaciones del trazado.",
     "min_node_stops": 2
   }
 }

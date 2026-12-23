@@ -6,7 +6,7 @@ import { useApiStatus } from '../data/useApiStatus'
 import type { AlternativesOut, AnnotationOut, NetworkOut, Operator, SegmentOut, SegmentPassOut, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
 import { coste, fraseTramo, porLineas, trenes } from '../app/alternativas'
-import { horarioIncompleto, formatDate, formatKm, formatLength, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
+import { horarioNoOficial, horarioIncompleto, formatDate, formatKm, formatLength, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
 import { AnnotationNotice } from './AnnotationNotice'
 import { KindBadge } from './KindBadge'
 import { fuentesDelTramo } from '../app/fuentes'
@@ -72,7 +72,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
   // Operadores que circulan por la línea y no publican sus horarios: sus trenes no están en la lista.
   const missing = operators.filter((o) => o.timetable === 'no_publicado' && line?.operator_ids?.includes(o.id))
   // Operadores de la lista cuyos trenes salen de una compilación que no publican ellos.
-  const unofficial = groups.filter((g) => operators.find((o) => o.id === g.id)?.timetable === 'no_oficial').map((g) => g.name)
+  const unofficial = groups.filter((g) => horarioNoOficial(operators.find((o) => o.id === g.id), services?.date)).map((g) => g.name)
 
   return (
     <section className="detalle" aria-labelledby="detalle-titulo" data-testid="detalle-tramo">

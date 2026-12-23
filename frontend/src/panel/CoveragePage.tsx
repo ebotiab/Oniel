@@ -246,7 +246,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
                         ? `${o.timetable === 'no_oficial' ? 'Horarios cargados de una compilación no oficial, que no publica el operador' : 'Horarios cargados'}${dataset ? `, válidos del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}` : ''}.`
                         : 'No publica sus horarios en un formato abierto: sus trenes no están cargados ni contados.'}
                     </p>
-                    {dataset?.calendar_limits?.length && o.timetable === 'no_oficial' && source?.coverage ? (
+                    {dataset?.calendar_limits?.length && (o.timetable === 'no_oficial' || o.id === 'euskotren') && source?.coverage ? (
                       <p className="operador-estado">{source.coverage}</p>
                     ) : null}
                     {(dataset ?? anterior)?.calendar_limits?.length ? (

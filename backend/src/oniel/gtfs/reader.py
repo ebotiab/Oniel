@@ -216,7 +216,7 @@ def rename_stops(feed: GtfsFeed, names: Mapping[str, str]) -> None:
             feed.stops[stop_id] = replace(stop, name=name)
 
 
-def _is_e1_short(trip: GtfsTrip, dates: set[dt.date]) -> bool:
+def _is_e1_short(trip: GtfsTrip, dates: set[dt.date], start: dt.date) -> bool:
     """Trenes parciales de las dos relaciones interurbanas, hasta Durango."""
     route = (
         "ETS-2618",
@@ -238,10 +238,13 @@ def _is_e1_short(trip: GtfsTrip, dates: set[dt.date]) -> bool:
     if stops == route:
         expected = 6 * 3600 + 9 * 60, 6 * 3600 + 51 * 60
         days = {dt.date(2026, 12, d) for d in (21, 22, 23, 24, 28, 29, 30, 31)}
+        if start == dt.date(2026, 12, 23):
+            # Solo esta edición añade el Durango–Elgoibar de las 06:09 en enero.
+            days.update(dt.date(2027, 1, d) for d in (4, 5, 6, 7))
     elif stops == route[::-1]:
         expected = 7 * 3600 + 19 * 60, 7 * 3600 + 58 * 60 + 59
         days = {dt.date(2026, 12, 20), dt.date(2026, 12, 27)}
-        days.update(dt.date(2027, 1, d) for d in (3, 10, 17, 24))
+        days.update(dt.date(2027, 1, d) for d in (3, 10, 17, 24, 31))
     elif stops == route[10::-1]:
         # Los días 24 y 31 la salida de Eibar a las 20:41 termina en Durango.
         expected = 20 * 3600 + 41 * 60, 21 * 3600 + 11 * 60
@@ -249,6 +252,38 @@ def _is_e1_short(trip: GtfsTrip, dates: set[dt.date]) -> bool:
     else:
         return False
     return bool(dates) and dates <= days and (first.departure_s, last.arrival_s) == expected
+
+
+def _matiko_hendaia(trip: GtfsTrip, dates: set[dt.date]) -> bool:
+    """El único FCC interurbano del 22 de diciembre. Los otros enlazan con Lezama."""
+    stops = trip.stop_times
+    return (
+        dates == {dt.date(2027, 1, 2)}
+        and trip.trip_id == "ES:Euskotren:Journey:15791310:"
+        and len(stops) == 60
+        and stops[0].stop_id == "ETS-2597"
+        and stops[0].departure_s == 17 * 3600 + 52 * 60
+        and stops[29].stop_id == "ETS-2626"
+        and stops[29].departure_s == 19 * 3600 + 26 * 60
+        and [t.stop_id for t in stops[49:]]
+        == [
+            "ETS-2667",
+            "ETS-2610",
+            "ETS-2665",
+            "ETS-2625",
+            "ETS-2612",
+            "ETS-2654",
+            "ETS-2632",
+            "ETS-2636",
+            "ETS-2589",
+            "ETS-2649",
+            "ETS-2582",
+        ]
+        and stops[49].arrival_s == 20 * 3600 + 55 * 60
+        and stops[49].departure_s == 20 * 3600 + 58 * 60
+        and stops[-1].arrival_s == 21 * 3600 + 24 * 60
+        and all(t.pickup_type in (None, 0) and t.drop_off_type in (None, 0) for t in stops)
+    )
 
 
 def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> None:
@@ -263,16 +298,26 @@ def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> No
     }
     if feed.agency_name not in expected:
         raise ValueError("Se esperaba un horario de FGC o de Euskotren")
-    route_id, short = expected[feed.agency_name]
-    if set(routes) != {route_id}:
-        raise ValueError(f"Se esperaba solo la {short} de {feed.agency_name}")
-    route = routes[route_id]
-    if route.get("route_short_name") != short or route.get("route_type") != "2":
-        raise ValueError(f"Se esperaba la {short} ferroviaria")
+    route_id, base = expected[feed.agency_name]
+    products = {route_id: base}
+    extra = "ES:Euskotren:Line:Inf-56:"
+    if base == "E1" and extra in routes:
+        products[extra] = "FCC"
+    if set(routes) != set(products):
+        raise ValueError(f"Se esperaba solo la {base} de {feed.agency_name}")
+    for key, label in products.items():
+        route = routes[key]
+        if route.get("route_short_name") != label or route.get("route_type") != "2":
+            raise ValueError(f"Se esperaba la {label} ferroviaria")
     days: dict[str, set[dt.date]] = defaultdict(set)
     for trip in feed.trips.values():
-        if trip.route_id != route_id or not trip.stop_times:
-            raise ValueError(f"Viaje de la {short} sin identificar: {trip.trip_id}")
+        if trip.route_id not in products or not trip.stop_times:
+            raise ValueError(f"Viaje de la {base} sin identificar: {trip.trip_id}")
+        short = products[trip.route_id]
+        if short == "FCC" and not _matiko_hendaia(
+            trip, feed.service_dates.get(trip.service_id, set())
+        ):
+            raise ValueError(f"Viaje de la FCC sin validar: {trip.trip_id}")
         if short == "E1":
             cabeceras = {trip.stop_times[0].stop_id, trip.stop_times[-1].stop_id}
             desde_matiko = "ETS-2597" in cabeceras and bool(
@@ -282,16 +327,20 @@ def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> No
             if not (
                 desde_matiko
                 or desde_pasaia
-                or _is_e1_short(trip, feed.service_dates.get(trip.service_id, set()))
+                or _is_e1_short(
+                    trip, feed.service_dates.get(trip.service_id, set()), feed.feed_start
+                )
             ):
                 raise ValueError(f"Cabeceras sin validar en la E1: {trip.trip_id}")
         hour, rest = divmod(trip.stop_times[0].departure_s, 3600)
         minute, second = divmod(rest, 60)
         label = f"{short} de las {hour:02}:{minute:02}"
         dates = feed.service_dates.get(trip.service_id, set())
-        if second or not days[label].isdisjoint(dates):
+        # La prolongación a Hendaia sustituye a la E1 que terminaba en Pasaia.
+        departure = f"{hour:02}:{minute:02}"
+        if second or not days[departure].isdisjoint(dates):
             raise ValueError(f"Revisar la hora de salida de {label}")
-        days[label].update(dates)
+        days[departure].update(dates)
         trip.train_number = label
 
 

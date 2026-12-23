@@ -15,6 +15,11 @@ E1_498 = "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02"
 E1_506 = "0c5ac1fa7877f5e1063126291207ea234a09117ca60dd2cdd43ced1d63e3c225"
 
 
+# Edición de Open Data Euskadi del 22 de diciembre con el regional a Hendaia.
+EUSKOTREN_440 = "8178b0c2378e9b7b75f3649d066b3821b0cf030a4e578d9a16035ef0e9c96ebc"
+EUSKOTREN_473 = "46892cc2e4ba3d01e21a4a131cb87e2100654c9501131a36dacfc5e3aacbe772"
+
+
 _TER_PORTBOU = {
     "portbou-estandar",
     "portbou",
@@ -308,7 +313,10 @@ def availability(
                 # Hay oferta, pero el fichero omite paradas de Arroa que sí
                 # figuran en el cuadro de Euskotren. Los huecos de enero se
                 # resuelven antes con calendar_limits.
-                or (current.source_id == "euskotren-e1-gtfs" and current.sha256 in {E1_498, E1_506})
+                or (
+                    current.source_id == "euskotren-e1-gtfs"
+                    and current.sha256 in {E1_498, E1_506, EUSKOTREN_440, EUSKOTREN_473}
+                )
             ):
                 partial.append(current)
     return Availability(missing, partial)

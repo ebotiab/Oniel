@@ -216,7 +216,12 @@ async def _import_all(
             trip_changes=feed.trip_changes,
             active_from=feed.active_from,
             defer_analyze=True,
-            sole_extract=sum(f.source_id == feed.source_id for f in feeds) == 1,
+            # Una edición posterior no desdobla el primer recorte del 19 de diciembre.
+            # Su clave histórica debe ser idéntica en la carga inicial y en el refresco.
+            sole_extract=sum(
+                f.source_id == feed.source_id and f.retrieved_on <= feed.retrieved_on for f in feeds
+            )
+            == 1,
             checked=checked,
         )
         for feed in feeds

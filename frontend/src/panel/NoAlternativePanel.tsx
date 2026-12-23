@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 
 import { conAlternativa, costeCorto, grupoPrincipal, rangoTrenes, sinAlternativa, sinAlternativaPorLinea, trenes } from '../app/alternativas'
 import { abreAparte } from '../app/navegacion'
-import { formatDate, lineKind, lineShortLabel, listaEs, notaNoOficial, routePath } from '../app/state'
+import { horarioNoOficial, formatDate, lineKind, lineShortLabel, listaEs, notaNoOficial, routePath } from '../app/state'
 import { fetchAlternatives } from '../data/api'
 import { useApiStatus } from '../data/useApiStatus'
 import type { AlternativesOut, CoverageOut, NetworkOut, SegmentAlternatives } from '../data/types'
@@ -45,7 +45,7 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
   const sin = useMemo(() => (datos ? sinAlternativa(datos.segments) : []), [datos])
   const con = useMemo(() => (datos ? conAlternativa(datos.segments) : []), [datos])
   const lineas = useMemo(() => sinAlternativaPorLinea(sin, network), [sin, network])
-  const noOficiales = (coverage?.operators ?? []).filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
+  const noOficiales = (coverage?.operators ?? []).filter((o) => horarioNoOficial(o, datos?.date)).map((o) => o.name)
   const parciales = datos && coverage ? coverage.operators.filter((o) => datos.partial_operator_ids?.includes(o.id)).map((o) => o.name) : []
   const faltan = datos && coverage ? coverage.operators.filter((o) => datos.missing_operator_ids.includes(o.id)).map((o) => o.name) : []
 

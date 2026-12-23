@@ -479,6 +479,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 1  # El puesto de Íllora divide Tocón – La Chana en la 036
             + 4  # dos cortes en la 400 y otro en la 402, más la 404 de Espelúy
             + 63  # Bilbao-Matiko a Pasaia
+            + 15  # Pasaia a la frontera del Bidasoa
             + 1  # La aguja de Alacant divide el acceso a la vía 5, común a la 330 y la 336
         )
     )

@@ -57,7 +57,9 @@ def test_dieciocho_patrones_con_paradas_diferentes_sin_completar_arroa_ni_altzol
         2600 2655 2666 2602 2627 2594 2635 2656 2619 2640 2622 2658 2626 2650 2633 2613 2604 2664 2584
         2592 2653 2651 2647 2621 2803 2804 2802 2590 2608 2648 2624 2631 2667"""
     orden: list[str] = ["ETS-" + x for x in codes.split()]
-    assert len(orden) == 50 and set(orden) == spec.stop_mappings.keys()
+    assert len(orden) == 50 and set(orden) == {
+        s for s, m in spec.stop_mappings.items() if m.node is not None
+    }
     fechas: set[tuple[str, dt.date]] = set()
     patrones: set[tuple[str, ...]] = set()
     sin_parada: Counter[str] = Counter()

@@ -168,6 +168,7 @@ class Settings(BaseSettings):
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
         "bilbao-pasaia",
+        "pasaia-frontera-bidasoa",
         "bobadilla-el-chorro-malaga",
     ]
 
