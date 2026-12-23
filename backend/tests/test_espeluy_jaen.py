@@ -170,7 +170,7 @@ def test_the_line_has_no_passenger_trains_while_the_main_line_works_last() -> No
         "renfe-md-almuradiel-2026-12-17",
         "renfe-proximidad-cordoba-2026-12-17",
     ]
-    assert cut.checked_on == dt.date(2026, 12, 20)
+    assert cut.checked_on == dt.date(2026, 12, 23)
     assert cut.active_on(dt.date(2026, 11, 10)) and not cut.active_on(dt.date(2026, 9, 5))
 
 

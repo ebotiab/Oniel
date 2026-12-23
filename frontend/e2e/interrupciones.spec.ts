@@ -228,3 +228,26 @@ test.describe('Interrupciones del servicio', () => {
     await expect(cobertura).toContainText('Aguja norte de Guillarei – Aguja de Guillarei hacia Tui')
   })
 })
+
+test('el tráfico regional por Castelldefels se reanuda el 22 de diciembre', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T12:00:00'))
+  for (const [indice, tramo] of ['sant-vicenc-de-calders:vilanova-i-la-geltru', 'vilanova-i-la-geltru:barcelona-sants'].entries()) {
+    await page.goto('/tramo/tarragona-barcelona:' + tramo)
+    await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+    await expect(page.getByTestId('interrupcion')).toHaveCount(0)
+    const detalle = page.getByTestId('mas-detalle')
+    // Al cambiar de tramo se mantiene abierto el detalle de la ficha anterior.
+    if (indice === 0) await detalle.locator('summary').click()
+    await expect(detalle).toHaveJSProperty('open', true)
+    const anterior = page.getByTestId('interrupcion-anterior').filter({ hasText: 'Castelldefels' })
+    await expect(anterior).toHaveCount(1)
+    await expect(anterior).toBeVisible()
+    await expect(anterior.locator('.senal.roja')).toHaveCount(0)
+    await expect(anterior.getByTestId('interrupcion-anterior-fechas')).toHaveText(
+      'Desde el 15 de diciembre de 2026. La circulación se reanudó el 22 de diciembre de 2026.',
+    )
+    await expect(anterior.getByRole('link', { name: /Regionales por Castelldefels/ })).toHaveAttribute(
+      'href', 'https://gtfsrt.renfe.com/vehicle_positions_LD.json',
+    )
+  }
+})

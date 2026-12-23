@@ -4037,6 +4037,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # cuatro llegadas y una salida de Sants con fecha comercial del 21
             + 2  # supresión y vuelta de la parada de Haro
             + 1  # supresión del TER de Portbou el 23 de diciembre
+            + 1  # vuelta de los regionales por Castelldefels el 22 de diciembre
             + 5  # cinco días más de posiciones en Villallana y Olloniego
             + 2  # observaciones del 21 y el 22 de diciembre en Asturias
             + 1  # posiciones de Valfiguer en Conxo del 20 y el 21 de diciembre

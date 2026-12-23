@@ -41,15 +41,15 @@ def test_la_508_termina_en_la_frontera_y_comparte_la_estacion_de_badajoz() -> No
     assert link.node_id == limit.spec.id and link.towards == "Elvas y Entroncamento"
 
 
-@pytest.mark.parametrize("edition", [16, 19])
+@pytest.mark.parametrize("edition", [16, 19, 22])
 def test_raiano_con_cabecera_en_entroncamento_y_hora_de_madrid(edition: int) -> None:
     (config,) = [
         feed
         for feed in load_feeds(SOURCES)
         if feed.operator_id == "cp" and feed.retrieved_on == dt.date(2026, 12, edition)
     ]
-    recent = edition == 19
-    assert config.active_from == (dt.date(2026, 12, 19) if recent else None)
+    recent = edition >= 19
+    assert config.active_from == (dt.date(2026, 12, edition) if recent else None)
     assert config.product == "Regional" and not config.names_stops
     feed = read_feed(DATA_DIR / config.file)
     trips = select_trips_for_spec(feed, load_network_spec(LINE))
@@ -69,7 +69,7 @@ def test_raiano_con_cabecera_en_entroncamento_y_hora_de_madrid(edition: int) -> 
         times = trip.stop_times
         returning = trip.train_number in {"482", "486"}
         ids = ["94_34009", "94_57497", "37606"]
-        has_point = recent and trip.train_number in {"481", "482"}
+        has_point = edition == 19 and trip.train_number in {"481", "482"}
         if has_point:
             ids.insert(2, "94_57604")
             point = times[1 if returning else 2]
@@ -84,7 +84,7 @@ def test_raiano_con_cabecera_en_entroncamento_y_hora_de_madrid(edition: int) -> 
         h, m = stamps[trip.train_number]
         assert call.arrival_s == call.departure_s == h * 3600 + m * 60
         period = feed.service_dates[trip.service_id]
-        if has_point:
+        if recent and trip.train_number in {"481", "482"}:
             assert period in (
                 {d for d in days if d < christmas},
                 {d for d in days if d > christmas},
@@ -96,7 +96,7 @@ def test_raiano_con_cabecera_en_entroncamento_y_hora_de_madrid(edition: int) -> 
             assert times[-2].arrival_s == 14 * 3600 + 24 * 60 + 30
 
 
-def test_el_aviso_de_navidad_solo_afecta_a_la_edicion_con_el_hueco() -> None:
+def test_las_supresiones_confirmadas_de_navidad_no_son_un_horario_parcial() -> None:
     datasets = []
     for cfg in load_feeds(SOURCES):
         if cfg.operator_id != "cp":
@@ -115,18 +115,23 @@ def test_el_aviso_de_navidad_solo_afecta_a_la_edicion_con_el_hueco() -> None:
                 valid_to=feed.feed_end,
             )
         )
-    old, active = sorted(datasets, key=lambda d: d.retrieved_on)
+    old, previous, active = sorted(datasets, key=lambda d: d.retrieved_on)
     holiday = dt.date(2026, 12, 25)
     for day in (24, 25, 26):
         status = availability(datasets, dt.date(2026, 12, day), location="badajoz-elvas")
         assert not status.missing
-        assert status.partial == ([active] if day == 25 else [])
+        assert not status.partial
         assert status.warnings(["renfe"])["partial_operator_ids"] == []
-    assert availability(datasets, holiday, location="badajoz").warnings(["cp", "renfe"])[
-        "partial_operator_ids"
-    ] == ["cp"]
+    assert (
+        availability(datasets, holiday, location="badajoz").warnings(["cp", "renfe"])[
+            "partial_operator_ids"
+        ]
+        == []
+    )
     assert not availability([old], holiday).partial
+    assert not availability([old, previous], holiday).partial
+    assert not availability([active], holiday).partial
     next_feed = active.model_copy(
-        update={"sha256": "otra-huella", "retrieved_on": dt.date(2026, 12, 20)}
+        update={"sha256": "otra-huella", "retrieved_on": dt.date(2026, 12, 23)}
     )
     assert not availability([next_feed, *datasets], holiday).partial
