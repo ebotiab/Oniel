@@ -94,9 +94,10 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
     # Hay 71 variantes de Valencia a Alcoi con enlace de la C2 y autobús.
     # En Huércal-Viator, doce variantes son plazas de los trenes de Madrid.
     # Otras trece son plazas compartidas de Cartagena y autobuses por Archena.
+    # Cuatro trenes de la R11 separan los días 15 y 16 de los demás.
     assert (feed.trips_in_file, len(feed.trips)) == (
         5955,
-        5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30 - 71 - 12 - 13,
+        5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30 - 71 - 12 - 13 + 4,
     )
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
@@ -418,8 +419,13 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
     # En Huércal-Viator se integran diez variantes de dos números.
     # Se apartan otras dieciséis de cinco billetes compartidos y cuatro autobuses.
     [
-        (17, 6015, 5123 - 65 + 10 - 16 - 28 - 79 - 10 - 16, 1303 - 18 + 10 - 6 - 12 - 16 - 2 - 9),
-        (18, 5971, 5020 - 16 - 28 - 79 - 10 - 16, 1317 - 6 - 12 - 16 - 2 - 9),
+        (
+            17,
+            6015,
+            5123 - 65 + 10 - 16 - 28 - 79 - 10 - 16 + 4,
+            1303 - 18 + 10 - 6 - 12 - 16 - 2 - 9,
+        ),
+        (18, 5971, 5020 - 16 - 28 - 79 - 10 - 16 + 2, 1317 - 6 - 12 - 16 - 2 - 9),
     ],
 )
 def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(

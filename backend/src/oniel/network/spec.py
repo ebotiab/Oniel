@@ -703,6 +703,8 @@ class RegionalRevision(RegionalOffer):
     departure_s: int = Field(ge=0)
     arrival_s: int = Field(ge=0)
     except_dates: list[dt.date] = Field(default_factory=list)
+    # Días que el fichero regional no alcanza y que respalda el cuadro citado en «notice».
+    notice_dates: list[dt.date] = Field(default_factory=list)
     notice: str = Field(min_length=1)
 
 
