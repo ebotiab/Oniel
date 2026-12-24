@@ -3954,12 +3954,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     # artículo de la línea 700 ya estaban
     # Y 4 de la de Sevilla a Huelva: sus dos relaciones de OSM, el fichero de sus estaciones y el
     # artículo de la línea 440
-    # Y 1 del 24 de diciembre: el cuadro ordinario de la R11
+    # Y 2 del 24 de diciembre: el cuadro ordinario de la R11 y el de la E1 hacia Bilbao
     assert (
         len(cov["sources"])
         == (
             72
-            + 1
+            + 2
             + 10
             + 6
             + 2

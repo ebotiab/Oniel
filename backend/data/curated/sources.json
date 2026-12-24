@@ -23443,6 +23443,694 @@
         "ES:Euskotren:StopPlace:2804:": "ETS-2804"
       },
       "train_number_field": "route_departure"
+    },
+    {
+      "file": "raw/euskotren/gtfs_euskotren_regionales_2026-12-24.zip",
+      "operator_id": "euskotren",
+      "source_id": "euskotren-e1-gtfs",
+      "retrieved_on": "2026-12-24",
+      "product": "Regional",
+      "names_stops": false,
+      "stop_id_aliases": {
+        "ES:Euskotren:Quay:2577_Plataforma_Q1:": "ETS-2577",
+        "ES:Euskotren:Quay:2577_Plataforma_Q2:": "ETS-2577",
+        "ES:Euskotren:Quay:2582_Plataforma_Q1:": "ETS-2582",
+        "ES:Euskotren:Quay:2584_Plataforma_Q1:": "ETS-2584",
+        "ES:Euskotren:Quay:2587_Plataforma_Q1:": "ETS-2587",
+        "ES:Euskotren:Quay:2587_Plataforma_Q2:": "ETS-2587",
+        "ES:Euskotren:Quay:2589_Plataforma_Q1:": "ETS-2589",
+        "ES:Euskotren:Quay:2590_Plataforma_Q1:": "ETS-2590",
+        "ES:Euskotren:Quay:2590_Plataforma_Q2:": "ETS-2590",
+        "ES:Euskotren:Quay:2591_Plataforma_Q1:": "ETS-2591",
+        "ES:Euskotren:Quay:2591_Plataforma_Q2:": "ETS-2591",
+        "ES:Euskotren:Quay:2592_Plataforma_Q1:": "ETS-2592",
+        "ES:Euskotren:Quay:2592_Plataforma_Q2:": "ETS-2592",
+        "ES:Euskotren:Quay:2594_Plataforma_Q1:": "ETS-2594",
+        "ES:Euskotren:Quay:2594_Plataforma_Q2:": "ETS-2594",
+        "ES:Euskotren:Quay:2597_Plataforma_Q1:": "ETS-2597",
+        "ES:Euskotren:Quay:2597_Plataforma_Q2:": "ETS-2597",
+        "ES:Euskotren:Quay:2598_Plataforma_Q1:": "ETS-2598",
+        "ES:Euskotren:Quay:2598_Plataforma_Q2:": "ETS-2598",
+        "ES:Euskotren:Quay:2600_Plataforma_Q1:": "ETS-2600",
+        "ES:Euskotren:Quay:2600_Plataforma_Q2:": "ETS-2600",
+        "ES:Euskotren:Quay:2602_Plataforma_Q1:": "ETS-2602",
+        "ES:Euskotren:Quay:2603_Plataforma_Q1:": "ETS-2603",
+        "ES:Euskotren:Quay:2603_Plataforma_Q2:": "ETS-2603",
+        "ES:Euskotren:Quay:2604_Plataforma_Q1:": "ETS-2604",
+        "ES:Euskotren:Quay:2604_Plataforma_Q2:": "ETS-2604",
+        "ES:Euskotren:Quay:2606_Plataforma_Q1:": "ETS-2606",
+        "ES:Euskotren:Quay:2606_Plataforma_Q2:": "ETS-2606",
+        "ES:Euskotren:Quay:2608_Plataforma_Q1:": "ETS-2608",
+        "ES:Euskotren:Quay:2608_Plataforma_Q2:": "ETS-2608",
+        "ES:Euskotren:Quay:2609_Plataforma_Q1:": "ETS-2609",
+        "ES:Euskotren:Quay:2609_Plataforma_Q2:": "ETS-2609",
+        "ES:Euskotren:Quay:2610_Plataforma_Q1:": "ETS-2610",
+        "ES:Euskotren:Quay:2612_Plataforma_Q1:": "ETS-2612",
+        "ES:Euskotren:Quay:2613_Plataforma_Q1:": "ETS-2613",
+        "ES:Euskotren:Quay:2617_Plataforma_Q1:": "ETS-2617",
+        "ES:Euskotren:Quay:2617_Plataforma_Q2:": "ETS-2617",
+        "ES:Euskotren:Quay:2618_Plataforma_Q1:": "ETS-2618",
+        "ES:Euskotren:Quay:2618_Plataforma_Q2:": "ETS-2618",
+        "ES:Euskotren:Quay:2619_Plataforma_Q1:": "ETS-2619",
+        "ES:Euskotren:Quay:2619_Plataforma_Q2:": "ETS-2619",
+        "ES:Euskotren:Quay:2620_Plataforma_Q1:": "ETS-2620",
+        "ES:Euskotren:Quay:2620_Plataforma_Q2:": "ETS-2620",
+        "ES:Euskotren:Quay:2621_Plataforma_Q1:": "ETS-2621",
+        "ES:Euskotren:Quay:2621_Plataforma_Q2:": "ETS-2621",
+        "ES:Euskotren:Quay:2622_Plataforma_Q1:": "ETS-2622",
+        "ES:Euskotren:Quay:2622_Plataforma_Q2:": "ETS-2622",
+        "ES:Euskotren:Quay:2624_Plataforma_Q1:": "ETS-2624",
+        "ES:Euskotren:Quay:2624_Plataforma_Q2:": "ETS-2624",
+        "ES:Euskotren:Quay:2625_Plataforma_Q1:": "ETS-2625",
+        "ES:Euskotren:Quay:2626_Plataforma_Q1:": "ETS-2626",
+        "ES:Euskotren:Quay:2627_Plataforma_Q1:": "ETS-2627",
+        "ES:Euskotren:Quay:2631_Plataforma_Q1:": "ETS-2631",
+        "ES:Euskotren:Quay:2631_Plataforma_Q2:": "ETS-2631",
+        "ES:Euskotren:Quay:2632_Plataforma_Q1:": "ETS-2632",
+        "ES:Euskotren:Quay:2633_Plataforma_Q1:": "ETS-2633",
+        "ES:Euskotren:Quay:2633_Plataforma_Q2:": "ETS-2633",
+        "ES:Euskotren:Quay:2635_Plataforma_Q1:": "ETS-2635",
+        "ES:Euskotren:Quay:2636_Plataforma_Q1:": "ETS-2636",
+        "ES:Euskotren:Quay:2637_Plataforma_Q1:": "ETS-2637",
+        "ES:Euskotren:Quay:2637_Plataforma_Q2:": "ETS-2637",
+        "ES:Euskotren:Quay:2639_Plataforma_Q1:": "ETS-2639",
+        "ES:Euskotren:Quay:2639_Plataforma_Q2:": "ETS-2639",
+        "ES:Euskotren:Quay:2640_Plataforma_Q1:": "ETS-2640",
+        "ES:Euskotren:Quay:2640_Plataforma_Q2:": "ETS-2640",
+        "ES:Euskotren:Quay:2641_Plataforma_Q1:": "ETS-2641",
+        "ES:Euskotren:Quay:2641_Plataforma_Q2:": "ETS-2641",
+        "ES:Euskotren:Quay:2646_Plataforma_Q1:": "ETS-2646",
+        "ES:Euskotren:Quay:2646_Plataforma_Q2:": "ETS-2646",
+        "ES:Euskotren:Quay:2647_Plataforma_Q1:": "ETS-2647",
+        "ES:Euskotren:Quay:2647_Plataforma_Q2:": "ETS-2647",
+        "ES:Euskotren:Quay:2648_Plataforma_Q1:": "ETS-2648",
+        "ES:Euskotren:Quay:2648_Plataforma_Q2:": "ETS-2648",
+        "ES:Euskotren:Quay:2649_Plataforma_Q1:": "ETS-2649",
+        "ES:Euskotren:Quay:2650_Plataforma_Q1:": "ETS-2650",
+        "ES:Euskotren:Quay:2650_Plataforma_Q2:": "ETS-2650",
+        "ES:Euskotren:Quay:2651_Plataforma_Q1:": "ETS-2651",
+        "ES:Euskotren:Quay:2651_Plataforma_Q2:": "ETS-2651",
+        "ES:Euskotren:Quay:2653_Plataforma_Q1:": "ETS-2653",
+        "ES:Euskotren:Quay:2653_Plataforma_Q2:": "ETS-2653",
+        "ES:Euskotren:Quay:2654_Plataforma_Q1:": "ETS-2654",
+        "ES:Euskotren:Quay:2655_Plataforma_Q1:": "ETS-2655",
+        "ES:Euskotren:Quay:2656_Plataforma_Q1:": "ETS-2656",
+        "ES:Euskotren:Quay:2656_Plataforma_Q2:": "ETS-2656",
+        "ES:Euskotren:Quay:2658_Plataforma_Q1:": "ETS-2658",
+        "ES:Euskotren:Quay:2661_Plataforma_Q1:": "ETS-2661",
+        "ES:Euskotren:Quay:2661_Plataforma_Q2:": "ETS-2661",
+        "ES:Euskotren:Quay:2663_Plataforma_Q1:": "ETS-2663",
+        "ES:Euskotren:Quay:2663_Plataforma_Q2:": "ETS-2663",
+        "ES:Euskotren:Quay:2664_Plataforma_Q1:": "ETS-2664",
+        "ES:Euskotren:Quay:2664_Plataforma_Q2:": "ETS-2664",
+        "ES:Euskotren:Quay:2665_Plataforma_Q1:": "ETS-2665",
+        "ES:Euskotren:Quay:2666_Plataforma_Q1:": "ETS-2666",
+        "ES:Euskotren:Quay:2667_Plataforma_Q1:": "ETS-2667",
+        "ES:Euskotren:Quay:2667_Plataforma_Q2:": "ETS-2667",
+        "ES:Euskotren:Quay:2802_Plataforma_Q1:": "ETS-2802",
+        "ES:Euskotren:Quay:2802_Plataforma_Q2:": "ETS-2802",
+        "ES:Euskotren:Quay:2803_Plataforma_Q1:": "ETS-2803",
+        "ES:Euskotren:Quay:2803_Plataforma_Q2:": "ETS-2803",
+        "ES:Euskotren:Quay:2804_Plataforma_Q1:": "ETS-2804",
+        "ES:Euskotren:Quay:2804_Plataforma_Q2:": "ETS-2804",
+        "ES:Euskotren:StopPlace:2577:": "ETS-2577",
+        "ES:Euskotren:StopPlace:2582:": "ETS-2582",
+        "ES:Euskotren:StopPlace:2584:": "ETS-2584",
+        "ES:Euskotren:StopPlace:2587:": "ETS-2587",
+        "ES:Euskotren:StopPlace:2589:": "ETS-2589",
+        "ES:Euskotren:StopPlace:2590:": "ETS-2590",
+        "ES:Euskotren:StopPlace:2591:": "ETS-2591",
+        "ES:Euskotren:StopPlace:2592:": "ETS-2592",
+        "ES:Euskotren:StopPlace:2594:": "ETS-2594",
+        "ES:Euskotren:StopPlace:2597:": "ETS-2597",
+        "ES:Euskotren:StopPlace:2598:": "ETS-2598",
+        "ES:Euskotren:StopPlace:2600:": "ETS-2600",
+        "ES:Euskotren:StopPlace:2602:": "ETS-2602",
+        "ES:Euskotren:StopPlace:2603:": "ETS-2603",
+        "ES:Euskotren:StopPlace:2604:": "ETS-2604",
+        "ES:Euskotren:StopPlace:2606:": "ETS-2606",
+        "ES:Euskotren:StopPlace:2608:": "ETS-2608",
+        "ES:Euskotren:StopPlace:2609:": "ETS-2609",
+        "ES:Euskotren:StopPlace:2610:": "ETS-2610",
+        "ES:Euskotren:StopPlace:2612:": "ETS-2612",
+        "ES:Euskotren:StopPlace:2613:": "ETS-2613",
+        "ES:Euskotren:StopPlace:2617:": "ETS-2617",
+        "ES:Euskotren:StopPlace:2618:": "ETS-2618",
+        "ES:Euskotren:StopPlace:2619:": "ETS-2619",
+        "ES:Euskotren:StopPlace:2620:": "ETS-2620",
+        "ES:Euskotren:StopPlace:2621:": "ETS-2621",
+        "ES:Euskotren:StopPlace:2622:": "ETS-2622",
+        "ES:Euskotren:StopPlace:2624:": "ETS-2624",
+        "ES:Euskotren:StopPlace:2625:": "ETS-2625",
+        "ES:Euskotren:StopPlace:2626:": "ETS-2626",
+        "ES:Euskotren:StopPlace:2627:": "ETS-2627",
+        "ES:Euskotren:StopPlace:2631:": "ETS-2631",
+        "ES:Euskotren:StopPlace:2632:": "ETS-2632",
+        "ES:Euskotren:StopPlace:2633:": "ETS-2633",
+        "ES:Euskotren:StopPlace:2635:": "ETS-2635",
+        "ES:Euskotren:StopPlace:2636:": "ETS-2636",
+        "ES:Euskotren:StopPlace:2637:": "ETS-2637",
+        "ES:Euskotren:StopPlace:2639:": "ETS-2639",
+        "ES:Euskotren:StopPlace:2640:": "ETS-2640",
+        "ES:Euskotren:StopPlace:2641:": "ETS-2641",
+        "ES:Euskotren:StopPlace:2646:": "ETS-2646",
+        "ES:Euskotren:StopPlace:2647:": "ETS-2647",
+        "ES:Euskotren:StopPlace:2648:": "ETS-2648",
+        "ES:Euskotren:StopPlace:2649:": "ETS-2649",
+        "ES:Euskotren:StopPlace:2650:": "ETS-2650",
+        "ES:Euskotren:StopPlace:2651:": "ETS-2651",
+        "ES:Euskotren:StopPlace:2653:": "ETS-2653",
+        "ES:Euskotren:StopPlace:2654:": "ETS-2654",
+        "ES:Euskotren:StopPlace:2655:": "ETS-2655",
+        "ES:Euskotren:StopPlace:2656:": "ETS-2656",
+        "ES:Euskotren:StopPlace:2658:": "ETS-2658",
+        "ES:Euskotren:StopPlace:2661:": "ETS-2661",
+        "ES:Euskotren:StopPlace:2663:": "ETS-2663",
+        "ES:Euskotren:StopPlace:2664:": "ETS-2664",
+        "ES:Euskotren:StopPlace:2665:": "ETS-2665",
+        "ES:Euskotren:StopPlace:2666:": "ETS-2666",
+        "ES:Euskotren:StopPlace:2667:": "ETS-2667",
+        "ES:Euskotren:StopPlace:2802:": "ETS-2802",
+        "ES:Euskotren:StopPlace:2803:": "ETS-2803",
+        "ES:Euskotren:StopPlace:2804:": "ETS-2804"
+      },
+      "train_number_field": "route_departure",
+      "trip_changes": [
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15654940:",
+            "ES:Euskotren:Journey:15669120:",
+            "ES:Euskotren:Journey:15777050:",
+            "ES:Euskotren:Journey:15804830:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 23580,
+            "departure_s": 23580,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655020:",
+            "ES:Euskotren:Journey:15669200:",
+            "ES:Euskotren:Journey:15706820:",
+            "ES:Euskotren:Journey:15712610:",
+            "ES:Euskotren:Journey:15718550:",
+            "ES:Euskotren:Journey:15725970:",
+            "ES:Euskotren:Journey:15760470:",
+            "ES:Euskotren:Journey:15767870:",
+            "ES:Euskotren:Journey:15777130:",
+            "ES:Euskotren:Journey:15787970:",
+            "ES:Euskotren:Journey:15795180:",
+            "ES:Euskotren:Journey:15804910:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 27180,
+            "departure_s": 27180,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655100:",
+            "ES:Euskotren:Journey:15669280:",
+            "ES:Euskotren:Journey:15709890:",
+            "ES:Euskotren:Journey:15715800:",
+            "ES:Euskotren:Journey:15721400:",
+            "ES:Euskotren:Journey:15729180:",
+            "ES:Euskotren:Journey:15763660:",
+            "ES:Euskotren:Journey:15770940:",
+            "ES:Euskotren:Journey:15777210:",
+            "ES:Euskotren:Journey:15791080:",
+            "ES:Euskotren:Journey:15798250:",
+            "ES:Euskotren:Journey:15804990:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 30780,
+            "departure_s": 30780,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655180:",
+            "ES:Euskotren:Journey:15669360:",
+            "ES:Euskotren:Journey:15709930:",
+            "ES:Euskotren:Journey:15715840:",
+            "ES:Euskotren:Journey:15721440:",
+            "ES:Euskotren:Journey:15729220:",
+            "ES:Euskotren:Journey:15763700:",
+            "ES:Euskotren:Journey:15770980:",
+            "ES:Euskotren:Journey:15777290:",
+            "ES:Euskotren:Journey:15791120:",
+            "ES:Euskotren:Journey:15798290:",
+            "ES:Euskotren:Journey:15805070:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 34380,
+            "departure_s": 34380,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655250:",
+            "ES:Euskotren:Journey:15669430:",
+            "ES:Euskotren:Journey:15709950:",
+            "ES:Euskotren:Journey:15715860:",
+            "ES:Euskotren:Journey:15721460:",
+            "ES:Euskotren:Journey:15729240:",
+            "ES:Euskotren:Journey:15763720:",
+            "ES:Euskotren:Journey:15771000:",
+            "ES:Euskotren:Journey:15777360:",
+            "ES:Euskotren:Journey:15791140:",
+            "ES:Euskotren:Journey:15798310:",
+            "ES:Euskotren:Journey:15805140:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 37980,
+            "departure_s": 37980,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655290:",
+            "ES:Euskotren:Journey:15669470:",
+            "ES:Euskotren:Journey:15709970:",
+            "ES:Euskotren:Journey:15715880:",
+            "ES:Euskotren:Journey:15721480:",
+            "ES:Euskotren:Journey:15729260:",
+            "ES:Euskotren:Journey:15763740:",
+            "ES:Euskotren:Journey:15771020:",
+            "ES:Euskotren:Journey:15777400:",
+            "ES:Euskotren:Journey:15781570:",
+            "ES:Euskotren:Journey:15785600:",
+            "ES:Euskotren:Journey:15791160:",
+            "ES:Euskotren:Journey:15798330:",
+            "ES:Euskotren:Journey:15805180:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 41580,
+            "departure_s": 41580,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655330:",
+            "ES:Euskotren:Journey:15669510:",
+            "ES:Euskotren:Journey:15709990:",
+            "ES:Euskotren:Journey:15715900:",
+            "ES:Euskotren:Journey:15721500:",
+            "ES:Euskotren:Journey:15729280:",
+            "ES:Euskotren:Journey:15763760:",
+            "ES:Euskotren:Journey:15771040:",
+            "ES:Euskotren:Journey:15777440:",
+            "ES:Euskotren:Journey:15791180:",
+            "ES:Euskotren:Journey:15798350:",
+            "ES:Euskotren:Journey:15805220:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 45180,
+            "departure_s": 45180,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655370:",
+            "ES:Euskotren:Journey:15669550:",
+            "ES:Euskotren:Journey:15710010:",
+            "ES:Euskotren:Journey:15715920:",
+            "ES:Euskotren:Journey:15721520:",
+            "ES:Euskotren:Journey:15729300:",
+            "ES:Euskotren:Journey:15763780:",
+            "ES:Euskotren:Journey:15771060:",
+            "ES:Euskotren:Journey:15777480:",
+            "ES:Euskotren:Journey:15791200:",
+            "ES:Euskotren:Journey:15798370:",
+            "ES:Euskotren:Journey:15805260:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 48780,
+            "departure_s": 48780,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655410:",
+            "ES:Euskotren:Journey:15669590:",
+            "ES:Euskotren:Journey:15710030:",
+            "ES:Euskotren:Journey:15715940:",
+            "ES:Euskotren:Journey:15721540:",
+            "ES:Euskotren:Journey:15729320:",
+            "ES:Euskotren:Journey:15763800:",
+            "ES:Euskotren:Journey:15771080:",
+            "ES:Euskotren:Journey:15777520:",
+            "ES:Euskotren:Journey:15791220:",
+            "ES:Euskotren:Journey:15798390:",
+            "ES:Euskotren:Journey:15805300:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 52380,
+            "departure_s": 52380,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655450:",
+            "ES:Euskotren:Journey:15669630:",
+            "ES:Euskotren:Journey:15710050:",
+            "ES:Euskotren:Journey:15715960:",
+            "ES:Euskotren:Journey:15721560:",
+            "ES:Euskotren:Journey:15729340:",
+            "ES:Euskotren:Journey:15763820:",
+            "ES:Euskotren:Journey:15771100:",
+            "ES:Euskotren:Journey:15777560:",
+            "ES:Euskotren:Journey:15791240:",
+            "ES:Euskotren:Journey:15798420:",
+            "ES:Euskotren:Journey:15805340:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 55980,
+            "departure_s": 55980,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655490:",
+            "ES:Euskotren:Journey:15669670:",
+            "ES:Euskotren:Journey:15710070:",
+            "ES:Euskotren:Journey:15715980:",
+            "ES:Euskotren:Journey:15721580:",
+            "ES:Euskotren:Journey:15729360:",
+            "ES:Euskotren:Journey:15763840:",
+            "ES:Euskotren:Journey:15771120:",
+            "ES:Euskotren:Journey:15777600:",
+            "ES:Euskotren:Journey:15791260:",
+            "ES:Euskotren:Journey:15798480:",
+            "ES:Euskotren:Journey:15805380:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 59580,
+            "departure_s": 59580,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655530:",
+            "ES:Euskotren:Journey:15669710:",
+            "ES:Euskotren:Journey:15710090:",
+            "ES:Euskotren:Journey:15716000:",
+            "ES:Euskotren:Journey:15721600:",
+            "ES:Euskotren:Journey:15729380:",
+            "ES:Euskotren:Journey:15763860:",
+            "ES:Euskotren:Journey:15771140:",
+            "ES:Euskotren:Journey:15777640:",
+            "ES:Euskotren:Journey:15781610:",
+            "ES:Euskotren:Journey:15785640:",
+            "ES:Euskotren:Journey:15791280:",
+            "ES:Euskotren:Journey:15798510:",
+            "ES:Euskotren:Journey:15805420:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 63180,
+            "departure_s": 63180,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655560:",
+            "ES:Euskotren:Journey:15669740:",
+            "ES:Euskotren:Journey:15710110:",
+            "ES:Euskotren:Journey:15716020:",
+            "ES:Euskotren:Journey:15721620:",
+            "ES:Euskotren:Journey:15729400:",
+            "ES:Euskotren:Journey:15763880:",
+            "ES:Euskotren:Journey:15771160:",
+            "ES:Euskotren:Journey:15777670:",
+            "ES:Euskotren:Journey:15781680:",
+            "ES:Euskotren:Journey:15785710:",
+            "ES:Euskotren:Journey:15791300:",
+            "ES:Euskotren:Journey:15798530:",
+            "ES:Euskotren:Journey:15805450:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 66780,
+            "departure_s": 66780,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655600:",
+            "ES:Euskotren:Journey:15669780:",
+            "ES:Euskotren:Journey:15710130:",
+            "ES:Euskotren:Journey:15716040:",
+            "ES:Euskotren:Journey:15721640:",
+            "ES:Euskotren:Journey:15729420:",
+            "ES:Euskotren:Journey:15763900:",
+            "ES:Euskotren:Journey:15771180:",
+            "ES:Euskotren:Journey:15777710:",
+            "ES:Euskotren:Journey:15781700:",
+            "ES:Euskotren:Journey:15785730:",
+            "ES:Euskotren:Journey:15791320:",
+            "ES:Euskotren:Journey:15798550:",
+            "ES:Euskotren:Journey:15805490:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 70380,
+            "departure_s": 70380,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655640:",
+            "ES:Euskotren:Journey:15669820:",
+            "ES:Euskotren:Journey:15710150:",
+            "ES:Euskotren:Journey:15716060:",
+            "ES:Euskotren:Journey:15721660:",
+            "ES:Euskotren:Journey:15729440:",
+            "ES:Euskotren:Journey:15763920:",
+            "ES:Euskotren:Journey:15771200:",
+            "ES:Euskotren:Journey:15781720:",
+            "ES:Euskotren:Journey:15785750:",
+            "ES:Euskotren:Journey:15791340:",
+            "ES:Euskotren:Journey:15798580:",
+            "ES:Euskotren:Journey:15805530:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 73980,
+            "departure_s": 73980,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "euskotren-e1-vuelta-2026-11",
+          "period": [
+            "2026-12-24",
+            "2027-01-31"
+          ],
+          "trip_ids": [
+            "ES:Euskotren:Journey:15655680:",
+            "ES:Euskotren:Journey:15669860:",
+            "ES:Euskotren:Journey:15710170:",
+            "ES:Euskotren:Journey:15716080:",
+            "ES:Euskotren:Journey:15721680:",
+            "ES:Euskotren:Journey:15729460:",
+            "ES:Euskotren:Journey:15763940:",
+            "ES:Euskotren:Journey:15771220:",
+            "ES:Euskotren:Journey:15781740:",
+            "ES:Euskotren:Journey:15785770:",
+            "ES:Euskotren:Journey:15791360:",
+            "ES:Euskotren:Journey:15798630:",
+            "ES:Euskotren:Journey:15805570:"
+          ],
+          "additional_call": {
+            "between": [
+              "ETS-2604",
+              "ETS-2633"
+            ],
+            "stop_id": "ETS-2613",
+            "arrival_s": 77580,
+            "departure_s": 77580,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        }
+      ]
     }
   ],
   "sources": [
@@ -30790,16 +31478,25 @@
       "notes": "Se consulta para identificar las paradas de la línea. No se reproduce el cuadro horario."
     },
     {
+      "id": "euskotren-e1-vuelta-2026-11",
+      "name": "Cuadro de la E1 de Pasaia a Matiko desde el 21 de noviembre de 2026",
+      "publisher": "Euskotren",
+      "url": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Pasaia-Matiko.pdf",
+      "retrieved_on": "2026-12-24",
+      "coverage": "Hora de paso por Arroa-Zestoa hacia Bilbao. Todos los trenes paran a y 33, cuatro minutos después de Zumaia, tanto en laborables como en fines de semana y festivos.",
+      "notes": "Se consulta para la parada que omite el fichero de horarios. No se reproduce el cuadro. SHA-256 del PDF 79f293c2e68bcdf7eede7ecbfdfdbd9157e6b9d25a3b8e42148d3572144f42bf."
+    },
+    {
       "id": "euskotren-e1-gtfs",
       "name": "Horarios regionales de Euskotren y salida especial a Hendaia",
       "publisher": "Eusko Trenbideak, Open Data Euskadi",
       "url": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "retrieved_on": "2026-12-23",
-      "coverage": "Del 19 al 21 de diciembre se conserva la copia no oficial de Transitous y para el día 22, la primera publicación de Euskotren. Hay horarios para 24 de los 40 días del 23 de diciembre al 31 de enero. El 6 de enero es festivo y figura el horario de un lunes laborable, pendiente de confirmación. En sentido a Bilbao faltan paradas en Arroa que figuran en el cuadro de la E1. El directo a Hendaia sale de Matiko el 2 de enero a las 17:52.",
-      "notes": "Edición 20261223043328. Se conservan 472 viajes interurbanos de la E1 y uno de la FCC. El resto de la FCC enlaza con Lezama. El día 22 se conserva la edición 20261222043201. Del 19 al 21 de diciembre se conserva la copia no oficial de Transitous, edición 20261219043158. Condiciones de reutilización del Consorcio de Transportes de Bizkaia en https://data.ctb.eus/en/dataset/horarios-servicios-euskotren. SHA-256 del original publicado en Open Data Euskadi e425e6c0141a4bf6f83f28cc8906acc55b13d56c673abbf7435efc65c36b45ca.",
-      "file": "raw/euskotren/gtfs_euskotren_regionales_2026-12-23.zip"
+      "retrieved_on": "2026-12-24",
+      "coverage": "Del 19 al 21 de diciembre se conserva la copia no oficial de Transitous y para los días 22 y 23, las dos primeras publicaciones de Euskotren. Hay horario todos los días del 24 de diciembre al 31 de enero, y el 6 de enero es el de festivo. En sentido a Bilbao el fichero omite la parada de Arroa. Desde el 24 de diciembre se añade con la hora del cuadro de la E1. El directo a Hendaia sale de Matiko el 2 de enero a las 17:52.",
+      "notes": "Edición 20261224043550. Se conservan 570 viajes interurbanos de la E1 y uno de la FCC. El resto de la FCC enlaza con Lezama. Un calendario del original llega al 2 de febrero y se corta el 31 de enero, el último día que el fichero declara válido. El día 23 se conserva la edición 20261223043328 y el 22, la 20261222043201. Del 19 al 21 de diciembre se conserva la copia no oficial de Transitous, edición 20261219043158. Condiciones de reutilización del Consorcio de Transportes de Bizkaia en https://data.ctb.eus/en/dataset/horarios-servicios-euskotren. SHA-256 del original publicado en Open Data Euskadi bddf3ad5b689b82edb9be1bdbbdd0c1de4bcdaade49c870e3a794e906a320352.",
+      "file": "raw/euskotren/gtfs_euskotren_regionales_2026-12-24.zip"
     },
     {
       "id": "renfe-130-19-04280",

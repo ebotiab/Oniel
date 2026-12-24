@@ -40,8 +40,8 @@ test('el regional del 2 de enero cruza Pasaia y llega al límite español una so
     expect(res.ok()).toBe(true)
     const ficha = await res.json() as SegmentServicesOut
     expect(ficha.passes, date).toHaveLength(0)
-    if (date === '2027-01-25') expect(ficha.missing_operator_ids).toEqual(['euskotren'])
-    else expect(ficha.partial_operator_ids).toEqual(['euskotren'])
+    expect(ficha.missing_operator_ids ?? []).toEqual([])
+    expect(ficha.partial_operator_ids ?? []).toEqual(date === '2026-12-19' ? ['euskotren'] : [])
   }
 })
 
@@ -51,6 +51,6 @@ test('el simulador identifica el servicio especial en Ficoba @api', async ({ pag
   const panel = page.getByTestId('sim-resultado')
   await expect(panel).toBeVisible()
   await expect(panel).toContainText('FCC de las 17:52')
-  await expect(panel.getByTestId('horario-parcial')).toContainText('Horario parcial de Euskotren')
+  await expect(panel.getByTestId('horario-parcial')).toHaveCount(0)
   await expect(panel).not.toContainText('E1 de las 17:52')
 })

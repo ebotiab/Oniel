@@ -241,6 +241,10 @@ def _is_e1_short(trip: GtfsTrip, dates: set[dt.date], start: dt.date) -> bool:
         if start == dt.date(2026, 12, 23):
             # Solo esta edición añade el Durango–Elgoibar de las 06:09 en enero.
             days.update(dt.date(2027, 1, d) for d in (4, 5, 6, 7))
+        elif start == dt.date(2026, 12, 24):
+            # La siguiente completa enero y pasa el día 6 a horario de festivo.
+            enero = (dt.date(2027, 1, d) for d in range(4, 30))
+            days.update(d for d in enero if d.weekday() < 5 and d.day != 6)
     elif stops == route[::-1]:
         expected = 7 * 3600 + 19 * 60, 7 * 3600 + 58 * 60 + 59
         days = {dt.date(2026, 12, 20), dt.date(2026, 12, 27)}

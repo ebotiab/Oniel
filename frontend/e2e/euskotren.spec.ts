@@ -16,7 +16,7 @@ test('la E1 llega a Pasaia por la pasante de Donostia', async ({ page }) => {
 })
 
 for (const [extremo, tramo, n] of [['Matiko', matiko, 63], ['Pasaia', pasaia, 32]] as const) {
-  test('la E1 muestra el horario parcial y los trenes de ' + extremo, async ({ page }) => {
+  test('la E1 muestra los trenes de ' + extremo, async ({ page }) => {
     await page.goto('/tramo/' + tramo)
     const panel = page.getByTestId('detalle-tramo')
     await expect(panel).toBeVisible()
@@ -24,7 +24,7 @@ for (const [extremo, tramo, n] of [['Matiko', matiko, 63], ['Pasaia', pasaia, 32
     if (await ampliar.isVisible()) await ampliar.click()
     await expect(panel).toContainText('1,5 kV CC')
     if (cobertura.reference_date === '2026-12-21' || cobertura.reference_date === '2026-12-28') {
-      await expect(panel.getByTestId('horario-parcial')).toContainText('Horario parcial de Euskotren')
+      if (cobertura.reference_date === '2026-12-28') await expect(panel.getByTestId('horario-parcial')).toHaveCount(0)
       const trenes = panel.getByTestId('lista-servicios').locator('li')
       await expect(trenes).toHaveCount(n)
       await expect(trenes.filter({ hasText: 'E1 de las 05:55' })).toHaveCount(1)
@@ -35,25 +35,21 @@ for (const [extremo, tramo, n] of [['Matiko', matiko, 63], ['Pasaia', pasaia, 32
   })
 }
 
-test('la ficha de Euskotren identifica ambas fuentes, las omisiones de Arroa y los días sin horario', async ({ page }) => {
+test('la ficha de Euskotren identifica las fuentes y explica la parada de Arroa, sin días en blanco', async ({ page }) => {
   await page.goto('/cobertura')
   const ficha = page.getByTestId('operador-euskotren')
-  await expect(ficha).toContainText('Horarios cargados con lagunas.')
   await expect(ficha).toContainText('Open Data Euskadi')
-  await expect(ficha).toContainText('2 de enero')
+  await expect(ficha).toContainText('Horarios cargados, válidos del 24 de diciembre de 2026 al 31 de enero de 2027.')
   await expect(ficha.getByRole('link', { name: /Horarios regionales de Euskotren/ })).toHaveAttribute('href', 'https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip')
-  await expect(ficha).toContainText('Arroa')
-  await expect(ficha).toContainText('Transitous')
-  await expect(ficha).toContainText('24 de los 40 días')
-  await expect(ficha).toContainText('El 6 de enero es festivo')
-  await expect(ficha).toContainText('pendiente de confirmación')
   await expect(ficha.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/')
-  await expect(ficha.getByTestId('lagunas-calendario').locator('li')).toHaveText([
-    'Horario no disponible el 8 de enero de 2027.',
-    'Horario no disponible del 11 de enero de 2027 al 15 de enero de 2027.',
-    'Horario no disponible del 18 de enero de 2027 al 22 de enero de 2027.',
-    'Horario no disponible del 25 de enero de 2027 al 29 de enero de 2027.',
-  ])
+  await expect(ficha).not.toContainText('Horarios cargados con lagunas.')
+  await expect(ficha.getByTestId('lagunas-calendario')).toHaveCount(0)
+
+  const horario = page.getByTestId('fuente-euskotren-e1-gtfs')
+  await expect(horario).toContainText('omite la parada de Arroa')
+  await expect(horario).toContainText('Transitous')
+  await expect(horario).toContainText('el 6 de enero es el de festivo')
+  await expect(page.getByTestId('fuente-euskotren-e1-vuelta-2026-11')).toContainText('Arroa-Zestoa')
 })
 
 test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horario', { tag: '@api' }, async ({ request }) => {
@@ -65,17 +61,18 @@ test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horar
     ['2026-12-21', 63, 32],
     ['2026-12-22', 63, 32],
     ['2026-12-23', 63, 32],
+    ['2026-12-24', 57, 29],
     ['2026-12-25', 13, 12],
     ['2027-01-04', 63, 32],
     ['2027-01-05', 63, 32],
-    ['2027-01-06', 63, 32],
+    ['2027-01-06', 30, 30],
     ['2027-01-07', 63, 32],
-    ['2027-01-08', 0, 0],
-    ['2027-01-15', 0, 0],
-    ['2027-01-21', 0, 0],
+    ['2027-01-08', 63, 32],
+    ['2027-01-15', 63, 32],
+    ['2027-01-21', 63, 32],
     ['2027-01-24', 36, 30],
-    ['2027-01-25', 0, 0],
-    ['2027-01-29', 0, 0],
+    ['2027-01-25', 63, 32],
+    ['2027-01-29', 63, 32],
     ['2027-01-31', 36, 30],
   ] as const) {
     for (const [tramo, n] of [[matiko, bilbao], [pasaia, gipuzkoa]] as const) {
@@ -83,7 +80,8 @@ test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horar
       expect(res.ok()).toBe(true)
       const dia = await res.json() as SegmentServicesOut
       expect(dia.missing_operator_ids ?? []).toEqual(n ? [] : ['euskotren'])
-      expect(dia.partial_operator_ids ?? []).toEqual(n ? ['euskotren'] : [])
+      // Hasta el 23 de diciembre falta la parada de Arroa hacia Bilbao.
+      expect(dia.partial_operator_ids ?? []).toEqual(n && date < '2026-12-24' ? ['euskotren'] : [])
       expect(dia.passes).toHaveLength(n)
       if (!n) continue
       expect(new Set(dia.passes.map((p) => p.service.operator_id))).toEqual(new Set(['euskotren']))
@@ -93,7 +91,7 @@ test('el calendario de la E1 separa oferta parcial, festivos y ausencia de horar
   }
 })
 
-test('los trenes cortos de Durango terminan en su cabecera y conservan la oferta parcial', { tag: '@api' }, async ({ request }) => {
+test('los trenes cortos de Durango terminan en su cabecera y su oferta es parcial solo hasta el 23 de diciembre', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario se contrasta con la API')
   const tramos = [
     'euba-amorebieta:durango', 'durango:trana-abadino', 'cambio-eibar-oeste:eibar',
@@ -113,7 +111,7 @@ test('los trenes cortos de Durango terminan en su cabecera y conservan la oferta
       const res = await request.get('/api/segments/' + linea + ':' + t + '/services', { params: { date } })
       expect(res.ok()).toBe(true)
       const dia = await res.json() as SegmentServicesOut
-      expect(dia.partial_operator_ids).toEqual(['euskotren'])
+      expect(dia.partial_operator_ids ?? []).toEqual(date < '2026-12-24' ? ['euskotren'] : [])
       const tren = dia.passes.filter((p) => p.service.train_number === 'E1 de las ' + hora)
       expect(tren, date + ' ' + hora + ' ' + t).toHaveLength(indices.some((j) => j === i) ? 1 : 0)
     }
