@@ -429,7 +429,9 @@ def inspect(args):
         if not args.por_fecha and len(proofs) % 20 == 0:
             print(stamp, len(proofs), "/", len(candidates), flush=True)
     for key in targets:
-        if counts[key] != int(local[key]["trenes_día"]):
+        # Los días anteriores a hoy que no coincidían ya constan en las alertas del cotejo local.
+        campo = "coincidencias" if "antes de hoy" in local[key]["alertas"] else "trenes_día"
+        if counts[key] != int(local[key][campo]):
             raise ValueError(f"No se han probado todas las variantes de {key}")
     if args.produccion and query(base, "/healthz")[0].get("commit") != api_commit:
         raise ValueError("La versión cambió durante el contraste")
