@@ -1,0 +1,68 @@
+{
+  "corte": "2026-12-16",
+  "vigencia": "2026-12-24",
+  "redes": {
+    "AV": {
+      "objetivo_m": 7274329,
+      "verificados_m": 7274329
+    },
+    "MD": {
+      "objetivo_m": 12030102,
+      "verificados_m": 12030102
+    },
+    "total": {
+      "objetivo_m": 13388392,
+      "verificados_m": 13388392
+    }
+  },
+  "pendientes_m": {},
+  "sin_uso_m": {
+    "204-directa": 2296,
+    "416": 1072,
+    "420": 3310,
+    "930": 18300
+  },
+  "recorridos": {
+    "MD": {
+      "esperados": 583,
+      "completos": 583,
+      "en_vigor": 551,
+      "en_vigor_completos": 551,
+      "en_vigor_sin_diferencias": 511,
+      "en_vigor_con_la_vía_por_confirmar": 4
+    },
+    "total": {
+      "esperados": 867,
+      "completos": 867,
+      "en_vigor": 829,
+      "en_vigor_completos": 829,
+      "en_vigor_sin_diferencias": 789,
+      "en_vigor_con_la_vía_por_confirmar": 4
+    },
+    "AV": {
+      "esperados": 326,
+      "completos": 326,
+      "en_vigor": 318,
+      "en_vigor_completos": 318,
+      "en_vigor_sin_diferencias": 318,
+      "en_vigor_con_la_vía_por_confirmar": 0
+    },
+    "fuera": {
+      "terminados antes del corte": 18,
+      "Intercity sin alta velocidad": 12
+    }
+  },
+  "excluidos_por_motivo_m": {
+    "cambiador": 5774,
+    "cercanías": 118035,
+    "extranjero": 990,
+    "extremo": 13492,
+    "instalación": 21981,
+    "mercancías": 68318,
+    "sin servicio": 867139
+  },
+  "clasificados_por_adif_m": {
+    "cercanías": 985363,
+    "mercancías": 447040
+  }
+}

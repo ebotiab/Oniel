@@ -1,5 +1,9 @@
 # Tiempo de las entregas y alcance de la previsión
 
+## Corte del 24 de diciembre de 2026 a las 00:57 en Madrid
+
+Los 7,878 km que faltaban están [publicados y contrastados](objetivo-20261224/README.md). Quedan 40 recorridos con el horario por comprobar. Todos dependen de que un operador publique o corrija un horario, salvo los dos billetes de Miranda, que afectan a cuatro días pasados y se pueden arreglar con el próximo refresco. No se da una fecha de cierre nacional.
+
 ## Corte del 23 de diciembre de 2026 a las 18:45 en Madrid
 
 El [objetivo nacional](objetivo-20261223/README.md) queda fijado en 13.388,392 km únicos y 868 recorridos. Están verificados 13.380,514 km, el 99,94 %, y faltan 7,878 km. Los 24,978 km de la 930, la 420, la 204 y la 416 que figuran en la tabla siguiente salen del objetivo porque ningún tren del ámbito los usa.

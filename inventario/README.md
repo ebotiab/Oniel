@@ -6,7 +6,7 @@ El [seguimiento en directo](https://github.com/ebotiab/Oniel/issues/344) se apoy
 
 ## Consulta rápida
 
-- [Objetivo nacional](registro/objetivo-20261223/README.md), con los kilómetros y recorridos que faltan y [el motivo de cada línea excluida](criterios/fuera-de-alcance.tsv). Se recalcula con `uv run --locked python alcance.py salida/<versión> --hoy AAAA-MM-DD`.
+- [Objetivo nacional](registro/objetivo-20261223/README.md), [último corte](registro/objetivo-20261224/README.md) con los recorridos que faltan y [el motivo de cada línea excluida](criterios/fuera-de-alcance.tsv). Se recalcula con `uv run --locked python alcance.py salida/<versión> --hoy AAAA-MM-DD`.
 - [Corredores y secuencia de dependencias](criterios/ejes.tsv), [itinerarios por patrón](criterios/itinerarios.tsv) y [servicios temporalmente afectados](criterios/suspensiones.tsv).
 - [Fuentes y condiciones de uso](fuentes.json), [recortes de horarios y actas de producción](registro) e [historial de entregas](registro/entregas.tsv).
 - [Patrones por operador, sentido y paradas](registro/inicial/servicios.tsv) y [cruce del catálogo del Ministerio con la red de los gestores](registro/inicial/catálogo.tsv). Un código común facilita la búsqueda. Los extremos de una línea pueden haber cambiado desde la orden ministerial.
