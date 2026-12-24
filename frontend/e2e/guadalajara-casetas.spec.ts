@@ -53,7 +53,8 @@ test('el cierre de un tramo del Jalón conserva la interrupción y no cuenta los
   const comun = await request.get('/api/segments/' + ebro + '/services?date=' + fecha)
   expect(comun.ok()).toBe(true)
   const compartido = await comun.json() as SegmentServicesOut
-  expect(compartido.passes).toHaveLength(31)
+  // Los billetes 37437 y 37438 viajan en el Intercity y no suman trenes.
+  expect(compartido.passes).toHaveLength(29)
   expect(compartido.interruptions ?? []).toEqual([])
   const c = await request.post('/api/simulations/closure', {
     data: { segment_id: paso, date: fecha, start: '00:00', end: '23:59' },
