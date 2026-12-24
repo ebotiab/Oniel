@@ -988,9 +988,11 @@ def checked_sol_train(pattern, days, segments):
     return segments == previstos
 
 
-def aviso_portbou(coverage):
+def aviso_portbou(coverage, hoy=None):
     from horarios import SNCF_22
 
+    if hoy and hoy > "2026-12-23":
+        return {}
     if any(
         d.get("source_id") == "sncf-horarios-abiertos" and d.get("sha256") == SNCF_22
         for d in coverage["datasets"]
@@ -1032,7 +1034,8 @@ def avisos_e1(coverage):
     }
 
 
-def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
+def reconcile(patterns, imported, network, station_ids, asof, parciales=None, hoy=None):
+    """Con «hoy», los días ya pasados se anotan y no condicionan el estado del recorrido."""
     expected = defaultdict(set)
     collisions = Counter()
     results = []
@@ -1041,6 +1044,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
         trace = network[key]
         extra = movements(p, trace, station_ids)
         problems = Counter()
+        pasados = Counter()
         stops = [station_ids.get(s, "") for s in p["paradas"]]
         keys = set(trace["tramos_oniel"].split())
         keys = enlaces_del_cim(keys, stops, p.get("tramos", []))
@@ -1064,8 +1068,9 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                 k = (p["operador"], number, day)
                 expected[k].add(key)
                 items = imported.get(k, ())
+                faltas = pasados if hoy and day < hoy else problems
                 if len(items) != 1:
-                    problems["varias ofertas" if items else "sin viaje"] += 1
+                    faltas["varias ofertas" if items else "sin viaje"] += 1
                     continue
                 item = with_reversal(items[0], proof) if proof else items[0]
                 if (number, day) in extra:
@@ -1084,7 +1089,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                     if solo_cambia_la_via(item, segments, errors):
                         errors = set()
                         otra_via += 1
-                problems.update(errors)
+                faltas.update(errors)
                 if not errors:
                     runs[item["viaje"], number, item["edición"]].add(day)
                     matches += 1
@@ -1095,7 +1100,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
             status = "ámbito por contrastar"
         elif trace["estado"] != "pendiente de revisión":
             status = "geografía pendiente"
-        elif problems or matches != count:
+        elif problems or (matches != count and not pasados):
             status = "discrepancias"
         elif (
             parciales
@@ -1122,6 +1127,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                 problems["pasos con la vía estimada"] = otra_via
             for (service, number, _edition), days in runs.items():
                 variants.append((key, p["operador"], number, service, sorted(days)))
+        problems.update({f"{e}, antes de hoy": n for e, n in pasados.items()})
         results.append(
             (
                 key,
@@ -1151,7 +1157,7 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
     return results, collisions, variants
 
 
-def compare_import(source, data, publication, coverage, out):
+def compare_import(source, data, publication, coverage, out, hoy=None):
     ficha = json.loads(coverage.read_text())
     known = declared(ficha)
     actual, issues = load_services(source, known)
@@ -1167,7 +1173,13 @@ def compare_import(source, data, publication, coverage, out):
         if len(v["identificadores_oniel"].split()) == 1
     }
     matches, conflicts, checks = reconcile(
-        patterns, actual, routes, mapping, summary["corte"], avisos_e1(ficha) | aviso_portbou(ficha)
+        patterns,
+        actual,
+        routes,
+        mapping,
+        summary["corte"],
+        avisos_e1(ficha) | aviso_portbou(ficha, hoy),
+        hoy,
     )
     conflicts.update(issues)
     table(out, "cotejo-local", "patrón ámbito trenes_día coincidencias estado alertas", matches)
@@ -1185,6 +1197,7 @@ def compare_import(source, data, publication, coverage, out):
         "sha256_cobertura": hashlib.sha256(coverage.read_bytes()).hexdigest(),
         "sha256_inventario": hashlib.sha256((data / "patrones.json").read_bytes()).hexdigest(),
         "ediciones": known,
+        "vigencia_desde": hoy,
         "patrones": dict(Counter(r[4] for r in matches)),
         "trenes_día": len(actual),
         "incidencias": dict(Counter(k[0] for k in conflicts)),
@@ -1200,8 +1213,11 @@ def main():
     parser.add_argument("--mapa", type=Path, required=True)
     parser.add_argument("--inventario", type=Path, default=ROOT / "salida/esperado")
     parser.add_argument("--salida", type=Path, required=True)
+    parser.add_argument("--hoy", help="AAAA-MM-DD. Los días anteriores no condicionan el estado")
     args = parser.parse_args()
-    result = compare_import(args.viajes, args.inventario, args.mapa, args.cobertura, args.salida)
+    result = compare_import(
+        args.viajes, args.inventario, args.mapa, args.cobertura, args.salida, args.hoy
+    )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if result["incidencias"].get("servicio de Cercanías importado"):
         raise SystemExit(1)

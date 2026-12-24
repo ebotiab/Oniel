@@ -234,10 +234,8 @@ class Calendario(unittest.TestCase):
         self.assertEqual(audit["cp"]["días_con_servicio"], 364)
         self.assertEqual(audit["cp"]["viajes_leídos"], 6)
         self.assertEqual(audit["cp"]["trenes_día"], 1454)
-        self.assertEqual(
-            {n for p in recipes.values() for n in p.notices},
-            {f"Sin confirmar el {x} del 25/12 en el cuadro general de CP" for x in ("481", "482")},
-        )
+        # El calendario fechado de CP retira los dos el 25 de diciembre y no queda duda.
+        self.assertFalse([n for p in recipes.values() for n in p.notices])
         self.assertEqual(sum(len(p.trains) for p in recipes.values()), 4)
 
 

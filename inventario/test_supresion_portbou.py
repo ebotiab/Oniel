@@ -52,4 +52,6 @@ class Supresion(TestCase):
     def test_el_aviso_solo_afecta_a_la_edicion_revisada_en_portbou(self):
         ficha = {"source_id": "sncf-horarios-abiertos", "sha256": SNCF_22}
         self.assertEqual(set(aviso_portbou({"datasets": [ficha]})), {"sncf:portbou"})
+        self.assertEqual(set(aviso_portbou({"datasets": [ficha]}, "2026-12-23")), {"sncf:portbou"})
+        self.assertEqual(aviso_portbou({"datasets": [ficha]}, "2026-12-24"), {})
         self.assertEqual(aviso_portbou({"datasets": [ficha | {"sha256": "0" * 64}]}), {})

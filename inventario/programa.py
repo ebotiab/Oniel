@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
+import cuadro_r11
 from alcoi import contrastar as contrastar_alcoi
 from algeciras import contrastar as contrastar_algeciras
 from cartagena import contrastar as contrastar_cartagena
@@ -283,16 +284,8 @@ def rail_portion(train: Train, stops):
             else:
                 seq = without_end(seq, "71600", "79400")
                 notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
-        if train.number in {"15770", "15866", "15868"} and date(2026, 12, 24) in train.dates:
-            notes.append(
-                "R11 de Nochebuena, oferta regional del 23 confirmada en el cuadro de Navidad"
-            )
-        if train.number == "15738" and date(2026, 12, 24) in train.dates:
-            notes.append("R11, el 15738 falta el 24 en el regional. El cuadro lo excluye el 25")
-        if train.number == "15862" and date(2026, 12, 24) in train.dates:
-            notes.append("R11, el 24 coinciden el cuadro y los dos horarios a las 12:35")
-        if train.number in {"15904", "15916", "15918"} and "79316" in train.sequence:
-            notes.append("R11 a Cerbère con diferencias en las horas o el último tramo")
+        if train.number == "15918" and "79316" in train.sequence:
+            notes.append("El 15918 termina en Portbou en el fichero regional ocho días de enero")
         if train.label == "Regional":
             if train.number in {"17307"} or {"84101", "84103", "82100"}.intersection(seq):
                 return (), ["Soria–Madrid por carretera"]
@@ -432,9 +425,11 @@ def patterns(downloads: Path | None = None):
             grouped = navidad(grouped, ficheros["rodalies"][0], issues)
             grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             grouped = list(navidad_r11(grouped, ficheros["rodalies"][0], issues))
+            grouped, decididos = cuadro_r11.aplicar(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         elif source == "rodalies":
             grouped = separar(grouped, reference, issues, SUBSETS)
+            grouped = list(cuadro_r11.descontar(grouped, reference, decididos, issues))
             grouped = list(locales_r11(grouped, reference, issues))
         services = (
             regional_sections(
@@ -524,8 +519,8 @@ def add_raiano(catalogue, audit):
         p = catalogue.setdefault(key, Pattern("cp", "MD", seq))
         p.sources.update(("cp", "cp-cuadro"))
         p.labels.add("Regional Raiano")
-        if date(2026, 12, 25) not in days:
-            p.notices.add(f"Sin confirmar el {number} del 25/12 en el cuadro general de CP")
+        # CP retira 138 trenes de toda su red el 25 de diciembre, también el 511 y otros que
+        # el mismo cuadro da como diarios. El calendario fechado concreta la leyenda general.
         p.days["cp"].update(days)
         p.trains[number].update(days)
         p.schedules["cp", number, time_fingerprint(calls)].update(days)
