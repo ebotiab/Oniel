@@ -10,7 +10,7 @@ Corte del 24 de diciembre de 2026 a las 13:52 en Madrid, con la versión `563014
 
 La cobertura aún no es completa. Quedan 9 recorridos de Media Distancia con el horario por comprobar en alguna fecha. Eran 28 en el [corte anterior](../objetivo-20261224-mediodia/README.md).
 
-Los 19 recorridos de Euskotren se resuelven con la [edición del 24 de diciembre y el cuadro de la E1](../e1-20261224/README.md). Con la parada de Arroa, los trenes hacia Bilbao pasan a otros recorridos. Entran tres nuevos y cuatro sin esa parada terminan el 23 de diciembre, así que los de Euskotren en vigor son 18 y el total baja de 829 a 828.
+Los 19 recorridos de Euskotren se resuelven con la [edición del 24 de diciembre y el cuadro de la E1](../e1-20261224/README.md). Con la parada de Arroa, los trenes hacia Bilbao pasan a otros recorridos. Entran tres nuevos y cuatro sin esa parada dejan de circular antes del 24 de diciembre, así que los de Euskotren en vigor son 18 y el total baja de 829 a 828.
 
 En los 819 hay cuatro regionales de Asturias con la vía de Villallana por confirmar.
 
