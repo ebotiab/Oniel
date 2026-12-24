@@ -20,16 +20,20 @@ from oniel.network.spec import RegionalOffer, TripChange
 
 
 def _check_times(trip: GtfsTrip, rows: list[dict[str, str]]) -> None:
-    """La R11 termina con Cerbère y la vuelta a Portbou, ya publicada con otro número."""
+    """Coteja el viaje regional con el nacional del mismo número.
+
+    Los trenes de Cerbère incluyen la vuelta a Portbou, ya publicada con otro número.
+    """
     ordered = sorted(rows, key=lambda row: int(row["stop_sequence"]))
-    if [r["stop_id"] for r in ordered[-3:]] != ["79315", "79316", "79315"]:
+    returning = trip.stop_times[-1].stop_id == "79316"
+    if returning and [r["stop_id"] for r in ordered[-3:]] != ["79315", "79316", "79315"]:
         raise ValueError("Revisar el regreso de Cerbère")
     # El cuadro regional no contiene restricciones de venta. Se respetan las del tren
     # de idéntico horario publicado en el fichero de larga y media distancia.
     full = [(s.stop_id, s.arrival_s, s.departure_s) for s in trip.stop_times]
     outward = [
         (r["stop_id"], parse_gtfs_time(r["arrival_time"]), parse_gtfs_time(r["departure_time"]))
-        for r in ordered[:-1]
+        for r in (ordered[:-1] if returning else ordered)
     ]
     if (
         len(outward) != len(full)
@@ -234,6 +238,12 @@ def revise_timetable(feed: GtfsFeed, path: Path, change: TripChange, files: Regi
             raise ValueError(f"Revisar el número o los días de {ref}")
         dates.update(days)
         ordered = sorted(data.stops.get(ref, []), key=lambda x: int(x["stop_sequence"]))
+        if revision.destination == "79316":
+            # El regional incluye la vuelta desde Cerbère, que el nacional da con otro número.
+            if [x["stop_id"] for x in ordered[-3:]] != ["79315", "79316", "79315"]:
+                raise ValueError(f"Revisar el regreso de Cerbère en {ref}")
+            last = ordered[-2]
+            ordered = [*ordered[:-2], {**last, "departure_time": last["arrival_time"]}]
         clocks = tuple(
             (x["stop_id"], parse_gtfs_time(x["arrival_time"]), parse_gtfs_time(x["departure_time"]))
             for x in ordered
@@ -283,7 +293,13 @@ def revise_timetable(feed: GtfsFeed, path: Path, change: TripChange, files: Regi
             for i, (stop, (_, arr, dep)) in enumerate(zip(stops, schedule, strict=True))
         ]
     omitted = frozenset(revision.except_dates)
-    if not omitted <= expected or dates != expected - omitted:
+    noticed = set(revision.notice_dates)
+    if (
+        not omitted <= expected
+        or len(noticed) != len(revision.notice_dates)
+        or noticed & (dates | omitted)
+        or dates | noticed != expected - omitted
+    ):
         raise ValueError(f"Revisar las fechas de {revision.number} en los dos horarios")
     for key, times in variants.items():
         updated = _split_period(feed.trips, feed.service_dates, key, period, omitted)

@@ -1,0 +1,15 @@
+{
+  "descripcion": "Cuadro ordinario de la R11 de Rodalies de Catalunya. Resumen propio y huella del PDF consultado.",
+  "consultas": [
+    {
+      "source_id": "rodalies-r11-2026",
+      "titulo": "Horario de la R11 entre Barcelona, Girona y Portbou, edición de 2026",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+      "consulta": "2026-12-24T11:17:00+01:00",
+      "sha256": "af4bca7bc8901f1531f00b4eb44b1f5a0ef5c9526651d0ca1e9a63bcdba1950d",
+      "alcance": "Horario ordinario de laborables y festivos en ambos sentidos. Respalda cuatro trenes hacia Barcelona y dos hacia Cerbère en los días en que el GTFS nacional da otra hora u otro origen.",
+      "resumen": "El 15770 sale de Girona a las 6:14 y el 15868 de Figueres a las 15:46, ambos en laborables. El 15862 y el 15866 salen de Portbou a las 12:35 y a las 14:35 todos los días. Las cuatro salidas coinciden con el GTFS regional. El 15904 sale de Portbou a las 10:00 y el 15918 de Cerbère, de vuelta, a las 18:04. Del 22 al 24 de enero de 2027 el fichero regional ya no alcanza y se sigue el cuadro. Se cita el PDF sin redistribuirlo."
+    }
+  ]
+}

@@ -96,7 +96,9 @@ def diciembre() -> GtfsFeed:
     cfg = next(
         f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-18.zip")
     )
-    return read_feed(DATA_DIR / cfg.file, trip_changes=cfg.trip_changes)
+    return read_feed(
+        DATA_DIR / cfg.file, trip_changes=cfg.trip_changes, active_from=cfg.active_from
+    )
 
 
 def paso_por(

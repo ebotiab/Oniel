@@ -206,7 +206,7 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
     own = loaded_line(build_network(spec, DATA_DIR))
     viajes = select_trips_for_spec(feed, spec)
     transbordo = key in {(11, 8), (11, 12), (11, 17)}
-    plazas = {"37437", "37438"} if transbordo or key == (12, 19) else set()
+    plazas = {"37437", "37438"} if transbordo or key in {(12, 17), (12, 18), (12, 19)} else set()
     assert {t.train_number for t in viajes} == {
         *plazas,
         "00437",

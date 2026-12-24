@@ -41,8 +41,17 @@ def test_seis_cambios_nacionales_y_diferencias_regionales_tras_separar_los_autob
     nochebuena = date(2026, 12, 24)
     dias_r13 = {nochebuena, *(date(2027, 1, d) for d in (1, 2, 3, 4, 5, 6, 17, 21))}
     nuevas_r13 = {(str(n), dia) for n in range(33500, 33510) for dia in dias_r13}
-    assert actual.keys() - anterior.keys() == {("17132", navidad), ("17136", navidad)} | nuevas_r13
-    assert anterior.keys() - actual.keys() == {("02151", anio_nuevo)}
+    assert (
+        actual.keys() - anterior.keys()
+        == {
+            ("17132", navidad),
+            ("17136", navidad),
+            # El 15710 pasa del 1 de enero a la víspera de Reyes.
+            ("15710", date(2027, 1, 5)),
+        }
+        | nuevas_r13
+    )
+    assert anterior.keys() - actual.keys() == {("02151", anio_nuevo), ("15710", anio_nuevo)}
     sevilla = anterior["02151", anio_nuevo]
     assert [s.stop_id for s in sevilla] == ["51003", "60000"]
     assert (sevilla[0].departure_s, sevilla[-1].arrival_s) == (55980, 65340)
@@ -59,7 +68,17 @@ def test_seis_cambios_nacionales_y_diferencias_regionales_tras_separar_los_autob
         )
     otras = {k for k in anterior.keys() & actual.keys() if anterior[k] != actual[k]}
     xilxes = {("14461", date(2026, 12, i)) for i in [25, 26, 27]}
-    r11 = {(n, nochebuena) for n in ("15770", "15866", "15868")}
+    enero = [date(2027, 1, d) for d in range(7, 25)]
+    r11 = (
+        {(n, nochebuena) for n in ("15770", "15866", "15868")}
+        | {("15784", d) for d in (navidad, anio_nuevo, date(2027, 1, 6))}
+        | {("15866", d) for d in enero}
+        | {(n, d) for n in ("15770", "15868") for d in enero if d.weekday() < 5}
+        # La salida de Portbou y la llegada a Cerbère, con las horas del regional.
+        | {k for k in anterior if k[0] == "15904"}
+        | {k for k in anterior if k[0] == "15918" and k[1] <= date(2027, 1, 12)}
+        | {("15918", date(2027, 1, d)) for d in (15, 22, 23, 24)}
+    )
     r16 = {
         (n, date(2027, 1, d)) for n in ("18054", "18055", "18093", "18096") for d in range(17, 22)
     }

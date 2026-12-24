@@ -40,9 +40,8 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
       ['2026-07-03', '6425', 'Córdoba', 'Barcelona-Sants', [
         ['malaga-maria-zambrano', false, false], ['cordoba', true, false], ['barcelona-sants', false, true],
       ]],
-      // en Navidad sale de Girona; en enero viene de Figueres sin admitir viajeros hasta allí
       ['2027-01-15', '15770', 'Girona', 'Barcelona-Sants', [
-        ['figueres', false, false], ['flaca', false, false], ['girona', true, false],
+        ['girona', true, false], ['barcelona-sants', false, true],
       ]],
     ] as const) {
       for (const [id, boards, alights] of estaciones) {

@@ -64,8 +64,8 @@ test('el cierre de un tramo de la 610 conserva la interrupción y no cuenta los 
   expect(s.interruptions?.map((i) => i.id)).toEqual(['teruel-obras-2025-02-17'])
   expect(s.passes).toEqual([])
 
-  // El día 18, los dos números de billete aún figuran por separado en el horario.
-  for (const [tramo, total] of [[comun, 24], [salida, 47]] as const) {
+  // Los billetes 37437 y 37438 viajan en el Intercity y no suman trenes.
+  for (const [tramo, total] of [[comun, 22], [salida, 47]] as const) {
     const respuesta = await request.get('/api/segments/' + tramo + '/services', { params: { date: fecha } })
     expect(respuesta.ok()).toBe(true)
     const datos = await respuesta.json() as SegmentServicesOut
@@ -73,7 +73,7 @@ test('el cierre de un tramo de la 610 conserva la interrupción y no cuenta los 
     expect(datos.passes).toHaveLength(total)
     const trenes = datos.passes.map((p) => p.service.train_number)
     if (tramo === comun) {
-      expect(trenes.filter((n) => n === '37437' || n === '37438').sort()).toEqual(['37437', '37438'])
+      expect(trenes.filter((n) => n === '37437' || n === '37438')).toEqual([])
     } else {
       for (const numero of numeros) expect(trenes).not.toContain(numero)
     }

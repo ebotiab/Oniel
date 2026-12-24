@@ -7978,6 +7978,115 @@
             "1118212026-12-16",
             "1118312026-12-16"
           ]
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [
+            "1577012026-12-15"
+          ],
+          "period": [
+            "2026-12-15",
+            "2026-12-16"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R11",
+            "trips": [
+              "5149X15770R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15770",
+            "previous_origin": "79309",
+            "previous_departure_s": 20460,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 22440,
+            "arrival_s": 27600,
+            "notice_dates": [
+              "2026-12-15"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [
+            "1586212026-12-15"
+          ],
+          "period": [
+            "2026-12-15",
+            "2026-12-16"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R11",
+            "trips": [
+              "5149X15862R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15862",
+            "previous_origin": "79315",
+            "previous_departure_s": 43500,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 45300,
+            "arrival_s": 54600,
+            "notice_dates": [
+              "2026-12-15"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [
+            "1586612026-12-15"
+          ],
+          "period": [
+            "2026-12-15",
+            "2026-12-16"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R11",
+            "trips": [
+              "5149X15866R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15866",
+            "previous_origin": "79315",
+            "previous_departure_s": 50700,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 52500,
+            "arrival_s": 61800,
+            "notice_dates": [
+              "2026-12-15"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [
+            "1586822026-12-15"
+          ],
+          "period": [
+            "2026-12-16",
+            "2026-12-16"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R11",
+            "trips": [
+              "5149X15868R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15868",
+            "previous_origin": "79309",
+            "previous_departure_s": 54900,
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 56760,
+            "arrival_s": 63600
+          }
         }
       ],
       "stop_id_aliases": {},
@@ -10622,6 +10731,149 @@
             "1118212026-12-17",
             "1118312026-12-17"
           ]
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-17",
+          "trip_ids": [
+            "1577012026-12-16"
+          ],
+          "period": [
+            "2026-12-17",
+            "2026-12-17"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-17.zip",
+            "route": "R11",
+            "trips": [
+              "5150J15770R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15770",
+            "previous_origin": "79309",
+            "previous_departure_s": 20460,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 22440,
+            "arrival_s": 27600
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-17",
+          "trip_ids": [
+            "1586212026-12-16"
+          ],
+          "period": [
+            "2026-12-17",
+            "2026-12-17"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-17.zip",
+            "route": "R11",
+            "trips": [
+              "5150J15862R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15862",
+            "previous_origin": "79315",
+            "previous_departure_s": 43500,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 45300,
+            "arrival_s": 54600
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-17",
+          "trip_ids": [
+            "1586612026-12-16"
+          ],
+          "period": [
+            "2026-12-17",
+            "2026-12-17"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-17.zip",
+            "route": "R11",
+            "trips": [
+              "5150J15866R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15866",
+            "previous_origin": "79315",
+            "previous_departure_s": 50700,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 52500,
+            "arrival_s": 61800
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-17",
+          "trip_ids": [
+            "1586822026-12-16"
+          ],
+          "period": [
+            "2026-12-17",
+            "2026-12-17"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-17.zip",
+            "route": "R11",
+            "trips": [
+              "5150J15868R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15868",
+            "previous_origin": "79309",
+            "previous_departure_s": 54900,
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 56760,
+            "arrival_s": 63600
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-16",
+            "3743812027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Intercity",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100",
+              "81002",
+              "11200"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-12-16",
+            "3743712027-01-01",
+            "3743712027-01-23"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Intercity",
+            "stops": [
+              "11200",
+              "81002",
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ]
+          }
         }
       ]
     },
@@ -13176,6 +13428,149 @@
             "1118212026-12-18",
             "1118312026-12-18"
           ]
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1577012026-12-17"
+          ],
+          "period": [
+            "2026-12-18",
+            "2026-12-18"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5151V15770R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15770",
+            "previous_origin": "79309",
+            "previous_departure_s": 20460,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 22440,
+            "arrival_s": 27600
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586212026-12-17"
+          ],
+          "period": [
+            "2026-12-18",
+            "2026-12-18"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5151V15862R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15862",
+            "previous_origin": "79315",
+            "previous_departure_s": 43500,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 45300,
+            "arrival_s": 54600
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586612026-12-17"
+          ],
+          "period": [
+            "2026-12-18",
+            "2026-12-18"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5151V15866R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15866",
+            "previous_origin": "79315",
+            "previous_departure_s": 50700,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 52500,
+            "arrival_s": 61800
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-18",
+          "trip_ids": [
+            "1586822026-12-17"
+          ],
+          "period": [
+            "2026-12-18",
+            "2026-12-18"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-18.zip",
+            "route": "R11",
+            "trips": [
+              "5151V15868R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15868",
+            "previous_origin": "79309",
+            "previous_departure_s": 54900,
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 56760,
+            "arrival_s": 63600
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-17",
+            "3743812027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Intercity",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100",
+              "81002",
+              "11200"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-12-17",
+            "3743712027-01-01",
+            "3743712027-01-23"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Intercity",
+            "stops": [
+              "11200",
+              "81002",
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ]
+          }
         }
       ]
     },
@@ -16140,13 +16535,14 @@
             "1577012027-01-04"
           ],
           "period": [
-            "2026-12-22",
+            "2026-12-21",
             "2027-01-06"
           ],
           "regional_revision": {
             "file": "rodalies_2026-12-18.zip",
             "route": "R11",
             "trips": [
+              "5154L15770R11",
               "5155M15770R11",
               "5156X15770R11",
               "5161L15770R11",
@@ -16156,7 +16552,7 @@
               "5168L15770R11",
               "5169M15770R11"
             ],
-            "notice": "rodalies-r11-navidad-2026",
+            "notice": "rodalies-r11-2026",
             "number": "15770",
             "previous_origin": "79309",
             "previous_departure_s": 20460,
@@ -16176,13 +16572,16 @@
             "1586212027-01-01"
           ],
           "period": [
-            "2026-12-22",
+            "2026-12-19",
             "2027-01-06"
           ],
           "regional_revision": {
             "file": "rodalies_2026-12-18.zip",
             "route": "R11",
             "trips": [
+              "5152S15862R11",
+              "5153D15862R11",
+              "5154L15862R11",
               "5155M15862R11",
               "5156X15862R11",
               "5158V15862R11",
@@ -16199,7 +16598,7 @@
               "5169M15862R11",
               "5170X15862R11"
             ],
-            "notice": "rodalies-r11-navidad-2026",
+            "notice": "rodalies-r11-2026",
             "number": "15862",
             "previous_origin": "79315",
             "previous_departure_s": 43500,
@@ -16219,13 +16618,16 @@
             "1586612027-01-01"
           ],
           "period": [
-            "2026-12-22",
+            "2026-12-19",
             "2027-01-06"
           ],
           "regional_revision": {
             "file": "rodalies_2026-12-18.zip",
             "route": "R11",
             "trips": [
+              "5152S15866R11",
+              "5153D15866R11",
+              "5154L15866R11",
               "5155M15866R11",
               "5156X15866R11",
               "5158V15866R11",
@@ -16242,7 +16644,7 @@
               "5169M15866R11",
               "5170X15866R11"
             ],
-            "notice": "rodalies-r11-navidad-2026",
+            "notice": "rodalies-r11-2026",
             "number": "15866",
             "previous_origin": "79315",
             "previous_departure_s": 50700,
@@ -16262,13 +16664,14 @@
             "1586822027-01-04"
           ],
           "period": [
-            "2026-12-22",
+            "2026-12-21",
             "2027-01-06"
           ],
           "regional_revision": {
             "file": "rodalies_2026-12-18.zip",
             "route": "R11",
             "trips": [
+              "5154L15868R11",
               "5155M15868R11",
               "5156X15868R11",
               "5161L15868R11",
@@ -16278,7 +16681,7 @@
               "5168L15868R11",
               "5169M15868R11"
             ],
-            "notice": "rodalies-r11-navidad-2026",
+            "notice": "rodalies-r11-2026",
             "number": "15868",
             "previous_origin": "79309",
             "previous_departure_s": 54900,
@@ -22547,6 +22950,323 @@
             "stops": [
               "22100",
               "31400"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1577012027-01-04",
+            "1577012027-01-11"
+          ],
+          "period": [
+            "2027-01-07",
+            "2027-01-24"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5171J15770R11",
+              "5172V15770R11",
+              "5175L15770R11",
+              "5176M15770R11",
+              "5177X15770R11",
+              "5178J15770R11",
+              "5179V15770R11",
+              "5182L15770R11",
+              "5183M15770R11",
+              "5184X15770R11",
+              "5185J15770R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15770",
+            "previous_origin": "79309",
+            "previous_departure_s": 20460,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 22440,
+            "arrival_s": 27600,
+            "notice_dates": [
+              "2027-01-22"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1586612027-01-01"
+          ],
+          "period": [
+            "2027-01-07",
+            "2027-01-24"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5171J15866R11",
+              "5172V15866R11",
+              "5173S15866R11",
+              "5174D15866R11",
+              "5175L15866R11",
+              "5176M15866R11",
+              "5177X15866R11",
+              "5178J15866R11",
+              "5179V15866R11",
+              "5180S15866R11",
+              "5181D15866R11",
+              "5182L15866R11",
+              "5183M15866R11",
+              "5184X15866R11",
+              "5185J15866R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15866",
+            "previous_origin": "79315",
+            "previous_departure_s": 50700,
+            "origin": "79315",
+            "destination": "71801",
+            "departure_s": 52500,
+            "arrival_s": 61800,
+            "notice_dates": [
+              "2027-01-22",
+              "2027-01-23",
+              "2027-01-24"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1586822027-01-04",
+            "1586822027-01-11"
+          ],
+          "period": [
+            "2027-01-07",
+            "2027-01-24"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5171J15868R11",
+              "5172V15868R11",
+              "5175L15868R11",
+              "5176M15868R11",
+              "5177X15868R11",
+              "5178J15868R11",
+              "5179V15868R11",
+              "5182L15868R11",
+              "5183M15868R11",
+              "5184X15868R11",
+              "5185J15868R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15868",
+            "previous_origin": "79309",
+            "previous_departure_s": 54900,
+            "origin": "79309",
+            "destination": "71801",
+            "departure_s": 56760,
+            "arrival_s": 63600,
+            "notice_dates": [
+              "2027-01-22"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1578412026-12-22"
+          ],
+          "period": [
+            "2026-12-25",
+            "2026-12-25"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5158V15784R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15784",
+            "previous_origin": "79309",
+            "previous_departure_s": 62160,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 64140,
+            "arrival_s": 69000
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1578412027-01-01"
+          ],
+          "period": [
+            "2027-01-01",
+            "2027-01-06"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5165V15784R11",
+              "5170X15784R11"
+            ],
+            "notice": "rodalies-r11-navidad-2026",
+            "number": "15784",
+            "previous_origin": "79309",
+            "previous_departure_s": 62160,
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 64140,
+            "arrival_s": 69000,
+            "except_dates": [
+              "2027-01-04",
+              "2027-01-05"
+            ]
+          }
+        },
+        {
+          "source_id": "rodalies-r11-navidad-2026",
+          "trip_ids": [
+            "1571012027-01-01"
+          ],
+          "cancelled_train": {
+            "number": "15710",
+            "origin": "79300",
+            "destination": "71801",
+            "departure_s": 60540,
+            "arrival_s": 65400
+          },
+          "period": [
+            "2027-01-01",
+            "2027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1571012027-01-01"
+          ],
+          "regional_offer": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5169M15710R11"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1590412026-12-22",
+            "1590412027-01-04",
+            "1590412027-01-11"
+          ],
+          "period": [
+            "2026-12-23",
+            "2027-01-22"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5156X15904R11",
+              "5157J15904R11",
+              "5161L15904R11",
+              "5162M15904R11",
+              "5163X15904R11",
+              "5164J15904R11",
+              "5168L15904R11",
+              "5169M15904R11",
+              "5171J15904R11",
+              "5172V15904R11",
+              "5175L15904R11",
+              "5176M15904R11",
+              "5177X15904R11",
+              "5178J15904R11",
+              "5179V15904R11",
+              "5182L15904R11",
+              "5183M15904R11",
+              "5184X15904R11",
+              "5185J15904R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15904",
+            "previous_origin": "71801",
+            "previous_departure_s": 26160,
+            "origin": "71801",
+            "destination": "79316",
+            "departure_s": 26160,
+            "arrival_s": 36240,
+            "notice_dates": [
+              "2027-01-22"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-regionales-2026-12-23",
+          "trip_ids": [
+            "1591812026-12-22",
+            "1591812027-01-01"
+          ],
+          "period": [
+            "2026-12-23",
+            "2027-01-24"
+          ],
+          "regional_revision": {
+            "file": "rodalies_2026-12-23.zip",
+            "route": "R11",
+            "trips": [
+              "5156X15918R11",
+              "5157J15918R11",
+              "5158V15918R11",
+              "5159S15918R11",
+              "5160D15918R11",
+              "5161L15918R11",
+              "5162M15918R11",
+              "5163X15918R11",
+              "5164J15918R11",
+              "5165V15918R11",
+              "5166S15918R11",
+              "5167D15918R11",
+              "5168L15918R11",
+              "5169M15918R11",
+              "5170X15918R11",
+              "5171J15918R11",
+              "5172V15918R11",
+              "5173S15918R11",
+              "5174D15918R11",
+              "5175L15918R11",
+              "5176M15918R11",
+              "5179V15918R11"
+            ],
+            "notice": "rodalies-r11-2026",
+            "number": "15918",
+            "previous_origin": "71801",
+            "previous_departure_s": 54960,
+            "origin": "71801",
+            "destination": "79316",
+            "departure_s": 54960,
+            "arrival_s": 64560,
+            "except_dates": [
+              "2027-01-13",
+              "2027-01-14",
+              "2027-01-16",
+              "2027-01-17",
+              "2027-01-18",
+              "2027-01-19",
+              "2027-01-20",
+              "2027-01-21"
+            ],
+            "notice_dates": [
+              "2027-01-22",
+              "2027-01-23",
+              "2027-01-24"
             ]
           }
         }
@@ -30236,6 +30956,18 @@
       "coverage": "Del 22 de diciembre de 2026 al 6 de enero de 2027. El cuadro de la R16 indica dos trenes que no circulan en Nochebuena y Navidad.",
       "notes": "El 24 de diciembre no sale el 18135 de Barcelona de las 20:45 (página 1, azul). El 25 no sale el 18120 de Tortosa de las 5:44 (página 2, amarillo). Se distinguen las fechas de las menciones generales a las fiestas de fin de año. El PDF se cita sin redistribuirlo.",
       "file": "raw/interrupciones/consultas_2026-12-20_r16.json"
+    },
+    {
+      "id": "rodalies-r11-2026",
+      "name": "Horario de la R11 entre Barcelona, Girona y Portbou, edición de 2026",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-24",
+      "coverage": "Horario ordinario de laborables y festivos en ambos sentidos. Respalda cuatro trenes hacia Barcelona y dos hacia Cerbère en los días en que el GTFS nacional da otra hora u otro origen.",
+      "notes": "El 15770 sale de Girona a las 6:14 y el 15868 de Figueres a las 15:46, ambos en laborables. El 15862 y el 15866 salen de Portbou a las 12:35 y a las 14:35 todos los días. Las cuatro salidas coinciden con el GTFS regional. El 15904 sale de Portbou a las 10:00 y el 15918 de Cerbère, de vuelta, a las 18:04. Del 22 al 24 de enero de 2027 el fichero regional ya no alcanza y se sigue el cuadro. Se cita el PDF sin redistribuirlo.",
+      "file": "raw/interrupciones/consultas_2026-12-24_r11.json"
     },
     {
       "id": "rodalies-r11-navidad-2026",
