@@ -255,9 +255,11 @@ def inputs(base=ROOT, downloads=None):
             aviso = base / "registro/sncf-20261223/supresion.json"
             trains = suprimir_ter(trains, json.loads(aviso.read_bytes()))
         if source == "euskotren":
-            from recorte_e1 import ENERO, NUEVA, comprobar
+            from arroa import completar
+            from recorte_e1 import ENERO, NAVIDAD, NUEVA, comprobar
 
-            comprobar(trains, stops, ENERO)
+            comprobar(trains, stops, NAVIDAD)
+            trains = list(completar(trains))
         # De la edición más reciente a la más antigua. Cada relevo respeta
         # la fecha de entrada efectiva, aunque el fichero incluya el día anterior.
         historic = sorted(
@@ -292,7 +294,9 @@ def inputs(base=ROOT, downloads=None):
             if source == "euskotren":
                 from recorte_e1 import comprobar, mismas_paradas
 
-                if last == "euskotren-20261222":
+                if last == "euskotren-20261223":
+                    comprobar(older, stations, ENERO)
+                elif last == "euskotren-20261222":
                     comprobar(older, stations, NUEVA)
                 else:
                     comprobar(older, stations)

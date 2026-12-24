@@ -149,7 +149,7 @@ class Bidasoa(TestCase):
             )
 
     def test_enero_cuatro_fechas_mas_y_un_festivo_sin_confirmar(self):
-        fuente = self.fuentes["euskotren"]
+        fuente = self.fuentes["euskotren-20261223"]
         viajes, paradas, errores = read_trains("euskotren", ROOT / fuente["archivo"])
         self.assertFalse(errores)
         comprobar(viajes, paradas, ENERO)

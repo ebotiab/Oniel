@@ -1,0 +1,9 @@
+{
+  "url": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Pasaia-Matiko.pdf",
+  "consulta": "2026-12-24",
+  "sha256": "79f293c2e68bcdf7eede7ecbfdfdbd9157e6b9d25a3b8e42148d3572144f42bf",
+  "parada": "Arroa-Zestoa",
+  "minuto": 33,
+  "laborables": {"primera": 6, "última": 21},
+  "festivos": {"primera": 7, "última": 21}
+}

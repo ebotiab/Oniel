@@ -48,6 +48,10 @@ def dias_nuevos(desde):
     # como pendiente hasta comprobar el programa que aplica el operador.
     if desde == date(2026, 12, 23):
         return {date(2027, 1, n) for n in (4, 5, 6, 7)}
+    # La del 24 completa enero y pasa el 6 a horario de festivo.
+    if desde == date(2026, 12, 24):
+        enero = (date(2027, 1, n) for n in range(4, 30))
+        return {d for d in enero if d.weekday() < 5 and d.day != 6}
     return set()
 
 

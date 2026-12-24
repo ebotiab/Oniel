@@ -11204,7 +11204,7 @@
     "uso": "439 expediciones interurbanas de la E1 y el directo de Matiko a Hendaia del 2 de enero. El horario más reciente empieza el 22 de diciembre. Archivo completo en registro/moveuskadi-20261222/originales/euskotren.zip.",
     "desde": "2026-12-22"
   },
-  "euskotren": {
+  "euskotren-20261223": {
     "archivo": "originales/euskotren_regionales_2026-12-23_0730.zip",
     "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
     "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
@@ -11215,8 +11215,22 @@
     "original_sha256": "e425e6c0141a4bf6f83f28cc8906acc55b13d56c673abbf7435efc65c36b45ca",
     "sha256": "46892cc2e4ba3d01e21a4a131cb87e2100654c9501131a36dacfc5e3aacbe772",
     "edición": "20261223043328",
-    "uso": "472 expediciones interurbanas de la E1 y un directo de Matiko a Hendaia el 2 de enero. El horario del 6 de enero coincide con un lunes laborable y falta confirmarlo. El original íntegro se conserva en originales/euskotren_2026-12-23_0730.zip.",
+    "uso": "472 expediciones interurbanas de la E1 y un directo de Matiko a Hendaia el 2 de enero. El horario del 6 de enero coincide con un lunes laborable y falta confirmarlo. El día 24 lo sustituye una edición completa. El original íntegro se conserva en originales/euskotren_2026-12-23_0730.zip.",
     "desde": "2026-12-23"
+  },
+  "euskotren": {
+    "archivo": "originales/euskotren_regionales_2026-12-24_1256.zip",
+    "autor": "Eusko Trenbideak, Gobierno Vasco (Moveuskadi)",
+    "ficha": "https://data.ctb.eus/en/dataset/horarios-servicios-euskotren",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://opendata.euskadi.eus/transport/moveuskadi/euskotren/gtfs_euskotren.zip",
+    "consulta": "2026-12-24T12:56:30+01:00",
+    "original_sha256": "bddf3ad5b689b82edb9be1bdbbdd0c1de4bcdaade49c870e3a794e906a320352",
+    "sha256": "ab7705b368254ab0b372542487d16cc79311ed405f8d6c04d3cff46a1179d000",
+    "edición": "20261224043550",
+    "uso": "570 expediciones interurbanas de la E1 y un directo de Matiko a Hendaia el 2 de enero. Hay horario los 39 días y el 6 de enero es el de festivo. La parada de Arroa hacia Bilbao sale del cuadro de la E1, en registro/e1-20261224. El original íntegro se conserva en originales/euskotren_2026-12-24_1256.zip.",
+    "desde": "2026-12-24"
   },
   "posiciones-2026-12-19_095044": {
     "archivo": "originales/posiciones_renfe_2026-12-19_095044.json.gz",

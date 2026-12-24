@@ -446,7 +446,7 @@ def declared(coverage):
     if ets and ets["retrieved_on"] > "2026-12-21":
         refs = json.loads((ROOT / "fuentes.json").read_text())
         if (
-            ets["id"] != "euskotren-e1-gtfs-2026-12-23"
+            ets["id"] != "euskotren-e1-gtfs-2026-12-24"
             or ets["valid_from"] != refs["euskotren"]["desde"]
             or ets["sha256"] != refs["euskotren"]["sha256"]
         ):
@@ -454,6 +454,7 @@ def declared(coverage):
         # La primera descarga conserva la clave del 20, pero el extracto es el ampliado.
         result["euskotren-e1-gtfs-2026-12-20"] = refs["euskotren-20261221"]["sha256"]
         result["euskotren-e1-gtfs-2026-12-22"] = refs["euskotren-20261222"]["sha256"]
+        result["euskotren-e1-gtfs-2026-12-23"] = refs["euskotren-20261223"]["sha256"]
     ouigo = editions.get("ouigo-gtfs-nap")
     if ouigo and ouigo["retrieved_on"] > "2026-11-12":
         # La edición histórica no llega al comienzo de la nueva.
@@ -546,11 +547,12 @@ def load_services(path, latest):
                 starts[i] if i else None,
                 starts[i + 1] if i + 1 < len(starts) else None,
             )
-    if "euskotren-e1-gtfs-2026-12-23" in latest:
+    if "euskotren-e1-gtfs-2026-12-24" in latest:
         shared["euskotren-e1-gtfs"] = "euskotren"
         windows["euskotren-e1-gtfs-2026-12-20"] = ("euskotren-e1-gtfs", None, "2026-12-22")
         windows["euskotren-e1-gtfs-2026-12-22"] = ("euskotren-e1-gtfs", "2026-12-22", "2026-12-23")
-        windows["euskotren-e1-gtfs-2026-12-23"] = ("euskotren-e1-gtfs", "2026-12-23", None)
+        windows["euskotren-e1-gtfs-2026-12-23"] = ("euskotren-e1-gtfs", "2026-12-23", "2026-12-24")
+        windows["euskotren-e1-gtfs-2026-12-24"] = ("euskotren-e1-gtfs", "2026-12-24", None)
     if "ouigo-gtfs-nap-2026-12-22" in latest:
         # Intervalos disjuntos. El histórico no se extiende hasta el relevo.
         shared["ouigo-gtfs-nap"] = "ouigo"
@@ -1009,7 +1011,12 @@ def avisos_e1(coverage):
     if not data:
         return {}
     (ficha,) = data
-    oficial = json.loads((ROOT / "recorte-euskotren.json").read_text())["extracto"]
+    # La edición del 24 cubre todos los días y sus trenes llevan ya la parada de Arroa.
+    if ficha["sha256"] == json.loads((ROOT / "recorte-euskotren.json").read_text())["extracto"]:
+        if ficha.get("calendar_limits"):
+            raise ValueError("Revisar las fechas sin horario de Euskotren")
+        return {}
+    oficial = json.loads((ROOT / "fuentes.json").read_text())["euskotren-20261223"]["sha256"]
     anterior = json.loads((ROOT / "fuentes.json").read_text())["euskotren-20261222"]["sha256"]
     inicial = json.loads((ROOT / "recorte-ets.json").read_text())["extracto"]
     if ficha["sha256"] not in {inicial, anterior, oficial}:

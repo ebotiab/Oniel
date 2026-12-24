@@ -22,7 +22,8 @@ PROLONGACION = "2610 2665 2625 2612 2654 2632 2636 2589 2649 2582".split()
 PARADAS = ["ETS-" + n for n in CLAVES + PROLONGACION]
 NUEVA = (date(2026, 12, 22), date(2027, 1, 31))
 ENERO = (date(2026, 12, 23), date(2027, 1, 31))
-CON_DIRECTO = {NUEVA, ENERO}
+NAVIDAD = (date(2026, 12, 24), date(2027, 1, 31))
+CON_DIRECTO = {NUEVA, ENERO, NAVIDAD}
 EMPRESA = "ES:Euskotren:Operator:EUS_Tren:"
 ORIGEN = "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip"
 
@@ -49,6 +50,11 @@ def internacional(ident, dias, codigos, horas):
     }
     if any(horas[i] != hora for i, hora in puntos.items()):
         raise ValueError("Revisar las horas del directo a Hendaia")
+
+
+def vigente(servicio, fin):
+    """Un calendario puede pasar de la validez que declara el fichero. Se corta en ella."""
+    return servicio | {"end_date": min(servicio["end_date"], fin.strftime("%Y%m%d"))}
 
 
 def mismas_paradas(antes, ahora):
@@ -89,7 +95,7 @@ def seleccionar(original, destino):
         (agencia,) = [v for v in tabla("agency") if v["agency_id"] == EMPRESA]
         estaciones = {v["stop_id"]: v for v in tabla("stops")}
         trenes = {v["trip_id"]: v for v in tabla("trips") if v["route_id"] in ids}
-        sem = tabla("calendar")
+        sem = [vigente(r, fin) for r in tabla("calendar")]
         exc = tabla("calendar_dates")
         dias = calendario(sem, exc)
         secuencias = defaultdict(list)
